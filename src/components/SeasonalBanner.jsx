@@ -5,67 +5,60 @@ import { ArrowRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const BANNER_SCHEDULE = [
-  // Enero
-  { month: 0,  from: 1,  to: 6,  text: "👑 Reyes Magos: remata los últimos regalos sin agobios",                                    path: "/perfil/festividades" },
-  { month: 0,  from: 7,  to: 10, text: "❄️ Rebajas de enero: buen momento para esos regalos pendientes",                            path: "/perfil/basicos_utiles" },
-  { month: 0,  from: 11, to: 17, text: "🏃‍♂️ Un empujón al eterno propósito de ponerse en forma",                                    path: "/perfil/deportistas" },
-  { month: 0,  from: 18, to: 24, text: "✨ Este año nos vamos a cuidar un poco más",                                                 path: "/perfil/cuidarse" },
-  { month: 0,  from: 25, to: 31, text: "🏡 Detalles para un invierno más a gusto en casa",                                          path: "/perfil/gente_casera" },
+  // ENERO
+  { month: 0,  from: 1,  to: 3,  text: "👑 Última oportunidad Reyes: solo si usas envío urgente",                                   path: "/perfil/festividades" },
+  { month: 0,  from: 4,  to: 15, text: "❄️ Rebajas y Básicos: el momento de renovar lo que usas a diario",                          path: "/perfil/basicos_utiles" },
+  { month: 0,  from: 16, to: 24, text: "🏃‍♂️ Un empujón al eterno propósito de ponerse en forma",                                     path: "/perfil/deportistas" },
+  { month: 0,  from: 25, to: 31, text: "💖 San Valentín a la vista: regala sin las prisas de última hora",                          path: "/perfil/pareja" },
 
-  // Febrero
-  { month: 1,  from: 1,  to: 14, text: "💘 San Valentín: detalles para tu pareja sin dramas de última hora",                        path: "/perfil/pareja" },
-  { month: 1,  from: 15, to: 28, text: "🎁 Día del Padre: ve eligiendo regalo con algo de margen",                                  path: "/perfil/papa" },
+  // FEBRERO
+  { month: 1,  from: 1,  to: 9,  text: "💘 San Valentín: elige ahora para asegurar que llegue a tiempo",                            path: "/perfil/pareja" },
+  { month: 1,  from: 10, to: 13, text: "💘 Última llamada San Valentín: solo envíos garantizados o te la juegas",                   path: "/perfil/pareja" },
+  { month: 1,  from: 14, to: 28, text: "🎁 Día del Padre: este año anticípate y acierta de verdad",                                 path: "/perfil/papa" },
 
-  // Marzo
-  { month: 2,  from: 1,  to: 18, text: "👔 Día del Padre (19 marzo): aún estás a tiempo de acertar",                               path: "/perfil/papa" },
-  { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: cualquier excusa es buena para un detalle",                             path: "/perfil/solo_porque_si" },
-  { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: pequeños detalles sin gran ocasión",                                    path: "/perfil/detalle" },
-  { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: ideas para quien ya lo tiene todo",                                     path: "/perfil/quien_lo_tiene_todo" },
+  // MARZO
+  { month: 2,  from: 1,  to: 14, text: "👔 Día del Padre (19 mar): asegura el detalle con tiempo logístico",                        path: "/perfil/papa" },
+  { month: 2,  from: 15, to: 18, text: "👔 Última llamada Día del Padre: compras de última hora (revisa plazos)",                   path: "/perfil/papa" },
+  { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: detalles sorpresa para celebrar el buen tiempo",                        path: "/perfil/solo_porque_si" },
 
-  // Abril
-  { month: 3,  from: 1,  to: 7,  text: "🐣 Pascua: detalles dulces y pequeños regalos para peques",                                path: "/perfil/ninos" },
-  { month: 3,  from: 8,  to: 15, text: "🧳 Escapadas de primavera: detalles para viajes y mini escapadas",                         path: "/perfil/viajeros" },
-  { month: 3,  from: 16, to: 30, text: "🌸 Día de la Madre: mejor pensar el regalo con calma desde ya",                            path: "/perfil/mama" },
+  // ABRIL
+  { month: 3,  from: 1,  to: 14, text: "🐣 Pascua: detalles dulces y pequeños regalos para peques",                                 path: "/perfil/ninos" },
+  { month: 3,  from: 15, to: 25, text: "🌸 Día de la Madre: empieza a mirar con calma lo que se merece",                            path: "/perfil/mama" },
+  { month: 3,  from: 26, to: 30, text: "🌸 Día de la Madre: asegura tu regalo antes de que terminen los plazos de envío",           path: "/perfil/mama" },
 
-  // Mayo
-  { month: 4,  from: 1,  to: 7,  text: "🌸 Día de la Madre: últimos días para encontrar algo especial",                            path: "/perfil/mama" },
-  { month: 4,  from: 8,  to: 20, text: "🛍️ Bodas y comuniones: temporada alta de sobres y detallitos",                             path: "/perfil/boda" },
-  { month: 4,  from: 21, to: 31, text: "📸 Que las fotos no se queden en el móvil: álbumes y recuerdos",                           path: "/perfil/basicos_utiles" },
+  // MAYO
+  { month: 4,  from: 1,  to: 5,  text: "🌸 Última oportunidad Madre: revisa bien las fechas de entrega antes de pedir",             path: "/perfil/mama" },
+  { month: 4,  from: 6,  to: 20, text: "🛍️ Época de eventos: temporada alta de detalles y cosas útiles",                           path: "/perfil/detalle" },
+  { month: 4,  from: 21, to: 31, text: "📸 Que las fotos no se queden en el móvil: dales vida y orden",                             path: "/perfil/basicos_utiles" },
 
-  // Junio
-  { month: 5,  from: 1,  to: 20, text: "🎓 Fin de curso: detalles para profes y compis que se lo han ganado",                      path: "/perfil/companeros" },
-  { month: 5,  from: 21, to: 30, text: "🏖️ Verano a la vista: prepara tus escapadas con algún detallito",                          path: "/perfil/viajeros" },
+  // JUNIO
+  { month: 5,  from: 1,  to: 20, text: "🎓 Fin de curso: detalles para profes y compis con margen de tiempo",                       path: "/perfil/companeros" },
+  { month: 5,  from: 21, to: 30, text: "🏖️ Verano a la vista: prepara tus escapadas sin agobios",                                   path: "/perfil/viajeros" },
 
-  // Julio
-  { month: 6,  from: 1,  to: 20, text: "☀️ Verano: viajes, piscina y mil excusas para un pequeño regalo",                          path: "/perfil/viajeros" },
-  { month: 6,  from: 21, to: 31, text: "😎 Verano tranquilo: libros, juegos y planes para desconectar",                            path: "/perfil/lectores" },
+  // JULIO
+  { month: 6,  from: 1,  to: 20, text: "☀️ Verano: viajes, piscina y excusas para un pequeño regalo",                               path: "/perfil/viajeros" },
+  { month: 6,  from: 21, to: 31, text: "😎 Verano tranquilo: libros, juegos y planes para desconectar",                             path: "/perfil/lectores" },
 
-  // Agosto
-  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                 path: "/perfil/gente_casera" },
-  { month: 7,  from: 16, to: 31, text: "🗂️ Vuelta suave: empieza a pensar en organizarte mejor a la vuelta",                       path: "/perfil/basicos_utiles" },
+  // AGOSTO
+  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                  path: "/perfil/gente_casera" },
+  { month: 7,  from: 16, to: 31, text: "🗂️ Vuelta suave: adelántate al caos de septiembre y anticípate",                            path: "/perfil/basicos_utiles" },
 
-  // Septiembre
-  { month: 8,  from: 1,  to: 15, text: "🎒 Vuelta al cole: para prevenir y empezar bien el curso",                                 path: "/perfil/ninos" },
-  { month: 8,  from: 16, to: 30, text: "💼 Nuevo curso y oficina: pequeños detalles para compis y jefes",                          path: "/perfil/companeros" },
+  // SEPTIEMBRE
+  { month: 8,  from: 1,  to: 15, text: "🎒 Vuelta al cole: todo a punto sin los bloqueos logísticos de última hora",                path: "/perfil/ninos" },
+  { month: 8,  from: 16, to: 30, text: "💼 Nuevo curso y oficina: empieza con buen pie con los compañeros",                         path: "/perfil/companeros" },
 
-  // Octubre — grupo rutina (mismo texto, destino rotativo)
-  { month: 9,  from: 1,  to: 15, text: "🎃 La vuelta a la rutina y la calma antes de las fiestas",                                 path: "/perfil/detalle" },
-  { month: 9,  from: 1,  to: 15, text: "🎃 La vuelta a la rutina y la calma antes de las fiestas",                                 path: "/perfil/gente_casera" },
-  { month: 9,  from: 1,  to: 15, text: "🎃 La vuelta a la rutina y la calma antes de las fiestas",                                 path: "/perfil/nuevo_hogar" },
-  { month: 9,  from: 16, to: 31, text: "🕯️ Finales de octubre: piensa en regalos ahora y evita prisas luego",                      path: "/perfil/basicos_utiles" },
+  // OCTUBRE
+  { month: 9,  from: 1,  to: 15, text: "🎃 La vuelta a la rutina y la calma antes de la locura de fin de año",                      path: "/perfil/gente_casera" },
+  { month: 9,  from: 16, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
 
-  // Noviembre
-  { month: 10, from: 1,  to: 19, text: "🖤 Black Friday a la vista: decide qué quieres antes de las ofertas",                      path: "/perfil/gente_tecnologica" },
-  // grupo black_semana (mismo texto, destino rotativo)
-  { month: 10, from: 20, to: 30, text: "🛍️ Semana Black Friday: buen momento para tachar regalos de la lista",                     path: "/perfil/manitas" },
-  { month: 10, from: 20, to: 30, text: "🛍️ Semana Black Friday: buen momento para tachar regalos de la lista",                     path: "/perfil/deportistas" },
-  { month: 10, from: 20, to: 30, text: "🛍️ Semana Black Friday: buen momento para tachar regalos de la lista",                     path: "/perfil/gente_tecnologica" },
+  // NOVIEMBRE
+  { month: 10, from: 1,  to: 15, text: "🖤 Pre-Black Friday: haz tu lista con calma antes de que colapse el transporte",            path: "/perfil/gente_tecnologica" },
+  { month: 10, from: 16, to: 30, text: "🛍️ Ofertas Black Friday: aprovecha el momento, asumiendo que los envíos tardan",           path: "/perfil/basicos_utiles" },
 
-  // Diciembre
-  { month: 11, from: 1,  to: 10, text: "🎄 Navidad: si vas con tiempo, regalar deja de ser un marrón",                             path: "/perfil/festividades" },
-  { month: 11, from: 11, to: 20, text: "🎄 Navidad se acerca: mejor cerrar los regalos cuanto antes",                              path: "/perfil/festividades" },
-  { month: 11, from: 21, to: 24, text: "⚡ Última hora Navidad: ahora sí, toca ir a por lo rápido y seguro",                       path: "/perfil/festividades" },
-  { month: 11, from: 25, to: 31, text: "👑 Se acercan los Reyes: último sprint de regalos bien pensados",                          path: "/perfil/festividades" },
+  // DICIEMBRE
+  { month: 11, from: 1,  to: 15, text: "🎄 Navidad: pide ahora, en tu sofá, y ahorra el estrés de los retrasos por mensajería",     path: "/perfil/festividades" },
+  { month: 11, from: 16, to: 23, text: "🎅 ¡Última llamada Navidad!: busca entregas exprés o no llegarán a tiempo",                 path: "/perfil/festividades" },
+  { month: 11, from: 24, to: 31, text: "👑 Reyes Magos: encarga hoy tus regalos y evita las compras impulsivas",                    path: "/perfil/festividades" },
 ];
 
 function selectBanner(month, day) {

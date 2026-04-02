@@ -64,6 +64,39 @@ export const profileDisplayLabels = {
   basicos_utiles: 'Básicos útiles'
 };
 
+export const profileSegmentById = {
+  pareja: 'person',
+  mama: 'person',
+  papa: 'person',
+  bebes: 'person',
+  ninos: 'person',
+  adolescentes: 'person',
+  abuelos: 'person',
+  mejor_amigo: 'person',
+  companeros: 'person',
+  nuevos_papis: 'person',
+  mascotas: 'personality',
+  gente_tecnologica: 'personality',
+  manitas: 'personality',
+  cuidarse: 'personality',
+  deportistas: 'personality',
+  viajeros: 'personality',
+  cocinillas: 'personality',
+  creativos: 'personality',
+  lectores: 'personality',
+  ecologistas: 'personality',
+  gente_casera: 'personality',
+  quien_lo_tiene_todo: 'personality',
+  basicos_utiles: 'personality',
+  cumpleanios: 'occasion',
+  nuevo_hogar: 'occasion',
+  nuevo_trabajo: 'occasion',
+  amigo_invisible: 'occasion',
+  despedida: 'occasion',
+  detalle: 'occasion',
+  solo_porque_si: 'occasion'
+};
+
 export const getProfileIdFromGiftId = (giftId) => {
   const baseId = Object.keys(idToProfileMap).find((prefix) => giftId.startsWith(prefix));
   return baseId ? idToProfileMap[baseId] : null;
