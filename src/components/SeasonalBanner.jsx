@@ -22,13 +22,10 @@ const BANNER_SCHEDULE = [
   { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: detalles sorpresa para celebrar el buen tiempo",                        path: "/perfil/solo_porque_si" },
 
   // ABRIL
-  { month: 3,  from: 1,  to: 14, text: "🐣 Pascua: detalles dulces y pequeños regalos para peques",                                 path: "/perfil/ninos" },
-  { month: 3,  from: 15, to: 25, text: "🌸 Día de la Madre: empieza a mirar con calma lo que se merece",                            path: "/perfil/mama" },
-  { month: 3,  from: 26, to: 30, text: "🌸 Día de la Madre: asegura tu regalo antes de que terminen los plazos de envío",           path: "/perfil/mama" },
+  { month: 3,  from: 15, to: 30, text: "🌷 Abril con ganas de cuidar: ideas bonitas para sorprender sin esperar al último momento",   path: "/perfil/detalle" },
 
   // MAYO
-  { month: 4,  from: 1,  to: 5,  text: "🌸 Última oportunidad Madre: revisa bien las fechas de entrega antes de pedir",             path: "/perfil/mama" },
-  { month: 4,  from: 6,  to: 20, text: "🛍️ Época de eventos: temporada alta de detalles y cosas útiles",                           path: "/perfil/detalle" },
+  { month: 4,  from: 1,  to: 20, text: "🛍️ Época de eventos: pequeños detalles para celebrar lo cotidiano",                          path: "/perfil/detalle" },
   { month: 4,  from: 21, to: 31, text: "📸 Que las fotos no se queden en el móvil: dales vida y orden",                             path: "/perfil/basicos_utiles" },
 
   // JUNIO
@@ -52,8 +49,8 @@ const BANNER_SCHEDULE = [
   { month: 9,  from: 16, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
 
   // NOVIEMBRE
-  { month: 10, from: 1,  to: 15, text: "🖤 Pre-Black Friday: haz tu lista con calma antes de que colapse el transporte",            path: "/perfil/gente_tecnologica" },
-  { month: 10, from: 16, to: 30, text: "🛍️ Ofertas Black Friday: aprovecha el momento, asumiendo que los envíos tardan",           path: "/perfil/basicos_utiles" },
+  { month: 10, from: 1,  to: 14, text: "🍂 Noviembre empieza suave: regalos útiles para cuidar a los tuyos",                         path: "/perfil/detalle" },
+  { month: 10, from: 15, to: 30, text: "🎄 Navidad se acerca: adelántate para vivir diciembre con menos estrés",                     path: "/perfil/festividades" },
 
   // DICIEMBRE
   { month: 11, from: 1,  to: 15, text: "🎄 Navidad: pide ahora, en tu sofá, y ahorra el estrés de los retrasos por mensajería",     path: "/perfil/festividades" },
@@ -61,7 +58,136 @@ const BANNER_SCHEDULE = [
   { month: 11, from: 24, to: 31, text: "👑 Reyes Magos: encarga hoy tus regalos y evita las compras impulsivas",                    path: "/perfil/festividades" },
 ];
 
-function selectBanner(month, day) {
+function createDate(year, month, day) {
+  // 12:00 local avoids DST edge cases around midnight.
+  return new Date(year, month, day, 12, 0, 0, 0);
+}
+
+function addDays(date, days) {
+  const next = new Date(date);
+  next.setDate(next.getDate() + days);
+  return next;
+}
+
+function isBetween(date, start, end) {
+  return date >= start && date <= end;
+}
+
+function getEasterSunday(year) {
+  // Meeus/Jones/Butcher algorithm for Gregorian calendar.
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31); // 3 = March, 4 = April
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+
+  return createDate(year, month - 1, day);
+}
+
+function getFirstSundayOfMay(year) {
+  const mayFirst = createDate(year, 4, 1);
+  const dayOfWeek = mayFirst.getDay();
+  const offset = (7 - dayOfWeek) % 7;
+  return addDays(mayFirst, offset);
+}
+
+function getBlackFriday(year) {
+  const novemberFirst = createDate(year, 10, 1);
+  const dayOfWeek = novemberFirst.getDay();
+  const firstThursdayOffset = (4 - dayOfWeek + 7) % 7;
+  const fourthThursday = addDays(novemberFirst, firstThursdayOffset + 21);
+  return addDays(fourthThursday, 1);
+}
+
+function selectDynamicBanner(date) {
+  const year = date.getFullYear();
+  const easterSunday = getEasterSunday(year);
+  const holyThursday = addDays(easterSunday, -3);
+  const holyWednesday = addDays(easterSunday, -4);
+
+  // More anticipation before Easter, ending before Holy Thursday.
+  const easterCampaignStart = addDays(easterSunday, -28);
+  if (isBetween(date, easterCampaignStart, holyWednesday)) {
+    return {
+      text: '🐣 Pascua (' + easterSunday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara ese detalle que ilusiona antes de que llegue la prisa',
+      path: '/perfil/ninos'
+    };
+  }
+
+  // Gap filler from Holy Thursday up to April 14.
+  const april14 = createDate(year, 3, 14);
+  if (isBetween(date, holyThursday, april14)) {
+    const transitionBanners = [
+      {
+        text: '🌿 Abril invita a moverse: prepara una escapada de fin de semana y desconecta de verdad',
+        path: '/perfil/viajeros'
+      },
+      {
+        text: '🏃‍♀️ Más luz, más energía: regálate aire libre con ideas para deporte y planes activos',
+        path: '/perfil/deportistas'
+      }
+    ];
+
+    return {
+      ...transitionBanners[date.getDate() % transitionBanners.length]
+    };
+  }
+
+  const mothersDay = getFirstSundayOfMay(year);
+  const mothersUrgencyStart = addDays(mothersDay, -7);
+  const mothersPreparationStart = createDate(year, 3, 15);
+
+  // Stronger anticipation from April 15.
+  if (isBetween(date, mothersPreparationStart, addDays(mothersUrgencyStart, -1))) {
+    return {
+      text: '🌸 Día de la Madre: quien siempre está, también merece un regalo pensado con corazón',
+      path: '/perfil/mama'
+    };
+  }
+
+  if (isBetween(date, mothersUrgencyStart, mothersDay)) {
+    return {
+      text: '🌸 Día de la Madre ya está aquí: aún estás a tiempo de recordarle cuánto la quieres',
+      path: '/perfil/mama'
+    };
+  }
+
+  const blackFriday = getBlackFriday(year);
+  const blackFridayWarmupStart = addDays(blackFriday, -14);
+  const cyberMonday = addDays(blackFriday, 3);
+
+  if (isBetween(date, blackFridayWarmupStart, addDays(blackFriday, -1))) {
+    return {
+      text: '🖤 Black Friday (' + blackFriday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara tu lista con calma y compra con cabeza',
+      path: '/perfil/gente_tecnologica'
+    };
+  }
+
+  if (isBetween(date, blackFriday, cyberMonday)) {
+    return {
+      text: '🛍️ Días de ofertas: aprovecha para adelantar regalos y ahorrar preocupaciones de diciembre',
+      path: '/perfil/basicos_utiles'
+    };
+  }
+
+  return null;
+}
+
+function selectBanner(date) {
+  const dynamicBanner = selectDynamicBanner(date);
+  if (dynamicBanner) return dynamicBanner;
+
+  const month = date.getMonth();
+  const day = date.getDate();
   const candidates = BANNER_SCHEDULE.filter(
     e => e.month === month && day >= e.from && day <= e.to
   );
@@ -81,7 +207,7 @@ function SeasonalBanner() {
       return;
     }
     const now = new Date();
-    const selected = selectBanner(now.getMonth(), now.getDate());
+    const selected = selectBanner(now);
     if (selected) setBanner({ text: selected.text, path: selected.path });
   }, []);
 
