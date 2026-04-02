@@ -20,9 +20,12 @@ import { getSortedUniqueGifts } from '@/lib/profiles';
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [gifts, setGifts] = useState([]);
+  const giftsData = useMemo(() => getMarketGifts(), []);
+  const displayGifts = useMemo(() => getSortedUniqueGifts(giftsData), [giftsData]);
+  
+  const [gifts, setGifts] = useState(displayGifts);
   const [productDataMap, setProductDataMap] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [loadingProducts, setLoadingProducts] = useState([]);
   const [showDemoBanner, setShowDemoBanner] = useState(false);
   const [isFilterTransitioning, setIsFilterTransitioning] = useState(false);
@@ -57,8 +60,11 @@ function HomePage() {
   });
   const [isDebugOpen, setIsDebugOpen] = useState(false);
   const [cacheInfo, setCacheInfo] = useState({ stats: null, size: 0, contents: [] });
-  const giftsData = useMemo(() => getMarketGifts(), []);
-  const displayGifts = useMemo(() => getSortedUniqueGifts(giftsData), [giftsData]);
+
+  // Sync gifts state if displayGifts changes (e.g., data update)
+  useEffect(() => {
+    setGifts(displayGifts);
+  }, [displayGifts]);
 
   const IS_DEV = import.meta.env.DEV;
   const isManualProductMode = AMAZON_CONFIG.MANUAL_PRODUCT_MODE === true;
@@ -76,7 +82,7 @@ function HomePage() {
   }, []);
 
   const fetchAllProducts = useCallback(async (giftsToFetch) => {
-    if (isManualProductMode) {
+    if (!giftsToFetch?.length || isManualProductMode) {
       setLoadingProducts([]);
       setProductDataMap({});
       setShowDemoBanner(false);
@@ -164,8 +170,9 @@ function HomePage() {
   }, [isManualProductMode, updateCacheInfo]);
 
   useEffect(() => {
-    setGifts(displayGifts);
-    fetchAllProducts(displayGifts);
+    if (displayGifts.length > 0) {
+      fetchAllProducts(displayGifts);
+    }
   }, [displayGifts, fetchAllProducts]);
 
   useLayoutEffect(() => {

@@ -39,11 +39,11 @@ export function ResultsGrid({
     return gifts.filter((gift) => {
       const pId = getProfileIdFromGiftId(gift.id);
       
-      // Corregimos tierMatch: asocia el ID del perfil con su categoría (person, personality, occasion)
-      const giftTier = profileSegmentById[pId] || 'all';
+      const giftTier = profileSegmentById[pId] || gift.tier || 'all';
       const tierMatch = tier === 'all' || giftTier === tier;
       
-      const budgetMatch = budget === 'all' || gift.price_range === budgetRange;
+      const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+      const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
       const profileMatch = profileId === 'all' || !profileId || pId === profileId;
       
       return tierMatch && budgetMatch && profileMatch;
@@ -57,9 +57,14 @@ export function ResultsGrid({
 
     return searchableGifts.filter((gift) => {
       const pId = getProfileIdFromGiftId(gift.id);
-      const tierMatch = tier === 'all' || gift.tier === tier;
-      const budgetMatch = budget === 'all' || gift.price_range === budgetRange;
+      
+      const giftTier = profileSegmentById[pId] || gift.tier || 'all';
+      const tierMatch = tier === 'all' || giftTier === tier;
+
+      const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+      const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
       const profileMatch = profileId === 'all' || !profileId || pId === profileId;
+      
       return tierMatch && budgetMatch && profileMatch;
     });
   }, [budget, profileId, searchableGifts, tier]);
