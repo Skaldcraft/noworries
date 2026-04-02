@@ -129,7 +129,7 @@ function selectDynamicBanner(date) {
     const transitionBanners = [
       {
         text: '🌿 Abril invita a moverse: prepara una escapada de fin de semana y desconecta de verdad',
-        path: '/perfil/viajeros'
+        path: '/perfil/deportistas'
       },
       {
         text: '🏃‍♀️ Más luz, más energía: regálate aire libre con ideas para deporte y planes activos',
@@ -237,7 +237,6 @@ function SeasonalBanner() {
           aria-label="Cerrar banner estacional"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="8" cy="8" r="7" stroke="white" strokeWidth="1.2" fill="none" />
             <line x1="5" y1="5" x2="11" y2="11" />
             <line x1="11" y1="5" x2="5" y2="11" />
           </svg>

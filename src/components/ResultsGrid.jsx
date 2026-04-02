@@ -107,12 +107,12 @@ export function ResultsGrid({
         <div className="mb-6 animate-in fade-in duration-700">
           <div className="nw-search">
             <div className="relative max-w-xl mx-auto">
-              <span className="flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 pl-5 text-gray-400 pointer-events-none">
+              <span className="flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
                 <Search size={20} />
               </span>
                 <input
                   type="search"
-                  className="nw-search__input w-full pl-14 pr-12 py-3 bg-white border border-gray-200 rounded-full text-[15px] focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
+                  className="nw-search__input w-full bg-white border border-gray-200 rounded-full text-[15px] focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
                   placeholder="Buscar en todo el sitio (manta, libro, taza…)"
                   value={searchQuery}
                   onChange={(e) => onSearchQueryChange(e.target.value)}

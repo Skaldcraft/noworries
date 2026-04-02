@@ -259,7 +259,7 @@ function HomePage() {
           </p>
         </div>
 
-        <main className="flex-grow py-8 sm:py-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
+        <main className="flex-grow pt-4 sm:pt-6 pb-8 sm:pb-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
           <div className="max-w-[1100px] mx-auto">
             <div className="mx-auto max-w-[720px] mb-8 text-center mt-0 sm:mt-0">
               <h1 className="hero-title is-visible text-[2.2rem] lg:text-[2.5rem] font-bold text-[#111111] leading-[1.13] tracking-[-0.01em] mt-0 mb-1" style={{ fontFamily: "Georgia, 'Times New Roman', Times, serif", marginTop: 0 }}>
