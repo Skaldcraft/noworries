@@ -1,7 +1,8 @@
 /* eslint-disable no-unused-vars */
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { ArrowLeft, ExternalLink, Calendar, ShieldCheck, Truck, Quote } from 'lucide-react';
+import { ArrowLeft, Calendar, ShieldCheck, Truck, Quote } from 'lucide-react';
+import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import historyData from '@/data/history.json';
@@ -130,7 +131,7 @@ function ProductDetailPage() {
                                         className="flex items-center justify-center gap-3 w-full bg-[#1C1917] hover:bg-[#F59E0B] text-white py-5 rounded-2xl text-[18px] transition-all duration-300 shadow-xl hover:-translate-y-1 transform active:scale-95 group"
                                         style={{ textDecoration: 'none' }}
                                     >
-                                        Ver en Amazon <ExternalLink size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" style={{ marginLeft: 4, verticalAlign: 'middle' }} />
+                                        Ver en Amazon <AmazonMarkIcon size={22} className="text-white transition-transform group-hover:translate-x-1" />
                                     </a>
                                 </div>
 

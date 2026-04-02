@@ -5,6 +5,7 @@ import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, Share2, Check, Tag, ExternalLink } from 'lucide-react';
 
+import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getMarketGifts } from '@/data/market-gifts';
@@ -167,7 +168,7 @@ function ProfilePage() {
                       className="flex-1 flex items-center justify-center gap-3 bg-[#FF9900] hover:bg-[#FF8C00] text-white py-2.5 px-5 rounded-full transition-all shadow-md shadow-orange-500/10 text-[1.08rem]"
                       style={{ textDecoration: 'none' }}
                     >
-                      <span aria-hidden="true">🛒</span>
+                      <AmazonMarkIcon size={22} className="shrink-0 text-white" />
                       <span style={{ fontSize: '1.13em', fontWeight: 500, letterSpacing: '-0.01em', fontFamily: 'Montserrat, Arial, sans-serif', textDecoration: 'none', textTransform: 'none', display: 'inline-block', marginLeft: 2 }}>Ver en Amazon</span>
                     </motion.a>
                     <motion.button
