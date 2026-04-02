@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { Search, X } from 'lucide-react';
 import GiftCard from '@/components/GiftCard';
-import { getProfileIdFromGiftId } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileSegmentById } from '@/lib/profiles';
 import { useMemo } from 'react';
 
 const budgetRangeMap = {
