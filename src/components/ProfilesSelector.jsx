@@ -145,13 +145,13 @@ export function ProfilesSelector({
               type="button"
               onClick={() => onSelectProfile(profile.id)}
               aria-pressed={selectedProfileId === profile.id}
-              className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} shrink-0 px-4 py-2.5 text-[12px] whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
+              className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} shrink-0 px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
                 ? 'profile-chip--selected is-active bg-[#c8e63a] border-[#c8e63a] font-semibold'
                 : 'bg-[#f7f7f2] border-[#c8e63a] font-medium'
               }`}
               style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
             >
-              <span className="normal-case text-[11px] leading-none">{profile.label}</span>
+              <span className="block normal-case text-[11px] leading-tight text-center">{profile.label}</span>
             </button>
           ))}
         </div>
@@ -182,13 +182,13 @@ export function ProfilesSelector({
                         setShowAllProfiles(false);
                       }}
                       aria-pressed={selectedProfileId === profile.id}
-                      className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} px-4 py-2.5 text-[12px] whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
+                      className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
                         ? 'profile-chip--selected is-active bg-[#c8e63a] border-[#c8e63a] font-semibold'
                         : 'bg-[#f7f7f2] border-[#c8e63a] font-medium'
                       }`}
                       style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
                     >
-                      <span className="normal-case text-[11px] leading-none">{profile.label}</span>
+                      <span className="block normal-case text-[11px] leading-tight text-center">{profile.label}</span>
                     </button>
                   ))}
                 </div>

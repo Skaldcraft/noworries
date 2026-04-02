@@ -231,13 +231,13 @@ function FilterBar({ onFilterChange, activeFilters }) {
                     type="button"
                     onClick={() => onFilterChange('profile', profile.id)}
                     aria-pressed={activeFilters.profile === profile.id}
-                    className={`profile-chip shrink-0 px-4 py-2.5 text-[12px] whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
+                    className={`profile-chip shrink-0 px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
                         ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
                         : 'bg-white border-[#C8E63A] font-medium'
                       }`}
                     style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
                   >
-                    {profile.label}
+                    <span className="block leading-tight text-center">{profile.label}</span>
                   </button>
                 ))}
               </div>
@@ -280,13 +280,13 @@ function FilterBar({ onFilterChange, activeFilters }) {
                               setShowAllProfiles(false);
                             }}
                             aria-pressed={activeFilters.profile === profile.id}
-                            className={`profile-chip px-4 py-2.5 text-[12px] whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
+                            className={`profile-chip px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
                                 ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
                                 : 'bg-white border-[#C8E63A] font-medium'
                               }`}
                             style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
                           >
-                            {profile.label}
+                            <span className="block leading-tight text-center">{profile.label}</span>
                           </button>
                         ))}
                       </div>
