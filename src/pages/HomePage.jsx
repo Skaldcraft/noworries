@@ -265,7 +265,7 @@ function HomePage() {
               <h1 className="hero-title is-visible text-[2.2rem] lg:text-[2.5rem] font-bold text-[#111111] leading-[1.13] tracking-[-0.01em] mt-0 mb-1" style={{ fontFamily: "Georgia, 'Times New Roman', Times, serif", marginTop: 0 }}>
                 {t('site.name')}
               </h1>
-              <p className="hero-subtitle is-visible mt-2 mx-auto max-w-[42rem] text-[0.97rem] font-normal text-[#5a5a5a] leading-[1.5] mb-2" style={{ fontFamily: "'Palatino Linotype', Palatino, 'Book Antiqua', serif", marginBottom: '-4px' }}>
+              <p className="hero-subtitle is-visible mt-2 mx-auto max-w-fit whitespace-nowrap text-[clamp(0.92rem,2.5vw,1.28rem)] font-semibold text-[#c8e63a] leading-[1.2] mb-2" style={{ fontFamily: "'Palatino Linotype', Palatino, 'Book Antiqua', serif", marginBottom: '-4px' }}>
                 {t('site.tagline')}
               </p>
             </div>
