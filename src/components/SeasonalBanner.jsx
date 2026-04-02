@@ -45,8 +45,8 @@ const BANNER_SCHEDULE = [
   { month: 8,  from: 16, to: 30, text: "💼 Nuevo curso y oficina: empieza con buen pie con los compañeros",                         path: "/perfil/companeros" },
 
   // OCTUBRE
-  { month: 9,  from: 1,  to: 15, text: "🎃 La vuelta a la rutina y la calma antes de la locura de fin de año",                      path: "/perfil/gente_casera" },
-  { month: 9,  from: 16, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
+  { month: 9,  from: 1,  to: 20, text: "🎃 Octubre todavía deja hueco para planes tranquilos y pequeños caprichos",                   path: "/perfil/gente_casera" },
+  { month: 9,  from: 21, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
 
   // NOVIEMBRE
   { month: 10, from: 1,  to: 14, text: "🍂 Noviembre empieza suave: regalos útiles para cuidar a los tuyos",                         path: "/perfil/detalle" },
@@ -108,78 +108,195 @@ function getBlackFriday(year) {
   return addDays(fourthThursday, 1);
 }
 
-function selectDynamicBanner(date) {
-  const year = date.getFullYear();
+function isBridgeFriendlyWeekday(dayOfWeek) {
+  return dayOfWeek === 1 || dayOfWeek === 2 || dayOfWeek === 4 || dayOfWeek === 5;
+}
+
+function getHolidayLeadWindow(start, holidayDate) {
+  if (!isBridgeFriendlyWeekday(holidayDate.getDay())) {
+    return null;
+  }
+
+  return {
+    start,
+    end: addDays(holidayDate, -2)
+  };
+}
+
+function getCampaignBanner(campaign, date) {
+  if (typeof campaign.getBanner === 'function') {
+    return campaign.getBanner(date);
+  }
+
+  return campaign.banner;
+}
+
+function selectCampaign(campaigns, date) {
+  const campaign = campaigns.find(({ start, end }) => isBetween(date, start, end));
+  return campaign ? getCampaignBanner(campaign, date) : null;
+}
+
+function getOctoberBridgeWindow(year) {
+  const nationalDay = createDate(year, 9, 12);
+
+  return getHolidayLeadWindow(createDate(year, 9, 1), nationalDay);
+}
+
+function getDecemberBridgeWindow(year) {
+  const constitutionDay = createDate(year, 11, 6);
+  const immaculadaDay = createDate(year, 11, 8);
+  const bridgeCandidates = [];
+
+  if (isBridgeFriendlyWeekday(constitutionDay.getDay())) {
+    bridgeCandidates.push(constitutionDay);
+  }
+
+  if (immaculadaDay.getDay() === 2) {
+    bridgeCandidates.push(addDays(immaculadaDay, -1));
+  } else if (isBridgeFriendlyWeekday(immaculadaDay.getDay())) {
+    bridgeCandidates.push(immaculadaDay);
+  }
+
+  if (bridgeCandidates.length === 0) {
+    return null;
+  }
+
+  const bridgeStart = bridgeCandidates.reduce((earliest, candidate) => (
+    candidate < earliest ? candidate : earliest
+  ));
+
+  return {
+    start: createDate(year, 11, 1),
+    end: addDays(bridgeStart, -1)
+  };
+}
+
+function getAugustBridgeWindow(year) {
+  const assumptionDay = createDate(year, 7, 15);
+
+  return getHolidayLeadWindow(createDate(year, 7, 1), assumptionDay);
+}
+
+function getNovemberLongWeekendWindow(year) {
+  const allSaintsDay = createDate(year, 10, 1);
+
+  return getHolidayLeadWindow(addDays(allSaintsDay, -8), allSaintsDay);
+}
+
+function getDynamicCampaigns(year) {
   const easterSunday = getEasterSunday(year);
   const holyThursday = addDays(easterSunday, -3);
   const holyWednesday = addDays(easterSunday, -4);
-
-  // More anticipation before Easter, ending before Holy Thursday.
   const easterCampaignStart = addDays(easterSunday, -28);
-  if (isBetween(date, easterCampaignStart, holyWednesday)) {
-    return {
-      text: '🐣 Pascua (' + easterSunday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara ese detalle que ilusiona antes de que llegue la prisa',
-      path: '/perfil/ninos'
-    };
-  }
-
-  // Gap filler from Holy Thursday up to April 14.
   const april14 = createDate(year, 3, 14);
-  if (isBetween(date, holyThursday, april14)) {
-    const transitionBanners = [
-      {
-        text: '🌿 Abril invita a moverse: prepara una escapada de fin de semana y desconecta de verdad',
-        path: '/perfil/deportistas'
-      },
-      {
-        text: '🏃‍♀️ Más luz, más energía: regálate aire libre con ideas para deporte y planes activos',
-        path: '/perfil/deportistas'
-      }
-    ];
-
-    return {
-      ...transitionBanners[date.getDate() % transitionBanners.length]
-    };
-  }
-
   const mothersDay = getFirstSundayOfMay(year);
-  const mothersUrgencyStart = addDays(mothersDay, -7);
-  const mothersPreparationStart = createDate(year, 3, 15);
-
-  // Stronger anticipation from April 15.
-  if (isBetween(date, mothersPreparationStart, addDays(mothersUrgencyStart, -1))) {
-    return {
-      text: '🌸 Día de la Madre: quien siempre está, también merece un regalo pensado con corazón',
-      path: '/perfil/mama'
-    };
-  }
-
-  if (isBetween(date, mothersUrgencyStart, mothersDay)) {
-    return {
-      text: '🌸 Día de la Madre ya está aquí: aún estás a tiempo de recordarle cuánto la quieres',
-      path: '/perfil/mama'
-    };
-  }
-
+  const april15 = createDate(year, 3, 15);
+  const april22 = createDate(year, 3, 22);
+  const april23 = createDate(year, 3, 23);
+  const augustBridgeWindow = getAugustBridgeWindow(year);
+  const octoberBridgeWindow = getOctoberBridgeWindow(year);
+  const novemberLongWeekendWindow = getNovemberLongWeekendWindow(year);
   const blackFriday = getBlackFriday(year);
   const blackFridayWarmupStart = addDays(blackFriday, -14);
   const cyberMonday = addDays(blackFriday, 3);
+  const decemberBridgeWindow = getDecemberBridgeWindow(year);
 
-  if (isBetween(date, blackFridayWarmupStart, addDays(blackFriday, -1))) {
-    return {
-      text: '🖤 Black Friday (' + blackFriday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara tu lista con calma y compra con cabeza',
-      path: '/perfil/gente_tecnologica'
-    };
-  }
+  return [
+    {
+      start: easterCampaignStart,
+      end: holyWednesday,
+      getBanner: () => ({
+        text: '🐣 Pascua (' + easterSunday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara ese detalle que ilusiona antes de que llegue la prisa',
+        path: '/perfil/ninos'
+      })
+    },
+    {
+      start: holyThursday,
+      end: april14,
+      getBanner: (currentDate) => {
+        const transitionBanners = [
+          {
+            text: '🌿 Abril invita a moverse: prepara una escapada de fin de semana y desconecta de verdad',
+            path: '/perfil/deportistas'
+          },
+          {
+            text: '🏃‍♀️ Más luz, más energía: regálate aire libre con ideas para deporte y planes activos',
+            path: '/perfil/deportistas'
+          }
+        ];
 
-  if (isBetween(date, blackFriday, cyberMonday)) {
-    return {
-      text: '🛍️ Días de ofertas: aprovecha para adelantar regalos y ahorrar preocupaciones de diciembre',
-      path: '/perfil/basicos_utiles'
-    };
-  }
+        return transitionBanners[currentDate.getDate() % transitionBanners.length];
+      }
+    },
+    {
+      start: april15,
+      end: april22,
+      banner: {
+        text: '✈️ Puente de mayo a la vista: prepara una escapada y crea recuerdos que sí se quedan',
+        path: '/perfil/viajeros'
+      }
+    },
+    {
+      start: april23,
+      end: mothersDay,
+      banner: {
+        text: '🌸 Día de la Madre se acerca: adelántate y elige hoy un detalle que le emocione de verdad',
+        path: '/perfil/mama'
+      }
+    },
+    augustBridgeWindow && {
+      start: augustBridgeWindow.start,
+      end: augustBridgeWindow.end,
+      banner: {
+        text: '🧳 Agosto se presta a escaparse: ideas útiles para moverte con más comodidad y menos carga',
+        path: '/perfil/viajeros'
+      }
+    },
+    octoberBridgeWindow && {
+      start: octoberBridgeWindow.start,
+      end: octoberBridgeWindow.end,
+      banner: {
+        text: '🎒 Octubre invita a salir: ideas pensadas para moverte con más comodidad y disfrutar del camino',
+        path: '/perfil/viajeros'
+      }
+    },
+    novemberLongWeekendWindow && {
+      start: novemberLongWeekendWindow.start,
+      end: novemberLongWeekendWindow.end,
+      banner: {
+        text: '🍂 A veces un cambio de aire basta: detalles prácticos para viajar más cómodo y disfrutar mejor',
+        path: '/perfil/viajeros'
+      }
+    },
+    {
+      start: blackFridayWarmupStart,
+      end: addDays(blackFriday, -1),
+      getBanner: () => ({
+        text: '🖤 Black Friday (' + blackFriday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara tu lista con calma y compra con cabeza',
+        path: '/perfil/gente_tecnologica'
+      })
+    },
+    {
+      start: blackFriday,
+      end: cyberMonday,
+      banner: {
+        text: '🛍️ Días de ofertas: aprovecha para adelantar regalos y ahorrar preocupaciones de diciembre',
+        path: '/perfil/basicos_utiles'
+      }
+    },
+    decemberBridgeWindow && {
+      start: decemberBridgeWindow.start,
+      end: decemberBridgeWindow.end,
+      banner: {
+        text: '🧳 Diciembre arranca con ganas de salir: elige algo útil para ir más ligero y disfrutar más',
+        path: '/perfil/viajeros'
+      }
+    }
+  ].filter(Boolean);
+}
 
-  return null;
+function selectDynamicBanner(date) {
+  return selectCampaign(getDynamicCampaigns(date.getFullYear()), date);
 }
 
 function selectBanner(date) {
