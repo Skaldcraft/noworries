@@ -57,7 +57,7 @@ function ProfilePage() {
     return combined.map((gift) => ({
       ...gift,
       priceLabel: getPriceLabel(gift.price_range),
-      priceCopy: PRICE_COPY[gift.price_range === 'under-15' ? 'under15' : gift.price_range] || gift.price_range,
+      priceCopy: PRICE_COPY[gift.price_range] || gift.price_range,
       priceColor: getPriceColor(gift.price_range),
     }));
   }, [currentGift, displaced, primary]);
@@ -148,7 +148,7 @@ function ProfilePage() {
                   )}
                   <h2 className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight">{currentGift.product_name}</h2>
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] mb-4 text-center sm:text-left inline-block px-0 py-0 rounded-none" style={{ color: '#1B1B1B', backgroundColor: 'transparent' }}>
-                    Presupuesto: {getPriceLabel(currentGift.price_range)} · {PRICE_COPY[currentGift.price_range === 'under-15' ? 'under15' : currentGift.price_range] || currentGift.price_range}
+                    Presupuesto: {getPriceLabel(currentGift.price_range)} · {PRICE_COPY[currentGift.price_range] || currentGift.price_range}
                   </p>
                   <blockquote className="border-l-4 border-primary pl-4 mb-6 py-2 bg-primary/5 rounded-r-xl">
                     <p className="text-[14px] sm:text-[16px] italic text-foreground font-medium leading-[1.7]">&ldquo;{currentGift.justification}&rdquo;</p>
