@@ -104,31 +104,27 @@ export function ResultsGrid({
   return (
     <section className="nw-results" aria-busy={isLoading}>
       {!isInitialLoading && (
-        <div className="mb-6 animate-in fade-in duration-700">
-          <div className="nw-search">
-            <div className="relative max-w-xl mx-auto">
-              <span className="flex items-center justify-center absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-                <Search size={20} />
-              </span>
-                <input
-                  type="search"
-                  className="nw-search__input w-full bg-white border border-gray-200 rounded-full text-[15px] focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
-                  placeholder="Buscar en todo el sitio (manta, libro, taza…)"
-                  value={searchQuery}
-                  onChange={(e) => onSearchQueryChange(e.target.value)}
-                />
-              {searchQuery && (
-                <button
-                  onClick={() => onSearchQueryChange('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                >
-                  <X size={18} />
-                </button>
-              )}
-            </div>
+        <div className="animate-in fade-in duration-700">
+          <div className="nw-search hero-search w-full max-w-4xl mx-auto bg-white p-4 rounded-xl shadow-lg flex items-center gap-3">
+            <Search size={24} className="text-gray-500" />
+            <input
+              type="search"
+              className="nw-search__input flex-1 bg-white border border-gray-300 rounded-full text-[16px] pl-4 pr-8 focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
+              placeholder="Buscar (manta, juguete, taza…)"
+              value={searchQuery}
+              onChange={(e) => onSearchQueryChange(e.target.value)}
+            />
+            {searchQuery && (
+              <button
+                onClick={() => onSearchQueryChange('')}
+                className="text-gray-500 hover:text-gray-700 transition-colors"
+              >
+                <X size={20} />
+              </button>
+            )}
           </div>
           {searchQuery && (
-            <p className="mt-3 text-[12px] font-medium text-[#888880] text-center">
+            <p className="mt-2 text-center text-sm font-medium text-[#666]">
               {visibleGifts.length} resultado{visibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
             </p>
           )}

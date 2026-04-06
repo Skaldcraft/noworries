@@ -1,0 +1,98 @@
+-- 20260406_create_search_functions.sql
+-- Funciones y trigger para generar y mantener el campo search_text
+
+-- 1. Normalizar texto (minúsculas, quitar acentos, eliminar puntuación)
+CREATE OR REPLACE FUNCTION normalize_text(t TEXT)
+RETURNS TEXT[] LANGUAGE SQL IMMUTABLE AS $$
+    SELECT string_to_array(
+        regexp_replace(
+            lower(unaccent(t)),               -- quita acentos
+            '[^\p{L}\p{N}\s]', '', 'g'      -- elimina símbolos
+        ),
+        ' '
+    );
+$$;
+
+-- 2. Expandir sinónimos a partir de la tabla synonyms
+CREATE OR REPLACE FUNCTION explode_synonyms(terms TEXT[])
+RETURNS TEXT[] LANGUAGE plpgsql IMMUTABLE AS $$
+DECLARE
+    result TEXT[] := ARRAY[]::TEXT[];
+    term   TEXT;
+BEGIN
+    FOREACH term IN ARRAY terms LOOP
+        result := array_append(result, term);
+        SELECT array_agg(synonym) INTO result
+        FROM synonyms
+        WHERE keyword = term;
+    END LOOP;
+    RETURN result;
+END;
+$$;
+
+-- 3. Reconstruir el campo search_text para un gift_id dado
+CREATE OR REPLACE FUNCTION rebuild_search_text(p_gid UUID)
+RETURNS VOID LANGUAGE plpgsql AS $$
+DECLARE
+    base_words TEXT[];
+    kw_words   TEXT[];
+    all_words  TEXT[];
+    final_txt  TEXT;
+BEGIN
+    -- 3.1 Obtener palabras base del regalo (títulos, descripción, tags)
+    SELECT array_cat(
+            array_cat(
+                normalize_text(g.titleShort),
+                normalize_text(g.product_name)
+            ),
+            normalize_text(g.description)
+        )
+    INTO base_words
+    FROM gifts g
+    WHERE g.id = p_gid;
+
+    -- 3.2 Obtener keywords manuales asociados
+    SELECT array_agg(DISTINCT keyword) INTO kw_words
+    FROM gift_keywords
+    WHERE gift_id = p_gid;
+
+    -- 3.3 Unir todo y expandir sinónimos
+    all_words := explode_synonyms(coalesce(base_words, ARRAY[]::TEXT[]) || coalesce(kw_words, ARRAY[]::TEXT[]));
+
+    -- 3.4 Eliminar duplicados y volver a texto
+    final_txt := array_to_string(
+        (SELECT array_agg(DISTINCT w) FROM unnest(all_words) AS w),
+        ' '
+    );
+
+    UPDATE gifts SET search_text = final_txt WHERE id = p_gid;
+END;
+$$;
+
+-- 4. Trigger que ejecuta rebuild_search_text después de INSERT/UPDATE en gifts, gift_keywords o synonyms
+CREATE OR REPLACE FUNCTION tg_rebuild_search_text()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM rebuild_search_text(NEW.id);
+    RETURN NEW;
+END;
+$$;
+
+-- 4.1 Trigger en gifts (cuando cambian campos relevantes)
+DROP TRIGGER IF EXISTS trg_gifts_search ON gifts;
+CREATE TRIGGER trg_gifts_search
+AFTER INSERT OR UPDATE OF titleShort, product_name, description, tags ON gifts
+FOR EACH ROW EXECUTE FUNCTION tg_rebuild_search_text();
+
+-- 4.2 Trigger en gift_keywords (añadir o quitar keywords)
+DROP TRIGGER IF EXISTS trg_keywords_search ON gift_keywords;
+CREATE TRIGGER trg_keywords_search
+AFTER INSERT OR UPDATE OR DELETE ON gift_keywords
+FOR EACH ROW EXECUTE FUNCTION tg_rebuild_search_text();
+
+-- 4.3 Trigger en synonyms (cambio de sinónimos)
+DROP TRIGGER IF EXISTS trg_synonyms_search ON synonyms;
+CREATE TRIGGER trg_synonyms_search
+AFTER INSERT OR UPDATE OR DELETE ON synonyms
+FOR EACH STATEMENT EXECUTE FUNCTION
+    (SELECT rebuild_search_text(g.id) FROM gifts g);
