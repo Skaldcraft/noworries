@@ -5,80 +5,95 @@ function cleanRecipient(recipient = '') {
     .trim();
 }
 
-function getOccasionHint(tier, recipient) {
-  const r = recipient.toLowerCase();
-  if (r.includes('amigo invisible')) return 'amigo invisible, detalles de ultima hora o regalos resultones';
-  if (r.includes('cumple')) return 'cumpleanos, celebraciones o sorpresas de ultima hora';
-  if (r.includes('nuevo hogar')) return 'mudanzas, estrenar piso o pequenos detalles para casa';
-  if (r.includes('nuevo trabajo')) return 'nuevo trabajo, vuelta a oficina o teletrabajo';
-  if (r.includes('despedida')) return 'despedidas, agradecimientos o detalles de fin de etapa';
-  if (tier === 'occasion') return 'cumpleanos, amigo invisible o celebraciones practicas';
-  if (tier === 'personality') return 'cumpleanos, detalles personales o regalos por afinidad';
-  return 'cumpleanos, navidad o detalles para quedar bien sin complicarte';
-}
-
-function getPriceHint(priceRange) {
-  if (priceRange === 'under15') return 'detalle economico que no parece barato';
-  if (priceRange === '15-35') return 'regalo practico y facil de acertar';
-  if (priceRange === '35-70') return 'regalo especial sin irse de presupuesto';
-  if (priceRange === '70-150') return 'regalo potente para ocasiones importantes';
-  return 'regalo util y resulton';
-}
-
-function getColloquialTerms(recipient, tier, priceRange) {
-  const terms = ['detalle practico', 'regalo resulton'];
-
-  if (priceRange === 'under15') {
-    terms.push('regalo barato pero resulton');
-  }
-
-  const r = recipient.toLowerCase();
-  if (r.includes('amigo invisible')) terms.push('apaño para amigo invisible');
-  if (r.includes('gam')) terms.push('regalo para gamers y jugones');
-  if (tier === 'personality') terms.push('regalo por aficion y estilo de vida');
-
-  return terms.slice(0, 3).join(', ');
-}
-
 function firstNounPhrase(productName = '') {
   const raw = String(productName).split(/[|,-]/)[0].trim();
-  return raw || 'este regalo';
+  return raw || 'este producto';
+}
+
+function getProfileFocus(recipientRaw = '') {
+  const recipient = recipientRaw.toLowerCase();
+
+  if (recipient.includes('pareja')) {
+    return {
+      profile: 'tu pareja',
+      useCase: 'cuando quieres sorprender a tu pareja o montarlo como plan para los dos',
+    };
+  }
+
+  if (recipient.includes('mama')) return { profile: 'mamá', useCase: 'para tardes en casa, autocuidado o descanso real' };
+  if (recipient.includes('papa')) return { profile: 'papá', useCase: 'para su rutina diaria, ocio o momentos de desconexion' };
+  if (recipient.includes('abuel')) return { profile: 'abuelos', useCase: 'para casa, lectura, descanso o planes tranquilos' };
+  if (recipient.includes('amigo invisible')) return { profile: 'amigo invisible', useCase: 'para intercambios con presupuesto acotado' };
+  if (recipient.includes('tecnolog')) return { profile: 'gente tecnologica', useCase: 'para setup, trabajo o entretenimiento digital' };
+  if (recipient.includes('viajer')) return { profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera' };
+  if (recipient.includes('casera')) return { profile: 'gente casera', useCase: 'para mejorar salon, dormitorio o rincon de lectura' };
+
+  return {
+    profile: cleanRecipient(recipientRaw || 'ese perfil').toLowerCase(),
+    useCase: 'para su dia a dia y su forma concreta de usarlo',
+  };
+}
+
+function getBudgetFocus(priceRange) {
+  if (priceRange === 'under15') return 'encaja en un presupuesto corto y se aprovecha desde el primer uso';
+  if (priceRange === '15-35') return 'queda en un punto medio con utilidad clara y buena percepcion de calidad';
+  if (priceRange === '35-70') return 'se siente especial sin subir al tramo alto de precio';
+  if (priceRange === '70-150') return 'justifica un presupuesto alto con impacto real en la experiencia';
+  return 'mantiene una relacion equilibrada entre precio y uso real';
+}
+
+function detectProductType(productName = '', tier = '') {
+  const hay = `${productName} ${tier}`.toLowerCase();
+
+  if (/(smartbox|escapada|experiencia|spa|masaje|cluebox|entrada|hotel)/.test(hay)) return 'experience';
+  if (/(organizador|kit|monitor|comprobador|humidificador|lavadora|tester|masajeador|filtro|germinador)/.test(hay)) return 'solution';
+  return 'object';
 }
 
 function buildAutoJustification(gift) {
   const item = firstNounPhrase(gift.product_name);
-  const recipient = cleanRecipient(gift.recipient || 'esa persona');
-  const occasion = getOccasionHint(gift.tier, recipient);
-  const valueHint = getPriceHint(gift.price_range);
+  const { profile, useCase } = getProfileFocus(gift.recipient || '');
+  const budgetFocus = getBudgetFocus(gift.price_range);
 
-  return `${item} es un regalo pensado para ${recipient.toLowerCase()} que quiere acertar rapido y sin estres. ` +
-    `Ayuda a resolver el tipico "no se que regalar" con una opcion util, clara y facil de aprovechar desde el primer dia. ` +
-    `Funciona muy bien para ${occasion}, y encaja como ${valueHint}.`;
+  return `${item} encaja con ${profile} ${useCase}. ` +
+    `Su punto fuerte es que ${budgetFocus}.`;
 }
 
 function buildAutoWhyItWorks(gift) {
-  const recipient = cleanRecipient(gift.recipient || 'esa persona');
-  const occasion = getOccasionHint(gift.tier, recipient);
-  const colloquial = getColloquialTerms(recipient, gift.tier, gift.price_range);
+  const { profile } = getProfileFocus(gift.recipient || '');
+  const item = firstNounPhrase(gift.product_name);
+  const productType = detectProductType(gift.product_name, gift.tier);
 
-  return `Se lo regalaria a ${recipient.toLowerCase()} porque combina utilidad real con facilidad para acertar sin dar muchas vueltas. ` +
-    `Es ideal cuando necesitas resolver un regalo rapido para ${occasion}. ` +
-    `Tambien funciona como ${colloquial}.`;
+  if (productType === 'experience') {
+    return `Con ${item}, ${profile} pasa de la idea al plan: elegir fecha, salir de la rutina y vivir una experiencia concreta que se recuerda despues.`;
+  }
+
+  if (productType === 'solution') {
+    return `${item} resuelve una necesidad concreta de ${profile}: se usa en contexto real, simplifica una tarea y mejora el resultado desde el primer dia.`;
+  }
+
+  return `En ${profile}, ${item} funciona porque se integra en la rutina y aporta uso continuo en lugar de quedarse como algo decorativo o puntual.`;
 }
 
 function buildSearchableTail(gift) {
   const item = firstNounPhrase(gift.product_name).toLowerCase();
-  const recipient = cleanRecipient(gift.recipient || '').toLowerCase();
-  const occasion = getOccasionHint(gift.tier, recipient);
-  const colloquial = getColloquialTerms(recipient, gift.tier, gift.price_range);
+  const { profile, useCase } = getProfileFocus(gift.recipient || '');
+  const productType = detectProductType(gift.product_name, gift.tier);
+  const budgetFocus = getBudgetFocus(gift.price_range);
 
   return [
     `${item}`,
-    `regalo para ${recipient}`,
-    `${occasion}`,
-    `${colloquial}`,
-    'ahorrar tiempo y estres al elegir regalo',
+    `para ${profile}`,
+    `${useCase}`,
+    `${budgetFocus}`,
+    productType === 'experience' ? 'plan para dos experiencia compartida escapada spa' : '',
+    productType === 'solution' ? 'solucion practica uso diario mejora concreta' : '',
+    'detalle practico original resulton',
   ].join('. ');
+}
+
+function isStrongCopy(text) {
+  return text.trim().length >= 150;
 }
 
 export function enrichGiftCopy(gift) {
@@ -89,11 +104,11 @@ export function enrichGiftCopy(gift) {
   const generatedWhy = buildAutoWhyItWorks(gift);
 
   const mergedJustification = baseJustification
-    ? `${baseJustification} ${generatedJustification}`
+    ? (isStrongCopy(baseJustification) ? baseJustification : `${baseJustification} ${generatedJustification}`)
     : generatedJustification;
 
   const mergedWhy = baseWhy
-    ? `${baseWhy} ${generatedWhy}`
+    ? (isStrongCopy(baseWhy) ? baseWhy : `${baseWhy} ${generatedWhy}`)
     : generatedWhy;
 
   const searchableText = [
