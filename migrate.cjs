@@ -17,6 +17,7 @@ async function runMigrations() {
   'migrations/20260406_create_search_field.sql',
   'migrations/20260406_create_keywords_synonyms.sql',
   'migrations/20260406_create_search_functions.sql',
+  'migrations/20260407_create_search_logs.sql',
   'migrations/20260406_populate_data.sql',
   'migrations/20260406_verify_setup.sql'
 ];

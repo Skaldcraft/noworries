@@ -7,6 +7,7 @@ import { Pool } from 'pg';
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { enrichGiftCopy } from '../src/lib/giftCopy.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -68,6 +69,11 @@ async function runMigrations() {
     await client.query(functionsSql);
     console.log('✅ Funciones y triggers creados');
 
+    // 3.1 Create search logs table for analytics
+    const searchLogsSql = readFileSync(join(__dirname, '..', 'migrations', '20260407_create_search_logs.sql'), 'utf8');
+    await client.query(searchLogsSql);
+    console.log('✅ Tabla search_logs creada');
+
     // 4. Create search indexes
     const searchFieldSql = readFileSync(join(__dirname, '..', 'migrations', '20260406_create_search_field.sql'), 'utf8');
     await client.query(searchFieldSql);
@@ -76,7 +82,7 @@ async function runMigrations() {
     // 5. Load gifts from JSON
     const giftsJson = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'gifts.json'), 'utf8'));
     const secondaryJson = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'secondary-gifts-es.json'), 'utf8'));
-    const giftsToLoad = [...giftsJson, ...secondaryJson];
+    const giftsToLoad = [...giftsJson, ...secondaryJson].map((gift) => enrichGiftCopy(gift));
 
     for (const gift of giftsToLoad) {
       await client.query(`

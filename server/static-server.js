@@ -45,6 +45,27 @@ function toNonNegativeInt(value, fallback) {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
 }
 
+function getAnonymizedIp(req) {
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const rawIp = forwarded || req.ip || '';
+
+  if (!rawIp) return null;
+
+  // IPv4: mask last octet (e.g., 192.168.1.0)
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(rawIp)) {
+    const parts = rawIp.split('.');
+    parts[3] = '0';
+    return parts.join('.');
+  }
+
+  // IPv6: keep first 4 groups only
+  if (rawIp.includes(':')) {
+    return rawIp.split(':').slice(0, 4).join(':') + '::';
+  }
+
+  return rawIp;
+}
+
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '16kb' }));
 
@@ -73,6 +94,7 @@ app.post('/api/products', amazonRateLimit, handleProductsRequest);
 
 // 1.1 Full-text search endpoint for gifts table.
 app.get('/api/gifts/search', async (req, res) => {
+  const startedAt = Date.now();
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   const tier = typeof req.query.tier === 'string' ? req.query.tier.trim() : '';
   const priceRange = typeof req.query.price_range === 'string' ? req.query.price_range.trim() : '';
@@ -94,16 +116,56 @@ app.get('/api/gifts/search', async (req, res) => {
     scored AS (
       SELECT
         g.*,
+        concat_ws(' ',
+          COALESCE(g.search_text, ''),
+          COALESCE(g.product_name, ''),
+          COALESCE(g.recipient, ''),
+          COALESCE(g.justification, ''),
+          COALESCE(g.why_it_works, ''),
+          CASE
+            WHEN g.price_range = 'under15' THEN 'regalo barato pero resulton detalle economico'
+            WHEN g.price_range = '15-35' THEN 'detalle practico de presupuesto medio'
+            WHEN g.price_range = '35-70' THEN 'regalo especial sin pasarse de precio'
+            WHEN g.price_range = '70-150' THEN 'regalo potente para ocasion importante'
+            ELSE 'regalo util'
+          END,
+          CASE
+            WHEN lower(g.recipient) LIKE '%amigo invisible%' THEN 'amigo invisible ultima hora detalle de compromiso'
+            WHEN lower(g.recipient) LIKE '%mama%' THEN 'regalo para madre regalo para mama'
+            WHEN lower(g.recipient) LIKE '%papa%' THEN 'regalo para padre regalo para papa'
+            WHEN lower(g.recipient) LIKE '%abuel%' THEN 'regalo para abuelos personas mayores'
+            WHEN lower(g.recipient) LIKE '%pareja%' THEN 'regalo para pareja aniversario romantico'
+            ELSE 'regalo para perfil concreto'
+          END,
+          CASE
+            WHEN g.tier = 'occasion' THEN 'cumpleanos navidad celebracion despedida'
+            WHEN g.tier = 'personality' THEN 'aficiones estilo de vida gusto personal'
+            ELSE 'regalo para persona concreta'
+          END,
+          'ahorrar tiempo y estres al elegir regalo'
+        ) AS indexed_text,
         CASE
           WHEN n.normalized_query IS NULL THEN 0::real
           ELSE ts_rank_cd(
-            to_tsvector('spanish', COALESCE(g.search_text, '')),
+            to_tsvector('spanish', concat_ws(' ',
+              COALESCE(g.search_text, ''),
+              COALESCE(g.product_name, ''),
+              COALESCE(g.recipient, ''),
+              COALESCE(g.justification, ''),
+              COALESCE(g.why_it_works, '')
+            )),
             websearch_to_tsquery('spanish', n.normalized_query)
           )
         END AS ts_rank,
         CASE
           WHEN n.normalized_query IS NULL THEN 0::real
-          ELSE similarity(COALESCE(g.search_text, ''), n.normalized_query)
+          ELSE similarity(concat_ws(' ',
+            COALESCE(g.search_text, ''),
+            COALESCE(g.product_name, ''),
+            COALESCE(g.recipient, ''),
+            COALESCE(g.justification, ''),
+            COALESCE(g.why_it_works, '')
+          ), n.normalized_query)
         END AS trigram_rank
       FROM gifts g
       CROSS JOIN normalized n
@@ -112,8 +174,62 @@ app.get('/api/gifts/search', async (req, res) => {
         AND (n.recipient_filter IS NULL OR g.recipient ILIKE $4)
         AND (
           n.normalized_query IS NULL
-          OR to_tsvector('spanish', COALESCE(g.search_text, '')) @@ websearch_to_tsquery('spanish', n.normalized_query)
-          OR COALESCE(g.search_text, '') % n.normalized_query
+          OR to_tsvector('spanish', concat_ws(' ',
+            COALESCE(g.search_text, ''),
+            COALESCE(g.product_name, ''),
+            COALESCE(g.recipient, ''),
+            COALESCE(g.justification, ''),
+            COALESCE(g.why_it_works, ''),
+            CASE
+              WHEN g.price_range = 'under15' THEN 'regalo barato pero resulton detalle economico'
+              WHEN g.price_range = '15-35' THEN 'detalle practico de presupuesto medio'
+              WHEN g.price_range = '35-70' THEN 'regalo especial sin pasarse de precio'
+              WHEN g.price_range = '70-150' THEN 'regalo potente para ocasion importante'
+              ELSE 'regalo util'
+            END,
+            CASE
+              WHEN lower(g.recipient) LIKE '%amigo invisible%' THEN 'amigo invisible ultima hora detalle de compromiso'
+              WHEN lower(g.recipient) LIKE '%mama%' THEN 'regalo para madre regalo para mama'
+              WHEN lower(g.recipient) LIKE '%papa%' THEN 'regalo para padre regalo para papa'
+              WHEN lower(g.recipient) LIKE '%abuel%' THEN 'regalo para abuelos personas mayores'
+              WHEN lower(g.recipient) LIKE '%pareja%' THEN 'regalo para pareja aniversario romantico'
+              ELSE 'regalo para perfil concreto'
+            END,
+            CASE
+              WHEN g.tier = 'occasion' THEN 'cumpleanos navidad celebracion despedida'
+              WHEN g.tier = 'personality' THEN 'aficiones estilo de vida gusto personal'
+              ELSE 'regalo para persona concreta'
+            END,
+            'ahorrar tiempo y estres al elegir regalo'
+          )) @@ websearch_to_tsquery('spanish', n.normalized_query)
+          OR concat_ws(' ',
+            COALESCE(g.search_text, ''),
+            COALESCE(g.product_name, ''),
+            COALESCE(g.recipient, ''),
+            COALESCE(g.justification, ''),
+            COALESCE(g.why_it_works, ''),
+            CASE
+              WHEN g.price_range = 'under15' THEN 'regalo barato pero resulton detalle economico'
+              WHEN g.price_range = '15-35' THEN 'detalle practico de presupuesto medio'
+              WHEN g.price_range = '35-70' THEN 'regalo especial sin pasarse de precio'
+              WHEN g.price_range = '70-150' THEN 'regalo potente para ocasion importante'
+              ELSE 'regalo util'
+            END,
+            CASE
+              WHEN lower(g.recipient) LIKE '%amigo invisible%' THEN 'amigo invisible ultima hora detalle de compromiso'
+              WHEN lower(g.recipient) LIKE '%mama%' THEN 'regalo para madre regalo para mama'
+              WHEN lower(g.recipient) LIKE '%papa%' THEN 'regalo para padre regalo para papa'
+              WHEN lower(g.recipient) LIKE '%abuel%' THEN 'regalo para abuelos personas mayores'
+              WHEN lower(g.recipient) LIKE '%pareja%' THEN 'regalo para pareja aniversario romantico'
+              ELSE 'regalo para perfil concreto'
+            END,
+            CASE
+              WHEN g.tier = 'occasion' THEN 'cumpleanos navidad celebracion despedida'
+              WHEN g.tier = 'personality' THEN 'aficiones estilo de vida gusto personal'
+              ELSE 'regalo para persona concreta'
+            END,
+            'ahorrar tiempo y estres al elegir regalo'
+          ) % n.normalized_query
         )
     )
     SELECT
@@ -129,6 +245,51 @@ app.get('/api/gifts/search', async (req, res) => {
     const { rows } = await dbPool.query(sql, [q, tier, priceRange, recipientLike, limit, offset]);
     const total = rows[0]?.total_count ?? 0;
     const gifts = rows.map(({ total_count: _total_count, ...gift }) => gift);
+
+    try {
+      await dbPool.query(
+        `
+          INSERT INTO search_logs (
+            query_text,
+            normalized_query,
+            tier_filter,
+            price_range_filter,
+            recipient_filter,
+            returned_count,
+            total_count,
+            has_results,
+            response_ms,
+            client_session,
+            request_path,
+            source,
+            ip_anonymized,
+            user_agent
+          ) VALUES (
+            $1, $2, $3, $4, $5,
+            $6, $7, $8, $9,
+            $10, $11, $12, $13, $14
+          )
+        `,
+        [
+          q,
+          q.toLowerCase(),
+          tier || null,
+          priceRange || null,
+          recipient || null,
+          gifts.length,
+          total,
+          total > 0,
+          Date.now() - startedAt,
+          String(req.headers['x-search-session'] || '').slice(0, 80) || null,
+          req.path,
+          'web',
+          getAnonymizedIp(req),
+          String(req.headers['user-agent'] || '').slice(0, 400) || null,
+        ]
+      );
+    } catch (logError) {
+      console.error('[gifts-search] Logging failed:', logError.message);
+    }
 
     return res.json({
       query: q,
@@ -153,6 +314,86 @@ app.get('/api/gifts/search', async (req, res) => {
   }
 });
 
+// 1.1.1 Insights endpoint for search analytics (frequent terms, combinations, no-results)
+app.get('/api/search/insights', async (req, res) => {
+  const days = Math.min(toPositiveInt(req.query.days, 30), 365);
+  const top = Math.min(toPositiveInt(req.query.top, 20), 100);
+
+  try {
+    const [totalsRes, frequentRes, combosRes, noResultsRes] = await Promise.all([
+      dbPool.query(
+        `
+          SELECT
+            COUNT(*)::int AS total_searches,
+            COUNT(*) FILTER (WHERE has_results = FALSE)::int AS no_results_searches,
+            COUNT(DISTINCT normalized_query)::int AS distinct_queries
+          FROM search_logs
+          WHERE created_at >= NOW() - ($1::text || ' days')::interval
+        `,
+        [days]
+      ),
+      dbPool.query(
+        `
+          SELECT normalized_query AS query, COUNT(*)::int AS uses
+          FROM search_logs
+          WHERE created_at >= NOW() - ($1::text || ' days')::interval
+            AND normalized_query <> ''
+          GROUP BY normalized_query
+          ORDER BY uses DESC, query ASC
+          LIMIT $2
+        `,
+        [days, top]
+      ),
+      dbPool.query(
+        `
+          SELECT
+            COALESCE(tier_filter, 'all') AS tier,
+            COALESCE(price_range_filter, 'all') AS price_range,
+            COALESCE(NULLIF(recipient_filter, ''), 'all') AS recipient,
+            COUNT(*)::int AS uses
+          FROM search_logs
+          WHERE created_at >= NOW() - ($1::text || ' days')::interval
+          GROUP BY 1,2,3
+          ORDER BY uses DESC, tier ASC, price_range ASC, recipient ASC
+          LIMIT $2
+        `,
+        [days, top]
+      ),
+      dbPool.query(
+        `
+          SELECT normalized_query AS query, COUNT(*)::int AS misses
+          FROM search_logs
+          WHERE created_at >= NOW() - ($1::text || ' days')::interval
+            AND has_results = FALSE
+            AND normalized_query <> ''
+          GROUP BY normalized_query
+          ORDER BY misses DESC, query ASC
+          LIMIT $2
+        `,
+        [days, top]
+      ),
+    ]);
+
+    return res.json({
+      window_days: days,
+      totals: totalsRes.rows[0] || {
+        total_searches: 0,
+        no_results_searches: 0,
+        distinct_queries: 0,
+      },
+      frequent_queries: frequentRes.rows,
+      frequent_combinations: combosRes.rows,
+      no_results_queries: noResultsRes.rows,
+    });
+  } catch (error) {
+    console.error('[search-insights] Query failed:', error.message);
+    return res.status(503).json({
+      error: 'Search insights unavailable.',
+      code: 'SEARCH_INSIGHTS_UNAVAILABLE',
+    });
+  }
+});
+
 // 1.2 New Gift Search Endpoint (search param required)
 app.get('/api/gifts', async (req, res) => {
   const searchTerm = typeof req.query.search === 'string' ? req.query.search.trim() : '';
@@ -164,11 +405,24 @@ app.get('/api/gifts', async (req, res) => {
   const sql = `
     SELECT g.*,
            ts_rank_cd(
-             to_tsvector('spanish', COALESCE(g.search_text, '')),
+             to_tsvector('spanish', concat_ws(' ',
+               COALESCE(g.search_text, ''),
+               COALESCE(g.product_name, ''),
+               COALESCE(g.recipient, ''),
+               COALESCE(g.justification, ''),
+               COALESCE(g.why_it_works, ''),
+               'regalo rapido sin estres detalle practico regalo resulton'
+             )),
              websearch_to_tsquery('spanish', unaccent(lower($1::text)))
            ) AS rank
     FROM gifts g
-    WHERE to_tsvector('spanish', COALESCE(g.search_text, ''))
+    WHERE to_tsvector('spanish', concat_ws(' ',
+            COALESCE(g.search_text, ''),
+            COALESCE(g.product_name, ''),
+            COALESCE(g.recipient, ''),
+            COALESCE(g.justification, ''),
+            COALESCE(g.why_it_works, '')
+          ))
           @@ websearch_to_tsquery('spanish', unaccent(lower($1::text)))
     ORDER BY rank DESC, g.product_name ASC
     LIMIT 20;

@@ -29,6 +29,17 @@ function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const giftsData = useMemo(() => getMarketGifts(), []);
   const displayGifts = useMemo(() => getSortedUniqueGifts(giftsData), [giftsData]);
+  const searchSessionId = useMemo(() => {
+    if (typeof window === 'undefined') return 'server-render';
+
+    const key = 'nw_search_session_id';
+    const existing = window.localStorage.getItem(key);
+    if (existing) return existing;
+
+    const next = `nw_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    window.localStorage.setItem(key, next);
+    return next;
+  }, []);
   
   const [gifts, setGifts] = useState(displayGifts);
   const [serverSearchGifts, setServerSearchGifts] = useState([]);
@@ -217,6 +228,7 @@ function HomePage() {
           signal: controller.signal,
           headers: {
             Accept: 'application/json',
+            'X-Search-Session': searchSessionId,
           },
         });
 
@@ -339,6 +351,7 @@ function HomePage() {
         method: 'GET',
         headers: {
           Accept: 'application/json',
+          'X-Search-Session': searchSessionId,
         },
       });
 
@@ -380,6 +393,7 @@ function HomePage() {
     isLoadingMoreServerSearch,
     isServerSearching,
     searchQuery,
+    searchSessionId,
     serverSearchGifts,
     serverSearchMeta.limit,
     tier,
@@ -390,6 +404,8 @@ function HomePage() {
   const searchSourceGifts = isServerSearchActive ? serverSearchGifts : giftsData;
   const hasMoreServerSearch = isServerSearchActive && serverSearchGifts.length < serverSearchMeta.total;
   const isGridLoading = loading || isFilterTransitioning || (hasSearchTerm && isServerSearching);
+  const serverShownCount = isServerSearchActive ? serverSearchGifts.length : 0;
+  const serverTotalCount = isServerSearchActive ? serverSearchMeta.total : 0;
 
   return (
     <>
@@ -454,6 +470,8 @@ function HomePage() {
                   canLoadMore={hasMoreServerSearch}
                   isLoadingMore={isLoadingMoreServerSearch}
                   onLoadMore={handleLoadMoreServerSearch}
+                  serverShownCount={serverShownCount}
+                  serverTotalCount={serverTotalCount}
                 />
               )}
             />

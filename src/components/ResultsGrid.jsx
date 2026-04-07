@@ -36,6 +36,8 @@ export function ResultsGrid({
   canLoadMore = false,
   isLoadingMore = false,
   onLoadMore,
+  serverShownCount = 0,
+  serverTotalCount = 0,
 }) {
   const loadMoreRef = useRef(null);
 
@@ -112,6 +114,37 @@ export function ResultsGrid({
   const hasQuery = searchQuery.trim().length > 0;
   const isInitialLoading = isLoading && gifts.length === 0;
 
+  const serverStatusText = useMemo(() => {
+    if (!isServerSearchActive) return '';
+
+    const shown = Math.min(serverShownCount, serverTotalCount);
+
+    if (isLoading && shown === 0) {
+      return 'Buscando...';
+    }
+
+    if (serverTotalCount === 0) {
+      return 'Sin resultados';
+    }
+
+    if (isLoadingMore) {
+      return `Cargando más... (${shown} de ${serverTotalCount})`;
+    }
+
+    if (!canLoadMore) {
+      return `Todos los resultados cargados (${shown})`;
+    }
+
+    return `Mostrando ${shown} de ${serverTotalCount} resultados`;
+  }, [
+    canLoadMore,
+    isLoading,
+    isLoadingMore,
+    isServerSearchActive,
+    serverShownCount,
+    serverTotalCount,
+  ]);
+
   useEffect(() => {
     if (!isServerSearchActive || !canLoadMore || isLoadingMore || typeof onLoadMore !== 'function') {
       return undefined;
@@ -161,9 +194,16 @@ export function ResultsGrid({
             )}
           </div>
           {searchQuery && (
-            <p className="mt-2 text-center text-sm font-medium text-[#666]">
-              {visibleGifts.length} resultado{visibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
-            </p>
+            <>
+              <p className="mt-2 text-center text-sm font-medium text-[#666]">
+                {visibleGifts.length} resultado{visibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
+              </p>
+              {isServerSearchActive && (
+                <p className="mt-1 text-center text-xs font-medium text-[#7a7a7a]">
+                  {serverStatusText}
+                </p>
+              )}
+            </>
           )}
         </div>
       )}

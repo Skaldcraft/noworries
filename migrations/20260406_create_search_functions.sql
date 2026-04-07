@@ -10,7 +10,7 @@ RETURNS TEXT[] LANGUAGE SQL IMMUTABLE AS $$
     SELECT string_to_array(
         regexp_replace(
             lower(unaccent(t)),               -- quita acentos
-            '[^\p{L}\p{N}\s]', '', 'g'      -- elimina símbolos
+            '[^[:alnum:][:space:]]', '', 'g'   -- elimina símbolos (regex compatible con PostgreSQL)
         ),
         ' '
     );
@@ -39,6 +39,8 @@ RETURNS VOID LANGUAGE plpgsql AS $$
 DECLARE
     base_words TEXT[];
     kw_words   TEXT[];
+    intent_txt TEXT;
+    intent_words TEXT[];
     all_words  TEXT[];
     final_txt  TEXT;
 BEGIN
@@ -62,10 +64,43 @@ BEGIN
     FROM gift_keywords
     WHERE gift_id = p_gid;
 
-    -- 3.3 Unir todo y expandir sinónimos
-    all_words := explode_synonyms(coalesce(base_words, ARRAY[]::TEXT[]) || coalesce(kw_words, ARRAY[]::TEXT[]));
+    -- 3.3 Añadir lenguaje natural de intención de búsqueda (quien/ocasión/valor)
+    SELECT concat_ws(' ',
+        'regalo rapido sin estres',
+        CASE
+            WHEN g.price_range = 'under15' THEN 'regalo barato pero resulton detalle economico'
+            WHEN g.price_range = '15-35' THEN 'detalle practico de presupuesto medio'
+            WHEN g.price_range = '35-70' THEN 'regalo especial sin pasarse de precio'
+            WHEN g.price_range = '70-150' THEN 'regalo potente para ocasion importante'
+            ELSE 'regalo util'
+        END,
+        CASE
+            WHEN lower(g.recipient) LIKE '%amigo invisible%' THEN 'amigo invisible ultima hora detalle de compromiso'
+            WHEN lower(g.recipient) LIKE '%mama%' THEN 'regalo para madre regalo para mama'
+            WHEN lower(g.recipient) LIKE '%papa%' THEN 'regalo para padre regalo para papa'
+            WHEN lower(g.recipient) LIKE '%abuel%' THEN 'regalo para abuelos personas mayores'
+            WHEN lower(g.recipient) LIKE '%pareja%' THEN 'regalo para pareja aniversario romantico'
+            ELSE 'regalo por perfil concreto'
+        END,
+        CASE
+            WHEN g.tier = 'occasion' THEN 'cumpleanos navidad celebracion despedida'
+            WHEN g.tier = 'personality' THEN 'aficiones estilo de vida gusto personal'
+            ELSE 'regalo para persona concreta'
+        END
+    ) INTO intent_txt
+    FROM gifts g
+    WHERE g.id = p_gid;
 
-    -- 3.4 Eliminar duplicados y volver a texto
+    intent_words := normalize_text(coalesce(intent_txt, ''));
+
+    -- 3.4 Unir todo y expandir sinónimos
+    all_words := explode_synonyms(
+        coalesce(base_words, ARRAY[]::TEXT[])
+        || coalesce(kw_words, ARRAY[]::TEXT[])
+        || coalesce(intent_words, ARRAY[]::TEXT[])
+    );
+
+    -- 3.5 Eliminar duplicados y volver a texto
     final_txt := array_to_string(
         (SELECT array_agg(DISTINCT w) FROM unnest(all_words) AS w),
         ' '
