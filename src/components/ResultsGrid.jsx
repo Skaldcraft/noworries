@@ -2,7 +2,7 @@
 import { Search, X } from 'lucide-react';
 import GiftCard from '@/components/GiftCard';
 import { getProfileIdFromGiftId, profileSegmentById } from '@/lib/profiles';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
 const budgetRangeMap = {
   low: 'under15',
@@ -32,7 +32,13 @@ export function ResultsGrid({
   budget,
   tier,
   profileId,
+  isServerSearchActive = false,
+  canLoadMore = false,
+  isLoadingMore = false,
+  onLoadMore,
 }) {
+  const loadMoreRef = useRef(null);
+
   const filteredByFilters = useMemo(() => {
     const budgetRange = budgetRangeMap[budget] || budget;
 
@@ -73,6 +79,11 @@ export function ResultsGrid({
     const q = searchQuery.trim().toLowerCase();
     if (!q) return filteredByFilters;
 
+    // Cuando la búsqueda viene del backend, la lista ya llega filtrada por término.
+    if (isServerSearchActive) {
+      return searchFilteredGifts;
+    }
+
     return searchFilteredGifts.filter((gift) => {
       const textFields = [
         gift.titleShort,
@@ -94,12 +105,38 @@ export function ResultsGrid({
         tagValues.some((tag) => String(tag).toLowerCase().includes(q))
       );
     });
-  }, [searchFilteredGifts, searchQuery]);
+  }, [filteredByFilters, isServerSearchActive, searchFilteredGifts, searchQuery]);
 
   const hasAnyGifts = (searchQuery.trim() ? searchFilteredGifts : filteredByFilters).length > 0;
   const hasVisibleGifts = visibleGifts.length > 0;
   const hasQuery = searchQuery.trim().length > 0;
   const isInitialLoading = isLoading && gifts.length === 0;
+
+  useEffect(() => {
+    if (!isServerSearchActive || !canLoadMore || isLoadingMore || typeof onLoadMore !== 'function') {
+      return undefined;
+    }
+
+    const target = loadMoreRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          onLoadMore();
+        }
+      },
+      { rootMargin: '200px 0px 200px 0px' }
+    );
+
+    observer.observe(target);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [canLoadMore, isLoadingMore, isServerSearchActive, onLoadMore]);
 
   return (
     <section className="nw-results" aria-busy={isLoading}>
@@ -160,13 +197,35 @@ export function ResultsGrid({
           )}
         </div>
       ) : (
-        <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-          {visibleGifts.map((gift, index) => (
-            <div key={gift.id} className={`gift-card animate-in fade-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
-              <GiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} />
-            </div>
-          ))}
-        </div>
+        <>
+          <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+            {visibleGifts.map((gift, index) => (
+              <div key={gift.id} className={`gift-card animate-in fade-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
+                <GiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} />
+              </div>
+            ))}
+          </div>
+
+          {isServerSearchActive && isLoadingMore && (
+            <p className="mt-8 text-center text-sm font-medium text-[#666]">
+              Cargando más resultados...
+            </p>
+          )}
+
+          {isServerSearchActive && hasQuery && hasVisibleGifts && !canLoadMore && !isLoading && !isLoadingMore && (
+            <p className="mt-8 text-center text-sm font-medium text-[#666]">
+              Has llegado al final de los resultados.
+            </p>
+          )}
+
+          {isServerSearchActive && canLoadMore && (
+            <div
+              ref={loadMoreRef}
+              aria-hidden="true"
+              className="h-1 w-full"
+            />
+          )}
+        </>
       )}
     </section>
   );

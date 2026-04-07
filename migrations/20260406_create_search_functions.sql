@@ -1,6 +1,9 @@
 -- 20260406_create_search_functions.sql
 -- Funciones y trigger para generar y mantener el campo search_text
 
+-- 0. Extensión requerida para quitar acentos
+CREATE EXTENSION IF NOT EXISTS unaccent;
+
 -- 1. Normalizar texto (minúsculas, quitar acentos, eliminar puntuación)
 CREATE OR REPLACE FUNCTION normalize_text(t TEXT)
 RETURNS TEXT[] LANGUAGE SQL IMMUTABLE AS $$
@@ -105,9 +108,21 @@ CREATE TRIGGER trg_keywords_search
 AFTER INSERT OR UPDATE OR DELETE ON gift_keywords
 FOR EACH ROW EXECUTE FUNCTION tg_rebuild_keywords_search();
 
--- 5.3 Trigger en synonyms (cambia todo en cada actualización)
+-- 5.3 Función de trigger para synonyms: recalcula search_text de todos los gifts
+CREATE OR REPLACE FUNCTION tg_rebuild_all_gifts_search()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+DECLARE
+    g_id TEXT;
+BEGIN
+    FOR g_id IN SELECT id FROM gifts LOOP
+        PERFORM rebuild_search_text(g_id);
+    END LOOP;
+    RETURN NULL; -- FOR EACH STATEMENT, no hay fila NEW/OLD
+END;
+$$;
+
+-- 5.4 Trigger en synonyms (cambia todo en cada actualización)
 DROP TRIGGER IF EXISTS trg_synonyms_search ON synonyms;
 CREATE TRIGGER trg_synonyms_search
 AFTER INSERT OR UPDATE OR DELETE ON synonyms
-FOR EACH STATEMENT EXECUTE FUNCTION
-    (SELECT rebuild_search_text(g.id) FROM gifts g);
+FOR EACH STATEMENT EXECUTE FUNCTION tg_rebuild_all_gifts_search();

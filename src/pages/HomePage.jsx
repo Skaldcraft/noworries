@@ -18,12 +18,24 @@ import { AMAZON_CONFIG } from '@/config';
 import { getMarketGifts } from '@/data/market-gifts';
 import { getSortedUniqueGifts } from '@/lib/profiles';
 
+const BUDGET_TO_PRICE_RANGE_MAP = {
+  low: 'under15',
+  mid: '15-35',
+  high: '35-70',
+  wow: '70-150',
+};
+
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const giftsData = useMemo(() => getMarketGifts(), []);
   const displayGifts = useMemo(() => getSortedUniqueGifts(giftsData), [giftsData]);
   
   const [gifts, setGifts] = useState(displayGifts);
+  const [serverSearchGifts, setServerSearchGifts] = useState([]);
+  const [isServerSearching, setIsServerSearching] = useState(false);
+  const [isLoadingMoreServerSearch, setIsLoadingMoreServerSearch] = useState(false);
+  const [serverSearchFailed, setServerSearchFailed] = useState(false);
+  const [serverSearchMeta, setServerSearchMeta] = useState({ total: 0, limit: 24, offset: 0 });
   const [productDataMap, setProductDataMap] = useState({});
   const [loading, setLoading] = useState(false);
   const [loadingProducts, setLoadingProducts] = useState([]);
@@ -175,6 +187,69 @@ function HomePage() {
     }
   }, [displayGifts, fetchAllProducts]);
 
+  useEffect(() => {
+    const term = searchQuery.trim();
+    const tierFilter = tier === 'all' ? '' : tier;
+    const priceRange = BUDGET_TO_PRICE_RANGE_MAP[budget] || budget;
+    const priceRangeFilter = budget === 'all' ? '' : priceRange;
+
+    if (!term) {
+      setServerSearchGifts([]);
+      setServerSearchFailed(false);
+      setIsServerSearching(false);
+      setIsLoadingMoreServerSearch(false);
+      setServerSearchMeta({ total: 0, limit: 24, offset: 0 });
+      return undefined;
+    }
+
+    const controller = new AbortController();
+
+    const timeoutId = window.setTimeout(async () => {
+      setIsServerSearching(true);
+
+      try {
+        const params = new URLSearchParams({ q: term, limit: '24', offset: '0' });
+        if (tierFilter) params.set('tier', tierFilter);
+        if (priceRangeFilter) params.set('price_range', priceRangeFilter);
+
+        const response = await fetch(`/api/gifts/search?${params.toString()}`, {
+          method: 'GET',
+          signal: controller.signal,
+          headers: {
+            Accept: 'application/json',
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error(`Search request failed with status ${response.status}`);
+        }
+
+        const payload = await response.json();
+        setServerSearchGifts(Array.isArray(payload?.gifts) ? payload.gifts : []);
+        setServerSearchMeta({
+          total: Number(payload?.pagination?.total || 0),
+          limit: Number(payload?.pagination?.limit || 24),
+          offset: Number(payload?.pagination?.offset || 0),
+        });
+        setServerSearchFailed(false);
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+
+        console.error('[HomePage] Error fetching /api/gifts/search:', error);
+        setServerSearchFailed(true);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsServerSearching(false);
+        }
+      }
+    }, 250);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timeoutId);
+    };
+  }, [budget, searchQuery, tier]);
+
   useLayoutEffect(() => {
     const shouldRestore = sessionStorage.getItem('homeShouldRestoreScroll') === '1';
     const savedY = Number(sessionStorage.getItem('homeScrollY') || '0');
@@ -240,6 +315,82 @@ function HomePage() {
     toast({ title: 'Caché borrada' });
   };
 
+  const handleLoadMoreServerSearch = useCallback(async () => {
+    const term = searchQuery.trim();
+    if (!term || isLoadingMoreServerSearch || isServerSearching) return;
+
+    const tierFilter = tier === 'all' ? '' : tier;
+    const priceRange = BUDGET_TO_PRICE_RANGE_MAP[budget] || budget;
+    const priceRangeFilter = budget === 'all' ? '' : priceRange;
+    const nextOffset = serverSearchGifts.length;
+
+    setIsLoadingMoreServerSearch(true);
+
+    try {
+      const params = new URLSearchParams({
+        q: term,
+        limit: String(serverSearchMeta.limit || 24),
+        offset: String(nextOffset),
+      });
+      if (tierFilter) params.set('tier', tierFilter);
+      if (priceRangeFilter) params.set('price_range', priceRangeFilter);
+
+      const response = await fetch(`/api/gifts/search?${params.toString()}`, {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`Search request failed with status ${response.status}`);
+      }
+
+      const payload = await response.json();
+      const incoming = Array.isArray(payload?.gifts) ? payload.gifts : [];
+
+      setServerSearchGifts((prev) => {
+        const seen = new Set(prev.map((gift) => gift.id));
+        const merged = [...prev];
+
+        incoming.forEach((gift) => {
+          if (!seen.has(gift.id)) {
+            merged.push(gift);
+            seen.add(gift.id);
+          }
+        });
+
+        return merged;
+      });
+
+      setServerSearchMeta({
+        total: Number(payload?.pagination?.total || 0),
+        limit: Number(payload?.pagination?.limit || serverSearchMeta.limit || 24),
+        offset: Number(payload?.pagination?.offset || nextOffset),
+      });
+      setServerSearchFailed(false);
+    } catch (error) {
+      console.error('[HomePage] Error loading more /api/gifts/search:', error);
+      setServerSearchFailed(true);
+    } finally {
+      setIsLoadingMoreServerSearch(false);
+    }
+  }, [
+    budget,
+    isLoadingMoreServerSearch,
+    isServerSearching,
+    searchQuery,
+    serverSearchGifts,
+    serverSearchMeta.limit,
+    tier,
+  ]);
+
+  const hasSearchTerm = searchQuery.trim().length > 0;
+  const isServerSearchActive = hasSearchTerm && !serverSearchFailed;
+  const searchSourceGifts = isServerSearchActive ? serverSearchGifts : giftsData;
+  const hasMoreServerSearch = isServerSearchActive && serverSearchGifts.length < serverSearchMeta.total;
+  const isGridLoading = loading || isFilterTransitioning || (hasSearchTerm && isServerSearching);
+
   return (
     <>
       <Helmet>
@@ -290,15 +441,19 @@ function HomePage() {
               results={(
                 <ResultsGrid
                   gifts={gifts}
-                  searchGifts={giftsData}
+                  searchGifts={searchSourceGifts}
                   productDataMap={productDataMap}
-                  isLoading={loading || isFilterTransitioning}
+                  isLoading={isGridLoading}
                   loadingProducts={loadingProducts}
                   searchQuery={searchQuery}
                   onSearchQueryChange={setSearchQuery}
                   budget={budget}
                   tier={tier}
                   profileId={profileId}
+                  isServerSearchActive={isServerSearchActive}
+                  canLoadMore={hasMoreServerSearch}
+                  isLoadingMore={isLoadingMoreServerSearch}
+                  onLoadMore={handleLoadMoreServerSearch}
                 />
               )}
             />
