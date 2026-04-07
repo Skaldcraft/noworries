@@ -35,7 +35,7 @@ function PromotionPage() {
                     <meta name="description" content="Déjate de búsquedas agobiantes. Selección curada de regalos perfectos por perfiles y presupuestos." />
                 </Helmet>
 
-                <header className="container mx-auto px-6 pt-10 pb-4 md:pt-12 md:pb-5 flex justify-center">
+                <header className="container mx-auto px-6 pt-7 pb-1.5 sm:pt-8 sm:pb-2 md:pt-9 md:pb-3 flex justify-center">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -46,12 +46,12 @@ function PromotionPage() {
                 </header>
 
                 <main>
-                    <section className="container mx-auto px-6 pt-16 pb-14 text-center md:pt-20 md:pb-14 lg:pt-24 lg:pb-16">
+                    <section className="container mx-auto px-6 pt-7 pb-6 text-center sm:pt-8 sm:pb-8 md:pt-10 md:pb-10 lg:pt-12 lg:pb-10">
                     <motion.h1
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, ease: "circOut" }}
-                        className="font-['Playfair Display'] font-bold text-[clamp(2rem,6vw,4.25rem)] leading-[1] mb-6 tracking-tight whitespace-normal sm:whitespace-nowrap text-[#1C1917]"
+                        className="font-['Playfair Display'] font-bold text-[clamp(2rem,6vw,4.25rem)] leading-[1.06] sm:leading-[1.04] mb-4 sm:mb-5 tracking-tight whitespace-normal sm:whitespace-nowrap text-[#1C1917]"
                     >
                         El{' '}
                         <motion.span
@@ -83,7 +83,7 @@ function PromotionPage() {
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2, ease: "circOut" }}
-                        className="font-['Playfair Display'] text-[clamp(1.28rem,3.05vw,2.05rem)] font-bold tracking-tight mt-8 mb-7 text-[#1C1917]"
+                        className="font-['Playfair Display'] text-[clamp(1.28rem,3.05vw,2.05rem)] font-bold tracking-tight mt-8 sm:mt-9 mb-4 sm:mb-5 text-[#1C1917]"
                     >
                         Deja de buscar. Empieza a encontrar.
                     </motion.h2>
@@ -92,19 +92,19 @@ function PromotionPage() {
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.35, ease: "circOut" }}
-                        className="mx-auto max-w-[44rem] text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.65] mb-12"
+                        className="mx-auto max-w-[44rem] text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.62] sm:leading-[1.65] mb-6 sm:mb-8"
                     >
                         Navegamos por el caos de Amazon por ti. Una selección corta, inteligente y directa para que elijas el regalo perfecto en menos de 2 minutos.
                     </motion.p>
 
-                    <div className="max-w-5xl mx-auto mb-20 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-3 text-center">
+                    <div className="max-w-5xl mx-auto mb-9 sm:mb-12 grid grid-cols-2 sm:grid-cols-4 gap-x-5 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-center">
                         {pills.map((pill, i) => (
                             <motion.div
                                 key={i}
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.1 * i, duration: 0.5 }}
-                                className="font-['Lato'] font-medium text-[1.16rem] text-[#444] flex items-center gap-2 justify-center"
+                                className="font-['Lato'] font-medium text-[1.08rem] sm:text-[1.16rem] text-[#444] flex items-center gap-1.5 sm:gap-2 justify-center"
                             >
                                 <span className="text-[1.7rem] leading-none">{pill.emoji}</span>
                                 <span>{pill.text}</span>
@@ -145,7 +145,7 @@ function PromotionPage() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 1.9 }}
-                        className="mt-10 mb-4 pt-10 pb-3 px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center"
+                        className="mt-5 sm:mt-6 mb-2 pt-7 sm:pt-8 pb-2 px-6 sm:px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center"
                     >
                         <h2 className="font-['Playfair Display'] font-bold text-[clamp(1.32rem,3.1vw,2.1rem)] text-center tracking-tight mb-5 text-[#1C1917]">
                             El atajo inteligente entre tú y el regalo ideal
@@ -157,7 +157,7 @@ function PromotionPage() {
 
                 </section>
 
-                    <section className="bg-zinc-50 rounded-[5rem_5rem_0_0] pt-20 pb-36 border-t border-black/5 md:rounded-[3.25rem_3.25rem_1.5rem_1.5rem] lg:rounded-[4.5rem_4.5rem_2.5rem_2.5rem] xl:pt-24 xl:pb-40">
+                    <section className="bg-zinc-50 rounded-[5rem_5rem_0_0] pt-10 sm:pt-12 pb-20 sm:pb-24 border-t border-black/5 md:rounded-[3.25rem_3.25rem_1.5rem_1.5rem] lg:rounded-[4.5rem_4.5rem_2.5rem_2.5rem] xl:pt-14 xl:pb-28">
                         <div className="container mx-auto px-6">
                         <motion.span
                             initial={{ opacity: 0 }}
@@ -166,11 +166,11 @@ function PromotionPage() {
                         >
                             NO MÁS ESTRÉS
                         </motion.span>
-                        <h2 className="font-['Playfair Display'] font-bold text-4xl sm:text-6xl text-center mb-10 tracking-tighter text-[#1C1917]">Tan simple como práctico</h2>
+                        <h2 className="font-['Playfair Display'] font-bold text-4xl sm:text-6xl text-center mb-8 sm:mb-10 tracking-tighter text-[#1C1917]">Tan simple como práctico</h2>
                         <h3 className="font-['Playfair Display'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-6 text-[#1C1917]">
                             Acierta siempre, incluso con los que «tienen de todo».
                         </h3>
-                        <p className="mx-auto max-w-4xl text-center text-[#666] text-[clamp(1rem,2.05vw,1.2rem)] font-normal leading-relaxed mb-16">
+                        <p className="mx-auto max-w-4xl text-center text-[#666] text-[clamp(1rem,2.05vw,1.2rem)] font-normal leading-relaxed mb-12 sm:mb-16">
                             Filtramos las opciones más originales según su personalidad y tu presupuesto. Menos opciones mediocres, más aciertos memorables. Desde el gran regalo de amor hasta el pequeño detalle de compromiso.
                         </p>
 
@@ -239,7 +239,7 @@ function PromotionPage() {
                             ))}
                         </div>
 
-                        <div className="mt-20 text-center">
+                        <div className="mt-14 sm:mt-20 text-center">
                             <span className="block text-center text-[#228B22] font-black tracking-[0.4em] text-sm mb-8 uppercase">
                                 GARANTÍA NO WORRIES
                             </span>
@@ -247,11 +247,11 @@ function PromotionPage() {
                                 Selección manual libre de estrés
                             </h2>
                             <h3 className="font-['Playfair Display'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-2 text-[#1C1917]">
-                                Con las mejores opciones de Amazon.
+                                Con las mejores opciones de Amazon
                             </h3>
                         </div>
 
-                        <div className="mt-32 text-center">
+                            <div className="mt-10 sm:mt-14 text-center">
                             <motion.a
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
