@@ -31,7 +31,7 @@ END;
 $$;
 
 -- 3. Reconstruir el campo search_text para un gift_id dado
-CREATE OR REPLACE FUNCTION rebuild_search_text(p_gid UUID)
+CREATE OR REPLACE FUNCTION rebuild_search_text(p_gid TEXT)
 RETURNS VOID LANGUAGE plpgsql AS $$
 DECLARE
     base_words TEXT[];
@@ -39,13 +39,16 @@ DECLARE
     all_words  TEXT[];
     final_txt  TEXT;
 BEGIN
-    -- 3.1 Obtener palabras base del regalo (títulos, descripción, tags)
+    -- 3.1 Obtener palabras base del regalo (product_name, recipient, justification, why_it_works)
     SELECT array_cat(
             array_cat(
-                normalize_text(g.titleShort),
-                normalize_text(g.product_name)
+                normalize_text(g.product_name),
+                normalize_text(g.recipient)
             ),
-            normalize_text(g.description)
+            array_cat(
+                normalize_text(g.justification),
+                normalize_text(g.why_it_works)
+            )
         )
     INTO base_words
     FROM gifts g
@@ -69,8 +72,8 @@ BEGIN
 END;
 $$;
 
--- 4. Trigger que ejecuta rebuild_search_text después de INSERT/UPDATE en gifts, gift_keywords o synonyms
-CREATE OR REPLACE FUNCTION tg_rebuild_search_text()
+-- 4. Trigger para gifts (INSERT/UPDATE — solo NEW existe)
+CREATE OR REPLACE FUNCTION tg_rebuild_gifts_search()
 RETURNS TRIGGER LANGUAGE plpgsql AS $$
 BEGIN
     PERFORM rebuild_search_text(NEW.id);
@@ -78,19 +81,31 @@ BEGIN
 END;
 $$;
 
--- 4.1 Trigger en gifts (cuando cambian campos relevantes)
+-- 5. Trigger para gift_keywords (INSERT/UPDATE/DELETE — OLD existe en DELETE, NEW en los demás)
+CREATE OR REPLACE FUNCTION tg_rebuild_keywords_search()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+DECLARE
+    v_gift_id TEXT;
+BEGIN
+    v_gift_id := COALESCE(NEW.gift_id, OLD.gift_id);
+    PERFORM rebuild_search_text(v_gift_id);
+    RETURN COALESCE(NEW, OLD);
+END;
+$$;
+
+-- 5.1 Trigger en gifts
 DROP TRIGGER IF EXISTS trg_gifts_search ON gifts;
 CREATE TRIGGER trg_gifts_search
-AFTER INSERT OR UPDATE OF titleShort, product_name, description, tags ON gifts
-FOR EACH ROW EXECUTE FUNCTION tg_rebuild_search_text();
+AFTER INSERT OR UPDATE OF product_name, recipient, justification, why_it_works ON gifts
+FOR EACH ROW EXECUTE FUNCTION tg_rebuild_gifts_search();
 
--- 4.2 Trigger en gift_keywords (añadir o quitar keywords)
+-- 5.2 Trigger en gift_keywords
 DROP TRIGGER IF EXISTS trg_keywords_search ON gift_keywords;
 CREATE TRIGGER trg_keywords_search
 AFTER INSERT OR UPDATE OR DELETE ON gift_keywords
-FOR EACH ROW EXECUTE FUNCTION tg_rebuild_search_text();
+FOR EACH ROW EXECUTE FUNCTION tg_rebuild_keywords_search();
 
--- 4.3 Trigger en synonyms (cambio de sinónimos)
+-- 5.3 Trigger en synonyms (cambia todo en cada actualización)
 DROP TRIGGER IF EXISTS trg_synonyms_search ON synonyms;
 CREATE TRIGGER trg_synonyms_search
 AFTER INSERT OR UPDATE OR DELETE ON synonyms

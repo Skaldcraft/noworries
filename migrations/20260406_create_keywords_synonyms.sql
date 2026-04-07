@@ -4,11 +4,11 @@
 -- 1. Tabla de keywords manuales por producto
 CREATE TABLE IF NOT EXISTS gift_keywords (
     id SERIAL PRIMARY KEY,
-    gift_id UUID REFERENCES gifts(id) ON DELETE CASCADE,
+    gift_id TEXT NOT NULL REFERENCES gifts(id) ON DELETE CASCADE,
     keyword TEXT NOT NULL
 );
 
--- 2. Índice en gift_keywords para búsquedas rápidas
+-- 2. Índices en gift_keywords para búsquedas rápidas
 CREATE INDEX IF NOT EXISTS idx_gift_keywords_gift_id ON gift_keywords (gift_id);
 CREATE INDEX IF NOT EXISTS idx_gift_keywords_keyword ON gift_keywords (keyword);
 
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS synonyms (
     synonym TEXT NOT NULL
 );
 
--- 4. Índice en sinónimos
+-- 4. Índices en sinónimos
 CREATE INDEX IF NOT EXISTS idx_synonyms_keyword ON synonyms (keyword);
 CREATE INDEX IF NOT EXISTS idx_synonyms_synonym ON synonyms (synonym);
 
