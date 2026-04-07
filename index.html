@@ -22,6 +22,24 @@
 		<meta property="og:site_name" content="Noworries.gift" />
 		<meta property="og:title" content="Regalos Perfectos para Todos" />
 		<meta property="og:description" content="Encuentra el regalo perfecto para cada persona en tu vida. Sin pensar demasiado." />
+		<script>
+			(function () {
+				const localHosts = new Set(['localhost', '127.0.0.1', '::1']);
+				if (!localHosts.has(window.location.hostname)) {
+					return;
+				}
+
+				window.gainSightConfig = {
+					siteKey: '960ec3fbef7544e2',
+					apiUrl: 'http://localhost:3002'
+				};
+
+				const script = document.createElement('script');
+				script.src = 'http://localhost:3002/api/sites/d67ce005-259e-4886-be08-177f95877c37/tracker.js';
+				script.async = true;
+				document.head.appendChild(script);
+			})();
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>

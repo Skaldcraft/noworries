@@ -7,6 +7,24 @@
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="Déjate de búsquedas agobiantes. Selección curada de regalos perfectos por perfiles y presupuestos.">
+    <script>
+        (function () {
+            const localHosts = new Set(['localhost', '127.0.0.1', '::1']);
+            if (!localHosts.has(window.location.hostname)) {
+                return;
+            }
+
+            window.gainSightConfig = {
+                siteKey: '960ec3fbef7544e2',
+                apiUrl: 'http://localhost:3002'
+            };
+
+            const script = document.createElement('script');
+            script.src = 'http://localhost:3002/api/sites/d67ce005-259e-4886-be08-177f95877c37/tracker.js';
+            script.async = true;
+            document.head.appendChild(script);
+        })();
+    </script>
     <!-- Google Fonts: Playfair Display, Lato, Outfit, Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
