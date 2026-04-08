@@ -182,19 +182,39 @@ const getProfileOrderFromGifts = (gifts) => {
   return order;
 };
 
+const normalizeProductKey = (gift) => {
+  const asin = String(gift?.asin || '').trim().toLowerCase();
+  if (asin) return `asin::${asin}`;
+
+  const normalizedName = String(gift?.product_name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return `name::${normalizedName}`;
+};
+
 export const getSortedUniqueGifts = (gifts) => {
   const latestByKey = new Map();
 
   gifts.forEach((gift, index) => {
     const profileId = getProfileIdFromGiftId(gift.id) || gift.recipient;
     const normalizedPriceRange = normalizePriceRange(gift.price_range);
-    const key = `${profileId}::${normalizedPriceRange}`;
-    latestByKey.set(key, {
+    const key = normalizeProductKey(gift);
+    const candidate = {
       gift,
       index,
       profileId,
       priceRank: getPriceRank(normalizedPriceRange),
-    });
+    };
+
+    const existing = latestByKey.get(key);
+    if (!existing || candidate.priceRank < existing.priceRank || (candidate.priceRank === existing.priceRank && candidate.index > existing.index)) {
+      latestByKey.set(key, candidate);
+    }
   });
 
   const profileOrder = getProfileOrderFromGifts(gifts);

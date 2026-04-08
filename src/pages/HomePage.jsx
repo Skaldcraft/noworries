@@ -43,6 +43,17 @@ function HomePage() {
   
   const [gifts, setGifts] = useState(displayGifts);
   const [serverSearchGifts, setServerSearchGifts] = useState([]);
+  const [searchSuggestions, setSearchSuggestions] = useState([]);
+  const [recentSearches, setRecentSearches] = useState(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = window.sessionStorage.getItem('nw_recent_searches');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(Boolean).slice(0, 6) : [];
+    } catch {
+      return [];
+    }
+  });
   const [isServerSearching, setIsServerSearching] = useState(false);
   const [isLoadingMoreServerSearch, setIsLoadingMoreServerSearch] = useState(false);
   const [serverSearchFailed, setServerSearchFailed] = useState(false);
@@ -200,7 +211,7 @@ function HomePage() {
 
   useEffect(() => {
     const term = searchQuery.trim();
-    const tierFilter = tier === 'all' ? '' : tier;
+    const tierFilter = '';
     const priceRange = BUDGET_TO_PRICE_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
 
@@ -243,6 +254,15 @@ function HomePage() {
           limit: Number(payload?.pagination?.limit || 24),
           offset: Number(payload?.pagination?.offset || 0),
         });
+        setRecentSearches((prev) => {
+          const next = [term, ...prev.filter((item) => item.toLowerCase() !== term.toLowerCase())].slice(0, 6);
+          try {
+            window.sessionStorage.setItem('nw_recent_searches', JSON.stringify(next));
+          } catch {
+            // no-op if sessionStorage is unavailable
+          }
+          return next;
+        });
         setServerSearchFailed(false);
       } catch (error) {
         if (error.name === 'AbortError') return;
@@ -261,6 +281,52 @@ function HomePage() {
       window.clearTimeout(timeoutId);
     };
   }, [budget, searchQuery, tier]);
+
+  useEffect(() => {
+    const term = searchQuery.trim();
+
+    if (!term || term.length < 2) {
+      setSearchSuggestions([]);
+      return undefined;
+    }
+
+    const controller = new AbortController();
+
+    const timeoutId = window.setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ q: term, limit: '5' });
+        const response = await fetch(`/api/gifts/suggest?${params.toString()}`, {
+          method: 'GET',
+          signal: controller.signal,
+          headers: {
+            Accept: 'application/json',
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error(`Suggestions request failed with status ${response.status}`);
+        }
+
+        const payload = await response.json();
+        const suggestions = Array.isArray(payload?.suggestions)
+          ? payload.suggestions
+              .map((item) => String(item?.text || '').trim())
+              .filter(Boolean)
+          : [];
+
+        setSearchSuggestions([...new Set(suggestions)]);
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        console.error('[HomePage] Error fetching /api/gifts/suggest:', error);
+        setSearchSuggestions([]);
+      }
+    }, 180);
+
+    return () => {
+      controller.abort();
+      window.clearTimeout(timeoutId);
+    };
+  }, [searchQuery]);
 
   useLayoutEffect(() => {
     const shouldRestore = sessionStorage.getItem('homeShouldRestoreScroll') === '1';
@@ -303,6 +369,15 @@ function HomePage() {
   };
 
   useEffect(() => {
+    const term = searchQuery.trim();
+    if (!term) return;
+
+    // Ensure query starts in cross-profile mode.
+    if (tier !== 'all') setTier('all');
+    if (profileId !== 'all') setProfileId('all');
+  }, [profileId, searchQuery, setProfileId, setTier, tier]);
+
+  useEffect(() => {
     const newParams = {};
     if (tier !== 'all') newParams.tier = tier;
     if (budget !== 'all') newParams.budget = budget;
@@ -331,7 +406,7 @@ function HomePage() {
     const term = searchQuery.trim();
     if (!term || isLoadingMoreServerSearch || isServerSearching) return;
 
-    const tierFilter = tier === 'all' ? '' : tier;
+    const tierFilter = '';
     const priceRange = BUDGET_TO_PRICE_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
     const nextOffset = serverSearchGifts.length;
@@ -458,6 +533,8 @@ function HomePage() {
                 <ResultsGrid
                   gifts={gifts}
                   searchGifts={searchSourceGifts}
+                  autocompleteSuggestions={searchSuggestions}
+                  recentSearches={recentSearches}
                   productDataMap={productDataMap}
                   isLoading={isGridLoading}
                   loadingProducts={loadingProducts}

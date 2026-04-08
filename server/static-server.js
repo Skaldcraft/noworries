@@ -14,6 +14,13 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { DEPLOYMENT_CONFIG } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit } from './amazon-api.js';
+import {
+  expandQueryTokens,
+  inferRelatedProfiles,
+  inferRequiredFeatureTerms,
+  normalizeSpanishText,
+  tokenizeQuery,
+} from '../src/lib/searchSynonyms.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -26,6 +33,8 @@ const STATIC_FILE_RE = /\.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|svg|ico|json|t
 
 const MAX_SEARCH_LIMIT = 100;
 const DEFAULT_SEARCH_LIMIT = 24;
+const DEFAULT_SUGGEST_LIMIT = 8;
+const MAX_SUGGEST_LIMIT = 20;
 
 const dbPool = new Pool({
   host: process.env.PGHOST || '127.0.0.1',
@@ -66,6 +75,7 @@ function getAnonymizedIp(req) {
   return rawIp;
 }
 
+
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '16kb' }));
 
@@ -103,17 +113,28 @@ app.get('/api/gifts/search', async (req, res) => {
   const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SEARCH_LIMIT), MAX_SEARCH_LIMIT);
   const offset = toNonNegativeInt(req.query.offset, 0);
 
+  const queryTokens = tokenizeQuery(q);
+  const expandedTokens = expandQueryTokens(queryTokens);
+  const expandedQuery = expandedTokens.join(' ');
+  const relatedProfiles = inferRelatedProfiles(expandedTokens);
+  const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
+
   const recipientLike = recipient ? `%${recipient}%` : '';
 
   const sql = `
     WITH normalized AS (
       SELECT
         NULLIF(trim(unaccent(lower($1::text))), '') AS normalized_query,
+        NULLIF(trim(unaccent(lower($7::text))), '') AS expanded_query,
+        CASE
+          WHEN NULLIF(trim(unaccent(lower($7::text))), '') IS NULL THEN 0
+          ELSE array_length(regexp_split_to_array(trim(unaccent(lower($7::text))), '\\s+'), 1)
+        END AS query_terms,
         NULLIF(trim($2::text), '') AS tier_filter,
         NULLIF(trim($3::text), '') AS price_filter,
         NULLIF(trim($4::text), '') AS recipient_filter
     ),
-    scored AS (
+    base AS (
       SELECT
         g.*,
         concat_ws(' ',
@@ -145,104 +166,121 @@ app.get('/api/gifts/search', async (req, res) => {
           'ahorrar tiempo y estres al elegir regalo'
         ) AS indexed_text,
         CASE
-          WHEN n.normalized_query IS NULL THEN 0::real
+          WHEN g.id LIKE 'for-babies-%' THEN 'bebes'
+          WHEN g.id LIKE 'for-kids-%' THEN 'ninos'
+          WHEN g.id LIKE 'for-teens-%' THEN 'adolescentes'
+          WHEN g.id LIKE 'for-grandparents-%' THEN 'abuelos'
+          WHEN g.id LIKE 'for-mom-%' THEN 'mama'
+          WHEN g.id LIKE 'for-dad-%' THEN 'papa'
+          ELSE NULL
+        END AS inferred_profile_id
+      FROM gifts g
+    ),
+    scored AS (
+      SELECT
+        b.*,
+        CASE
+          WHEN n.expanded_query IS NULL THEN 0::real
           ELSE ts_rank_cd(
-            to_tsvector('spanish', concat_ws(' ',
-              COALESCE(g.search_text, ''),
-              COALESCE(g.product_name, ''),
-              COALESCE(g.recipient, ''),
-              COALESCE(g.justification, ''),
-              COALESCE(g.why_it_works, '')
-            )),
-            websearch_to_tsquery('spanish', n.normalized_query)
+            to_tsvector('spanish', b.indexed_text),
+            websearch_to_tsquery('spanish', n.expanded_query)
           )
         END AS ts_rank,
         CASE
-          WHEN n.normalized_query IS NULL THEN 0::real
-          ELSE similarity(concat_ws(' ',
-            COALESCE(g.search_text, ''),
-            COALESCE(g.product_name, ''),
-            COALESCE(g.recipient, ''),
-            COALESCE(g.justification, ''),
-            COALESCE(g.why_it_works, '')
-          ), n.normalized_query)
-        END AS trigram_rank
-      FROM gifts g
+          WHEN n.expanded_query IS NULL THEN 0::real
+          ELSE GREATEST(
+            similarity(unaccent(lower(b.indexed_text)), n.expanded_query),
+            word_similarity(unaccent(lower(b.indexed_text)), n.expanded_query),
+            COALESCE((
+              SELECT MAX(similarity(unaccent(lower(b.indexed_text)), term))
+              FROM unnest($8::text[]) AS term
+            ), 0::real)
+          )
+        END AS trigram_rank,
+        CASE
+          WHEN COALESCE(array_length($9::text[], 1), 0) = 0 THEN 0::real
+          WHEN b.inferred_profile_id = ANY($9::text[]) THEN 0.20::real
+          ELSE 0::real
+        END AS profile_boost
+      FROM base b
       CROSS JOIN normalized n
-      WHERE (n.tier_filter IS NULL OR g.tier = n.tier_filter)
-        AND (n.price_filter IS NULL OR g.price_range = n.price_filter)
-        AND (n.recipient_filter IS NULL OR g.recipient ILIKE $4)
+      WHERE (n.tier_filter IS NULL OR b.tier = n.tier_filter)
+        AND (n.price_filter IS NULL OR b.price_range = n.price_filter)
+        AND (n.recipient_filter IS NULL OR b.recipient ILIKE $4)
         AND (
-          n.normalized_query IS NULL
-          OR to_tsvector('spanish', concat_ws(' ',
-            COALESCE(g.search_text, ''),
-            COALESCE(g.product_name, ''),
-            COALESCE(g.recipient, ''),
-            COALESCE(g.justification, ''),
-            COALESCE(g.why_it_works, ''),
-            CASE
-              WHEN g.price_range = 'under15' THEN 'regalo barato pero resulton detalle economico'
-              WHEN g.price_range = '15-35' THEN 'detalle practico de presupuesto medio'
-              WHEN g.price_range = '35-70' THEN 'regalo especial sin pasarse de precio'
-              WHEN g.price_range = '70-150' THEN 'regalo potente para ocasion importante'
-              ELSE 'regalo util'
-            END,
-            CASE
-              WHEN lower(g.recipient) LIKE '%amigo invisible%' THEN 'amigo invisible ultima hora detalle de compromiso'
-              WHEN lower(g.recipient) LIKE '%mama%' THEN 'regalo para madre regalo para mama'
-              WHEN lower(g.recipient) LIKE '%papa%' THEN 'regalo para padre regalo para papa'
-              WHEN lower(g.recipient) LIKE '%abuel%' THEN 'regalo para abuelos personas mayores'
-              WHEN lower(g.recipient) LIKE '%pareja%' THEN 'regalo para pareja aniversario romantico'
-              ELSE 'regalo para perfil concreto'
-            END,
-            CASE
-              WHEN g.tier = 'occasion' THEN 'cumpleanos navidad celebracion despedida'
-              WHEN g.tier = 'personality' THEN 'aficiones estilo de vida gusto personal'
-              ELSE 'regalo para persona concreta'
-            END,
-            'ahorrar tiempo y estres al elegir regalo'
-          )) @@ websearch_to_tsquery('spanish', n.normalized_query)
-          OR concat_ws(' ',
-            COALESCE(g.search_text, ''),
-            COALESCE(g.product_name, ''),
-            COALESCE(g.recipient, ''),
-            COALESCE(g.justification, ''),
-            COALESCE(g.why_it_works, ''),
-            CASE
-              WHEN g.price_range = 'under15' THEN 'regalo barato pero resulton detalle economico'
-              WHEN g.price_range = '15-35' THEN 'detalle practico de presupuesto medio'
-              WHEN g.price_range = '35-70' THEN 'regalo especial sin pasarse de precio'
-              WHEN g.price_range = '70-150' THEN 'regalo potente para ocasion importante'
-              ELSE 'regalo util'
-            END,
-            CASE
-              WHEN lower(g.recipient) LIKE '%amigo invisible%' THEN 'amigo invisible ultima hora detalle de compromiso'
-              WHEN lower(g.recipient) LIKE '%mama%' THEN 'regalo para madre regalo para mama'
-              WHEN lower(g.recipient) LIKE '%papa%' THEN 'regalo para padre regalo para papa'
-              WHEN lower(g.recipient) LIKE '%abuel%' THEN 'regalo para abuelos personas mayores'
-              WHEN lower(g.recipient) LIKE '%pareja%' THEN 'regalo para pareja aniversario romantico'
-              ELSE 'regalo para perfil concreto'
-            END,
-            CASE
-              WHEN g.tier = 'occasion' THEN 'cumpleanos navidad celebracion despedida'
-              WHEN g.tier = 'personality' THEN 'aficiones estilo de vida gusto personal'
-              ELSE 'regalo para persona concreta'
-            END,
-            'ahorrar tiempo y estres al elegir regalo'
-          ) % n.normalized_query
+          COALESCE(array_length($10::text[], 1), 0) = 0
+          OR EXISTS (
+            SELECT 1
+            FROM unnest($10::text[]) AS required_term
+            WHERE strpos(
+              unaccent(lower(concat_ws(' ',
+                COALESCE(b.product_name, ''),
+                COALESCE(b.recipient, ''),
+                COALESCE(b.search_text, ''),
+                COALESCE(b.justification, ''),
+                COALESCE(b.why_it_works, '')
+              ))),
+              required_term
+            ) > 0
+          )
         )
+        AND (
+          n.expanded_query IS NULL
+          OR to_tsvector('spanish', b.indexed_text) @@ websearch_to_tsquery('spanish', n.expanded_query)
+          OR EXISTS (
+            SELECT 1
+            FROM unnest($8::text[]) AS term
+            WHERE length(term) >= 3
+              AND strpos(
+                unaccent(lower(concat_ws(' ', COALESCE(b.product_name, ''), COALESCE(b.recipient, ''), COALESCE(b.search_text, '')))),
+                term
+              ) > 0
+          )
+          OR similarity(unaccent(lower(b.indexed_text)), n.expanded_query) >= CASE WHEN n.query_terms <= 1 THEN 0.18 ELSE 0.12 END
+          OR word_similarity(unaccent(lower(b.indexed_text)), n.expanded_query) >= CASE WHEN n.query_terms <= 1 THEN 0.23 ELSE 0.16 END
+          OR EXISTS (
+            SELECT 1
+            FROM unnest($8::text[]) AS term
+            WHERE similarity(unaccent(lower(b.indexed_text)), term) >= CASE WHEN n.query_terms <= 1 THEN 0.25 ELSE 0.18 END
+          )
+        )
+    ),
+    ranked AS (
+      SELECT
+        s.*,
+        (s.ts_rank * 0.78 + s.trigram_rank * 0.17 + s.profile_boost * 0.05) AS search_score,
+        ROW_NUMBER() OVER (
+          PARTITION BY COALESCE(NULLIF(s.asin, ''), md5(unaccent(lower(COALESCE(s.product_name, '')))))
+          ORDER BY (s.ts_rank * 0.78 + s.trigram_rank * 0.17 + s.profile_boost * 0.05) DESC, s.id ASC
+        ) AS dedupe_rank
+      FROM scored s
+    ),
+    deduped AS (
+      SELECT *
+      FROM ranked
+      WHERE dedupe_rank = 1
     )
     SELECT
       *,
-      (ts_rank * 0.85 + trigram_rank * 0.15) AS search_score,
       COUNT(*) OVER()::int AS total_count
-    FROM scored
+    FROM deduped
     ORDER BY search_score DESC, product_name ASC
     LIMIT $5 OFFSET $6;
   `;
 
   try {
-    const { rows } = await dbPool.query(sql, [q, tier, priceRange, recipientLike, limit, offset]);
+    const { rows } = await dbPool.query(sql, [
+      q,
+      tier,
+      priceRange,
+      recipientLike,
+      limit,
+      offset,
+      expandedQuery,
+      expandedTokens,
+      relatedProfiles,
+      requiredFeatureTerms,
+    ]);
     const total = rows[0]?.total_count ?? 0;
     const gifts = rows.map(({ total_count: _total_count, ...gift }) => gift);
 
@@ -293,6 +331,7 @@ app.get('/api/gifts/search', async (req, res) => {
 
     return res.json({
       query: q,
+      expanded_query: expandedQuery || q,
       filters: {
         tier: tier || null,
         price_range: priceRange || null,
@@ -310,6 +349,113 @@ app.get('/api/gifts/search', async (req, res) => {
     return res.status(503).json({
       error: 'Search service unavailable.',
       code: 'SEARCH_UNAVAILABLE',
+    });
+  }
+});
+
+app.get('/api/gifts/suggest', async (req, res) => {
+  const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SUGGEST_LIMIT), MAX_SUGGEST_LIMIT);
+
+  if (!q || q.length < 2) {
+    return res.json({ query: q, suggestions: [] });
+  }
+
+  const normalized = normalizeSpanishText(q);
+  const expandedTokens = expandQueryTokens(tokenizeQuery(q));
+
+  const sql = `
+    WITH input AS (
+      SELECT
+        $1::text AS raw_query,
+        unaccent(lower($1::text)) AS normalized_query,
+        $2::text[] AS expanded_tokens
+    ),
+    candidates AS (
+      SELECT
+        trim(gk.keyword) AS suggestion,
+        'tag'::text AS source,
+        GREATEST(
+          similarity(unaccent(lower(gk.keyword)), i.normalized_query),
+          CASE WHEN unaccent(lower(gk.keyword)) LIKE i.normalized_query || '%' THEN 0.95 ELSE 0 END
+        ) AS score
+      FROM gift_keywords gk
+      CROSS JOIN input i
+      WHERE gk.keyword IS NOT NULL
+
+      UNION ALL
+
+      SELECT
+        trim(s.synonym) AS suggestion,
+        'synonym'::text AS source,
+        GREATEST(
+          similarity(unaccent(lower(s.synonym)), i.normalized_query),
+          CASE WHEN unaccent(lower(s.synonym)) LIKE i.normalized_query || '%' THEN 0.90 ELSE 0 END
+        ) AS score
+      FROM synonyms s
+      CROSS JOIN input i
+      WHERE s.synonym IS NOT NULL
+
+      UNION ALL
+
+      SELECT
+        trim(pop.query_text) AS suggestion,
+        'popular'::text AS source,
+        GREATEST(
+          similarity(unaccent(lower(pop.query_text)), i.normalized_query),
+          CASE WHEN unaccent(lower(pop.query_text)) LIKE i.normalized_query || '%' THEN 0.92 ELSE 0 END
+        ) + LEAST(pop.uses * 0.02, 0.20) AS score
+      FROM (
+        SELECT normalized_query AS query_text, COUNT(*)::int AS uses
+        FROM search_logs
+        WHERE normalized_query IS NOT NULL
+          AND normalized_query <> ''
+          AND has_results = TRUE
+        GROUP BY normalized_query
+      ) pop
+      CROSS JOIN input i
+      WHERE pop.query_text IS NOT NULL
+        AND pop.query_text <> ''
+
+      UNION ALL
+
+      SELECT
+        trim(unnest(i.expanded_tokens)) AS suggestion,
+        'intent'::text AS source,
+        0.80::real AS score
+      FROM input i
+    )
+    SELECT suggestion, source, score
+    FROM (
+      SELECT
+        suggestion,
+        source,
+        score,
+        ROW_NUMBER() OVER (PARTITION BY unaccent(lower(suggestion)) ORDER BY score DESC, source ASC) AS dedupe_rank
+      FROM candidates
+      WHERE suggestion <> ''
+        AND score >= 0.22
+    ) ranked
+    WHERE dedupe_rank = 1
+    ORDER BY score DESC, suggestion ASC
+    LIMIT $3;
+  `;
+
+  try {
+    const { rows } = await dbPool.query(sql, [normalized, expandedTokens, limit]);
+    return res.json({
+      query: q,
+      suggestions: rows.map((row) => ({
+        text: row.suggestion,
+        source: row.source,
+        score: Number(row.score || 0),
+      })),
+    });
+  } catch (error) {
+    console.error('[gifts-suggest] Query failed:', error.message);
+    return res.status(503).json({
+      error: 'Suggestions service unavailable.',
+      code: 'SUGGESTIONS_UNAVAILABLE',
     });
   }
 });

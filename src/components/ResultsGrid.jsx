@@ -1,8 +1,16 @@
 /* eslint-disable no-unused-vars */
+import Fuse from 'fuse.js';
 import { Search, X } from 'lucide-react';
 import GiftCard from '@/components/GiftCard';
 import { getProfileIdFromGiftId, profileSegmentById } from '@/lib/profiles';
 import { useEffect, useMemo, useRef } from 'react';
+import {
+  SEARCH_STOP_TERMS,
+  expandQueryTokens,
+  inferRequiredFeatureTerms,
+  normalizeSpanishText,
+  tokenizeQuery,
+} from '@/lib/searchSynonyms';
 
 const budgetRangeMap = {
   low: 'under15',
@@ -21,9 +29,21 @@ function GiftCardSkeleton() {
   );
 }
 
+function productDedupeKey(gift) {
+  const asin = String(gift?.asin || '').trim().toLowerCase();
+  if (asin) return `asin::${asin}`;
+
+  const normalizedName = normalizeSpanishText(gift?.product_name || '');
+  if (normalizedName) return `name::${normalizedName}`;
+
+  return `id::${gift?.id || Math.random().toString(36).slice(2)}`;
+}
+
 export function ResultsGrid({
   gifts,
   searchGifts,
+  autocompleteSuggestions = [],
+  recentSearches = [],
   productDataMap,
   isLoading,
   loadingProducts,
@@ -61,21 +81,22 @@ export function ResultsGrid({
   const searchableGifts = searchGifts || gifts;
 
   const searchFilteredGifts = useMemo(() => {
+    const hasSearchText = searchQuery.trim().length > 0;
     const budgetRange = budgetRangeMap[budget] || budget;
 
     return searchableGifts.filter((gift) => {
       const pId = getProfileIdFromGiftId(gift.id);
-      
+
       const giftTier = profileSegmentById[pId] || gift.tier || 'all';
-      const tierMatch = tier === 'all' || giftTier === tier;
+      const tierMatch = hasSearchText ? true : (tier === 'all' || giftTier === tier);
 
       const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
-      const profileMatch = profileId === 'all' || !profileId || pId === profileId;
-      
+      const profileMatch = hasSearchText ? true : (profileId === 'all' || !profileId || pId === profileId);
+
       return tierMatch && budgetMatch && profileMatch;
     });
-  }, [budget, profileId, searchableGifts, tier]);
+  }, [budget, profileId, searchableGifts, searchQuery, tier]);
 
   const visibleGifts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -86,14 +107,39 @@ export function ResultsGrid({
       return searchFilteredGifts;
     }
 
+    const expandedTokens = expandQueryTokens(tokenizeQuery(searchQuery))
+      .filter((token) => token && !SEARCH_STOP_TERMS.has(token));
+    const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
+    const expandedQuery = expandedTokens.join(' ').trim();
+    const fuseQuery = expandedQuery || q;
+
+    const fuse = new Fuse(searchFilteredGifts, {
+      includeScore: true,
+      threshold: q.length <= 4 ? 0.28 : 0.34,
+      ignoreLocation: true,
+      minMatchCharLength: 2,
+      keys: [
+        { name: 'descriptionShort', weight: 0.42 },
+        { name: 'product_name', weight: 0.22 },
+        { name: 'recipient', weight: 0.16 },
+        { name: 'searchable_text', weight: 0.10 },
+        { name: 'searchTerms', weight: 0.10 },
+      ],
+    });
+
+    const fuzzyMatches = new Set(
+      fuse.search(fuseQuery, { limit: 120 }).map((result) => result.item.id)
+    );
+
     return searchFilteredGifts.filter((gift) => {
       const textFields = [
+        gift.descriptionShort,
         gift.titleShort,
         gift.product_name,
         gift.recipient,
-        gift.descriptionShort,
         gift.public_description,
         gift.description,
+        gift.searchable_text,
       ].filter(Boolean);
 
       const tagValues = Array.isArray(gift.tags)
@@ -102,17 +148,56 @@ export function ResultsGrid({
           ? gift.tags.split(',')
           : [];
 
+      const searchTerms = Array.isArray(gift.searchTerms)
+        ? gift.searchTerms
+        : typeof gift.searchTerms === 'string'
+          ? gift.searchTerms.split(',')
+          : [];
+
+      const haystack = normalizeSpanishText([
+        ...textFields,
+        ...tagValues,
+        ...searchTerms,
+      ].join(' '));
+
+      const featureIntentMatch = requiredFeatureTerms.length === 0
+        || requiredFeatureTerms.some((term) => haystack.includes(term));
+
+      const tokenMatch = expandedTokens.some((token) => haystack.includes(normalizeSpanishText(token)));
+
       return (
+        featureIntentMatch && (
+        fuzzyMatches.has(gift.id) ||
         textFields.some((value) => String(value).toLowerCase().includes(q)) ||
-        tagValues.some((tag) => String(tag).toLowerCase().includes(q))
+        tagValues.some((tag) => String(tag).toLowerCase().includes(q)) ||
+        searchTerms.some((term) => String(term).toLowerCase().includes(q)) ||
+        tokenMatch
+        )
       );
     });
   }, [filteredByFilters, isServerSearchActive, searchFilteredGifts, searchQuery]);
 
+  const dedupedVisibleGifts = useMemo(() => {
+    const seen = new Set();
+    const deduped = [];
+
+    visibleGifts.forEach((gift) => {
+      const key = productDedupeKey(gift);
+      if (seen.has(key)) return;
+      seen.add(key);
+      deduped.push(gift);
+    });
+
+    return deduped;
+  }, [visibleGifts]);
+
   const hasAnyGifts = (searchQuery.trim() ? searchFilteredGifts : filteredByFilters).length > 0;
-  const hasVisibleGifts = visibleGifts.length > 0;
+  const hasVisibleGifts = dedupedVisibleGifts.length > 0;
   const hasQuery = searchQuery.trim().length > 0;
   const isInitialLoading = isLoading && gifts.length === 0;
+  const noResultsSuggestions = useMemo(() => {
+    return [...new Set([...(autocompleteSuggestions || []), ...(recentSearches || [])])].slice(0, 5);
+  }, [autocompleteSuggestions, recentSearches]);
 
   const serverStatusText = useMemo(() => {
     if (!isServerSearchActive) return '';
@@ -179,11 +264,18 @@ export function ResultsGrid({
             <Search size={24} className="text-gray-500" />
             <input
               type="search"
+              list="nw-search-suggestions"
+              autoComplete="off"
               className="nw-search__input flex-1 bg-white border border-gray-300 rounded-full text-[16px] pl-4 pr-8 focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
               placeholder="Buscar (manta, juguete, taza…)"
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
             />
+            <datalist id="nw-search-suggestions">
+              {autocompleteSuggestions.map((suggestion) => (
+                <option key={suggestion} value={suggestion} />
+              ))}
+            </datalist>
             {searchQuery && (
               <button
                 onClick={() => onSearchQueryChange('')}
@@ -193,10 +285,43 @@ export function ResultsGrid({
               </button>
             )}
           </div>
+          {searchQuery.trim().length >= 2 && autocompleteSuggestions.length > 0 && (
+            <div className="w-full max-w-4xl mx-auto mt-2 px-1">
+              <div className="flex flex-wrap justify-center gap-2">
+                {autocompleteSuggestions.map((suggestion) => (
+                  <button
+                    key={`chip-${suggestion}`}
+                    type="button"
+                    className="px-3 py-1 rounded-full border border-[#d9e99b] bg-[#f7fbe8] text-[12px] font-semibold text-[#4f5c27] hover:bg-[#edf5cf] transition-colors"
+                    onClick={() => onSearchQueryChange(suggestion)}
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {!searchQuery.trim() && recentSearches.length > 0 && (
+            <div className="w-full max-w-4xl mx-auto mt-2 px-1">
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className="text-[12px] font-semibold text-[#6a6a6a]">Búsquedas recientes:</span>
+                {recentSearches.slice(0, 5).map((term) => (
+                  <button
+                    key={`recent-${term}`}
+                    type="button"
+                    className="px-3 py-1 rounded-full border border-[#d8d8d8] bg-white text-[12px] font-semibold text-[#4c4c4c] hover:bg-[#f6f6f6] transition-colors"
+                    onClick={() => onSearchQueryChange(term)}
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {searchQuery && (
             <>
               <p className="mt-2 text-center text-sm font-medium text-[#666]">
-                {visibleGifts.length} resultado{visibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
+                {dedupedVisibleGifts.length} resultado{dedupedVisibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
               </p>
               {isServerSearchActive && (
                 <p className="mt-1 text-center text-xs font-medium text-[#7a7a7a]">
@@ -222,10 +347,24 @@ export function ResultsGrid({
         <div className="nw-empty-state" role="status" aria-live="polite">
           {hasAnyGifts && hasQuery ? (
             <>
-              <h3>Con &ldquo;{searchQuery}&rdquo; no hemos encontrado nada 🤔</h3>
+              <h3>No encontramos resultados para &ldquo;{searchQuery}&rdquo;. ¿Quizás buscabas...?</h3>
               <p>
-                Prueba con otra palabra (por ejemplo, &ldquo;taza&rdquo;, &ldquo;libro&rdquo;, &ldquo;manta&rdquo;) o borra el buscador para ver todas las ideas del sitio.
+                Puedes probar con sugerencias relacionadas o corregir una palabra para ampliar resultados.
               </p>
+              {noResultsSuggestions.length > 0 && (
+                <div className="mt-3 flex flex-wrap justify-center gap-2">
+                  {noResultsSuggestions.map((term) => (
+                    <button
+                      key={`empty-suggestion-${term}`}
+                      type="button"
+                      className="px-3 py-1 rounded-full border border-[#d9e99b] bg-[#f7fbe8] text-[12px] font-semibold text-[#4f5c27] hover:bg-[#edf5cf] transition-colors"
+                      onClick={() => onSearchQueryChange(term)}
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -239,7 +378,7 @@ export function ResultsGrid({
       ) : (
         <>
           <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-            {visibleGifts.map((gift, index) => (
+            {dedupedVisibleGifts.map((gift, index) => (
               <div key={gift.id} className={`gift-card animate-in fade-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
                 <GiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} />
               </div>

@@ -171,6 +171,8 @@ export function enrichGiftCopy(gift) {
   const searchableText = [
     gift.product_name || '',
     gift.recipient || '',
+    gift.descriptionShort || '',
+    Array.isArray(gift.searchTerms) ? gift.searchTerms.join(' ') : (gift.searchTerms || ''),
     mergedJustification,
     mergedWhy,
     buildSearchableTail(gift),
