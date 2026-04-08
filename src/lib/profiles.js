@@ -198,7 +198,7 @@ const normalizeProductKey = (gift) => {
 };
 
 export const getSortedUniqueGifts = (gifts) => {
-  const latestByKey = new Map();
+  const latestByProductKey = new Map();
 
   gifts.forEach((gift, index) => {
     const profileId = getProfileIdFromGiftId(gift.id) || gift.recipient;
@@ -211,15 +211,27 @@ export const getSortedUniqueGifts = (gifts) => {
       priceRank: getPriceRank(normalizedPriceRange),
     };
 
-    const existing = latestByKey.get(key);
+    const existing = latestByProductKey.get(key);
     if (!existing || candidate.priceRank < existing.priceRank || (candidate.priceRank === existing.priceRank && candidate.index > existing.index)) {
-      latestByKey.set(key, candidate);
+      latestByProductKey.set(key, candidate);
+    }
+  });
+
+  // Homepage should only keep one recommendation per profile and price range.
+  const latestByProfileAndPrice = new Map();
+  [...latestByProductKey.values()].forEach((candidate) => {
+    const normalizedPriceRange = normalizePriceRange(candidate.gift.price_range);
+    const profilePriceKey = `${candidate.profileId}::${normalizedPriceRange}`;
+    const existing = latestByProfileAndPrice.get(profilePriceKey);
+
+    if (!existing || candidate.index > existing.index) {
+      latestByProfileAndPrice.set(profilePriceKey, candidate);
     }
   });
 
   const profileOrder = getProfileOrderFromGifts(gifts);
 
-  return [...latestByKey.values()]
+  return [...latestByProfileAndPrice.values()]
     .map(({ gift, index, profileId, priceRank }) => ({
       ...gift,
       __sourceIndex: index,

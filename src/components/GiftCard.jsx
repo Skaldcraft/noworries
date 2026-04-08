@@ -22,6 +22,7 @@ function GiftCard({ gift, productData, loading }) {
   const isLive = !loading && productData && !productData.isMock && !productData.hasApiError;
   const isNewParents = gift.recipient.toUpperCase().includes('NUEVOS PAPÁS') || gift.recipient.toUpperCase().includes('NUEVOS MAMÁS') || gift.emoji.includes('👩‍👧') || gift.emoji.includes('👨‍👦') || gift.emoji.includes('🧑‍🦱');
   const isGrandparents = gift.emoji === '👴👵';
+  const isCoworkers = gift.recipient.toUpperCase().includes('COMPAÑERO/A');
   const isTeens = gift.recipient.toUpperCase().includes('ADOLESCENTES');
   const isKids = gift.recipient.toUpperCase().includes('NIÑOS (5');
 
@@ -72,6 +73,14 @@ function GiftCard({ gift, productData, loading }) {
               aria-label={gift.recipient}
             >
               <span style={{marginRight: '1px'}}>👴</span><span>👵</span>
+            </span>
+          ) : isCoworkers ? (
+            <span
+              className="text-[32px] leading-none filter drop-shadow-sm flex flex-row items-center justify-center gap-0 whitespace-nowrap"
+              role="img"
+              aria-label={gift.recipient}
+            >
+              <span style={{marginRight: '1px'}}>👨‍💼</span><span>👩‍💼</span>
             </span>
           ) : (
             <span

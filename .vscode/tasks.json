@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Validate Description Style",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "tools/validate-description-style.mjs",
+        "src/data/gifts.json",
+        "src/data/secondary-gifts-es.json"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Rewrite Secondary + Validate Style",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "tools/rewrite-description-style.mjs",
+        "src/data/secondary-gifts-es.json"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Prepublish Catalog Checks",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "tools/prepublish-catalog-checks.mjs"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

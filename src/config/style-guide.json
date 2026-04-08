@@ -5,7 +5,12 @@
         "min_price_tiers_per_profile": 3,
         "commission_priority_threshold": 0.04,
         "description_copy_rules": {
-            "justification_opening": "La justificacion debe empezar siempre por el titulo del producto, identico o casi identico.",
+            "justification_opening": "No abrir justification ni why_it_works con el titulo literal del producto; empezar por beneficio, contexto de uso o problema que resuelve.",
+            "title_repetition_limit": "No repetir el titulo exacto mas de una vez entre justification y why_it_works.",
+            "natural_attention_copy": "La redaccion debe sonar natural y captar atencion; evitar textos plantilla o catalogo descriptivo.",
+            "product_title_clarity": "El product_name debe comunicar de forma clara y sencilla que es el producto, sin frases promocionales o relleno de marketplace.",
+            "product_title_length": "Mantener product_name corto y legible: idealmente entre 35 y 65 caracteres; evitar titulos excesivamente largos.",
+            "price_range_wording": "No mencionar rangos tecnicos o literales (under15, 15-35, 35-70, 70-150) dentro de justification o why_it_works; expresar el precio de forma indirecta (detalle asequible, opcion equilibrada, regalo con presencia, detalle de impacto).",
             "brand_priority": "Solo mencionar marca en titulo y descripcion cuando aporte valor real (prestigio, fiabilidad o electronica) o en rango medio/alto.",
             "low_range_brand_usage": "En rangos bajos, evitar marca salvo mencion tangencial cuando sea estrictamente util."
         }
