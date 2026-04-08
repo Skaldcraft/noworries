@@ -361,7 +361,6 @@ function HomePage() {
 
   const handleSelectProfile = (value) => {
     setProfileId((current) => (current === value ? 'all' : value));
-    setTier('all');
   };
 
   const handleSelectBudget = (value) => {

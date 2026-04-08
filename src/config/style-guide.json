@@ -3,7 +3,12 @@
         "material_experience_ratio": "70/30",
         "category_concentration_limit": 0.15,
         "min_price_tiers_per_profile": 3,
-        "commission_priority_threshold": 0.04
+        "commission_priority_threshold": 0.04,
+        "description_copy_rules": {
+            "justification_opening": "La justificacion debe empezar siempre por el titulo del producto, identico o casi identico.",
+            "brand_priority": "Solo mencionar marca en titulo y descripcion cuando aporte valor real (prestigio, fiabilidad o electronica) o en rango medio/alto.",
+            "low_range_brand_usage": "En rangos bajos, evitar marca salvo mencion tangencial cuando sea estrictamente util."
+        }
     },
     "profiles": {
         "pareja": {
