@@ -188,8 +188,25 @@ export function ResultsGrid({
       deduped.push(gift);
     });
 
-    return deduped;
-  }, [visibleGifts]);
+    // Safety net: on landing/no-query view, keep at most one card per profile+price range.
+    if (searchQuery.trim().length > 0) {
+      return deduped;
+    }
+
+    const seenProfileAndRange = new Set();
+    return deduped.filter((gift) => {
+      const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
+      const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+      const key = `${profile}::${normalizedRange}`;
+
+      if (seenProfileAndRange.has(key)) {
+        return false;
+      }
+
+      seenProfileAndRange.add(key);
+      return true;
+    });
+  }, [searchQuery, visibleGifts]);
 
   const hasAnyGifts = (searchQuery.trim() ? searchFilteredGifts : filteredByFilters).length > 0;
   const hasVisibleGifts = dedupedVisibleGifts.length > 0;
