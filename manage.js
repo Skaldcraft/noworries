@@ -1,4 +1,10 @@
 
+
+// NOTA IMPORTANTE:
+// Al promover o añadir un regalo con este script, la inserción en gifts.json respeta automáticamente el orden por perfil (según style-guide.json)
+// y por rango de precio (under15, 15-35, 35-70, 70-150). No es necesario ordenar manualmente después de cada inserción.
+// Usa `node manage.js promote [ID/ASIN]` para mantener el catálogo siempre ordenado.
+
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';

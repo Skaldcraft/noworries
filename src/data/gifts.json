@@ -1,31 +1,5 @@
 [
   {
-    "id": "for-couple-35-70-smartbox-parejas",
-    "recipient": "PARA TU PAREJA",
-    "emoji": "💕",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B07Z5LF3G3",
-    "product_name": "Smartbox para parejas",
-    "profiles": [
-      "Para tu pareja"
-    ],
-    "justification": "Tiene sentido para pareja porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como regalo con mas presencia.",
-    "why_it_works": "Se integra rapido en la rutina de pareja: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B07Z5LF3G3/?tag=skaldcraft-21",
-    "image": "/images/smartbox-masaje.jpg",
-    "searchTerms": [
-      "pareja",
-      "aniversario",
-      "romantico",
-      "plan para dos",
-      "smartbox",
-      "parejas"
-    ]
-  },
-  {
     "id": "for-couple-35-70-marco-fotos",
     "recipient": "PARA TU PAREJA",
     "emoji": "💕",
@@ -54,30 +28,29 @@
     ]
   },
   {
-    "id": "for-couple-70-150-escultura-pareja",
+    "id": "for-couple-35-70-smartbox-parejas",
     "recipient": "PARA TU PAREJA",
     "emoji": "💕",
     "tier": "person",
-    "price_range": "70-150",
-    "asin": "B0DRT9TYF2",
-    "product_name": "Escultura de pareja besándose en hierro fundido con corazón",
+    "price_range": "35-70",
+    "asin": "B07Z5LF3G3",
+    "product_name": "Smartbox para parejas",
     "profiles": [
       "Para tu pareja"
     ],
-    "justification": "Es un acierto para pareja porque mejora momentos reales de pareja y aniversario, como detalle de impacto y sin complicaciones innecesarias.",
-    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de pareja, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "justification": "Tiene sentido para pareja porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como regalo con mas presencia.",
+    "why_it_works": "Se integra rapido en la rutina de pareja: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DRT9TYF2/?tag=skaldcraft-21",
-    "image": "/images/pareja-hierro.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07Z5LF3G3/?tag=skaldcraft-21",
+    "image": "/images/smartbox-masaje.jpg",
     "searchTerms": [
       "pareja",
       "aniversario",
       "romantico",
       "plan para dos",
-      "escultura",
-      "besandose",
-      "hierro"
+      "smartbox",
+      "parejas"
     ]
   },
   {
@@ -105,6 +78,33 @@
       "caja",
       "escapada",
       "relajante"
+    ]
+  },
+  {
+    "id": "for-couple-70-150-escultura-pareja",
+    "recipient": "PARA TU PAREJA",
+    "emoji": "💕",
+    "tier": "person",
+    "price_range": "70-150",
+    "asin": "B0DRT9TYF2",
+    "product_name": "Escultura de pareja besándose en hierro fundido con corazón",
+    "profiles": [
+      "Para tu pareja"
+    ],
+    "justification": "Es un acierto para pareja porque mejora momentos reales de pareja y aniversario, como detalle de impacto y sin complicaciones innecesarias.",
+    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de pareja, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DRT9TYF2/?tag=skaldcraft-21",
+    "image": "/images/pareja-hierro.jpg",
+    "searchTerms": [
+      "pareja",
+      "aniversario",
+      "romantico",
+      "plan para dos",
+      "escultura",
+      "besandose",
+      "hierro"
     ]
   },
   {
@@ -223,6 +223,28 @@
     ]
   },
   {
+    "id": "for-dad-15-35-multiherramienta-acampar",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B08ZM2KC49",
+    "product_name": "Multiherramienta de acampar 16 en 1 con hacha",
+    "justification": "Es una opcion muy completa para papa como alternativa equilibrada de precio, y no se queda en un simple gadget: combina hacha, martillo, alicates, sierra, cuchillo, destornilladores, abridor, silbato e iniciador de fuego en una sola pieza. Encaja especialmente bien para quien disfruta de acampadas, coche, bricolaje o tener un kit de emergencia util de verdad.",
+    "why_it_works": "La base de acero inoxidable y el formato ergonomico aguantan uso real, y la funda de nailon facilita llevarla con seguridad en mochila, coche o taller. Al reunir varias herramientas en un tamano compacto, ahorra tiempo y espacio en situaciones cotidianas o de salida al aire libre; conviene usar proteccion adecuada y guardarla bloqueada fuera del alcance de menores.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B08ZM2KC49/?tag=skaldcraft-21",
+    "image": "/images/multiherramienta-acampar.jpg",
+    "searchTerms": [
+      "multiherramienta 16 en 1",
+      "hacha supervivencia",
+      "alicates martillo",
+      "camping",
+      "regalo padre"
+    ]
+  },
+  {
     "id": "for-dad-15-35-termo-cafe",
     "recipient": "PARA PAPÁ",
     "emoji": "👨",
@@ -244,6 +266,51 @@
       "cafe",
       "stanley",
       "acero"
+    ]
+  },
+  {
+    "id": "for-dad-35-70-mini-compresor",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0CBBP8BQX",
+    "product_name": "Mini compresor de aire portátil para coche",
+    "justification": "Es de esos regalos que evitan un problema justo cuando mas molesta: una rueda baja antes de salir. Para papa encaja muy bien porque aporta autonomia y tranquilidad en el dia a dia.",
+    "why_it_works": "Permite ajustar presion en minutos sin depender de gasolineras ni herramientas externas. Es compacto, se lleva en el maletero y se convierte en recurso habitual para coche, bici o moto.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CBBP8BQX/?tag=skaldcraft-21",
+    "image": "/images/mini-compresor.jpg",
+    "searchTerms": [
+      "compresor aire",
+      "portatil",
+      "coche",
+      "neumaticos",
+      "papa"
+    ]
+  },
+  {
+    "id": "for-dad-70-150-caja-regalo",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "70-150",
+    "asin": "B07DVK4MFQ",
+    "product_name": "Caja regalo de conduccion extrema para dos",
+    "justification": "Caja regalo Experiencias de conducción extrema encaja con papá para su rutina concreta. En este caso, la marca Caja suma confianza por calidad y consistencia. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es una opción de tramo alto con impacto real en el uso.",
+    "why_it_works": "Caja regalo Experiencias de conducción extrema se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda despues es un recuerdo claro del momento vivido.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07DVK4MFQ/?tag=skaldcraft-21",
+    "image": "/images/conduccion-extrema.jpg",
+    "searchTerms": [
+      "papa",
+      "padre",
+      "regalo para hombre",
+      "caja",
+      "experiencias",
+      "conduccion"
     ]
   },
   {
@@ -271,26 +338,25 @@
     ]
   },
   {
-    "id": "for-dad-70-150-caja-regalo",
-    "recipient": "PARA PAPÁ",
-    "emoji": "👨",
+    "id": "for-babies-under15-set-muselinas",
+    "recipient": "PARA BEBÉS",
+    "emoji": "👶",
     "tier": "person",
-    "price_range": "70-150",
-    "asin": "B07DVK4MFQ",
-    "product_name": "Caja regalo de conduccion extrema para dos",
-    "justification": "Caja regalo Experiencias de conducción extrema encaja con papá para su rutina concreta. En este caso, la marca Caja suma confianza por calidad y consistencia. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es una opción de tramo alto con impacto real en el uso.",
-    "why_it_works": "Caja regalo Experiencias de conducción extrema se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda despues es un recuerdo claro del momento vivido.",
+    "price_range": "under15",
+    "asin": "B0FPXKK5N5",
+    "product_name": "Set de muselinas de algodón suave para bebé",
+    "justification": "Con bebes, lo que se usa cada dia se agradece mas que un detalle vistoso. Estas muselinas resuelven tomas, siestas y paseos con una opcion suave, ligera y siempre a mano.",
+    "why_it_works": "Sirven para limpiar, cubrir, proteger el hombro o dar sombra al carrito sin ocupar espacio. Al venir en set, siempre hay una limpia disponible y eso las vuelve imprescindibles durante meses.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B07DVK4MFQ/?tag=skaldcraft-21",
-    "image": "/images/conduccion-extrema.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FPXKK5N5/?tag=skaldcraft-21",
+    "image": "/images/muselinas-bebe.jpg",
     "searchTerms": [
-      "papa",
-      "padre",
-      "regalo para hombre",
-      "caja",
-      "experiencias",
-      "conduccion"
+      "muselinas",
+      "algodon",
+      "bebe",
+      "suave",
+      "recien nacido"
     ]
   },
   {
@@ -316,6 +382,28 @@
       "sophie",
       "jirafa",
       "sonajeros"
+    ]
+  },
+  {
+    "id": "for-babies-35-70-gimnasio-actividades",
+    "recipient": "PARA BEBÉS",
+    "emoji": "👶",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0DMR1LB4F",
+    "product_name": "Gimnasio de actividades evolutivo para bebé",
+    "justification": "Acompana al desarrollo motor y sensorial del bebé desde los primeros meses. En este rango de precio aporta valor real y se usa de forma constante en la rutina diaria.",
+    "why_it_works": "Al incluir texturas, sonidos y elementos colgantes, favorece agarre, coordinacion y tiempo de juego boca arriba o boca abajo. Se aprovecha durante una etapa larga y no se queda como un regalo de un solo uso.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DMR1LB4F/?tag=skaldcraft-21",
+    "image": "/images/gimnasio-bebe.jpg",
+    "searchTerms": [
+      "gimnasio bebe",
+      "actividades",
+      "estimulo sensorial",
+      "motricidad",
+      "juego evolutivo"
     ]
   },
   {
@@ -464,6 +552,28 @@
     ]
   },
   {
+    "id": "for-teens-under15-tripode-movil",
+    "recipient": "PARA ADOLESCENTES",
+    "emoji": "🧑‍🦱🧑‍🦰",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B0FSD7M3CC",
+    "product_name": "Kit de vlogging para movil con tripode, luz LED y microfono",
+    "justification": "Es un regalo muy potente para adolescentes que crean contenido o hacen videollamadas a diario. Reune en un solo kit tripode/palo selfie, luz LED regulable, microfono y control remoto Bluetooth, asi que mejora la calidad sin montar un setup complejo.",
+    "why_it_works": "El tripode permite grabar en vertical u horizontal con estabilidad, la luz de 49 focos ajusta brillo segun el entorno y el microfono capta la voz con mas claridad reduciendo ruido de fondo. Con el disparo remoto por Bluetooth pueden grabar desde cualquier angulo de forma comoda y rapida.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FSD7M3CC/?tag=skaldcraft-21",
+    "image": "/images/tripode-movil.jpg",
+    "searchTerms": [
+      "kit vlogging movil",
+      "tripode movil",
+      "luz led regulable",
+      "microfono para movil",
+      "control remoto bluetooth"
+    ]
+  },
+  {
     "id": "for-teens-15-35-cascos-bluetooth",
     "recipient": "PARA ADOLESCENTES",
     "emoji": "🧑‍🦱🧑‍🦰",
@@ -490,6 +600,31 @@
     ]
   },
   {
+    "id": "for-grandparents-under15-calentador-manos",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B0FLK3K9HJ",
+    "product_name": "Calentador de manos recargable compacto (2 en 1, 6000mAh, LCD)",
+    "justification": "Alivio inmediato y seguro para manos frías o con molestias: este calentador portátil ofrece calor ajustable en segundos y cabe en cualquier bolsillo. Es especialmente útil para personas mayores que buscan confort en casa, paseos o actividades al aire libre, sin depender de mantas o bolsas de agua. El diseño magnético permite usarlo en ambas manos a la vez o compartirlo, y la batería dura toda la jornada. Un detalle asequible que aporta bienestar real y autonomía diaria, sin complicaciones ni riesgos.",
+    "why_it_works": "La clave está en la facilidad de uso y la autonomía: se enciende con un botón, muestra la temperatura y batería en pantalla, y se recarga como un móvil. El formato compacto y el peso ligero lo hacen cómodo incluso para manos con movilidad reducida. No requiere instalación ni instrucciones complejas, y su uso es intuitivo para cualquier edad. Es un regalo que se agradece cada invierno y que mejora la calidad de vida sin esfuerzo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FLK3K9HJ/?tag=skaldcraft-21",
+    "image": "/images/calentador-manos.jpg",
+    "searchTerms": [
+      "calentador manos",
+      "calor",
+      "invierno",
+      "abuelos",
+      "regalo invierno",
+      "recargable",
+      "magnetico",
+      "ergonomico"
+    ]
+  },
+  {
     "id": "for-grandparents-15-35-lampara-cuello",
     "recipient": "PARA LOS ABUELOS",
     "emoji": "👴👵",
@@ -512,6 +647,28 @@
       "lampara",
       "cuello",
       "recargable"
+    ]
+  },
+  {
+    "id": "for-grandparents-35-70-cojin-masaje",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "",
+    "product_name": "Cojín de masaje shiatsu con calor cervical y espalda",
+    "justification": "Cuando hay tension en cuello o espalda, un alivio comodo en casa se agradece mucho. Para los abuelos es un regalo util, agradable y facil de incorporar al descanso diario.",
+    "why_it_works": "Combina masaje y calor en sesiones cortas que no requieren aprendizaje. Se usa en sofa o sillon, aporta bienestar inmediato y suele mantenerse en uso constante.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/almohadilla-terapeutica.jpg",
+    "searchTerms": [
+      "cojin masaje",
+      "shiatsu",
+      "calor",
+      "cervical",
+      "abuelos"
     ]
   },
   {
@@ -580,6 +737,28 @@
     ]
   },
   {
+    "id": "for-coworker-under15-temporizador-visual",
+    "recipient": "PARA COMPAÑERO/A",
+    "emoji": "👨‍💼👩‍💼",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "",
+    "product_name": "Temporizador visual de escritorio para foco y descansos",
+    "justification": "Es un regalo neutral y util para companero/a porque mejora la organizacion diaria sin ser invasivo. Encaja muy bien en oficina o teletrabajo y se aprovecha desde el primer dia.",
+    "why_it_works": "Ayuda a dividir tareas en bloques claros de trabajo y pausa, algo que se nota enseguida en concentracion. Es facil de usar, ocupa poco espacio y termina formando parte de la rutina.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/minibloc.jpg",
+    "searchTerms": [
+      "temporizador visual",
+      "productividad",
+      "foco",
+      "pomodoro",
+      "escritorio"
+    ]
+  },
+  {
     "id": "for-coworker-15-35-juego-3",
     "recipient": "PARA COMPAÑERO/A",
     "emoji": "👨‍💼👩‍💼",
@@ -602,6 +781,28 @@
       "semillas",
       "germinador",
       "huerto"
+    ]
+  },
+  {
+    "id": "for-birthday-under15-vela-aromatica",
+    "recipient": "PARA CUMPLEAÑEROS",
+    "emoji": "🎂",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "",
+    "product_name": "Vela aromática decorativa en tarro reutilizable",
+    "justification": "Para un cumpleanos, este tipo de detalle entra por los ojos y queda bien al instante. Tiene buena presencia, no complica y encaja en casi cualquier estilo de casa.",
+    "why_it_works": "Aporta ambiente en momentos de lectura, cena o desconexion, y el tarro se puede reutilizar despues. Es sencillo, agradable y mantiene valor mas alla del primer dia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/vela-aromatica.jpg",
+    "searchTerms": [
+      "vela aromatica",
+      "tarro",
+      "reutilizable",
+      "cumpleanos",
+      "detalle"
     ]
   },
   {
@@ -698,26 +899,6 @@
     ]
   },
   {
-    "id": "for-selfcare-35-70-masajeador-ojos",
-    "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧴",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0F8J374CL",
-    "product_name": "Masajeador de ojos con calor",
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de masajeador y ojos, como regalo con mas presencia y sin complicaciones innecesarias.",
-    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a masajeador y ojos, termina repitiendose de forma natural en el dia a dia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0F8J374CL/?tag=skaldcraft-21",
-    "image": "/images/masajeador-ojos.jpg",
-    "searchTerms": [
-      "masajeador",
-      "ojos",
-      "calor"
-    ]
-  },
-  {
     "id": "for-selfcare-35-70-almohada-cervical",
     "recipient": "PARA QUIENES SE CUIDAN",
     "emoji": "🧴",
@@ -740,6 +921,26 @@
       "funda refrescante",
       "arc chill",
       "homca"
+    ]
+  },
+  {
+    "id": "for-selfcare-35-70-masajeador-ojos",
+    "recipient": "PARA QUIENES SE CUIDAN",
+    "emoji": "🧴",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0F8J374CL",
+    "product_name": "Masajeador de ojos con calor",
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de masajeador y ojos, como regalo con mas presencia y sin complicaciones innecesarias.",
+    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a masajeador y ojos, termina repitiendose de forma natural en el dia a dia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0F8J374CL/?tag=skaldcraft-21",
+    "image": "/images/masajeador-ojos.jpg",
+    "searchTerms": [
+      "masajeador",
+      "ojos",
+      "calor"
     ]
   },
   {
@@ -783,6 +984,26 @@
     ]
   },
   {
+    "id": "for-fitness-35-70-bolos-finlandeses",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0GPQCXPJ7",
+    "product_name": "Bolos Finlandeses de Madera",
+    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, como regalo con mas presencia.",
+    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a bolos y finlandeses, termina repitiendose de forma natural en el dia a dia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GPQCXPJ7/?tag=skaldcraft-21",
+    "image": "/images/bolos-finlandeses.jpg",
+    "searchTerms": [
+      "bolos",
+      "finlandeses",
+      "madera"
+    ]
+  },
+  {
     "id": "for-fitness-35-70-reloj-inteligente",
     "recipient": "PARA DEPORTISTAS",
     "emoji": "🏃‍♀️",
@@ -801,26 +1022,6 @@
       "inteligente",
       "deportivo",
       "lige"
-    ]
-  },
-  {
-    "id": "for-fitness-35-70-bolos-finlandeses",
-    "recipient": "PARA DEPORTISTAS",
-    "emoji": "🏃‍♀️",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0GPQCXPJ7",
-    "product_name": "Bolos Finlandeses de Madera",
-    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, como regalo con mas presencia.",
-    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a bolos y finlandeses, termina repitiendose de forma natural en el dia a dia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0GPQCXPJ7/?tag=skaldcraft-21",
-    "image": "/images/bolos-finlandeses.jpg",
-    "searchTerms": [
-      "bolos",
-      "finlandeses",
-      "madera"
     ]
   },
   {
@@ -848,25 +1049,6 @@
     ]
   },
   {
-    "id": "for-traveler-15-35-set-7",
-    "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚄",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0C23CTDTV",
-    "product_name": "Set de 7 organizadores de maleta",
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de organizadores y maleta, como opcion equilibrada de precio y sin complicaciones innecesarias.",
-    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a organizadores y maleta, termina repitiendose de forma natural en el dia a dia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0C23CTDTV/?tag=skaldcraft-21",
-    "image": "/images/organizador-maleta.jpg",
-    "searchTerms": [
-      "organizadores",
-      "maleta"
-    ]
-  },
-  {
     "id": "for-traveler-15-35-lavadora-viaje",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚄",
@@ -884,6 +1066,25 @@
       "lavadora",
       "viaje",
       "cuerda"
+    ]
+  },
+  {
+    "id": "for-traveler-15-35-set-7",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚄",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0C23CTDTV",
+    "product_name": "Set de 7 organizadores de maleta",
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de organizadores y maleta, como opcion equilibrada de precio y sin complicaciones innecesarias.",
+    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a organizadores y maleta, termina repitiendose de forma natural en el dia a dia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0C23CTDTV/?tag=skaldcraft-21",
+    "image": "/images/organizador-maleta.jpg",
+    "searchTerms": [
+      "organizadores",
+      "maleta"
     ]
   },
   {
@@ -995,6 +1196,36 @@
       "emeet",
       "c960",
       "microfono"
+    ]
+  },
+  {
+    "id": "for-techies-35-70-microfono-tonor",
+    "recipient": "PARA TECNOLÓGICOS/GAMERS",
+    "emoji": "🖥️",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0CCVBQRFX",
+    "product_name": "Micrófono dinámico TONOR TD510+ USB/XLR con brazo y mute",
+    "profiles": [
+      "Para tecnológicos/gamers"
+    ],
+    "justification": "Encaja muy bien en setups de gaming, streaming y podcast porque eleva la calidad de voz sin complicar la puesta en marcha. Su patron cardioide y la supresion de ruido ayudan a recortar ambiente, y la doble conexion USB/XLR permite empezar facil y escalar a interfaz o mezclador cuando el usuario quiere un salto de calidad.",
+    "why_it_works": "Tiene uso real y repetido: control de volumen integrado, boton mute y monitorizacion por jack 3,5 mm para ajustar la voz en tiempo real. Con respuesta de 60 Hz-17 kHz y buen margen de SPL, mantiene una captura clara y calida tanto en directos como en grabaciones, por lo que no se queda en capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CCVBQRFX/?tag=skaldcraft-21",
+    "image": "/images/gaming-microfono.jpg",
+    "searchTerms": [
+      "microfono dinamico",
+      "tonor td510",
+      "usb xlr",
+      "cardioide",
+      "cancelacion de ruido",
+      "jack 3 5 mm",
+      "streaming",
+      "podcasting",
+      "gaming",
+      "grabacion vocal"
     ]
   },
   {
@@ -1229,33 +1460,6 @@
     ]
   },
   {
-    "id": "for-eco-friendly-15-35-germinador-semillas",
-    "recipient": "PARA ECOLOGISTAS",
-    "emoji": "🌿",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B09GVWNR5N",
-    "product_name": "Germinador de Semillas Cerámico",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
-    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09GVWNR5N/?tag=skaldcraft-21",
-    "image": "/images/germinador-ceramico.jpg",
-    "searchTerms": [
-      "germinador",
-      "semillas",
-      "ceramico",
-      "jardineria",
-      "huerto",
-      "plantas",
-      "ecologico",
-      "sostenible",
-      "renovable",
-      "reutilizable"
-    ]
-  },
-  {
     "id": "for-eco-friendly-15-35-filtro-infusor",
     "recipient": "PARA ECOLOGISTAS",
     "emoji": "🌿",
@@ -1280,26 +1484,30 @@
     ]
   },
   {
-    "id": "for-homebodies-15-35-organizador-antideslizante",
-    "recipient": "PARA GENTE CASERA",
-    "emoji": "🛋️",
+    "id": "for-eco-friendly-15-35-germinador-semillas",
+    "recipient": "PARA ECOLOGISTAS",
+    "emoji": "🌿",
     "tier": "personality",
     "price_range": "15-35",
-    "asin": "B0DYJG6CYY",
-    "product_name": "Organizador de reposabrazos con portavasos",
-    "profiles": [
-      "Para gente casera"
-    ],
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de organizador y antideslizante, como opcion equilibrada de precio y sin complicaciones innecesarias.",
-    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "asin": "B09GVWNR5N",
+    "product_name": "Germinador de Semillas Cerámico",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
-    "image": "/images/reposabrazos.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09GVWNR5N/?tag=skaldcraft-21",
+    "image": "/images/germinador-ceramico.jpg",
     "searchTerms": [
-      "organizador",
-      "antideslizante",
-      "reposabrazos"
+      "germinador",
+      "semillas",
+      "ceramico",
+      "jardineria",
+      "huerto",
+      "plantas",
+      "ecologico",
+      "sostenible",
+      "renovable",
+      "reutilizable"
     ]
   },
   {
@@ -1350,6 +1558,29 @@
       "fiestas",
       "previas",
       "atm gaming"
+    ]
+  },
+  {
+    "id": "for-homebodies-15-35-organizador-antideslizante",
+    "recipient": "PARA GENTE CASERA",
+    "emoji": "🛋️",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0DYJG6CYY",
+    "product_name": "Organizador de reposabrazos con portavasos",
+    "profiles": [
+      "Para gente casera"
+    ],
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de organizador y antideslizante, como opcion equilibrada de precio y sin complicaciones innecesarias.",
+    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
+    "image": "/images/reposabrazos.jpg",
+    "searchTerms": [
+      "organizador",
+      "antideslizante",
+      "reposabrazos"
     ]
   },
   {
@@ -1416,6 +1647,25 @@
     ]
   },
   {
+    "id": "small-gift-under15-set-te",
+    "recipient": "EL DETALLE",
+    "emoji": "🙏",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0CCPFDRH5",
+    "product_name": "Set de té de hierbas orgánicas",
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de hierbas y organicas, con presupuesto ajustado y sin complicaciones innecesarias.",
+    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
+    "image": "/images/set-te.jpg",
+    "searchTerms": [
+      "hierbas",
+      "organicas"
+    ]
+  },
+  {
     "id": "small-gift-under15-taza-magica",
     "recipient": "EL DETALLE",
     "emoji": "🙏",
@@ -1434,25 +1684,6 @@
       "magica",
       "sensible",
       "calor"
-    ]
-  },
-  {
-    "id": "small-gift-under15-set-te",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "B0CCPFDRH5",
-    "product_name": "Set de té de hierbas orgánicas",
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de hierbas y organicas, con presupuesto ajustado y sin complicaciones innecesarias.",
-    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
-    "image": "/images/set-te.jpg",
-    "searchTerms": [
-      "hierbas",
-      "organicas"
     ]
   },
   {
@@ -1526,6 +1757,26 @@
     ]
   },
   {
+    "id": "basicos-utiles-under15-organizador-protector",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B09PG6JYPW",
+    "product_name": "Organizador / Protector de Cables 3 m",
+    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, con presupuesto ajustado.",
+    "why_it_works": "Ordena cables sueltos en regletas, mesas o zonas de paso y reduce enganches y desgaste diario. Se instala rapido, se adapta a recorridos largos y deja el espacio mas limpio y seguro.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09PG6JYPW/?tag=skaldcraft-21",
+    "image": "/images/organizador-cables.jpg",
+    "searchTerms": [
+      "organizador",
+      "protector",
+      "cables"
+    ]
+  },
+  {
     "id": "basicos-utiles-15-35-comprobador-enchufes",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
@@ -1544,26 +1795,6 @@
       "enchufes",
       "electrico",
       "tester"
-    ]
-  },
-  {
-    "id": "basicos-utiles-35-70-monitor-calidad",
-    "recipient": "BÁSICOS ÚTILES",
-    "emoji": "🧲",
-    "tier": "occasion",
-    "price_range": "35-70",
-    "asin": "B0DBVDWB6G",
-    "product_name": "Monitor para calidad del aire interior",
-    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, como regalo con mas presencia.",
-    "why_it_works": "Permite detectar cambios de CO2, temperatura o humedad antes de que se noten en cansancio o ambiente cargado. Esa lectura rapida ayuda a ventilar a tiempo y mejora el confort en casa u oficina sin esfuerzo.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DBVDWB6G/?tag=skaldcraft-21",
-    "image": "/images/calidad_aire.jpg",
-    "searchTerms": [
-      "monitor",
-      "calidad",
-      "aire"
     ]
   },
   {
@@ -1587,269 +1818,23 @@
     ]
   },
   {
-    "id": "basicos-utiles-under15-organizador-protector",
+    "id": "basicos-utiles-35-70-monitor-calidad",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
     "tier": "occasion",
-    "price_range": "under15",
-    "asin": "B09PG6JYPW",
-    "product_name": "Organizador / Protector de Cables 3 m",
-    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, con presupuesto ajustado.",
-    "why_it_works": "Ordena cables sueltos en regletas, mesas o zonas de paso y reduce enganches y desgaste diario. Se instala rapido, se adapta a recorridos largos y deja el espacio mas limpio y seguro.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09PG6JYPW/?tag=skaldcraft-21",
-    "image": "/images/organizador-cables.jpg",
-    "searchTerms": [
-      "organizador",
-      "protector",
-      "cables"
-    ]
-  },
-  {
-    "id": "for-dad-15-35-multiherramienta-acampar",
-    "recipient": "PARA PAPÁ",
-    "emoji": "👨",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B08ZM2KC49",
-    "product_name": "Multiherramienta de acampar 16 en 1 con hacha",
-    "justification": "Es una opcion muy completa para papa como alternativa equilibrada de precio, y no se queda en un simple gadget: combina hacha, martillo, alicates, sierra, cuchillo, destornilladores, abridor, silbato e iniciador de fuego en una sola pieza. Encaja especialmente bien para quien disfruta de acampadas, coche, bricolaje o tener un kit de emergencia util de verdad.",
-    "why_it_works": "La base de acero inoxidable y el formato ergonomico aguantan uso real, y la funda de nailon facilita llevarla con seguridad en mochila, coche o taller. Al reunir varias herramientas en un tamano compacto, ahorra tiempo y espacio en situaciones cotidianas o de salida al aire libre; conviene usar proteccion adecuada y guardarla bloqueada fuera del alcance de menores.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B08ZM2KC49/?tag=skaldcraft-21",
-    "image": "/images/multiherramienta-acampar.jpg",
-    "searchTerms": [
-      "multiherramienta 16 en 1",
-      "hacha supervivencia",
-      "alicates martillo",
-      "camping",
-      "regalo padre"
-    ]
-  },
-  {
-    "id": "for-dad-35-70-mini-compresor",
-    "recipient": "PARA PAPÁ",
-    "emoji": "👨",
-    "tier": "person",
     "price_range": "35-70",
-    "asin": "B0CBBP8BQX",
-    "product_name": "Mini compresor de aire portátil para coche",
-    "justification": "Es de esos regalos que evitan un problema justo cuando mas molesta: una rueda baja antes de salir. Para papa encaja muy bien porque aporta autonomia y tranquilidad en el dia a dia.",
-    "why_it_works": "Permite ajustar presion en minutos sin depender de gasolineras ni herramientas externas. Es compacto, se lleva en el maletero y se convierte en recurso habitual para coche, bici o moto.",
+    "asin": "B0DBVDWB6G",
+    "product_name": "Monitor para calidad del aire interior",
+    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, como regalo con mas presencia.",
+    "why_it_works": "Permite detectar cambios de CO2, temperatura o humedad antes de que se noten en cansancio o ambiente cargado. Esa lectura rapida ayuda a ventilar a tiempo y mejora el confort en casa u oficina sin esfuerzo.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CBBP8BQX/?tag=skaldcraft-21",
-    "image": "/images/mini-compresor.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DBVDWB6G/?tag=skaldcraft-21",
+    "image": "/images/calidad_aire.jpg",
     "searchTerms": [
-      "compresor aire",
-      "portatil",
-      "coche",
-      "neumaticos",
-      "papa"
+      "monitor",
+      "calidad",
+      "aire"
     ]
-  },
-  {
-    "id": "for-babies-under15-set-muselinas",
-    "recipient": "PARA BEBÉS",
-    "emoji": "👶",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0FPXKK5N5",
-    "product_name": "Set de muselinas de algodón suave para bebé",
-    "justification": "Con bebes, lo que se usa cada dia se agradece mas que un detalle vistoso. Estas muselinas resuelven tomas, siestas y paseos con una opcion suave, ligera y siempre a mano.",
-    "why_it_works": "Sirven para limpiar, cubrir, proteger el hombro o dar sombra al carrito sin ocupar espacio. Al venir en set, siempre hay una limpia disponible y eso las vuelve imprescindibles durante meses.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FPXKK5N5/?tag=skaldcraft-21",
-    "image": "/images/muselinas-bebe.jpg",
-    "searchTerms": [
-      "muselinas",
-      "algodon",
-      "bebe",
-      "suave",
-      "recien nacido"
-    ]
-  },
-  {
-    "id": "for-babies-35-70-gimnasio-actividades",
-    "recipient": "PARA BEBÉS",
-    "emoji": "👶",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B0DMR1LB4F",
-    "product_name": "Gimnasio de actividades evolutivo para bebé",
-    "justification": "Acompana al desarrollo motor y sensorial del bebé desde los primeros meses. En este rango de precio aporta valor real y se usa de forma constante en la rutina diaria.",
-    "why_it_works": "Al incluir texturas, sonidos y elementos colgantes, favorece agarre, coordinacion y tiempo de juego boca arriba o boca abajo. Se aprovecha durante una etapa larga y no se queda como un regalo de un solo uso.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DMR1LB4F/?tag=skaldcraft-21",
-    "image": "/images/gimnasio-bebe.jpg",
-    "searchTerms": [
-      "gimnasio bebe",
-      "actividades",
-      "estimulo sensorial",
-      "motricidad",
-      "juego evolutivo"
-    ]
-  },
-  {
-    "id": "for-kids-under15-popit-sensorial",
-    "recipient": "PARA NIÑOS (5-12 AÑOS)",
-    "emoji": "🧒",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0F66KL9CZ",
-    "product_name": "2 Piezas Pop It Juguetes Sensoriales",
-    "justification": "Es un detalle asequible muy completo para ninos porque combina dos disenos (oruga verde y mariquita blanca) y ofrece juego sensorial real desde el primer uso. Encaja bien tanto en casa como en viaje, y ayuda a mantener entretenimiento sin pantalla mientras trabajan manos y atencion.",
-    "why_it_works": "La silicona es resistente, flexible y facil de limpiar, asi que aguanta uso diario sin complicaciones. Al presionar burbujas reduce ansiedad y aburrimiento, y ademas refuerza motricidad fina, coordinacion mano-ojo y reconocimiento de colores y patrones; el formato tambien resulta util como regalo para cumpleanos o Navidad.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0F66KL9CZ/?tag=skaldcraft-21",
-    "image": "/images/juguetes-sensoriales.jpg",
-    "searchTerms": [
-      "felly pop it",
-      "juguete sensorial",
-      "oruga verde",
-      "mariquita blanca",
-      "motricidad fina"
-    ]
-  },
-  {
-    "id": "for-teens-under15-tripode-movil",
-    "recipient": "PARA ADOLESCENTES",
-    "emoji": "🧑‍🦱🧑‍🦰",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0FSD7M3CC",
-    "product_name": "Kit de vlogging para movil con tripode, luz LED y microfono",
-    "justification": "Es un regalo muy potente para adolescentes que crean contenido o hacen videollamadas a diario. Reune en un solo kit tripode/palo selfie, luz LED regulable, microfono y control remoto Bluetooth, asi que mejora la calidad sin montar un setup complejo.",
-    "why_it_works": "El tripode permite grabar en vertical u horizontal con estabilidad, la luz de 49 focos ajusta brillo segun el entorno y el microfono capta la voz con mas claridad reduciendo ruido de fondo. Con el disparo remoto por Bluetooth pueden grabar desde cualquier angulo de forma comoda y rapida.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FSD7M3CC/?tag=skaldcraft-21",
-    "image": "/images/tripode-movil.jpg",
-    "searchTerms": [
-      "kit vlogging movil",
-      "tripode movil",
-      "luz led regulable",
-      "microfono para movil",
-      "control remoto bluetooth"
-    ]
-  },
-  {
-    "id": "for-techies-35-70-microfono-tonor",
-    "recipient": "PARA TECNOLÓGICOS/GAMERS",
-    "emoji": "🖥️",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0CCVBQRFX",
-    "product_name": "Micrófono dinámico TONOR TD510+ USB/XLR con brazo y mute",
-    "profiles": [
-      "Para tecnológicos/gamers"
-    ],
-    "justification": "Encaja muy bien en setups de gaming, streaming y podcast porque eleva la calidad de voz sin complicar la puesta en marcha. Su patron cardioide y la supresion de ruido ayudan a recortar ambiente, y la doble conexion USB/XLR permite empezar facil y escalar a interfaz o mezclador cuando el usuario quiere un salto de calidad.",
-    "why_it_works": "Tiene uso real y repetido: control de volumen integrado, boton mute y monitorizacion por jack 3,5 mm para ajustar la voz en tiempo real. Con respuesta de 60 Hz-17 kHz y buen margen de SPL, mantiene una captura clara y calida tanto en directos como en grabaciones, por lo que no se queda en capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CCVBQRFX/?tag=skaldcraft-21",
-    "image": "/images/gaming-microfono.jpg",
-    "searchTerms": [
-      "microfono dinamico",
-      "tonor td510",
-      "usb xlr",
-      "cardioide",
-      "cancelacion de ruido",
-      "jack 3 5 mm",
-      "streaming",
-      "podcasting",
-      "gaming",
-      "grabacion vocal"
-    ]
-  },
-  {
-    "id": "for-grandparents-35-70-cojin-masaje",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "",
-    "product_name": "Cojín de masaje shiatsu con calor cervical y espalda",
-    "justification": "Cuando hay tension en cuello o espalda, un alivio comodo en casa se agradece mucho. Para los abuelos es un regalo util, agradable y facil de incorporar al descanso diario.",
-    "why_it_works": "Combina masaje y calor en sesiones cortas que no requieren aprendizaje. Se usa en sofa o sillon, aporta bienestar inmediato y suele mantenerse en uso constante.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "/images/almohadilla-terapeutica.jpg",
-    "searchTerms": [
-      "cojin masaje",
-      "shiatsu",
-      "calor",
-      "cervical",
-      "abuelos"
-    ]
-  },
-  {
-    "id": "for-coworker-under15-temporizador-visual",
-    "recipient": "PARA COMPAÑERO/A",
-    "emoji": "👨‍💼👩‍💼",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "",
-    "product_name": "Temporizador visual de escritorio para foco y descansos",
-    "justification": "Es un regalo neutral y util para companero/a porque mejora la organizacion diaria sin ser invasivo. Encaja muy bien en oficina o teletrabajo y se aprovecha desde el primer dia.",
-    "why_it_works": "Ayuda a dividir tareas en bloques claros de trabajo y pausa, algo que se nota enseguida en concentracion. Es facil de usar, ocupa poco espacio y termina formando parte de la rutina.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "/images/minibloc.jpg",
-    "searchTerms": [
-      "temporizador visual",
-      "productividad",
-      "foco",
-      "pomodoro",
-      "escritorio"
-    ]
-  },
-  {
-    "id": "for-birthday-under15-vela-aromatica",
-    "recipient": "PARA CUMPLEAÑEROS",
-    "emoji": "🎂",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "",
-    "product_name": "Vela aromática decorativa en tarro reutilizable",
-    "justification": "Para un cumpleanos, este tipo de detalle entra por los ojos y queda bien al instante. Tiene buena presencia, no complica y encaja en casi cualquier estilo de casa.",
-    "why_it_works": "Aporta ambiente en momentos de lectura, cena o desconexion, y el tarro se puede reutilizar despues. Es sencillo, agradable y mantiene valor mas alla del primer dia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "/images/vela-aromatica.jpg",
-    "searchTerms": [
-      "vela aromatica",
-      "tarro",
-      "reutilizable",
-      "cumpleanos",
-      "detalle"
-    ]
-  },
-  {
-    "id": "grandparents-under15-calentador-manos",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0FLK3K9HJ",
-    "product_name": "Calentador de Manos Recargable 2 en 1, 6000mAh Calienta Manos Reutilizables de Bolsillo Magnético, Ultraligero/Ultrafino, 12h+ Duración, 35-55℃ Temperatura Ajustables, LCD",
-    "profiles": [
-      "Para los abuelos"
-    ],
-    "justification": "Perfecto para abuelos que buscan confort inmediato y alivio en manos frías o con molestias. El sistema de calentamiento rápido y los tres niveles de temperatura permiten adaptar el uso a cualquier situación, desde casa hasta paseos al aire libre. El diseño magnético 2 en 1 facilita el uso en ambas manos y su tamaño ultracompacto lo hace práctico para llevar siempre encima. La batería de larga duración y la carga rápida aseguran calor durante todo el día, y la pantalla LCD aporta control y tranquilidad. Un detalle seguro, ergonómico y realmente útil para el invierno.",
-    "why_it_works": "No es solo un gadget: el calor inmediato y la posibilidad de usarlo en ambas manos lo convierten en un aliado real para personas mayores, especialmente quienes sufren de artritis, neuropatía o Raynaud. El diseño ligero y la certificación de seguridad permiten usarlo sin preocupaciones, y su formato de bolsillo lo hace ideal para cualquier salida o actividad diaria. Un regalo que aporta bienestar tangible y se usa de verdad, no se queda guardado.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FLK3K9HJ/?tag=skaldcraft-21",
-    "image": "/images/calentador-manos.jpg"
   }
 ]

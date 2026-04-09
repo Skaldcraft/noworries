@@ -52,3 +52,18 @@ Si cambias `BASE_PATH`, ejecuta `npm run build` para regenerar el output con la 
 
 El frontend esta preparado para usar el endpoint configurado en `VITE_API_URL` o `/api/products`.
 Si la API no responde o no esta activa, la aplicacion usa fallback para mantener la experiencia funcional.
+
+
+## Orden automático del catálogo
+
+Al promover o añadir un regalo usando `node manage.js promote [ID/ASIN]`, el script inserta el regalo en gifts.json respetando automáticamente el orden por perfil (según style-guide.json) y por rango de precio (`under15`, `15-35`, `35-70`, `70-150`).
+
+No es necesario ordenar manualmente después de cada inserción. El catálogo se mantiene siempre ordenado si se usa el script de promoción.
+
+## Nota sobre los campos `recipient` y `profiles` en gifts.json
+
+- El campo `recipient` se usa en el frontend para mostrar el destinatario y para accesibilidad (aria-label).
+- El campo `profiles` se usa para el filtrado y la selección de perfiles en la interfaz.
+- Ambos campos son necesarios para la fiabilidad y funcionalidad actual del catálogo y la UI.
+- Eliminar o fusionar estos campos puede causar problemas de visualización o filtrado.
+- Mantener ambos campos sincronizados y correctamente rellenados en cada entrada de regalo.
