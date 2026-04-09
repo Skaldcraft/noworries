@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const giftsPath = path.join(__dirname, 'src/data/gifts.json');
-const secondaryPath = path.join(__dirname, 'src/data/secondary-products.json');
+const secondaryPath = path.join(__dirname, 'src/data/secondary-gifts-es.json');
 const imagesDir = path.join(__dirname, 'public/images');
 
 const gifts = JSON.parse(fs.readFileSync(giftsPath, 'utf8'));

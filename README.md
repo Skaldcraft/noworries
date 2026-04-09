@@ -46,7 +46,7 @@ Si cambias `BASE_PATH`, ejecuta `npm run build` para regenerar el output con la 
 
 - El unico snapshot de respaldo del dataset secundario es `src/data/recovered_secondary.json`.
 - Evitar crear variantes como `old_secondary*.json` para no acumular duplicados.
-- El dataset operativo actual sigue siendo `src/data/secondary-products.json`.
+- El dataset operativo actual sigue siendo `src/data/secondary-gifts-es.json`.
 
 ## Nota sobre Amazon API
 

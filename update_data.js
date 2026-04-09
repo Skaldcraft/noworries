@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const secondaryPath = path.join(__dirname, 'src', 'data', 'secondary-products.json');
+const secondaryPath = path.join(__dirname, 'src', 'data', 'secondary-gifts-es.json');
 const giftsPath = path.join(__dirname, 'src', 'data', 'gifts.json');
 
 const asins = {
