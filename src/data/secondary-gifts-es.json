@@ -1322,20 +1322,5 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": ""
-  },
-  {
-    "id": "just-because-under15-Maquina-pompas-jabon",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "",
-    "product_name": "Máquina de pompas de jabón",
-    "justification": "Aporta valor para solo porque sí desde el principio, con una propuesta facil de integrar en la rutina y sin friccion innecesaria.",
-    "why_it_works": "Aporta resultado visible desde el primer uso y se mantiene relevante en el tiempo, algo clave para solo porque sí.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": ""
   }
 ]
