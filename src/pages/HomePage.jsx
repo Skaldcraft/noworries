@@ -25,8 +25,32 @@ const BUDGET_TO_PRICE_RANGE_MAP = {
   wow: '70-150',
 };
 
+const HOME_STATE_KEY = 'nw_home_state';
+
+function readStoredHomeState() {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const raw = window.sessionStorage.getItem(HOME_STATE_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+
+    return {
+      tier: parsed.tier || 'all',
+      budget: parsed.budget || 'all',
+      profileId: parsed.profileId || 'all',
+      searchQuery: parsed.searchQuery || '',
+    };
+  } catch {
+    return null;
+  }
+}
+
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const restoredHomeState = useMemo(() => readStoredHomeState(), []);
   const giftsData = useMemo(() => getMarketGifts(), []);
   const displayGifts = useMemo(() => getSortedUniqueGifts(giftsData), [giftsData]);
   const searchSessionId = useMemo(() => {
@@ -77,10 +101,10 @@ function HomePage() {
     setProfileId,
     setSearchQuery,
   } = useGiftFilters({
-    tier: searchParams.get('tier') || 'all',
-    budget: searchParams.get('budget') || 'all',
-    profileId: searchParams.get('profile') || 'all',
-    searchQuery: '',
+    tier: searchParams.get('tier') || restoredHomeState?.tier || 'all',
+    budget: searchParams.get('budget') || restoredHomeState?.budget || 'all',
+    profileId: searchParams.get('profile') || restoredHomeState?.profileId || 'all',
+    searchQuery: searchParams.get('q') || restoredHomeState?.searchQuery || '',
   });
 
   const [debugStats, setDebugStats] = useState({
@@ -381,8 +405,24 @@ function HomePage() {
     if (tier !== 'all') newParams.tier = tier;
     if (budget !== 'all') newParams.budget = budget;
     if (profileId !== 'all') newParams.profile = profileId;
+    if (searchQuery.trim()) newParams.q = searchQuery.trim();
     setSearchParams(newParams);
-  }, [budget, profileId, setSearchParams, tier]);
+  }, [budget, profileId, searchQuery, setSearchParams, tier]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    try {
+      window.sessionStorage.setItem(HOME_STATE_KEY, JSON.stringify({
+        tier,
+        budget,
+        profileId,
+        searchQuery,
+      }));
+    } catch {
+      // Ignore storage write errors (private mode/quota issues).
+    }
+  }, [budget, profileId, searchQuery, tier]);
 
   const handleRetryFailed = () => {
     if (isManualProductMode) {

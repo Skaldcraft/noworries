@@ -60,11 +60,12 @@ export function ResultsGrid({
   serverTotalCount = 0,
 }) {
   const loadMoreRef = useRef(null);
+  const filterSourceGifts = searchGifts || gifts;
 
   const filteredByFilters = useMemo(() => {
     const budgetRange = budgetRangeMap[budget] || budget;
 
-    return gifts.filter((gift) => {
+    return filterSourceGifts.filter((gift) => {
       const pId = getProfileIdFromGiftId(gift.id);
       
       const giftTier = profileSegmentById[pId] || gift.tier || 'all';
@@ -76,7 +77,7 @@ export function ResultsGrid({
       
       return tierMatch && budgetMatch && profileMatch;
     });
-  }, [budget, gifts, profileId, tier]);
+  }, [budget, filterSourceGifts, profileId, tier]);
 
   const searchableGifts = searchGifts || gifts;
 
@@ -209,8 +210,13 @@ export function ResultsGrid({
       deduped.push(gift);
     });
 
-    // Safety net: on landing/no-query view, keep at most one card per profile+price range.
-    if (searchQuery.trim().length > 0) {
+    const isLandingView = searchQuery.trim().length === 0
+      && (tier === 'all' || !tier)
+      && (budget === 'all' || !budget)
+      && (profileId === 'all' || !profileId);
+
+    // Safety net only for unfiltered landing view.
+    if (!isLandingView) {
       return deduped;
     }
 
@@ -227,7 +233,7 @@ export function ResultsGrid({
       seenProfileAndRange.add(key);
       return true;
     });
-  }, [searchQuery, visibleGifts]);
+  }, [budget, profileId, searchQuery, tier, visibleGifts]);
 
   const hasAnyGifts = (searchQuery.trim() ? searchFilteredGifts : filteredByFilters).length > 0;
   const hasVisibleGifts = dedupedVisibleGifts.length > 0;

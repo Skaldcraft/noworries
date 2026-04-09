@@ -3,17 +3,34 @@ import { useLayoutEffect, useRef } from 'react';
 
 const scrollStore = new Map();
 
+const startsWithRoute = (value, route) => String(value || '').startsWith(route);
+
 const ScrollToTop = () => {
     const { pathname } = useLocation();
     const navType = useNavigationType();
     const previousPathRef = useRef(pathname);
 
     useLayoutEffect(() => {
+        const previousPath = previousPathRef.current;
+        const shouldRestoreHomeFromRoute = [
+            '/perfil/',
+            '/producto/',
+            '/como-funciona',
+            '/aviso-legal',
+            '/politica-privacidad',
+            '/politica-cookies',
+            '/regalos-sin-estres',
+            '/regalos-sin-estrés',
+        ].some((route) => startsWithRoute(previousPath, route));
+
         // If Home has an explicit saved position, restore it first and skip any forced top reset.
-        if (pathname === '/' && sessionStorage.getItem('homeShouldRestoreScroll') === '1') {
+        if (pathname === '/' && (sessionStorage.getItem('homeShouldRestoreScroll') === '1' || shouldRestoreHomeFromRoute)) {
             const savedHomeY = Number(sessionStorage.getItem('homeScrollY') || '0');
-            if (savedHomeY > 0) {
-                window.scrollTo({ top: savedHomeY, left: 0, behavior: 'auto' });
+            const storedHomeY = Number(scrollStore.get('/') || 0);
+            const targetY = savedHomeY > 0 ? savedHomeY : storedHomeY;
+
+            if (targetY > 0) {
+                window.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
                 previousPathRef.current = pathname;
                 return;
             }
