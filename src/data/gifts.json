@@ -1668,25 +1668,30 @@
     ]
   },
   {
-    "id": "for-teens-35-70-microfono-usb",
-    "recipient": "PARA ADOLESCENTES",
-    "emoji": "🧑‍🦱🧑‍🦰",
-    "tier": "person",
+    "id": "for-techies-35-70-microfono-tonor",
+    "recipient": "PARA TECNOLÓGICOS/GAMERS",
+    "emoji": "🖥️",
+    "tier": "personality",
     "price_range": "35-70",
-    "asin": "",
-    "product_name": "Microfono USB para streaming, clases y gaming",
-    "justification": "Es un regalo mas diferencial para adolescentes que pasan tiempo en clases online, juegos o creacion de contenido. Sube la calidad de su setup y se nota desde el primer uso.",
-    "why_it_works": "Mejora claridad de voz en llamadas y directos sin exigir configuraciones complejas. Al aportar una mejora tangible en comunicacion diaria, se convierte en herramienta habitual.",
+    "asin": "B0CCVBQRFX",
+    "product_name": "Micrófono dinámico TONOR TD510+ USB/XLR con brazo y mute",
+    "justification": "Encaja muy bien en setups de gaming, streaming y podcast porque eleva la calidad de voz sin complicar la puesta en marcha. Su patron cardioide y la supresion de ruido ayudan a recortar ambiente, y la doble conexion USB/XLR permite empezar facil y escalar a interfaz o mezclador cuando el usuario quiere un salto de calidad.",
+    "why_it_works": "Tiene uso real y repetido: control de volumen integrado, boton mute y monitorizacion por jack 3,5 mm para ajustar la voz en tiempo real. Con respuesta de 60 Hz-17 kHz y buen margen de SPL, mantiene una captura clara y calida tanto en directos como en grabaciones, por lo que no se queda en capricho puntual.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "/images/camara-web.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CCVBQRFX/?tag=skaldcraft-21",
+    "image": "/images/gaming-microfono.jpg",
     "searchTerms": [
-      "microfono usb",
+      "microfono dinamico",
+      "tonor td510",
+      "usb xlr",
+      "cardioide",
+      "cancelacion de ruido",
+      "jack 3 5 mm",
       "streaming",
+      "podcasting",
       "gaming",
-      "clases online",
-      "adolescentes"
+      "grabacion vocal"
     ]
   },
   {

@@ -115,6 +115,7 @@ app.get('/api/gifts/search', async (req, res) => {
 
   const queryTokens = tokenizeQuery(q);
   const expandedTokens = expandQueryTokens(queryTokens);
+  const strictTokens = queryTokens.filter((token) => token && token.length >= 3);
   const expandedQuery = expandedTokens.join(' ');
   const relatedProfiles = inferRelatedProfiles(expandedTokens);
   const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
@@ -179,6 +180,32 @@ app.get('/api/gifts/search', async (req, res) => {
     scored AS (
       SELECT
         b.*,
+        n.query_terms,
+        COALESCE(array_length($11::text[], 1), 0)::int AS strict_term_count,
+        COALESCE((
+          SELECT COUNT(*)::int
+          FROM unnest($11::text[]) AS strict_term
+          WHERE to_tsvector(
+            'spanish',
+            concat_ws(' ',
+              COALESCE(b.product_name, ''),
+              COALESCE(b.recipient, ''),
+              COALESCE(b.search_text, ''),
+              COALESCE(b.justification, ''),
+              COALESCE(b.why_it_works, '')
+            )
+          ) @@ plainto_tsquery('spanish', strict_term)
+          OR word_similarity(
+            unaccent(lower(concat_ws(' ',
+              COALESCE(b.product_name, ''),
+              COALESCE(b.recipient, ''),
+              COALESCE(b.search_text, ''),
+              COALESCE(b.justification, ''),
+              COALESCE(b.why_it_works, '')
+            ))),
+            strict_term
+          ) >= 0.88
+        ), 0)::int AS strict_term_hits,
         CASE
           WHEN n.expanded_query IS NULL THEN 0::real
           ELSE ts_rank_cd(
@@ -230,18 +257,19 @@ app.get('/api/gifts/search', async (req, res) => {
           OR EXISTS (
             SELECT 1
             FROM unnest($8::text[]) AS term
-            WHERE length(term) >= 3
-              AND strpos(
-                unaccent(lower(concat_ws(' ', COALESCE(b.product_name, ''), COALESCE(b.recipient, ''), COALESCE(b.search_text, '')))),
-                term
-              ) > 0
+            WHERE length(term) >= 4
+              AND to_tsvector(
+                'spanish',
+                concat_ws(' ', COALESCE(b.product_name, ''), COALESCE(b.recipient, ''), COALESCE(b.search_text, ''))
+              ) @@ plainto_tsquery('spanish', term)
           )
-          OR similarity(unaccent(lower(b.indexed_text)), n.expanded_query) >= CASE WHEN n.query_terms <= 1 THEN 0.18 ELSE 0.12 END
-          OR word_similarity(unaccent(lower(b.indexed_text)), n.expanded_query) >= CASE WHEN n.query_terms <= 1 THEN 0.23 ELSE 0.16 END
+          OR similarity(unaccent(lower(b.indexed_text)), n.expanded_query) >= CASE WHEN n.query_terms <= 1 THEN 0.26 ELSE 0.14 END
+          OR word_similarity(unaccent(lower(b.indexed_text)), n.expanded_query) >= CASE WHEN n.query_terms <= 1 THEN 0.34 ELSE 0.18 END
           OR EXISTS (
             SELECT 1
             FROM unnest($8::text[]) AS term
-            WHERE similarity(unaccent(lower(b.indexed_text)), term) >= CASE WHEN n.query_terms <= 1 THEN 0.25 ELSE 0.18 END
+            WHERE length(term) >= 4
+              AND similarity(unaccent(lower(b.indexed_text)), term) >= CASE WHEN n.query_terms <= 1 THEN 0.30 ELSE 0.20 END
           )
         )
     ),
@@ -259,6 +287,18 @@ app.get('/api/gifts/search', async (req, res) => {
       SELECT *
       FROM ranked
       WHERE dedupe_rank = 1
+        AND (
+          strict_term_count = 0
+          OR strict_term_hits >= CASE
+            WHEN strict_term_count = 1 THEN 1
+            ELSE CEIL(strict_term_count::numeric * 0.6)::int
+          END
+        )
+        AND (
+          query_terms = 0
+          OR ts_rank >= CASE WHEN query_terms <= 1 THEN 0.050 ELSE 0.030 END
+          OR search_score >= CASE WHEN query_terms <= 1 THEN 0.110 ELSE 0.080 END
+        )
     )
     SELECT
       *,
@@ -280,6 +320,7 @@ app.get('/api/gifts/search', async (req, res) => {
       expandedTokens,
       relatedProfiles,
       requiredFeatureTerms,
+      strictTokens,
     ]);
     const total = rows[0]?.total_count ?? 0;
     const gifts = rows.map(({ total_count: _total_count, ...gift }) => gift);

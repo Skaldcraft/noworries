@@ -2,7 +2,13 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import Fuse from 'fuse.js';
-import { SEARCH_STOP_TERMS, expandQueryTokens, normalizeSpanishText, tokenizeQuery } from '../src/lib/searchSynonyms.js';
+import {
+  SEARCH_STOP_TERMS,
+  editDistance,
+  expandQueryTokens,
+  normalizeSpanishText,
+  tokenizeQuery,
+} from '../src/lib/searchSynonyms.js';
 
 const DEFAULT_QUERY_FILE = 'analysis/search-relevance-queries.json';
 const GIFTS_PATH = 'src/data/gifts.json';
@@ -68,9 +74,12 @@ function dedupeKey(gift) {
 
 function localSearch(query, dataset) {
   const q = query.trim().toLowerCase();
-  const expandedTokens = expandQueryTokens(tokenizeQuery(query)).filter((token) => token && !SEARCH_STOP_TERMS.has(token));
+  const normalizedQuery = normalizeSpanishText(q);
+  const queryTokens = tokenizeQuery(query).filter((token) => token && !SEARCH_STOP_TERMS.has(token));
+  const expandedTokens = expandQueryTokens(queryTokens).filter((token) => token && !SEARCH_STOP_TERMS.has(token));
   const expandedQuery = expandedTokens.join(' ').trim();
   const fuseQuery = expandedQuery || q;
+  const isSingleTermQuery = queryTokens.length <= 1;
 
   const fuse = new Fuse(dataset, {
     includeScore: true,
@@ -87,7 +96,18 @@ function localSearch(query, dataset) {
     ],
   });
 
-  const fuzzyMatches = new Set(fuse.search(fuseQuery, { limit: 120 }).map((result) => result.item.id));
+  const fuzzyScoreById = new Map(
+    fuse.search(fuseQuery, { limit: 120 }).map((result) => [result.item.id, result.score ?? 1])
+  );
+
+  const maxFuzzyScore = isSingleTermQuery
+    ? (normalizedQuery.length <= 4 ? 0.06 : 0.10)
+    : 0.18;
+
+  const strictTokens = queryTokens.filter((token) => token && token.length >= 3);
+  const requiredStrictHits = strictTokens.length <= 1
+    ? strictTokens.length
+    : Math.ceil(strictTokens.length * 0.6);
 
   const matched = dataset.filter((gift) => {
     const textFields = [
@@ -108,13 +128,41 @@ function localSearch(query, dataset) {
         : [];
 
     const haystack = normalizeSpanishText([...textFields, ...searchTerms].join(' '));
-    const tokenMatch = expandedTokens.some((token) => haystack.includes(normalizeSpanishText(token)));
+    const haystackTokens = haystack.split(' ').filter(Boolean);
+    const directPhraseMatch = normalizedQuery.length >= 2 && haystack.includes(normalizedQuery);
+    const tokenMatch = expandedTokens.some((token) => {
+      const normalizedToken = normalizeSpanishText(token);
+      if (!normalizedToken) return false;
+
+      return haystackTokens.some((entry) => (
+        entry === normalizedToken
+        || (normalizedToken.length >= 4 && entry.startsWith(normalizedToken))
+      ));
+    });
+
+    const fuzzyScore = fuzzyScoreById.get(gift.id);
+    const fuzzyStrongMatch = typeof fuzzyScore === 'number' && fuzzyScore <= maxFuzzyScore;
+
+    const strictTermHits = strictTokens.reduce((count, token) => {
+      const hasStrictHit = haystackTokens.some((entry) => (
+        entry === token
+        || (token.length >= 4 && entry.startsWith(token))
+        || (token.length >= 5 && entry.length >= 5 && editDistance(entry, token) <= 1)
+      ));
+
+      return count + (hasStrictHit ? 1 : 0);
+    }, 0);
+
+    const strictCoveragePass = strictTokens.length === 0
+      || strictTermHits >= requiredStrictHits
+      || (strictTokens.length === 1 && fuzzyStrongMatch);
 
     return (
-      fuzzyMatches.has(gift.id) ||
-      textFields.some((value) => String(value).toLowerCase().includes(q)) ||
-      searchTerms.some((term) => String(term).toLowerCase().includes(q)) ||
-      tokenMatch
+      strictCoveragePass && (
+        directPhraseMatch ||
+        tokenMatch ||
+        fuzzyStrongMatch
+      )
     );
   });
 

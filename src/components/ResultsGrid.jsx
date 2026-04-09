@@ -101,17 +101,22 @@ export function ResultsGrid({
   const visibleGifts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return filteredByFilters;
+    const normalizedQuery = normalizeSpanishText(q);
 
     // Cuando la búsqueda viene del backend, la lista ya llega filtrada por término.
     if (isServerSearchActive) {
       return searchFilteredGifts;
     }
 
-    const expandedTokens = expandQueryTokens(tokenizeQuery(searchQuery))
+    const queryTokens = tokenizeQuery(searchQuery)
+      .filter((token) => token && !SEARCH_STOP_TERMS.has(token));
+
+    const expandedTokens = expandQueryTokens(queryTokens)
       .filter((token) => token && !SEARCH_STOP_TERMS.has(token));
     const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
     const expandedQuery = expandedTokens.join(' ').trim();
     const fuseQuery = expandedQuery || q;
+    const isSingleTermQuery = queryTokens.length <= 1;
 
     const fuse = new Fuse(searchFilteredGifts, {
       includeScore: true,
@@ -127,9 +132,13 @@ export function ResultsGrid({
       ],
     });
 
-    const fuzzyMatches = new Set(
-      fuse.search(fuseQuery, { limit: 120 }).map((result) => result.item.id)
+    const fuzzyScoreById = new Map(
+      fuse.search(fuseQuery, { limit: 120 }).map((result) => [result.item.id, result.score ?? 1])
     );
+
+    const maxFuzzyScore = isSingleTermQuery
+      ? (normalizedQuery.length <= 4 ? 0.06 : 0.10)
+      : 0.18;
 
     return searchFilteredGifts.filter((gift) => {
       const textFields = [
@@ -159,20 +168,32 @@ export function ResultsGrid({
         ...tagValues,
         ...searchTerms,
       ].join(' '));
+      const haystackTokens = haystack.split(' ').filter(Boolean);
 
       const featureIntentMatch = requiredFeatureTerms.length === 0
         || requiredFeatureTerms.some((term) => haystack.includes(term));
 
-      const tokenMatch = expandedTokens.some((token) => haystack.includes(normalizeSpanishText(token)));
+      const directPhraseMatch = normalizedQuery.length >= 2 && haystack.includes(normalizedQuery);
+
+      const tokenMatch = expandedTokens.some((token) => {
+        const normalizedToken = normalizeSpanishText(token);
+        if (!normalizedToken) return false;
+
+        return haystackTokens.some((entry) => (
+          entry === normalizedToken
+          || (normalizedToken.length >= 4 && entry.startsWith(normalizedToken))
+        ));
+      });
+
+      const fuzzyScore = fuzzyScoreById.get(gift.id);
+      const fuzzyStrongMatch = typeof fuzzyScore === 'number' && fuzzyScore <= maxFuzzyScore;
+
+      const semanticMatch = isSingleTermQuery
+        ? (directPhraseMatch || tokenMatch || fuzzyStrongMatch)
+        : (directPhraseMatch || tokenMatch || fuzzyStrongMatch);
 
       return (
-        featureIntentMatch && (
-        fuzzyMatches.has(gift.id) ||
-        textFields.some((value) => String(value).toLowerCase().includes(q)) ||
-        tagValues.some((tag) => String(tag).toLowerCase().includes(q)) ||
-        searchTerms.some((term) => String(term).toLowerCase().includes(q)) ||
-        tokenMatch
-        )
+        featureIntentMatch && semanticMatch
       );
     });
   }, [filteredByFilters, isServerSearchActive, searchFilteredGifts, searchQuery]);
