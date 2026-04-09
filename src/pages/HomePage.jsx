@@ -49,6 +49,28 @@ function readStoredHomeState() {
 }
 
 function HomePage() {
+  // --- Scroll persistence: guarda scroll al salir y lo restaura al volver ---
+  // Guarda scroll al salir de la home
+  useEffect(() => {
+    const saveScroll = () => {
+      try {
+        window.sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
+      } catch {}
+    };
+    window.addEventListener('beforeunload', saveScroll);
+    return () => {
+      saveScroll();
+      window.removeEventListener('beforeunload', saveScroll);
+    };
+  }, []);
+
+  // Marca que debe restaurarse el scroll al volver a la home
+  useEffect(() => {
+    window.sessionStorage.setItem('homeShouldRestoreScroll', '1');
+    return () => {
+      window.sessionStorage.removeItem('homeShouldRestoreScroll');
+    };
+  }, []);
   const [searchParams, setSearchParams] = useSearchParams();
   const restoredHomeState = useMemo(() => readStoredHomeState(), []);
   const giftsData = useMemo(() => getMarketGifts(), []);
