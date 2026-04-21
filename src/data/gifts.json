@@ -209,7 +209,7 @@
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C58VNLDY/?tag=skaldcraft-21",
-    "image": "/images/portavelas-personalizado.jpg",
+    "image": "/images/portavelas-madera.jpg",
     "searchTerms": [
       "mama",
       "madre",
@@ -1334,6 +1334,27 @@
       "lineas",
       "cruzadas",
       "tripode"
+    ]
+  },
+  {
+    "id": "for-newparents-15-35-body-mama-bebe",
+    "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+    "emoji": "👨‍🍼👩‍🍼",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B0F3D2D96L",
+    "product_name": "Camiseta y body para mamá y bebé",
+    "justification": "Un look a juego que convierte cualquier plan en un momento especial. Camisetas personalizadas con vuestros nombres, en blanco o negro, con tallas desde 3 meses hasta 11/12 años y de S a 3XL para que ambas encajen cómodas.",
+    "why_it_works": "Se disfrutan de verdad: algodón suave y transpirable, pensado para el día a día y para fotos que se miran una y otra vez. La impresión aguanta lavados sin cuartearse, así el recuerdo se mantiene vivo mucho tiempo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0F3D2D96L/?tag=skaldcraft-21",
+    "image": "/images/body-mama-bebe.jpg",
+    "searchTerms": [
+      "body",
+      "camiseta mujer",
+      "mama",
+      "bebe"
     ]
   },
   {
