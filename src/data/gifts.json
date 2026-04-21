@@ -219,6 +219,29 @@
     ]
   },
   {
+    "id": "for-mom-15-35-vela-aromatica-joya",
+    "recipient": "PARA MAMÁ",
+    "emoji": "👩",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0CQCWM69R",
+    "product_name": "Vela de Soja con Joya Flor de Cerezo",
+    "justification": "Un momento de calma que viene con sorpresa incluida. Vela de soja natural hecha a mano en España, con mecha de madera que crepita suave, aroma a flor de cerezo y collar regulable de acero inoxidable resistente al agua.",
+    "why_it_works": "Se disfruta por partida doble: primero el ambiente acogedor y el perfume ligero y elegante, después la joya que aparece en la cera y sigue contigo cada día. Sin tóxicos, vegana y pensada para durar, se convierte en ese único detalle que se recuerda mucho tiempo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CQCWM69R/?tag=skaldcraft-21",
+    "image": "/images/vela-aromatica-joya.jpg",
+    "searchTerms": [
+      "mama",
+      "madre",
+      "regalo para mujer",
+      "vela",
+      "aromatica",
+      "joya"
+    ]
+  },
+  {
     "id": "for-mom-35-70-manta-bedsure",
     "recipient": "PARA MAMÁ",
     "emoji": "👩",
@@ -240,6 +263,30 @@
       "bedsure",
       "reversible",
       "franela"
+    ]
+  },
+  {
+    "id": "for-mom-35-70-pulsera-viceroy",
+    "recipient": "PARA MAMÁ",
+    "emoji": "👩",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B079G6B9S6",
+    "product_name": "Pulsera Viceroy para mamá",
+    "justification": "Una pulsera que luce más de lo que cuesta: diseño fino, color bonito y acabado cuidado que queda elegante en la muñeca. Longitud de 7,8 pulgadas para un ajuste cómodo y favorecedor en el día a día.",
+    "why_it_works": "Se disfruta sin pensar: se adapta bien, no molesta y combina con relojes y otras joyas. La calidad acompaña el uso diario y los detalles se mantienen bonitos con el tiempo, convirtiéndola en ese único detalle que siempre apetece llevar.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B079G6B9S6/?tag=skaldcraft-21",
+    "image": "/images/pulsera-viceroy.jpg",
+    "searchTerms": [
+      "mama",
+      "madre",
+      "regalo para mujer",
+      "pulsera",
+      "viceroy",
+      "joyeria",
+      "accesorio"
     ]
   },
   {
