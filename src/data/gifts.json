@@ -131,6 +131,29 @@
     ]
   },
   {
+    "id": "for-mom-under15-corazon-ganchillo",
+    "recipient": "PARA MAMÁ",
+    "emoji": "👩",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B0GSGKV1HC",
+    "product_name": "Maceta de Ganchillo con Corazón para Mamá",
+    "justification": "Un detalle que alegra cualquier rincón y arranca una sonrisa al instante. Esta maceta con corazón de ganchillo, hecha a mano, aporta calidez y ternura en escritorio o estantería, con un tamaño compacto (13×7×5 cm) fácil de colocar.",
+    "why_it_works": "Pequeño pero con presencia: no se marchita, no requiere cuidados y siempre acompaña. Encaja en casa u oficina, suma un toque personal y permanece como recuerdo bonito con el paso del tiempo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GSGKV1HC/?tag=skaldcraft-21",
+    "image": "/images/corazon-ganchillo.jpg",
+    "searchTerms": [
+      "mama",
+      "madre",
+      "regalo para mujer",
+      "corazon",
+      "ganchillo",
+      "hecho a mano"
+    ]
+  },
+  {
     "id": "for-mom-15-35-kit-spa",
     "recipient": "PARA MAMÁ",
     "emoji": "👩",
@@ -149,6 +172,50 @@
       "madre",
       "regalo para mujer",
       "relajante"
+    ]
+  },
+  {
+    "id": "for-mom-15-35-colgante-personalizado",
+    "recipient": "PARA MAMÁ",
+    "emoji": "👩",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0DRG9L1L9",
+    "product_name": "Collar Personalizado con Nombre y Piedra de Nacimiento",
+    "justification": "Un collar que convierte nombres y fechas en algo que se lleva siempre cerca. Personalizable en color (plata, oro u oro rosa) y con piedra de nacimiento, combina significado y estilo en una pieza ligera, cómoda y pensada para el uso diario.",
+    "why_it_works": "Se adapta a cada etapa: hoy un nombre, mañana otro recuerdo. Resiste bien el uso, no pierde color y resulta fácil de llevar a diario. Más que accesorio, es un detalle constante que acompaña sin estorbar y encaja con cualquier estilo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DRG9L1L9/?tag=skaldcraft-21",
+    "image": "/images/colgante-personalizado.jpg",
+    "searchTerms": [
+      "mama",
+      "madre",
+      "regalo para mujer",
+      "colgante",
+      "personalizado"
+    ]
+  },
+  {
+    "id": "for-mom-15-35-portavelas-madera",
+    "recipient": "PARA MAMÁ",
+    "emoji": "👩",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0C58VNLDY",
+    "product_name": "Portavelas de Madera con Mensaje para Mamá",
+    "justification": "Enciéndela y convierte cualquier rincón en un momento cálido y especial. Este portavelas de madera con mensaje grabado crea un ambiente íntimo y decorativo incluso apagado, con tamaño compacto (12×9×4,5 cm) fácil de colocar.",
+    "why_it_works": "Acompaña a diario sin esfuerzo: resiste el paso del tiempo, el grabado no se borra y encaja en dormitorio, salón u oficina. Más que una vela, queda como recuerdo visible que sigue sumando valor con los años.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0C58VNLDY/?tag=skaldcraft-21",
+    "image": "/images/portavelas-personalizado.jpg",
+    "searchTerms": [
+      "mama",
+      "madre",
+      "regalo para mujer",
+      "portavelas",
+      "mensaje"
     ]
   },
   {
