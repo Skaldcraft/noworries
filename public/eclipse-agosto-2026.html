@@ -79,7 +79,7 @@
     .nw-fact{ display:flex; align-items:flex-start; gap:12px; padding-bottom: 14px; border-bottom: 0.5px solid var(--taupe); }
     .nw-fact:last-child{ border-bottom:none; padding-bottom:0; }
     .nw-fact-num{ font-size: 22px; font-weight: 400; color: var(--gold); line-height:1; min-width: 32px; }
-    .nw-fact-text{ font-size: 12px; color: var(--ink2); line-height:1.6; }
+    .nw-fact-text{ font-size: 16px; color: var(--ink2); line-height:1.6; }
     .nw-fact-text strong{ display:block; font-size:13px; color:var(--ink); font-weight:500; margin-bottom:2px; }
     .nw-products{ padding: 44px 40px; border-bottom: 0.5px solid var(--taupe); }
     .nw-section-header{ margin-bottom: 28px; }
@@ -197,6 +197,8 @@
       <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-h">--</div><div class="nw-cd-lbl">horas</div></div>
       <div class="nw-cd-sep">·</div>
       <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-m">--</div><div class="nw-cd-lbl">min</div></div>
+        <div class="nw-cd-sep">·</div>
+        <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-s">--</div><div class="nw-cd-lbl">seg</div></div>
     </div>
     <div class="nw-shipping-note" id="nw-shipping-note">Pide antes del 5 de agosto · entrega garantizada</div>
   </section>
@@ -498,22 +500,25 @@ function updateCountdown() {
     document.getElementById('cd-d').textContent = '0';
     document.getElementById('cd-h').textContent = '0';
     document.getElementById('cd-m').textContent = '0';
+    document.getElementById('cd-s').textContent = '0';
     document.getElementById('nw-shipping-note').textContent = 'El eclipse ha comenzado. ¡A mirar al cielo!';
     return;
   }
   var d = Math.floor(diff / 86400000);
   var h = Math.floor((diff % 86400000) / 3600000);
   var m = Math.floor((diff % 3600000) / 60000);
+  var s = Math.floor((diff % 60000) / 1000);
   document.getElementById('cd-d').textContent = d;
   document.getElementById('cd-h').textContent = h;
   document.getElementById('cd-m').textContent = m;
+  document.getElementById('cd-s').textContent = s;
   if (d <= 7) {
     document.getElementById('nw-shipping-note').textContent = 'Últimos días con entrega garantizada antes del eclipse.';
     document.getElementById('nw-shipping-note').style.color = '#B8A88A';
   }
 }
 updateCountdown();
-setInterval(updateCountdown, 30000);
+setInterval(updateCountdown, 1000);
 // ...existing code...
 </script>
 
