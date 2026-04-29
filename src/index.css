@@ -1,3 +1,16 @@
+/* Uniformiza imágenes de tarjetas de regalo */
+.gift-card-image {
+  max-height: 160px !important;
+  min-height: 100px;
+  max-width: 90% !important;
+  min-width: 80px;
+  object-fit: contain !important;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 12px;
+  background: #fff;
+}
 /* Utilidades para la página como-funciona */
 .nw-emphasis {
   font-weight: 600;

@@ -39,13 +39,14 @@ function GiftCard({ gift, productData, loading }) {
   };
 
   return (
-    <motion.div 
+    <motion.div
       layout
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -8, scale: 1.01 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
       className="bg-card rounded-2xl shadow-soft hover:shadow-xl transition-shadow duration-500 p-3 sm:p-4 flex flex-col relative overflow-hidden h-full border border-[#C8E63A] group/card"
+      style={{ minHeight: 420, maxWidth: 340 }}
     >
       {/* 1. Emoji | Perfil | Rango de precio */}
       <div className="flex flex-col items-center justify-center mb-3 mt-1">
@@ -106,7 +107,7 @@ function GiftCard({ gift, productData, loading }) {
       </div>
 
       {/* 2. Imagen */}
-      <div className="relative bg-muted/5 rounded-2xl mb-4 flex items-center justify-center min-h-[200px] overflow-hidden group shadow-inner border border-border/50">
+      <div className="relative bg-muted/5 rounded-2xl mb-4 flex items-center justify-center overflow-hidden group shadow-inner border border-border/50" style={{ minHeight: 180, maxHeight: 200, padding: 12 }}>
         {loading ? (
           <div className="w-full h-[180px] flex flex-col items-center justify-center rounded-lg p-4 bg-white/50 backdrop-blur-sm">
             <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-3"></div>
@@ -124,7 +125,8 @@ function GiftCard({ gift, productData, loading }) {
             <img
               src={getImageUrl(gift.image || productData?.image)}
               alt={displayTitle}
-              className={`max-h-[180px] max-w-[90%] object-contain transition-all duration-700 group-hover:scale-110 ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+              className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-all duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+              style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
               loading="lazy"
               onLoad={() => setImageLoaded(true)}
               onError={(e) => {
@@ -143,15 +145,15 @@ function GiftCard({ gift, productData, loading }) {
             )}
           </>
         ) : (
-          <div className="w-full h-[180px] bg-muted/10 flex items-center justify-center rounded-lg text-muted-foreground font-medium text-xs">
+          <div className="w-full h-[160px] bg-muted/10 flex items-center justify-center rounded-lg text-muted-foreground font-medium text-xs">
             {t('card.no_image')}
           </div>
         )}
       </div>
 
       {/* 3. Nombre del producto */}
-      <div className="flex-grow flex flex-col justify-end">
-        <h3 className="title text-foreground line-clamp-2 text-center group-hover/card:text-primary transition-colors duration-300 max-h-[2.7em] overflow-hidden">
+      <div className="flex-grow flex flex-col justify-end mt-2">
+        <h3 className="title text-foreground line-clamp-2 text-center group-hover/card:text-primary transition-colors duration-300 max-h-[2.7em] overflow-hidden" style={{ minHeight: 38 }}>
           {displayTitle}
         </h3>
       </div>
