@@ -66,17 +66,15 @@ export function ResultsGrid({
     const budgetRange = budgetRangeMap[budget] || budget;
 
     return filterSourceGifts.filter((gift) => {
-      // El id real del perfil del regalo
-      const realProfileId = gift.profile_id || gift.profileId || getProfileIdFromGiftId(gift.id, true) || gift.recipient_id || gift.recipient;
-      // El segmento (person, personality, occasion)
-      const pSegment = getProfileIdFromGiftId(gift.id);
-      const giftTier = profileSegmentById[pSegment] || gift.tier || 'all';
+      // Always derive normalized profileId for filtering
+      const normalizedProfileId = getProfileIdFromGiftId(gift.id);
+      const giftTier = profileSegmentById[normalizedProfileId] || gift.tier || 'all';
       const tierMatch = tier === 'all' || giftTier === tier;
 
       const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
-      // El filtro de perfil debe comparar con el id real del perfil
-      const profileMatch = profileId === 'all' || !profileId || realProfileId === profileId;
+      // Compare only normalized profileId
+      const profileMatch = profileId === 'all' || !profileId || normalizedProfileId === profileId;
 
       return tierMatch && budgetMatch && profileMatch;
     });
@@ -89,14 +87,13 @@ export function ResultsGrid({
     const budgetRange = budgetRangeMap[budget] || budget;
 
     return searchableGifts.filter((gift) => {
-      const realProfileId = gift.profile_id || gift.profileId || getProfileIdFromGiftId(gift.id, true) || gift.recipient_id || gift.recipient;
-      const pSegment = getProfileIdFromGiftId(gift.id);
-      const giftTier = profileSegmentById[pSegment] || gift.tier || 'all';
+      const normalizedProfileId = getProfileIdFromGiftId(gift.id);
+      const giftTier = profileSegmentById[normalizedProfileId] || gift.tier || 'all';
       const tierMatch = hasSearchText ? true : (tier === 'all' || giftTier === tier);
 
       const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
-      const profileMatch = hasSearchText ? true : (profileId === 'all' || !profileId || realProfileId === profileId);
+      const profileMatch = hasSearchText ? true : (profileId === 'all' || !profileId || normalizedProfileId === profileId);
 
       return tierMatch && budgetMatch && profileMatch;
     });
