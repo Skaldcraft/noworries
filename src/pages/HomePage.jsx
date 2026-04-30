@@ -583,12 +583,15 @@ function HomePage() {
             <GiftSteps
               selectedBudget={budget}
               onSelectBudget={handleSelectBudget}
-              profileSelector={(
+              selectedTier={tier}
+              onSelectTier={handleSelectTier}
+              profileContent={(
                 <ProfilesSelector
                   selectedTier={tier}
                   onSelectTier={handleSelectTier}
                   selectedProfileId={profileId}
                   onSelectProfile={handleSelectProfile}
+                  hideTabs
                 />
               )}
               results={(

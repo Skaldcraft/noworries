@@ -51,11 +51,34 @@ const allProfileOption = {
 
 const toLowerLabel = (value) => (typeof value === 'string' ? value.toLocaleLowerCase('es-ES') : value);
 
+export function ProfileTabs({ selectedTier, onSelectTier }) {
+  return (
+    <div className="nw-profile-tabs-grid">
+      <button type="button" onClick={() => onSelectTier('all')} className={`nw-filter-card nw-budget-btn-all ${selectedTier === 'all' ? 'nw-filter-card--active' : ''}`}>
+        <span className="nw-filter-card__label">Todos</span>
+      </button>
+
+      {Object.entries(segmentLabels).filter(([key]) => key !== 'all').map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => onSelectTier(key)}
+          aria-pressed={selectedTier === key}
+          className={`nw-filter-card ${selectedTier === key ? 'nw-filter-card--active' : ''}`}
+        >
+          <span className="nw-filter-card__label">{label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function ProfilesSelector({
   selectedTier,
   onSelectTier,
   selectedProfileId,
   onSelectProfile,
+  hideTabs,
 }) {
   const [showAllProfiles, setShowAllProfiles] = useState(false);
   const giftsData = useMemo(() => getMarketGifts(), []);
@@ -105,6 +128,7 @@ export function ProfilesSelector({
 
   return (
     <section className="profiles-selector nw-profiles-selector">
+      {!hideTabs && (
       <div className="segments filter-buttons-group">
         {Object.entries(segmentLabels).map(([key, label]) => (
           <button
@@ -121,6 +145,7 @@ export function ProfilesSelector({
           </button>
         ))}
       </div>
+      )}
 
       <div className="pt-2 sm:pt-3">
         <div className="flex flex-col items-center gap-1 mb-1.5">

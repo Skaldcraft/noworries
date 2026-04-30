@@ -310,11 +310,63 @@ h1 + p,
   gap: 2.5rem;
 }
 
+.nw-filters-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.nw-budget-buttons-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.nw-profile-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
 .nw-filters-block {
   padding: 1.25rem 1.1rem;
   border-radius: 1rem;
   background: #fff;
-  margin-bottom: 1.75rem;
+  margin-bottom: 0;
+}
+
+.nw-filters-block--step2 {
+  padding-bottom: 0.8rem;
+}
+
+.nw-filters-block--profiles {
+  margin-top: 0;
+  padding-top: 0.5rem;
+}
+
+.nw-filters-block--profiles .profiles-selector {
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .nw-filters-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .nw-profile-tabs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .nw-budget-buttons-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nw-profile-tabs-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .nw-filters-block__eyebrow {
