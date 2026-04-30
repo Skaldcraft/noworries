@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const guides = [
   {
-    url: "/eclipse-agosto-2026.html",
+    url: "/eclipse-agosto-2026",
     tag: "EVENTO · 12 AGO 2026",
     emoji: "🌑",
     title: "Eclipse solar sobre España",
@@ -12,7 +12,7 @@ const guides = [
     highlight: true
   },
   {
-    url: "/dia-del-padre.html",
+    url: "/dia-del-padre",
     tag: "OCASIÓN · 21 JUN",
     emoji: "👔",
     title: "Día del Padre",
