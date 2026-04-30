@@ -1,25 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eclipse Agosto 2026 · No Worries Gift</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --cream: #FAF8F4;
-      --sand:  #F0EDE6;
+      --sand: #F0EDE6;
       --taupe: #C8C2B8;
-      --ink:   #1A1916;
-      --ink2:  #4A4844;
-      --ink3:  #8A8880;
-      --gold:  #B8A88A;
+      --ink: #1A1916;
+      --ink2: #4A4844;
+      --ink3: #8A8880;
+      --gold: #B8A88A;
       --night: #0D0C14;
       --midnight: #1A1830;
-      --star:  #E8E0CC;
+      --star: #E8E0CC;
     }
-    html, body {
+
+    html,
+    body {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -28,73 +31,349 @@
       background: var(--cream);
       min-height: 100vh;
     }
+
     .container-main {
       max-width: 1100px;
       margin: 0 auto;
       padding: 0 24px;
     }
+
     /* --- ESTILOS ORIGINALES --- */
-    .nw-nav{
-      display:flex; align-items:center; justify-content:space-between;
+    .nw-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 16px 28px;
       border-bottom: 0.5px solid var(--taupe);
       background: var(--cream);
     }
-    .nw-logo{
-      font-size: 14px; font-weight: 400; letter-spacing: 0.12em;
-      color: var(--ink); text-transform: lowercase;
+
+    .nw-logo {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-transform: lowercase;
     }
-    .nw-logo span{ font-style:italic; }
-    .nw-nav-links{ display:flex; gap:20px; }
-    .nw-nav-links a{
-      font-size: 11px; color: var(--ink3); text-decoration:none;
-      letter-spacing:0.08em; text-transform:lowercase;
+
+    .nw-logo span {
+      font-style: italic;
     }
+
+    .nw-nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nw-nav-links a {
+      font-size: 11px;
+      color: var(--ink3);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+    }
+
     /* ...resto de estilos originales copiados aquí... */
-    .nw-hero{ background: var(--night); padding: 60px 40px 56px; position: relative; overflow: hidden; text-align: center; }
-    .nw-stars{ position:absolute; inset:0; pointer-events:none; }
-    .nw-badge{ display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); border: 0.5px solid var(--gold); padding: 4px 14px; border-radius: 0; margin-bottom: 28px; }
-    .nw-hero-sup{ font-size: 12px; color: var(--star); letter-spacing:0.1em; text-transform: uppercase; margin-bottom: 18px; opacity: 0.6; }
-    .nw-hero h1{ font-family: 'Playfair Display', Georgia, serif; font-size: 38px; font-weight: 400; line-height: 1.2; color: #F5F2EB; margin-bottom: 10px; }
-    .nw-hero h1 em{ font-style: italic; color: var(--gold); }
-    .nw-hero-sub{ font-size: 14px; color: var(--star); opacity: 0.65; line-height: 1.5; max-width: 380px; margin: 0 auto 36px; font-family: Georgia, serif; font-weight: 400; }
-    .nw-cta-primary{ display: inline-block; background: var(--cream); color: var(--ink); font-family: Georgia, serif; font-size: 12px; letter-spacing: 0.1em; text-transform: lowercase; padding: 13px 32px; border: none; cursor: pointer; transition: opacity 0.15s; }
-    .nw-cta-primary:hover{ opacity: 0.85; }
-    .nw-cta-ghost{ display: inline-block; color: var(--star); opacity: 0.55; font-family: Georgia, serif; font-size: 12px; letter-spacing: 0.08em; padding: 13px 20px; cursor: pointer; background: none; border: none; text-decoration: underline; text-underline-offset: 3px; transition: opacity 0.15s; }
-    .nw-cta-ghost:hover{ opacity:0.8; }
-    .nw-hero-ctas{ display:flex; align-items:center; justify-content:center; gap:4px; flex-wrap:wrap; }
-    .nw-countdown{ background: var(--sand); padding: 28px 40px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom: 0.5px solid var(--taupe); flex-wrap: wrap; }
-    .nw-countdown-label{ font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
-    .nw-countdown-numbers{ display:flex; gap:20px; align-items:baseline; }
-    .nw-cd-unit{ text-align:center; }
-    .nw-cd-num{ font-size: 28px; font-weight: 500; color: var(--ink); line-height:1; }
-    .nw-cd-lbl{ font-size: 10px; color: var(--ink3); letter-spacing:0.08em; text-transform:lowercase; }
-    .nw-cd-sep{ font-size: 20px; color: var(--taupe); padding-bottom: 4px; }
-    .nw-shipping-note{ font-size: 12px; color: var(--ink2); font-style: italic; font-family: Georgia, serif; }
-    .nw-context{ padding: 44px 40px; border-bottom: 0.5px solid var(--taupe); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .nw-context-text h2{ font-size: 22px; font-weight: 400; line-height: 1.3; margin-bottom: 14px; color: var(--ink); }
-    .nw-context-text h2 em{ font-style:italic; color: var(--ink2); }
-    .nw-context-text p{ font-size: 14px; color: var(--ink2); line-height: 1.8; font-family: Georgia, serif; font-weight: 400; }
-    .nw-context-facts{ display:flex; flex-direction:column; gap:14px; }
-    .nw-fact{ display:flex; align-items:flex-start; gap:12px; padding-bottom: 14px; border-bottom: 0.5px solid var(--taupe); }
-    .nw-fact:last-child{ border-bottom:none; padding-bottom:0; }
-    .nw-fact-num{ font-size: 22px; font-weight: 400; color: var(--gold); line-height:1; min-width: 32px; }
-    .nw-fact-text{ font-size: 14px; color: var(--ink2); line-height:1.6; }
-    .nw-fact-text strong{ display:block; font-size:13px; color:var(--ink); font-weight:500; margin-bottom:2px; }
-    .nw-products{ padding: 44px 40px; border-bottom: 0.5px solid var(--taupe); }
-    .nw-section-header{ margin-bottom: 28px; }
-    .nw-section-eyebrow{ font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-bottom: 8px; }
-    .nw-section-header h2{ font-size: 20px; font-weight: 400; color: var(--ink); line-height:1.3; }
-    .nw-section-header h2 em{ font-style:italic; }
-    .nw-prod-tabs{ display:flex; gap:0; margin-bottom:24px; border-bottom:0.5px solid var(--taupe); }
-    .nw-prod-tab{ font-size: 14px; letter-spacing:0.08em; text-transform:lowercase; padding: 8px 16px; cursor:pointer; color:var(--ink3); border-bottom: 1.5px solid transparent; margin-bottom: -0.5px; background:none; border-top:none; border-left:none; border-right:none; font-family: Georgia, serif; transition: color 0.15s; }
-    .nw-prod-tab.active{ color: var(--ink); border-bottom-color: var(--ink); }
-    .nw-prod-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+    .nw-hero {
+      background: var(--night);
+      padding: 60px 40px 56px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .nw-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .nw-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 0.5px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 0;
+      margin-bottom: 28px;
+    }
+
+    .nw-hero-sup {
+      font-size: 12px;
+      color: var(--star);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0.6;
+    }
+
+    .nw-hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #F5F2EB;
+      margin-bottom: 10px;
+    }
+
+    .nw-hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .nw-hero-sub {
+      font-size: 14px;
+      color: var(--star);
+      opacity: 0.65;
+      line-height: 1.5;
+      max-width: 380px;
+      margin: 0 auto 36px;
+      font-family: Georgia, serif;
+      font-weight: 400;
+    }
+
+    .nw-cta-primary {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+      padding: 13px 32px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .nw-cta-primary:hover {
+      opacity: 0.85;
+    }
+
+    .nw-cta-ghost {
+      display: inline-block;
+      color: var(--star);
+      opacity: 0.55;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 13px 20px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 0.15s;
+    }
+
+    .nw-cta-ghost:hover {
+      opacity: 0.8;
+    }
+
+    .nw-hero-ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nw-countdown {
+      background: var(--sand);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 0.5px solid var(--taupe);
+      flex-wrap: wrap;
+    }
+
+    .nw-countdown-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink3);
+    }
+
+    .nw-countdown-numbers {
+      display: flex;
+      gap: 20px;
+      align-items: baseline;
+    }
+
+    .nw-cd-unit {
+      text-align: center;
+    }
+
+    .nw-cd-num {
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .nw-cd-lbl {
+      font-size: 10px;
+      color: var(--ink3);
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+    }
+
+    .nw-cd-sep {
+      font-size: 20px;
+      color: var(--taupe);
+      padding-bottom: 4px;
+    }
+
+    .nw-shipping-note {
+      font-size: 12px;
+      color: var(--ink2);
+      font-style: italic;
+      font-family: Georgia, serif;
+    }
+
+    .nw-context {
+      padding: 44px 40px;
+      border-bottom: 0.5px solid var(--taupe);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .nw-context-text h2 {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .nw-context-text h2 em {
+      font-style: italic;
+      color: var(--ink2);
+    }
+
+    .nw-context-text p {
+      font-size: 14px;
+      color: var(--ink2);
+      line-height: 1.8;
+      font-family: Georgia, serif;
+      font-weight: 400;
+    }
+
+    .nw-context-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nw-fact {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 0.5px solid var(--taupe);
+    }
+
+    .nw-fact:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .nw-fact-num {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 32px;
+    }
+
+    .nw-fact-text {
+      font-size: 14px;
+      color: var(--ink2);
+      line-height: 1.6;
+    }
+
+    .nw-fact-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .nw-products {
+      padding: 44px 40px;
+      border-bottom: 0.5px solid var(--taupe);
+    }
+
+    .nw-section-header {
+      margin-bottom: 28px;
+    }
+
+    .nw-section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 8px;
+    }
+
+    .nw-section-header h2 {
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .nw-section-header h2 em {
+      font-style: italic;
+    }
+
+    .nw-prod-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 24px;
+      border-bottom: 0.5px solid var(--taupe);
+    }
+
+    .nw-prod-tab {
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      padding: 8px 16px;
+      cursor: pointer;
+      color: var(--ink3);
+      border-bottom: 1.5px solid transparent;
+      margin-bottom: -0.5px;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-family: Georgia, serif;
+      transition: color 0.15s;
+    }
+
+    .nw-prod-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .nw-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
     .nw-prod-card {
       background: var(--cream);
       border: 1.5px solid var(--taupe);
       border-radius: 1.1rem;
-      box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07);
+      box-shadow: 0 4px 18px -8px rgba(0, 0, 0, 0.07);
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -104,8 +383,16 @@
       min-height: 410px;
       max-height: 480px;
     }
-    .nw-prod-card.visible { display: flex; }
-    .nw-prod-card:hover { border-color: var(--gold); box-shadow: 0 8px 32px -8px rgba(0,0,0,0.13); }
+
+    .nw-prod-card.visible {
+      display: flex;
+    }
+
+    .nw-prod-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.13);
+    }
+
     .nw-prod-img {
       aspect-ratio: 1/1;
       width: 100%;
@@ -115,7 +402,9 @@
       justify-content: center;
       overflow: hidden;
     }
-    .nw-prod-img img, .nw-prod-img svg {
+
+    .nw-prod-img img,
+    .nw-prod-img svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -124,84 +413,253 @@
       max-height: none;
       opacity: 1;
     }
+
     .nw-prod-info {
       padding: 22px 18px 18px 18px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
     }
+
     .nw-prod-tag {
       font-size: 15px;
-      letter-spacing:0.13em;
-      text-transform:uppercase;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 10px;
       font-weight: 700;
     }
+
     .nw-prod-name {
       font-size: 22px;
       color: var(--ink);
-      line-height:1.3;
+      line-height: 1.3;
       margin-bottom: 12px;
       font-weight: 700;
     }
+
     .nw-prod-price {
       font-size: 18px;
       color: var(--ink2);
-      font-family:Georgia, serif;
+      font-family: Georgia, serif;
       margin-bottom: 18px;
       font-weight: 500;
     }
+
     .nw-prod-add {
-      display:block;
-      width:100%;
-      text-align:center;
+      display: block;
+      width: 100%;
+      text-align: center;
       font-size: 17px;
-      letter-spacing:0.09em;
-      text-transform:lowercase;
+      letter-spacing: 0.09em;
+      text-transform: lowercase;
       color: var(--ink);
       border-top: 1px solid var(--taupe);
       padding: 16px 0 14px 0;
-      background:none;
-      font-family:Georgia,serif;
+      background: none;
+      font-family: Georgia, serif;
       font-weight: 700;
       border-radius: 0 0 1.1rem 1.1rem;
       transition: background 0.12s, color 0.12s;
-      cursor:pointer;
+      cursor: pointer;
     }
+
     .nw-prod-add:hover {
       background: var(--sand);
       color: var(--gold);
     }
-    .nw-quote{ background: var(--midnight); padding: 52px 60px; text-align: center; border-bottom: 0.5px solid #2A2840; }
-    .nw-quote-mark{ font-size: 48px; color: var(--gold); opacity:0.4; line-height:1; font-family:Georgia,serif; margin-bottom:-8px; display:block; }
-    .nw-quote blockquote{ font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-style:italic; font-weight:400; color: #EDE8DC; line-height: 1.6; max-width: 460px; margin: 0 auto 20px; }
-    .nw-quote-attr{ font-size: 11px; color: var(--gold); letter-spacing:0.1em; text-transform: lowercase; }
-    .nw-profiles{ padding: 44px 40px; border-bottom: 0.5px solid var(--taupe); }
-    .nw-profile-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
-    .nw-profile{ border: 0.5px solid var(--taupe); padding: 20px 16px; text-align:center; cursor:pointer; transition: border-color 0.15s; }
-    .nw-profile:hover{ border-color: var(--gold); }
-    .nw-profile-icon{ width:40px; height:40px; border-radius:50%; background: var(--sand); margin: 0 auto 12px; display:flex; align-items:center; justify-content:center; }
-    .nw-profile-icon svg{ width:18px; height:18px; opacity:0.5; }
-    .nw-profile-name{ font-size: 13px; font-weight:500; color:var(--ink); margin-bottom:4px; }
-    .nw-profile-desc{ font-size: 11px; color:var(--ink3); line-height:1.5; }
-    .nw-profile-cta{ margin-top: 12px; font-size:11px; color:var(--gold); letter-spacing:0.06em; text-decoration:underline; text-underline-offset:2px; cursor:pointer; background:none; border:none; font-family:Georgia,serif; }
-    .nw-capture{ background: var(--sand); padding: 48px 40px; text-align:center; border-bottom: 0.5px solid var(--taupe); }
-    .nw-capture h2{ font-size: 22px; font-weight:400; line-height:1.3; margin-bottom: 10px; }
-    .nw-capture h2 em{ font-style:italic; }
-    .nw-capture p{ font-size: 13px; color:var(--ink2); font-family:Georgia,serif; margin-bottom: 24px; line-height:1.7; }
-    .nw-email-row{ display:flex; gap:0; max-width:380px; margin:0 auto; border: 0.5px solid var(--taupe); }
-    .nw-email-row input{ flex:1; padding: 12px 16px; font-size: 13px; font-family:Georgia,serif; color:var(--ink); background: var(--cream); border:none; outline:none; }
-    .nw-email-row input::placeholder{ color:var(--taupe); }
-    .nw-email-row button{ padding: 12px 20px; background: var(--ink); color: var(--cream); font-size: 11px; letter-spacing:0.1em; text-transform:lowercase; border:none; cursor:pointer; font-family:Georgia,serif; white-space:nowrap; transition: opacity 0.12s; }
-    .nw-email-row button:hover{ opacity:0.85; }
-    .nw-capture-note{ margin-top:12px; font-size:11px; color:var(--ink3); font-style:italic; }
+
+    .nw-quote {
+      background: var(--midnight);
+      padding: 52px 60px;
+      text-align: center;
+      border-bottom: 0.5px solid #2A2840;
+    }
+
+    .nw-quote-mark {
+      font-size: 48px;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 1;
+      font-family: Georgia, serif;
+      margin-bottom: -8px;
+      display: block;
+    }
+
+    .nw-quote blockquote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 400;
+      color: #EDE8DC;
+      line-height: 1.6;
+      max-width: 460px;
+      margin: 0 auto 20px;
+    }
+
+    .nw-quote-attr {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+    }
+
+    .nw-profiles {
+      padding: 44px 40px;
+      border-bottom: 0.5px solid var(--taupe);
+    }
+
+    .nw-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .nw-profile {
+      border: 0.5px solid var(--taupe);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .nw-profile:hover {
+      border-color: var(--gold);
+    }
+
+    .nw-profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--sand);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nw-profile-icon svg {
+      width: 18px;
+      height: 18px;
+      opacity: 0.5;
+    }
+
+    .nw-profile-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .nw-profile-desc {
+      font-size: 11px;
+      color: var(--ink3);
+      line-height: 1.5;
+    }
+
+    .nw-profile-cta {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: Georgia, serif;
+    }
+
+    .nw-capture {
+      background: var(--sand);
+      padding: 48px 40px;
+      text-align: center;
+      border-bottom: 0.5px solid var(--taupe);
+    }
+
+    .nw-capture h2 {
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .nw-capture h2 em {
+      font-style: italic;
+    }
+
+    .nw-capture p {
+      font-size: 13px;
+      color: var(--ink2);
+      font-family: Georgia, serif;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .nw-email-row {
+      display: flex;
+      gap: 0;
+      max-width: 380px;
+      margin: 0 auto;
+      border: 0.5px solid var(--taupe);
+    }
+
+    .nw-email-row input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-family: Georgia, serif;
+      color: var(--ink);
+      background: var(--cream);
+      border: none;
+      outline: none;
+    }
+
+    .nw-email-row input::placeholder {
+      color: var(--taupe);
+    }
+
+    .nw-email-row button {
+      padding: 12px 20px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+      border: none;
+      cursor: pointer;
+      font-family: Georgia, serif;
+      white-space: nowrap;
+      transition: opacity 0.12s;
+    }
+
+    .nw-email-row button:hover {
+      opacity: 0.85;
+    }
+
+    .nw-capture-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--ink3);
+      font-style: italic;
+    }
+
     @media (max-width: 768px) {
-      .nw-prod-tab { font-size: 11px; padding: 6px 10px; white-space: nowrap; }
-      .nw-prod-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .nw-prod-tab {
+        font-size: 11px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      .nw-prod-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
     }
   </style>
 </head>
+
 <body>
 
 
@@ -209,308 +667,439 @@
 
 
   <div class="container-main">
-    <header class="container-main" style="padding: 2.5rem 0 1.5rem; display: flex; justify-content: center; align-items: center;">
-      <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.75rem; letter-spacing: -0.05em;">
+    <header class="container-main"
+      style="padding: 2.5rem 0 1.5rem; display: flex; justify-content: center; align-items: center;">
+      <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer"
+        style="text-decoration: none; color: inherit; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.75rem; letter-spacing: -0.05em;">
         noworries.gift 🎁
       </a>
     </header>
     <section class="nw-hero">
-      
-        <svg class="nw-stars" viewBox="0 0 680 280" preserveAspectRatio="xMidYMid slice">
-          <circle cx="60" cy="30" r="0.8" fill="#E8E0CC" opacity="0.6"/>
-          <circle cx="140" cy="15" r="1.1" fill="#E8E0CC" opacity="0.8"/>
-          <circle cx="210" cy="50" r="0.7" fill="#E8E0CC" opacity="0.5"/>
-          <circle cx="310" cy="20" r="0.9" fill="#E8E0CC" opacity="0.7"/>
-          <circle cx="390" cy="40" r="0.6" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="470" cy="12" r="1.2" fill="#B8A88A" opacity="0.6"/>
-          <circle cx="540" cy="35" r="0.8" fill="#E8E0CC" opacity="0.7"/>
-          <circle cx="620" cy="22" r="0.7" fill="#E8E0CC" opacity="0.5"/>
-          <circle cx="85" cy="70" r="0.6" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="180" cy="88" r="0.9" fill="#E8E0CC" opacity="0.6"/>
-          <circle cx="260" cy="65" r="0.7" fill="#B8A88A" opacity="0.5"/>
-          <circle cx="430" cy="80" r="1.0" fill="#E8E0CC" opacity="0.6"/>
-          <circle cx="590" cy="75" r="0.6" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="650" cy="60" r="0.8" fill="#E8E0CC" opacity="0.5"/>
-          <circle cx="35" cy="110" r="0.5" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="355" cy="100" r="0.7" fill="#B8A88A" opacity="0.6"/>
-          <circle cx="500" cy="115" r="0.6" fill="#E8E0CC" opacity="0.5"/>
-          <circle cx="670" cy="95" r="0.9" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="120" cy="140" r="0.7" fill="#E8E0CC" opacity="0.3"/>
-          <circle cx="290" cy="130" r="0.5" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="560" cy="150" r="0.8" fill="#B8A88A" opacity="0.5"/>
-          <circle cx="340" cy="160" r="0.6" fill="#E8E0CC" opacity="0.3"/>
-          <circle cx="45" cy="170" r="1.0" fill="#E8E0CC" opacity="0.5"/>
-          <circle cx="440" cy="175" r="0.5" fill="#E8E0CC" opacity="0.35"/>
-          <circle cx="630" cy="180" r="0.7" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="200" cy="200" r="0.8" fill="#B8A88A" opacity="0.4"/>
-          <circle cx="490" cy="210" r="0.6" fill="#E8E0CC" opacity="0.3"/>
-          <circle cx="100" cy="220" r="0.5" fill="#E8E0CC" opacity="0.3"/>
-          <circle cx="600" cy="230" r="0.7" fill="#E8E0CC" opacity="0.35"/>
-          <circle cx="340" cy="140" r="36" fill="#0D0C14" stroke="#B8A88A" stroke-width="0.5"/>
-          <circle cx="340" cy="140" r="22" fill="#1A1916"/>
-          <circle cx="338" cy="138" r="18" fill="#0D0C14"/>
-          <ellipse cx="305" cy="130" rx="28" ry="28" fill="#1A1830" opacity="0.9"/>
-        </svg>
-        <div style="position:relative; z-index:1;">
-          <div class="nw-badge" style="font-size:2.1rem; padding: 10px 32px; margin-bottom: 32px;">12 · agosto · 2026</div>
-          <p class="nw-hero-sup">Eclipse solar sobre España</p>
-          <h1>Un instante de conmoción<br>¿Con quién quieres <em>vivirlo?</em></h1>
-          <p class="nw-hero-sub" style="font-size:1.14rem;">Algunos momentos no avisan. Este sí. Tienes fecha, tienes hora y tienes la persona perfecta en mente. Solo te falta el regalo.</p>
-          <div class="nw-hero-ctas" style="justify-content:center;">
-            <button class="nw-cta-primary" style="margin:0 auto; display:block;" onclick="document.getElementById('nw-productos').scrollIntoView({behavior:'smooth'})">ver la selección</button>
-          </div>
+
+      <svg class="nw-stars" viewBox="0 0 680 280" preserveAspectRatio="xMidYMid slice">
+        <circle cx="60" cy="30" r="0.8" fill="#E8E0CC" opacity="0.6" />
+        <circle cx="140" cy="15" r="1.1" fill="#E8E0CC" opacity="0.8" />
+        <circle cx="210" cy="50" r="0.7" fill="#E8E0CC" opacity="0.5" />
+        <circle cx="310" cy="20" r="0.9" fill="#E8E0CC" opacity="0.7" />
+        <circle cx="390" cy="40" r="0.6" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="470" cy="12" r="1.2" fill="#B8A88A" opacity="0.6" />
+        <circle cx="540" cy="35" r="0.8" fill="#E8E0CC" opacity="0.7" />
+        <circle cx="620" cy="22" r="0.7" fill="#E8E0CC" opacity="0.5" />
+        <circle cx="85" cy="70" r="0.6" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="180" cy="88" r="0.9" fill="#E8E0CC" opacity="0.6" />
+        <circle cx="260" cy="65" r="0.7" fill="#B8A88A" opacity="0.5" />
+        <circle cx="430" cy="80" r="1.0" fill="#E8E0CC" opacity="0.6" />
+        <circle cx="590" cy="75" r="0.6" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="650" cy="60" r="0.8" fill="#E8E0CC" opacity="0.5" />
+        <circle cx="35" cy="110" r="0.5" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="355" cy="100" r="0.7" fill="#B8A88A" opacity="0.6" />
+        <circle cx="500" cy="115" r="0.6" fill="#E8E0CC" opacity="0.5" />
+        <circle cx="670" cy="95" r="0.9" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="120" cy="140" r="0.7" fill="#E8E0CC" opacity="0.3" />
+        <circle cx="290" cy="130" r="0.5" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="560" cy="150" r="0.8" fill="#B8A88A" opacity="0.5" />
+        <circle cx="340" cy="160" r="0.6" fill="#E8E0CC" opacity="0.3" />
+        <circle cx="45" cy="170" r="1.0" fill="#E8E0CC" opacity="0.5" />
+        <circle cx="440" cy="175" r="0.5" fill="#E8E0CC" opacity="0.35" />
+        <circle cx="630" cy="180" r="0.7" fill="#E8E0CC" opacity="0.4" />
+        <circle cx="200" cy="200" r="0.8" fill="#B8A88A" opacity="0.4" />
+        <circle cx="490" cy="210" r="0.6" fill="#E8E0CC" opacity="0.3" />
+        <circle cx="100" cy="220" r="0.5" fill="#E8E0CC" opacity="0.3" />
+        <circle cx="600" cy="230" r="0.7" fill="#E8E0CC" opacity="0.35" />
+        <circle cx="340" cy="140" r="36" fill="#0D0C14" stroke="#B8A88A" stroke-width="0.5" />
+        <circle cx="340" cy="140" r="22" fill="#1A1916" />
+        <circle cx="338" cy="138" r="18" fill="#0D0C14" />
+        <ellipse cx="305" cy="130" rx="28" ry="28" fill="#1A1830" opacity="0.9" />
+      </svg>
+      <div style="position:relative; z-index:1;">
+        <div class="nw-badge" style="font-size:2.1rem; padding: 10px 32px; margin-bottom: 32px;">12 · agosto · 2026
         </div>
-      
+        <p class="nw-hero-sup">Eclipse solar sobre España</p>
+        <h1>Un instante de conmoción<br>¿Con quién quieres <em>vivirlo?</em></h1>
+        <p class="nw-hero-sub" style="font-size:1.14rem;">Algunos momentos no avisan. Este sí. Tienes fecha, tienes hora
+          y tienes la persona perfecta en mente. Solo te falta el regalo.</p>
+        <div class="nw-hero-ctas" style="justify-content:center;">
+          <button class="nw-cta-primary" style="margin:0 auto; display:block;"
+            onclick="document.getElementById('nw-productos').scrollIntoView({behavior:'smooth'})">ver la
+            selección</button>
+        </div>
+      </div>
+
     </section>
 
-  <section class="nw-countdown" id="nw-countdown-section">
-    <div>
-      <div class="nw-countdown-label">Cuenta atrás para el eclipse</div>
-    </div>
-    <div class="nw-countdown-numbers">
-      <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-d">--</div><div class="nw-cd-lbl">días</div></div>
-      <div class="nw-cd-sep">·</div>
-      <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-h">--</div><div class="nw-cd-lbl">horas</div></div>
-      <div class="nw-cd-sep">·</div>
-      <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-m">--</div><div class="nw-cd-lbl">min</div></div>
+    <section class="nw-countdown" id="nw-countdown-section">
+      <div>
+        <div class="nw-countdown-label">Cuenta atrás para el eclipse</div>
+      </div>
+      <div class="nw-countdown-numbers">
+        <div class="nw-cd-unit">
+          <div class="nw-cd-num" id="cd-d">--</div>
+          <div class="nw-cd-lbl">días</div>
+        </div>
         <div class="nw-cd-sep">·</div>
-        <div class="nw-cd-unit"><div class="nw-cd-num" id="cd-s">--</div><div class="nw-cd-lbl">seg</div></div>
-    </div>
-    <div class="nw-shipping-note" id="nw-shipping-note">No dejes que un descuido arruine esta ocasión tan especial</div>
-  </section>
+        <div class="nw-cd-unit">
+          <div class="nw-cd-num" id="cd-h">--</div>
+          <div class="nw-cd-lbl">horas</div>
+        </div>
+        <div class="nw-cd-sep">·</div>
+        <div class="nw-cd-unit">
+          <div class="nw-cd-num" id="cd-m">--</div>
+          <div class="nw-cd-lbl">min</div>
+        </div>
+        <div class="nw-cd-sep">·</div>
+        <div class="nw-cd-unit">
+          <div class="nw-cd-num" id="cd-s">--</div>
+          <div class="nw-cd-lbl">seg</div>
+        </div>
+      </div>
+      <div class="nw-shipping-note" id="nw-shipping-note">No dejes que un descuido arruine esta ocasión tan especial
+      </div>
+    </section>
 
-<hr style="border: none; border-top: 1.5px solid var(--taupe); margin: 0 0 36px 0;">
-<section class="nw-context container-main" style="padding: 44px 0; border-bottom: 0.5px solid var(--taupe); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
-  <div class="nw-context-text">
-    <h2>No te quedes en la periferia, ve al <em>epicentro</em>.</h2>
-    <p>El 12 de agosto de 2026, la Luna se interpondrá entre la Tierra y el Sol y oscurecerá parte del cielo español durante apenas dos minutos. No tienes que ser astrónomo para sentirlo. Solo estar con la persona o personas adecuadas.</p>
-  </div>
-  <div class="nw-context-facts">
-    <div class="nw-fact">
-      <div class="nw-fact-num">I</div>
-      <div class="nw-fact-text"><strong>Visible desde toda España</strong>Podrá verse como eclipse total desde las siguientes capitales de provincia: Bilbao, Burgos, Castellón, A Coruña, Cuenca, Guadalajara, León, Lérida, Logroño, Lugo, Oviedo, Palencia, Palma de Mallorca, Santander, Segovia, Soria, Tarragona, Teruel, Valencia, Valladolid, Vitoria y Zaragoza.</div>
-    </div>
-    <div class="nw-fact">
-      <div class="nw-fact-num">II</div>
-      <div class="nw-fact-text"><strong>Duración aproximada</strong>Según donde estés, la duración será entre 1m 30s y 2m en la línea central, disminuyendo hacia los bordes. Empezara sobre las 20:30 por el norte (por A Coruña) hasta aproximadamente las 21:30 por Mallorca. La duración total sobre la Tierra es de unas 4 horas y media, el eclipse parcial comenzará en la Península sobre las 17:30.</div>
-    </div>
-    <div class="nw-fact">
-      <div class="nw-fact-num">III</div>
-      <div class="nw-fact-text"><strong>Una gran racha</strong>La Península vivirá una racha histórica de tres eclipses solares consecutivos: dos totales (2026 y 2027) y uno anular (2028). Pero el del próximo agosto será el más destacado y el primero visible desde la Península Ibérica desde 1912 (en 1959 se pudo ver uno desde Canarias).</div>
-    </div>
-  </div>
-</section>
-<hr style="border: none; border-top: 1.5px solid var(--taupe); margin: 0 0 36px 0;">
-<section class="nw-eclipse-glasses" style="background: var(--sand); border-bottom: 0.5px solid var(--taupe); padding: 44px 0 32px 0;">
-  <div class="container-main" style="padding: 0 16px;">
-    <h2 style="font-size: 1.45rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--ink); margin-bottom: 1.2rem; text-align: center;">Protege tu vista y vive el eclipse con seguridad</h2>
-    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; margin-bottom: 1.2rem;">
-      <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 1.7rem; flex-wrap: wrap; border: 1.5px solid var(--gold); border-radius: 1.1rem; box-shadow: 0 4px 24px -8px rgba(0,0,0,0.10); padding: 1.2rem 1.3rem; background: var(--cream); margin-bottom: 0.5rem;">
-        <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="display: block;">
-          <img src="images/gafas-eclipse-0.png" alt="Gafas eclipse homologadas" style="width: 300px; max-width: 95vw; height: auto; border-radius: 0.9rem; box-shadow: 0 6px 32px -6px rgba(0,0,0,0.16); display: block; transition: transform 0.25s cubic-bezier(.4,1.6,.6,1), box-shadow 0.18s; cursor: pointer;" loading="lazy" onmouseover="this.style.transform='scale(1.07)';this.style.boxShadow='0 12px 40px -8px rgba(0,0,0,0.22)';" onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 32px -6px rgba(0,0,0,0.16)';">
+    <hr style="border: none; border-top: 1.5px solid var(--taupe); margin: 0 0 36px 0;">
+    <section class="nw-context container-main"
+      style="padding: 44px 0; border-bottom: 0.5px solid var(--taupe); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+      <div class="nw-context-text">
+        <h2>No te quedes en la periferia, ve al <em>epicentro</em>.</h2>
+        <p>El 12 de agosto de 2026, la Luna se interpondrá entre la Tierra y el Sol y oscurecerá parte del cielo español
+          durante apenas dos minutos. No tienes que ser astrónomo para sentirlo. Solo estar con la persona o personas
+          adecuadas.</p>
+      </div>
+      <div class="nw-context-facts">
+        <div class="nw-fact">
+          <div class="nw-fact-num">I</div>
+          <div class="nw-fact-text"><strong>Visible desde toda España</strong>Podrá verse como eclipse total desde las
+            siguientes capitales de provincia: Bilbao, Burgos, Castellón, A Coruña, Cuenca, Guadalajara, León, Lérida,
+            Logroño, Lugo, Oviedo, Palencia, Palma de Mallorca, Santander, Segovia, Soria, Tarragona, Teruel, Valencia,
+            Valladolid, Vitoria y Zaragoza.</div>
+        </div>
+        <div class="nw-fact">
+          <div class="nw-fact-num">II</div>
+          <div class="nw-fact-text"><strong>Duración aproximada</strong>Según donde estés, la duración será entre 1m 30s
+            y 2m en la línea central, disminuyendo hacia los bordes. Empezara sobre las 20:30 por el norte (por A
+            Coruña) hasta aproximadamente las 21:30 por Mallorca. La duración total sobre la Tierra es de unas 4 horas y
+            media, el eclipse parcial comenzará en la Península sobre las 17:30.</div>
+        </div>
+        <div class="nw-fact">
+          <div class="nw-fact-num">III</div>
+          <div class="nw-fact-text"><strong>Una gran racha</strong>La Península vivirá una racha histórica de tres
+            eclipses solares consecutivos: dos totales (2026 y 2027) y uno anular (2028). Pero el del próximo agosto
+            será el más destacado y el primero visible desde la Península Ibérica desde 1912 (en 1959 se pudo ver uno
+            desde Canarias).</div>
+        </div>
+      </div>
+    </section>
+    <hr style="border: none; border-top: 1.5px solid var(--taupe); margin: 0 0 36px 0;">
+    <section class="nw-eclipse-glasses"
+      style="background: var(--sand); border-bottom: 0.5px solid var(--taupe); padding: 44px 0 32px 0;">
+      <div class="container-main" style="padding: 0 16px;">
+        <h2
+          style="font-size: 1.45rem; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--ink); margin-bottom: 1.2rem; text-align: center;">
+          Protege tu vista y vive el eclipse con seguridad</h2>
+        <div
+          style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; margin-bottom: 1.2rem;">
+          <div
+            style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 1.7rem; flex-wrap: wrap; border: 1.5px solid var(--gold); border-radius: 1.1rem; box-shadow: 0 4px 24px -8px rgba(0,0,0,0.10); padding: 1.2rem 1.3rem; background: var(--cream); margin-bottom: 0.5rem;">
+            <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="display: block;">
+              <img src="images/gafas-eclipse-0.png" alt="Gafas eclipse homologadas"
+                style="width: 300px; max-width: 95vw; height: auto; border-radius: 0.9rem; box-shadow: 0 6px 32px -6px rgba(0,0,0,0.16); display: block; transition: transform 0.25s cubic-bezier(.4,1.6,.6,1), box-shadow 0.18s; cursor: pointer;"
+                loading="lazy"
+                onmouseover="this.style.transform='scale(1.07)';this.style.boxShadow='0 12px 40px -8px rgba(0,0,0,0.22)';"
+                onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 32px -6px rgba(0,0,0,0.16)';">
+            </a>
+            <div style="max-width: 370px; text-align: left;">
+              <div style="font-weight: bold; font-size: 1.09rem; color: var(--ink2); margin-bottom: 0.38rem;"><a
+                  href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer"
+                  style="text-decoration: underline; color: inherit;">Gafas Helioclipse para observación de eclipses
+                  solares</a></div>
+              <div style="font-size: 1.04rem; color: var(--ink2);">Paquete de 12 unidades. Homologadas con el estándar
+                internacional ISO 12312-2 y reguladas por la Comunidad Europea (CE).</div>
+            </div>
+          </div>
+          <div
+            style="font-size: 1.04rem; color: var(--ink2); line-height: 1.7; text-align: left; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.7rem;">
+            <div style="display:flex; align-items:center;"><span
+                style="font-size:1.18em; margin-right:0.38em;">‼️</span><span>Mirar un eclipse solar sin la protección
+                adecuada puede causar daños graves e irreversibles en la vista. Aunque la luz parezca tenue durante el
+                fenómeno, la radiación solar sigue siendo intensa y peligrosa para los ojos.</span></div>
+            <div style="display:flex; align-items:center;"><span
+                style="font-size:1.18em; margin-right:0.38em;">😎</span><span>Usar gafas no homologadas, gafas de sol
+                comunes o métodos caseros no protege frente a los rayos ultravioleta e infrarrojos. La única forma
+                segura de observar un eclipse es con gafas certificadas específicamente para ello.</span></div>
+            <div style="display:flex; align-items:center;"><span
+                style="font-size:1.18em; margin-right:0.38em;">😌</span><span>Cuidar tu visión es esencial para poder
+                disfrutar de este momento único con total tranquilidad.</span></div>
+          </div>
+        </div>
+        <ul
+          style="list-style: none; padding: 0; margin: 0 0 1.5rem 0; display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center;">
+          <li
+            style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
+            <span style="font-size: 1.25rem;">🛡️</span> <strong>Gafas homologadas</strong><br>
+            Las gafas Helioclipse cumplen la norma ISO 12312-2 y están diseñadas específicamente para la observación
+            directa del sol. Una forma segura y fiable de vivir el eclipse sin poner en riesgo tu vista.
+          </li>
+          <li
+            style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
+            <span style="font-size: 1.25rem;">🔬</span> <strong>Observa el eclipse con claridad y
+              tranquilidad</strong><br>
+            Incorporan un filtro solar especializado que reduce la intensidad del sol durante el eclipse, lo que limita
+            la exposición a rayos UV e IR y permite apreciar el fenómeno de forma cómoda.
+          </li>
+          <li
+            style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
+            <span style="font-size: 1.25rem;">🎉</span> <strong>Un pack pensado para compartir</strong><br>
+            Incluye 12 gafas, ideal para familias, colegios o actividades en grupo. Perfecto para que todos puedan vivir
+            juntos esta experiencia de forma segura.
+          </li>
+          <li
+            style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
+            <span style="font-size: 1.25rem;">✨🛡️</span> <strong>Ligeras, cómodas y prácticas</strong><br>
+            Diseño ultraligero con montura de cartón resistente, cómodas para sesiones cortas de observación. Pensadas
+            para usos breves y siguiendo siempre las instrucciones.
+          </li>
+        </ul>
+        <div style="text-align: center; margin-bottom: 1.7rem;">
+          <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer"
+            style="display: inline-block; background: #1A1830; color: #fff; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 2.2rem; border-radius: 2rem; text-decoration: none; box-shadow: 0 2px 8px -2px rgba(0,0,0,0.13); transition: background 0.18s, box-shadow 0.18s; border: 1.5px solid #B8A88A; letter-spacing: 0.03em;">Ver
+            pack de gafas en Amazon</a>
+        </div>
+        <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <div class="eclipse-carousel"
+            style="max-width: 1100px; margin: 0 auto 0.5rem auto; overflow: hidden; position: relative;">
+            <div id="eclipse-carousel-track"
+              style="display: flex; gap: 1.2rem; transition: transform 0.7s cubic-bezier(.4,1.6,.6,1); will-change: transform;">
+              <img src="images/gafas-eclipse-1.jpg" alt="Gafas eclipse 1"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-2.jpg" alt="Gafas eclipse 2"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-3.jpg" alt="Gafas eclipse 3"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-4.jpg" alt="Gafas eclipse 4"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-5.jpg" alt="Gafas eclipse 5"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-6.jpg" alt="Gafas eclipse 6"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-1.jpg" alt="Gafas eclipse 1"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-2.jpg" alt="Gafas eclipse 2"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-3.jpg" alt="Gafas eclipse 3"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-4.jpg" alt="Gafas eclipse 4"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-5.jpg" alt="Gafas eclipse 5"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+              <img src="images/gafas-eclipse-6.jpg" alt="Gafas eclipse 6"
+                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+                loading="lazy">
+            </div>
+          </div>
         </a>
-        <div style="max-width: 370px; text-align: left;">
-          <div style="font-weight: bold; font-size: 1.09rem; color: var(--ink2); margin-bottom: 0.38rem;"><a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: inherit;">Gafas Helioclipse para observación de eclipses solares</a></div>
-          <div style="font-size: 1.04rem; color: var(--ink2);">Paquete de 12 unidades. Homologadas con el estándar internacional ISO 12312-2 y reguladas por la Comunidad Europea (CE).</div>
+      </div>
+    </section>
+
+    <section id="nw-productos" class="nw-products container-main">
+      <div class="nw-section-header">
+        <div class="nw-section-eyebrow">selección curada · eclipse 2026</div>
+        <h2>El regalo que convierte el eclipse en <em>una historia</em></h2>
+      </div>
+
+      <div class="nw-prod-tabs">
+        <button class="nw-prod-tab active" onclick="filterProds('todos',this)">todos</button>
+        <button class="nw-prod-tab" onclick="filterProds('prepararse',this)">para prepararse</button>
+        <button class="nw-prod-tab" onclick="filterProds('vivirlo',this)">para vivirlo juntos</button>
+        <button class="nw-prod-tab" onclick="filterProds('observar',this)">para observar</button>
+        <button class="nw-prod-tab" onclick="filterProds('recordar',this)">para recordar</button>
+      </div>
+
+      <div class="nw-prod-grid">
+
+        <!-- PARA PREPARARSE -->
+        <div class="nw-prod-card visible" data-cat="prepararse">
+          <div class="nw-prod-img">
+            <img src="images/diario-observacion.jpg" alt="Cuaderno de observación astronómica"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para prepararse</div>
+            <div class="nw-prod-name">Cuaderno de observación astronómica</div>
+            <div class="nw-prod-price">desde 8 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4t1bO5w" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="prepararse">
+          <div class="nw-prod-img">
+            <img src="images/linterna-frontal-eclipse.jpg" alt="Linterna frontal LED recargable"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para prepararse</div>
+            <div class="nw-prod-name">Linterna frontal LED recargable</div>
+            <div class="nw-prod-price">desde 11 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/41ZUGlK" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="recordar">
+          <div class="nw-prod-img">
+            <img src="images/sistema-solar.jpg" alt="Juego educativo sistema solar"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para recordar</div>
+            <div class="nw-prod-name">Juego educativo sistema solar</div>
+            <div class="nw-prod-price">desde 8 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/3Pb3an8" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="recordar">
+          <div class="nw-prod-img">
+            <img src="images/lampara-estelar-personalizada.jpg" alt="Lámpara estelar personalizada"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para recordar</div>
+            <div class="nw-prod-name">Lámpara estelar personalizada</div>
+            <div class="nw-prod-price">desde 11 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4tHRnfd" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="observar">
+          <div class="nw-prod-img">
+            <img src="images/telescopio-iniciacion.jpg" alt="Telescopio de iniciación"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para observar</div>
+            <div class="nw-prod-name">Telescopio portátil de iniciación</div>
+            <div class="nw-prod-price">desde 60 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4mV6Rtu" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="observar">
+          <div class="nw-prod-img">
+            <img src="images/gafas-eclipse-premium.jpg" alt="Gafas para eclipse"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para observar</div>
+            <div class="nw-prod-name">Gafas para eclipse</div>
+            <div class="nw-prod-price">desde 11 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4sZGpQU" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="observar">
+          <div class="nw-prod-img">
+            <img src="images/filtro-solar.jpg" alt="Filtro solar para telescopio"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para observar</div>
+            <div class="nw-prod-name">Filtro telescopio</div>
+            <div class="nw-prod-price">desde 25 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4t3X1Hr" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="vivirlo">
+          <div class="nw-prod-img">
+            <img src="images/manta-picnic.jpg" alt="Manta de picnic" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para vivirlo juntos</div>
+            <div class="nw-prod-name">Manta de picnic</div>
+            <div class="nw-prod-price">desde 19 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4cSpWIi" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+
+        <div class="nw-prod-card visible" data-cat="vivirlo">
+          <div class="nw-prod-img">
+            <img src="images/cesta-picnic.jpg" alt="Cesta de picnic" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para vivirlo juntos</div>
+            <div class="nw-prod-name">Cesta de picnic</div>
+            <div class="nw-prod-price">desde 20 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/48unIxt" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+        <div class="nw-prod-card visible" data-cat="recordar">
+          <div class="nw-prod-img">
+            <img src="images/libro-observacion.jpg" alt="Diario de observación astronómica"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para recordar</div>
+            <div class="nw-prod-name">Diario de observación astronómica</div>
+            <div class="nw-prod-price">desde 8 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/42Ap1ra" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
+        </div>
+        <div class="nw-prod-card visible" data-cat="recordar">
+          <div class="nw-prod-img">
+            <img src="images/lamina-astronomica.jpg" alt="Lámina astronómica"
+              style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="nw-prod-info">
+            <div class="nw-prod-tag">para recordar</div>
+            <div class="nw-prod-name">Lámina astronómica personalizada</div>
+            <div class="nw-prod-price">desde 8 €</div>
+            <a class="nw-prod-add" href="https://amzn.to/4n3vKne" target="_blank" rel="noopener noreferrer">ver opciones
+              →</a>
+          </div>
         </div>
       </div>
-      <div style="font-size: 1.04rem; color: var(--ink2); line-height: 1.7; text-align: left; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.7rem;">
-        <div style="display:flex; align-items:center;"><span style="font-size:1.18em; margin-right:0.38em;">‼️</span><span>Mirar un eclipse solar sin la protección adecuada puede causar daños graves e irreversibles en la vista. Aunque la luz parezca tenue durante el fenómeno, la radiación solar sigue siendo intensa y peligrosa para los ojos.</span></div>
-        <div style="display:flex; align-items:center;"><span style="font-size:1.18em; margin-right:0.38em;">😎</span><span>Usar gafas no homologadas, gafas de sol comunes o métodos caseros no protege frente a los rayos ultravioleta e infrarrojos. La única forma segura de observar un eclipse es con gafas certificadas específicamente para ello.</span></div>
-        <div style="display:flex; align-items:center;"><span style="font-size:1.18em; margin-right:0.38em;">😌</span><span>Cuidar tu visión es esencial para poder disfrutar de este momento único con total tranquilidad.</span></div>
+    </section>
+
+    <!-- AVISO DE SEGURIDAD SOLAR -->
+    <div class="nw-solar-warning"
+      style="max-width: 720px; margin: 36px auto 0 auto; padding: 22px 20px 10px 20px; background: var(--sand); border-radius: 1.1rem; box-shadow: 0 2px 12px -6px rgba(0,0,0,0.07); border: 1.5px solid var(--gold);">
+      <div style="font-size: 1.13rem; font-weight: bold; color: var(--ink); margin-bottom: 0.5em;">¡IMPORTANTE! Si vas a
+        usar telescopio, prismáticos o cualquier óptica ¡también es imprescindible un filtro solar homologado!</div>
+      <div style="font-size: 1.13rem; color: var(--ink2); margin-bottom: 0.5em; font-weight: 400;">Apuntar un telescopio
+        al sol sin filtro específico puede causar ceguera permanente en segundos, incluso antes de que sientas dolor. El
+        filtro debe colocarse siempre en la parte frontal del tubo, nunca en el ocular.</div>
+      <div style="font-size: 1rem; color: var(--ink2); font-weight: 400; margin-bottom: 0.7em;">Durante los minutos de
+        totalidad sí puedes retirar el filtro — pero en cuanto reaparezca el primer destello de sol, vuélvelo a poner de
+        inmediato.</div>
+      <div style="text-align: right; font-size: 0.98rem; margin-top: 0.7em;">
+        <a href="https://www.trioeclipses.es/salud" target="_blank" rel="noopener noreferrer"
+          style="color: var(--ink2); text-decoration: underline; font-weight: 500;">Cómo proteger tus ojos durante un
+          eclipse</a>
+        <span style="color: var(--ink3); font-size: 0.97em;"> (Ministerio de Ciencia, Innovación y Universidades)</span>
       </div>
     </div>
-    <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem 0; display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center;">
-      <li style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
-        <span style="font-size: 1.25rem;">🛡️</span> <strong>Gafas homologadas</strong><br>
-        Las gafas Helioclipse cumplen la norma ISO 12312-2 y están diseñadas específicamente para la observación directa del sol. Una forma segura y fiable de vivir el eclipse sin poner en riesgo tu vista.
-      </li>
-      <li style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
-        <span style="font-size: 1.25rem;">🔬</span> <strong>Observa el eclipse con claridad y tranquilidad</strong><br>
-        Incorporan un filtro solar especializado que reduce la intensidad del sol durante el eclipse, lo que limita la exposición a rayos UV e IR y permite apreciar el fenómeno de forma cómoda.
-      </li>
-      <li style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
-        <span style="font-size: 1.25rem;">🎉</span> <strong>Un pack pensado para compartir</strong><br>
-        Incluye 12 gafas, ideal para familias, colegios o actividades en grupo. Perfecto para que todos puedan vivir juntos esta experiencia de forma segura.
-      </li>
-      <li style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
-        <span style="font-size: 1.25rem;">✨🛡️</span> <strong>Ligeras, cómodas y prácticas</strong><br>
-        Diseño ultraligero con montura de cartón resistente, cómodas para sesiones cortas de observación. Pensadas para usos breves y siguiendo siempre las instrucciones.
-      </li>
-    </ul>
-    <div style="text-align: center; margin-bottom: 1.7rem;">
-      <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #1A1830; color: #fff; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 2.2rem; border-radius: 2rem; text-decoration: none; box-shadow: 0 2px 8px -2px rgba(0,0,0,0.13); transition: background 0.18s, box-shadow 0.18s; border: 1.5px solid #B8A88A; letter-spacing: 0.03em;">Ver pack de gafas en Amazon</a>
-    </div>
-    <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-      <div class="eclipse-carousel" style="max-width: 1100px; margin: 0 auto 0.5rem auto; overflow: hidden; position: relative;">
-        <div id="eclipse-carousel-track" style="display: flex; gap: 1.2rem; transition: transform 0.7s cubic-bezier(.4,1.6,.6,1); will-change: transform;">
-          <img src="images/gafas-eclipse-1.jpg" alt="Gafas eclipse 1" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-2.jpg" alt="Gafas eclipse 2" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-3.jpg" alt="Gafas eclipse 3" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-4.jpg" alt="Gafas eclipse 4" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-5.jpg" alt="Gafas eclipse 5" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-6.jpg" alt="Gafas eclipse 6" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-1.jpg" alt="Gafas eclipse 1" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-2.jpg" alt="Gafas eclipse 2" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-3.jpg" alt="Gafas eclipse 3" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-4.jpg" alt="Gafas eclipse 4" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-5.jpg" alt="Gafas eclipse 5" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-          <img src="images/gafas-eclipse-6.jpg" alt="Gafas eclipse 6" style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;" loading="lazy">
-        </div>
-      </div>
-    </a>
-  </div>
-</section>
 
-  <section id="nw-productos" class="nw-products container-main">
-    <div class="nw-section-header">
-      <div class="nw-section-eyebrow">selección curada · eclipse 2026</div>
-      <h2>El regalo que convierte el eclipse en <em>una historia</em></h2>
-    </div>
-
-    <div class="nw-prod-tabs">
-      <button class="nw-prod-tab active" onclick="filterProds('todos',this)">todos</button>
-      <button class="nw-prod-tab" onclick="filterProds('prepararse',this)">para prepararse</button>
-      <button class="nw-prod-tab" onclick="filterProds('vivirlo',this)">para vivirlo juntos</button>
-      <button class="nw-prod-tab" onclick="filterProds('observar',this)">para observar</button>
-      <button class="nw-prod-tab" onclick="filterProds('recordar',this)">para recordar</button>
-    </div>
-
-    <div class="nw-prod-grid">
-
-      <!-- PARA PREPARARSE -->
-      <div class="nw-prod-card visible" data-cat="prepararse">
-        <div class="nw-prod-img">
-          <img src="images/diario-observacion.jpg" alt="Cuaderno de observación astronómica" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div class="nw-prod-info">
-          <div class="nw-prod-tag">para prepararse</div>
-          <div class="nw-prod-name">Cuaderno de observación astronómica</div>
-          <div class="nw-prod-price">desde 8 €</div>
-          <a class="nw-prod-add" href="https://amzn.to/4t1bO5w" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-        </div>
-      </div>
-
-      <div class="nw-prod-card visible" data-cat="prepararse">
-        <div class="nw-prod-img">
-          <img src="images/linterna-frontal-eclipse.jpg" alt="Linterna frontal LED recargable" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div class="nw-prod-info">
-          <div class="nw-prod-tag">para prepararse</div>
-          <div class="nw-prod-name">Linterna frontal LED recargable</div>
-          <div class="nw-prod-price">desde 11 €</div>
-          <a class="nw-prod-add" href="https://amzn.to/41ZUGlK" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-        </div>
-      </div>
-
-      <div class="nw-prod-card visible" data-cat="recordar">
-        <div class="nw-prod-img">
-          <img src="images/sistema-solar.jpg" alt="Juego educativo sistema solar" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div class="nw-prod-info">
-          <div class="nw-prod-tag">para recordar</div>
-          <div class="nw-prod-name">Juego educativo sistema solar</div>
-          <div class="nw-prod-price">desde 8 €</div>
-          <a class="nw-prod-add" href="https://amzn.to/3Pb3an8" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-        </div>
-      </div>
-
-      <div class="nw-prod-card visible" data-cat="observar">
-        <div class="nw-prod-img">
-          <img src="images/telescopio-iniciacion.jpg" alt="Telescopio de iniciación" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div class="nw-prod-info">
-          <div class="nw-prod-tag">para observar</div>
-          <div class="nw-prod-name">Telescopio portátil de iniciación</div>
-          <div class="nw-prod-price">desde 60 €</div>
-          <a class="nw-prod-add" href="https://amzn.to/4mV6Rtu" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-        </div>
-      </div>
-
-      <div class="nw-prod-card visible" data-cat="observar">
-        <div class="nw-prod-img">
-          <img src="images/gafas-eclipse-premium.jpg" alt="Gafas para eclipse" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div class="nw-prod-info">
-          <div class="nw-prod-tag">para observar</div>
-          <div class="nw-prod-name">Gafas para eclipse</div>
-          <div class="nw-prod-price">desde 11 €</div>
-          <a class="nw-prod-add" href="https://amzn.to/4sZGpQU" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-        </div>
-      </div>
-
-      <div class="nw-prod-card visible" data-cat="observar">
-  <div class="nw-prod-img">
-    <img src="images/filtro-solar.jpg" alt="Filtro solar para telescopio" style="width:100%;height:100%;object-fit:cover;">
-  </div>
-  <div class="nw-prod-info">
-    <div class="nw-prod-tag">para observar</div>
-    <div class="nw-prod-name">Filtro telescopio</div>
-    <div class="nw-prod-price">desde 25 €</div>
-    <a class="nw-prod-add" href="https://amzn.to/4t3X1Hr" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-  </div>
-</div>
-
-      <div class="nw-prod-card visible" data-cat="vivirlo">
-  <div class="nw-prod-img">
-    <img src="images/manta-picnic.jpg" alt="Manta de picnic" style="width:100%;height:100%;object-fit:cover;">
-  </div>
-  <div class="nw-prod-info">
-    <div class="nw-prod-tag">para vivirlo juntos</div>
-    <div class="nw-prod-name">Manta de picnic</div>
-    <div class="nw-prod-price">desde 19 €</div>
-    <a class="nw-prod-add" href="https://amzn.to/4cSpWIi" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-  </div>
-</div>
-
- <div class="nw-prod-card visible" data-cat="vivirlo">
-  <div class="nw-prod-img">
-    <img src="images/cesta-picnic.jpg" alt="Cesta de picnic" style="width:100%;height:100%;object-fit:cover;">
-  </div>
-  <div class="nw-prod-info">
-    <div class="nw-prod-tag">para vivirlo juntos</div>
-    <div class="nw-prod-name">Cesta de picnic</div>
-    <div class="nw-prod-price">desde 20 €</div>
-    <a class="nw-prod-add" href="https://amzn.to/48unIxt" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-  </div>
-</div>
-<div class="nw-prod-card visible" data-cat="recordar">
-  <div class="nw-prod-img">
-    <img src="images/libro-observacion.jpg" alt="Diario de observación astronómica" style="width:100%;height:100%;object-fit:cover;">
-  </div>
-  <div class="nw-prod-info">
-    <div class="nw-prod-tag">para recordar</div>
-    <div class="nw-prod-name">Diario de observación astronómica</div>
-    <div class="nw-prod-price">desde 8 €</div>
-    <a class="nw-prod-add" href="https://amzn.to/42Ap1ra" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-  </div>
-</div>
-<div class="nw-prod-card visible" data-cat="recordar">
-  <div class="nw-prod-img">
-    <img src="images/lamina-astronomica.jpg" alt="Lámina astronómica" style="width:100%;height:100%;object-fit:cover;">
-  </div>
-  <div class="nw-prod-info">
-    <div class="nw-prod-tag">para recordar</div>
-    <div class="nw-prod-name">Lámina astronómica personalizada</div>
-    <div class="nw-prod-price">desde 8 €</div>
-    <a class="nw-prod-add" href="https://amzn.to/4n3vKne" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-  </div>
-</div>
-    </div>
-  </section>
-
-  <!-- AVISO DE SEGURIDAD SOLAR -->
-  <div class="nw-solar-warning" style="max-width: 720px; margin: 36px auto 0 auto; padding: 22px 20px 10px 20px; background: var(--sand); border-radius: 1.1rem; box-shadow: 0 2px 12px -6px rgba(0,0,0,0.07); border: 1.5px solid var(--gold);">
-    <div style="font-size: 1.13rem; font-weight: bold; color: var(--ink); margin-bottom: 0.5em;">¡IMPORTANTE! Si vas a usar telescopio, prismáticos o cualquier óptica ¡también es imprescindible un filtro solar homologado!</div>
-    <div style="font-size: 1.13rem; color: var(--ink2); margin-bottom: 0.5em; font-weight: 400;">Apuntar un telescopio al sol sin filtro específico puede causar ceguera permanente en segundos, incluso antes de que sientas dolor. El filtro debe colocarse siempre en la parte frontal del tubo, nunca en el ocular.</div>
-    <div style="font-size: 1rem; color: var(--ink2); font-weight: 400; margin-bottom: 0.7em;">Durante los minutos de totalidad sí puedes retirar el filtro — pero en cuanto reaparezca el primer destello de sol, vuélvelo a poner de inmediato.</div>
-    <div style="text-align: right; font-size: 0.98rem; margin-top: 0.7em;">
-      <a href="https://www.trioeclipses.es/salud" target="_blank" rel="noopener noreferrer" style="color: var(--ink2); text-decoration: underline; font-weight: 500;">Cómo proteger tus ojos durante un eclipse</a>
-      <span style="color: var(--ink3); font-size: 0.97em;"> (Ministerio de Ciencia, Innovación y Universidades)</span>
-    </div>
-  </div>
-
-  <div style="height: 38px;"></div>
+    <div style="height: 38px;"></div>
   </div>
 
   <section class="nw-quote container-main">
@@ -518,174 +1107,196 @@
     <blockquote>España se lleva el gran premio del eclipse total<br>de agosto de 2026.</div>
   </section>
 
-<section class="nw-products" style="padding-top:36px; padding-bottom:32px; text-align:center; border-bottom:none;">
-  <div style="max-width:720px; margin:0 auto;">
-    <div style="font-size:1.1rem; font-weight:600; line-height:1.5;">
+  <section class="nw-products" style="padding-top:36px; padding-bottom:32px; text-align:center; border-bottom:none;">
+    <div style="max-width:720px; margin:0 auto;">
+      <div style="font-size:1.1rem; font-weight:600; line-height:1.5;">
 
-      <p>
-        A Coruña, Oviedo, León, Bilbao, Zaragoza, Castellón, Valencia, Palma y Burgos estarán en la zona buena, así que no hay que ir tan lejos para estar en la línea central.
-      </p>
-
-      <span style="font-size:1rem; font-weight:400;">
         <p>
-          Islandia también lo vivirá, aunque es muy probable que las nubes se carguen la fiesta.<br>En cuanto a Groenlandia, suena fascinante, pero resulta bastante inalcanzable:<br>entre expedición científica y crucero de lujo.
+          A Coruña, Oviedo, León, Bilbao, Zaragoza, Castellón, Valencia, Palma y Burgos estarán en la zona buena, así
+          que no hay que ir tan lejos para estar en la línea central.
         </p>
 
-        <p>
-          Vive este momento en España, pero planifica bien: ten en cuenta que habrá importantes desplazamientos a los puntos de mayor visibilidad dentro de la línea central del eclipse.
-        </p>
+        <span style="font-size:1rem; font-weight:400;">
+          <p>
+            Islandia también lo vivirá, aunque es muy probable que las nubes se carguen la fiesta.<br>En cuanto a
+            Groenlandia, suena fascinante, pero resulta bastante inalcanzable:<br>entre expedición científica y crucero
+            de lujo.
+          </p>
 
-        <p>
-  Más información y trayectoria del eclipse: 
-  <a href="https://www.trioeclipses.es/#2026" 
-     target="_blank" 
-     rel="noopener noreferrer" 
-     style="color:#0a1a3a; text-decoration:underline;">
-     https://www.trioeclipses.es/#2026
-  </a>.
-</p>
+          <p>
+            Vive este momento en España, pero planifica bien: ten en cuenta que habrá importantes desplazamientos a los
+            puntos de mayor visibilidad dentro de la línea central del eclipse.
+          </p>
+
+          <p>
+            Más información y trayectoria del eclipse:
+            <a href="https://www.trioeclipses.es/#2026" target="_blank" rel="noopener noreferrer"
+              style="color:#0a1a3a; text-decoration:underline;">
+              https://www.trioeclipses.es/#2026
+            </a>.
+          </p>
 
 
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
   <div style="max-width:1100px; margin:0 auto; padding:0 40px;">
     <section class="nw-profiles" style="padding:44px 40px;">
-    <div class="nw-section-header">
-      <div class="nw-section-eyebrow">Hazlo bien · Hazlo seguro</div>
-      <h2 style="font-size:1.45rem; font-weight:700; color:var(--ink); margin-bottom:1.2rem;">Recomendaciones para disfrutar el eclipse con seguridad</h2>
-    </div>
-    <div class="nw-safety-tips" style="display:flex; flex-direction:column; gap:1.5rem; max-width:700px; margin:0 auto;">
-      <div style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
-        <strong style="color:var(--ink); font-weight:700;">Las gafas de eclipse no son gafas de sol normales.</strong> Para que sean seguras deben cumplir la norma ISO 12312-2. Comprueba que la certificación figure en la montura antes de usarlas. No uses gafas dañadas, rayadas o de más de tres años. Y recuerda: solo son válidas para mirar el sol directamente — no para conducir ni para ningún otro uso.
+      <div class="nw-section-header">
+        <div class="nw-section-eyebrow">Hazlo bien · Hazlo seguro</div>
+        <h2 style="font-size:1.45rem; font-weight:700; color:var(--ink); margin-bottom:1.2rem;">Recomendaciones para
+          disfrutar el eclipse con seguridad</h2>
       </div>
-      <div style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
-        <strong style="color:var(--ink); font-weight:700;">No apuntes la cámara de tu móvil al sol sin protección.</strong> El sensor puede dañarse, y si usas el visor en lugar de la pantalla, también tus ojos. Usa un adaptador con filtro solar o dispara "a ciegas" apuntando con cuidado. Durante la totalidad sí puedes fotografiar libremente.
+      <div class="nw-safety-tips"
+        style="display:flex; flex-direction:column; gap:1.5rem; max-width:700px; margin:0 auto;">
+        <div
+          style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
+          <strong style="color:var(--ink); font-weight:700;">Las gafas de eclipse no son gafas de sol normales.</strong>
+          Para que sean seguras deben cumplir la norma ISO 12312-2. Comprueba que la certificación figure en la montura
+          antes de usarlas. No uses gafas dañadas, rayadas o de más de tres años. Y recuerda: solo son válidas para
+          mirar el sol directamente — no para conducir ni para ningún otro uso.
+        </div>
+        <div
+          style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
+          <strong style="color:var(--ink); font-weight:700;">No apuntes la cámara de tu móvil al sol sin
+            protección.</strong> El sensor puede dañarse, y si usas el visor en lugar de la pantalla, también tus ojos.
+          Usa un adaptador con filtro solar o dispara "a ciegas" apuntando con cuidado. Durante la totalidad sí puedes
+          fotografiar libremente.
+        </div>
+        <div
+          style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
+          <strong style="color:var(--ink); font-weight:700;">El eclipse tendrá lugar al atardecer
+            (≈20:30–21:30h).</strong> Si vas a un lugar abierto o a las afueras para verlo mejor, ten en cuenta que nada
+          más terminar la totalidad caerá la noche rápidamente. Lleva linterna, ropa de abrigo (agosto en la montaña
+          refresca) y comparte tu ubicación con alguien si vas a un sitio poco transitado.
+        </div>
       </div>
-      <div style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
-        <strong style="color:var(--ink); font-weight:700;">El eclipse tendrá lugar al atardecer (≈20:30–21:30h).</strong> Si vas a un lugar abierto o a las afueras para verlo mejor, ten en cuenta que nada más terminar la totalidad caerá la noche rápidamente. Lleva linterna, ropa de abrigo (agosto en la montaña refresca) y comparte tu ubicación con alguien si vas a un sitio poco transitado.
-      </div>
-    </div>
   </div>
 
-</div>
-
-<footer style="background: #1C1917; color: #F4F1E8; padding: 48px 0 32px 0; margin-top: 48px; border-top: 1px solid #eaeaea;">
-  <div style="max-width:1100px; margin:0 auto; padding:0 24px; text-align:center;">
-    <p style="font-size:13px; line-height:1.7; color:#F4F1E8; opacity:0.9; margin-bottom:18px;">
-      Los enlaces van a productos de Amazon y son de afiliado. Si compras a través de ellos, nos llevamos una pequeña comisión; tú pagas lo mismo de siempre.
-    </p>
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-bottom:18px;">
-      <a href="/aviso-legal" style="color:#F4F1E8; text-decoration:none; font-size:13px;">Aviso legal</a>
-      <a href="/politica-privacidad" style="color:#F4F1E8; text-decoration:none; font-size:13px;">Política de privacidad</a>
-      <a href="/politica-cookies" style="color:#F4F1E8; text-decoration:none; font-size:13px;">Política de cookies</a>
-    </div>
-    <div style="padding-top:12px; border-top:1px solid #F4F1E8;">
-      <p style="font-size:13px; font-weight:900; text-transform:uppercase; letter-spacing:0.12em; color:#F4F1E8; margin:0;">© 2026 Skaldcraft</p>
-    </div>
   </div>
-</footer>
 
-<script>
-// Carrusel automático eclipse - bucle infinito real
-let carouselIndex = 0;
-const carouselImgs = 6;
-const carouselTrack = document.getElementById('eclipse-carousel-track');
-let carouselInterval;
-const imgWidth = 320;
-const imgGap = 19.2; // 1.2rem aprox
-const totalImgs = carouselImgs * 2; // 12
-function moveCarousel() {
-  if (!carouselTrack) return;
-  carouselIndex++;
-  // Cuando llegamos al inicio de la segunda tanda (img 6), reposicionamos instantáneamente al inicio
-  if (carouselIndex === carouselImgs) {
-    // animar hasta la imagen 6 (la primera duplicada)
-    const offset = -(carouselIndex * (imgWidth + imgGap));
-    carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
-    carouselTrack.style.transform = `translateX(${offset}px)`;
-    // tras la animación, saltar instantáneamente al inicio
-    setTimeout(() => {
-      carouselTrack.style.transition = 'none';
-      carouselIndex = 0;
-      carouselTrack.style.transform = `translateX(0px)`;
-      // Forzar reflow para que el siguiente transition funcione
-      void carouselTrack.offsetWidth;
+  <footer
+    style="background: #1C1917; color: #F4F1E8; padding: 48px 0 32px 0; margin-top: 48px; border-top: 1px solid #eaeaea;">
+    <div style="max-width:1100px; margin:0 auto; padding:0 24px; text-align:center;">
+      <p style="font-size:13px; line-height:1.7; color:#F4F1E8; opacity:0.9; margin-bottom:18px;">
+        Los enlaces van a productos de Amazon y son de afiliado. Si compras a través de ellos, nos llevamos una pequeña
+        comisión; tú pagas lo mismo de siempre.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-bottom:18px;">
+        <a href="/aviso-legal" style="color:#F4F1E8; text-decoration:none; font-size:13px;">Aviso legal</a>
+        <a href="/politica-privacidad" style="color:#F4F1E8; text-decoration:none; font-size:13px;">Política de
+          privacidad</a>
+        <a href="/politica-cookies" style="color:#F4F1E8; text-decoration:none; font-size:13px;">Política de cookies</a>
+      </div>
+      <div style="padding-top:12px; border-top:1px solid #F4F1E8;">
+        <p
+          style="font-size:13px; font-weight:900; text-transform:uppercase; letter-spacing:0.12em; color:#F4F1E8; margin:0;">
+          © 2026 Skaldcraft</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Carrusel automático eclipse - bucle infinito real
+    let carouselIndex = 0;
+    const carouselImgs = 6;
+    const carouselTrack = document.getElementById('eclipse-carousel-track');
+    let carouselInterval;
+    const imgWidth = 320;
+    const imgGap = 19.2; // 1.2rem aprox
+    const totalImgs = carouselImgs * 2; // 12
+    function moveCarousel() {
+      if (!carouselTrack) return;
+      carouselIndex++;
+      // Cuando llegamos al inicio de la segunda tanda (img 6), reposicionamos instantáneamente al inicio
+      if (carouselIndex === carouselImgs) {
+        // animar hasta la imagen 6 (la primera duplicada)
+        const offset = -(carouselIndex * (imgWidth + imgGap));
+        carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+        carouselTrack.style.transform = `translateX(${offset}px)`;
+        // tras la animación, saltar instantáneamente al inicio
+        setTimeout(() => {
+          carouselTrack.style.transition = 'none';
+          carouselIndex = 0;
+          carouselTrack.style.transform = `translateX(0px)`;
+          // Forzar reflow para que el siguiente transition funcione
+          void carouselTrack.offsetWidth;
+          carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+        }, 700);
+        return;
+      }
+      const offset = -(carouselIndex * (imgWidth + imgGap));
       carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
-    }, 700);
-    return;
-  }
-  const offset = -(carouselIndex * (imgWidth + imgGap));
-  carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
-  carouselTrack.style.transform = `translateX(${offset}px)`;
-}
-function startCarousel() {
-  if (!carouselTrack) return;
-  carouselInterval = setInterval(moveCarousel, 2600);
-}
-function stopCarousel() {
-  clearInterval(carouselInterval);
-}
-if (carouselTrack) {
-  startCarousel();
-  carouselTrack.parentElement.addEventListener('mouseenter', stopCarousel);
-  carouselTrack.parentElement.addEventListener('mouseleave', startCarousel);
-}
-function filterProds(cat, btn) {
-  document.querySelectorAll('.nw-prod-tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.nw-prod-card').forEach(c => {
-    // Si hay varias categorías en data-cat, separar por coma o espacio
-    const cats = (c.dataset.cat || '').split(/[, ]+/);
-    if (cat === 'todos' || cats.includes(cat)) {
-      c.classList.add('visible');
-    } else {
-      c.classList.remove('visible');
+      carouselTrack.style.transform = `translateX(${offset}px)`;
     }
-  });
-}
+    function startCarousel() {
+      if (!carouselTrack) return;
+      carouselInterval = setInterval(moveCarousel, 2600);
+    }
+    function stopCarousel() {
+      clearInterval(carouselInterval);
+    }
+    if (carouselTrack) {
+      startCarousel();
+      carouselTrack.parentElement.addEventListener('mouseenter', stopCarousel);
+      carouselTrack.parentElement.addEventListener('mouseleave', startCarousel);
+    }
+    function filterProds(cat, btn) {
+      document.querySelectorAll('.nw-prod-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.nw-prod-card').forEach(c => {
+        // Si hay varias categorías en data-cat, separar por coma o espacio
+        const cats = (c.dataset.cat || '').split(/[, ]+/);
+        if (cat === 'todos' || cats.includes(cat)) {
+          c.classList.add('visible');
+        } else {
+          c.classList.remove('visible');
+        }
+      });
+    }
 
-function captureEmail() {
-  var val = document.getElementById('nw-email').value;
-  var msg = document.getElementById('nw-capture-msg');
-  if (val && val.includes('@')) {
-    msg.textContent = 'Apuntado. El próximo eclipse que merezca la pena, tú serás el primero en saberlo.';
-    msg.style.color = '#B8A88A';
-  } else {
-    msg.textContent = 'Introduce un correo válido.';
-  }
-}
+    function captureEmail() {
+      var val = document.getElementById('nw-email').value;
+      var msg = document.getElementById('nw-capture-msg');
+      if (val && val.includes('@')) {
+        msg.textContent = 'Apuntado. El próximo eclipse que merezca la pena, tú serás el primero en saberlo.';
+        msg.style.color = '#B8A88A';
+      } else {
+        msg.textContent = 'Introduce un correo válido.';
+      }
+    }
 
-function updateCountdown() {
-  var target = new Date('2026-08-12T18:30:00+02:00');
-  var now = new Date();
-  var diff = target - now;
-  if (diff <= 0) {
-    document.getElementById('cd-d').textContent = '0';
-    document.getElementById('cd-h').textContent = '0';
-    document.getElementById('cd-m').textContent = '0';
-    document.getElementById('cd-s').textContent = '0';
-    document.getElementById('nw-shipping-note').textContent = 'El eclipse ha comenzado. ¡A mirar al cielo!';
-    return;
-  }
-  var d = Math.floor(diff / 86400000);
-  var h = Math.floor((diff % 86400000) / 3600000);
-  var m = Math.floor((diff % 3600000) / 60000);
-  var s = Math.floor((diff % 60000) / 1000);
-  document.getElementById('cd-d').textContent = d;
-  document.getElementById('cd-h').textContent = h;
-  document.getElementById('cd-m').textContent = m;
-  document.getElementById('cd-s').textContent = s;
-  if (d <= 7) {
-    document.getElementById('nw-shipping-note').textContent = 'Últimos días con entrega garantizada antes del eclipse.';
-    document.getElementById('nw-shipping-note').style.color = '#B8A88A';
-  }
-}
-updateCountdown();
-setInterval(updateCountdown, 1000);
-// ...existing code...
-</script>
+    function updateCountdown() {
+      var target = new Date('2026-08-12T18:30:00+02:00');
+      var now = new Date();
+      var diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('cd-d').textContent = '0';
+        document.getElementById('cd-h').textContent = '0';
+        document.getElementById('cd-m').textContent = '0';
+        document.getElementById('cd-s').textContent = '0';
+        document.getElementById('nw-shipping-note').textContent = 'El eclipse ha comenzado. ¡A mirar al cielo!';
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-d').textContent = d;
+      document.getElementById('cd-h').textContent = h;
+      document.getElementById('cd-m').textContent = m;
+      document.getElementById('cd-s').textContent = s;
+      if (d <= 7) {
+        document.getElementById('nw-shipping-note').textContent = 'Últimos días con entrega garantizada antes del eclipse.';
+        document.getElementById('nw-shipping-note').style.color = '#B8A88A';
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    // ...existing code...
+  </script>
 
 </body>
+
 </html>
