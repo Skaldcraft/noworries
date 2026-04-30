@@ -304,10 +304,11 @@ h1 + p,
 }
 
 /* 5. Botones del carrusel de perfiles */
+
 .nw-steps-layout {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 1.2rem;
 }
 
 .nw-filters-grid-layout {
@@ -339,9 +340,10 @@ h1 + p,
   padding-bottom: 0.8rem;
 }
 
+
 .nw-filters-block--profiles {
-  margin-top: 0;
-  padding-top: 0.5rem;
+  margin-top: -0.5rem;
+  padding-top: 0.2rem;
 }
 
 .nw-filters-block--profiles .profiles-selector {

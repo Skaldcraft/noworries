@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ================================================
+    EDITAR POR GUÍA:
+    - <title>: keyword principal + noworries.gift
+    - description: 150 chars aprox, natural, con keyword
+    - og:title / og:description: para redes
+  ================================================ -->
+  <title>Regalos para el Día del Padre 2026 · noworries.gift</title>
+  <meta name="description" content="Selección de regalos para el Día del Padre: ideas por precio, para acertar sin vueltas. Productos curados con enlace directo a Amazon." />
+  <meta property="og:title" content="Regalos para el Día del Padre · noworries.gift" />
+  <meta property="og:description" content="Ideas de regalo organizadas por precio para el Día del Padre. Sin quebraderos de cabeza." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /* ─── RESET Y BASE ─────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #f5f3ee;
+      color: #1a1a1a;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── VARIABLES ────────────────────────────── */
+    :root {
+      --color-bg:        #f5f3ee;
+      --color-white:     #ffffff;
+      --color-dark:      #1a1a1a;
+      --color-lime:      #b8f000;
+      --color-muted:     #888888;
+      --color-border:    #e5e5e0;
+      --radius-card:     16px;
+      --radius-btn:      999px;
+      --max-width:       1024px;
+      --gap:             20px;
+    }
+
+    /* ─── BARRA AFILIADO (igual que homepage) ─── */
+    .affiliate-bar {
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      color: #555;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-white);
+    }
+    .affiliate-bar a {
+      text-decoration: underline;
+      color: inherit;
+    }
+
+    /* ─── HEADER / LOGO ────────────────────────── */
+    .site-header {
+      text-align: center;
+      padding: 28px 16px 0;
+    }
+    .site-header__logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--color-dark);
+    }
+    .site-header__logo a:hover { opacity: 0.75; }
+
+    /* ─── HERO DE LA GUÍA ─────────────────────── */
+    .guide-hero {
+      max-width: var(--max-width);
+      margin: 40px auto 0;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    /* EDITAR: emoji representativo de la ocasión */
+    .guide-hero__emoji {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    /* EDITAR: etiqueta de categoría / fecha */
+    .guide-hero__label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 12px;
+    }
+
+    /* EDITAR: título principal H1 */
+    .guide-hero__title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    /* EDITAR: subtítulo / descripción breve */
+    .guide-hero__subtitle {
+      font-size: 1rem;
+      color: #555;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* CTA ancla hacia los productos */
+    .guide-hero__cta {
+      display: inline-block;
+      background: var(--color-lime);
+      color: var(--color-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 28px;
+      border-radius: var(--radius-btn);
+      transition: opacity 0.15s;
+      margin-bottom: 56px;
+    }
+    .guide-hero__cta:hover { opacity: 0.85; }
+
+    /* ─── SEPARADOR ────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--color-border);
+      margin: 0;
+    }
+
+    /* ─── SECCIÓN DE PRODUCTOS ─────────────────── */
+    .products-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    /* Encabezado de grupo de precio */
+    .price-group {
+      margin-bottom: 48px;
+    }
+
+    .price-group__header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .price-group__range {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--color-lime);
+      color: var(--color-dark);
+      padding: 4px 12px;
+      border-radius: var(--radius-btn);
+    }
+
+    .price-group__label {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    /* Grid de tarjetas — igual que homepage */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--gap);
+    }
+
+    /* ─── TARJETA DE PRODUCTO ──────────────────── */
+    .product-card {
+      background: var(--color-white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid transparent;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-color: var(--color-border);
+    }
+
+    .product-card__image-wrap {
+      background: #f0ede8;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+    }
+    .product-card__image-wrap img {
+      max-height: 140px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .product-card__body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    /* EDITAR por tarjeta: etiqueta de perfil */
+    .product-card__tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 8px;
+    }
+
+    /* EDITAR: nombre del producto */
+    .product-card__name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+      flex-grow: 1;
+    }
+
+    /* EDITAR: precio desde */
+    .product-card__price {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #5a7a00; /* verde más oscuro para legibilidad sobre blanco */
+      margin-bottom: 14px;
+    }
+
+    /* Botón CTA de la tarjeta */
+    .product-card__btn {
+      display: block;
+      text-align: center;
+      background: var(--color-dark);
+      color: var(--color-white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .product-card__btn:hover { background: #333; }
+
+    /* ─── NOTA DE SEGURIDAD / CONTEXTO (opcional) */
+    .context-note {
+      max-width: var(--max-width);
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .context-note__box {
+      background: var(--color-white);
+      border-left: 3px solid var(--color-lime);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      font-size: 0.875rem;
+      color: #444;
+      line-height: 1.6;
+    }
+    .context-note__box strong { color: var(--color-dark); }
+
+    /* ─── FOOTER ───────────────────────────────── */
+    .site-footer {
+      background: var(--color-dark);
+      color: #aaa;
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.8rem;
+      line-height: 2;
+      margin-top: 48px;
+    }
+    .site-footer a {
+      color: #aaa;
+      text-decoration: underline;
+      margin: 0 8px;
+    }
+    .site-footer a:hover { color: var(--color-white); }
+    .site-footer__copy {
+      margin-top: 12px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    /* ─── RESPONSIVE ───────────────────────────── */
+    @media (max-width: 600px) {
+      .guide-hero { padding: 0 16px; }
+      .products-section { padding: 40px 16px; }
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .product-card__image-wrap { min-height: 130px; }
+    }
+    @media (max-width: 380px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA AFILIADO -->
+  <div class="affiliate-bar">
+    Algunos enlaces van a Amazon y son de afiliado
+    (<a href="/como-funciona">más info en Cómo funciona NoWorries</a>).
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="site-header__logo">
+      <a href="/">noworries.gift 🎁</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO —
