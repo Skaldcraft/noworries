@@ -56,6 +56,18 @@
   --nw-text-2: #3A3A3A;
   --nw-text-3: #888880;
 
+  /* Paleta para guided section / eclipse */
+  --cream: #FAF8F4;
+  --sand:  #F0EDE6;
+  --taupe: #C8C2B8;
+  --ink:   #1A1916;
+  --ink2:  #4A4844;
+  --ink3:  #8A8880;
+  --gold:  #B8A88A;
+  --night: #0D0C14;
+  --midnight: #1A1830;
+  --star:  #E8E0CC;
+
   --background: 30 6% 96%;
   --foreground: 24 9% 10%;
   --border: 20 6% 90%;
@@ -130,8 +142,7 @@ body {
 /* Tarjetas: conservan blanco */
 .product-card,
 .gift-card,
-.bg-card,
-[class*="card"] {
+.bg-card {
   background-color: var(--nw-bg-card) !important;
 }
 
