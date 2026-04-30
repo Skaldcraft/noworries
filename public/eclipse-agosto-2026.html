@@ -548,12 +548,12 @@
 
     .nw-quote blockquote {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 20px;
+      font-size: 22px;
       font-style: italic;
-      font-weight: 400;
+      font-weight: 500;
       color: #EDE8DC;
       line-height: 1.6;
-      max-width: 460px;
+      max-width: 720px;
       margin: 0 auto 20px;
     }
 
@@ -729,48 +729,16 @@
   <div class="container-main">
     <header class="container-main"
       style="padding: 2.5rem 0 1.5rem; display: flex; justify-content: center; align-items: center;">
-      <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer"
-        style="text-decoration: none; color: inherit; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.75rem; letter-spacing: -0.05em;">
-        noworries.gift 🎁
-      </a>
+      <div style="display: flex; align-items: center; gap: 1.1rem;">
+        <span style="font-size: 1.32rem; color: var(--ink2); font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: 0.01em; text-transform: lowercase;">visita ⮕</span>
+        <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer"
+          style="text-decoration: none; color: inherit; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.75rem; letter-spacing: -0.05em; display: inline-block;">
+          noworries.gift 🎁
+        </a>
+      </div>
     </header>
     <section class="nw-hero">
 
-      <svg class="nw-stars" viewBox="0 0 680 280" preserveAspectRatio="xMidYMid slice">
-        <circle cx="60" cy="30" r="0.8" fill="#E8E0CC" opacity="0.6" />
-        <circle cx="140" cy="15" r="1.1" fill="#E8E0CC" opacity="0.8" />
-        <circle cx="210" cy="50" r="0.7" fill="#E8E0CC" opacity="0.5" />
-        <circle cx="310" cy="20" r="0.9" fill="#E8E0CC" opacity="0.7" />
-        <circle cx="390" cy="40" r="0.6" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="470" cy="12" r="1.2" fill="#B8A88A" opacity="0.6" />
-        <circle cx="540" cy="35" r="0.8" fill="#E8E0CC" opacity="0.7" />
-        <circle cx="620" cy="22" r="0.7" fill="#E8E0CC" opacity="0.5" />
-        <circle cx="85" cy="70" r="0.6" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="180" cy="88" r="0.9" fill="#E8E0CC" opacity="0.6" />
-        <circle cx="260" cy="65" r="0.7" fill="#B8A88A" opacity="0.5" />
-        <circle cx="430" cy="80" r="1.0" fill="#E8E0CC" opacity="0.6" />
-        <circle cx="590" cy="75" r="0.6" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="650" cy="60" r="0.8" fill="#E8E0CC" opacity="0.5" />
-        <circle cx="35" cy="110" r="0.5" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="355" cy="100" r="0.7" fill="#B8A88A" opacity="0.6" />
-        <circle cx="500" cy="115" r="0.6" fill="#E8E0CC" opacity="0.5" />
-        <circle cx="670" cy="95" r="0.9" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="120" cy="140" r="0.7" fill="#E8E0CC" opacity="0.3" />
-        <circle cx="290" cy="130" r="0.5" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="560" cy="150" r="0.8" fill="#B8A88A" opacity="0.5" />
-        <circle cx="340" cy="160" r="0.6" fill="#E8E0CC" opacity="0.3" />
-        <circle cx="45" cy="170" r="1.0" fill="#E8E0CC" opacity="0.5" />
-        <circle cx="440" cy="175" r="0.5" fill="#E8E0CC" opacity="0.35" />
-        <circle cx="630" cy="180" r="0.7" fill="#E8E0CC" opacity="0.4" />
-        <circle cx="200" cy="200" r="0.8" fill="#B8A88A" opacity="0.4" />
-        <circle cx="490" cy="210" r="0.6" fill="#E8E0CC" opacity="0.3" />
-        <circle cx="100" cy="220" r="0.5" fill="#E8E0CC" opacity="0.3" />
-        <circle cx="600" cy="230" r="0.7" fill="#E8E0CC" opacity="0.35" />
-        <circle cx="340" cy="140" r="36" fill="#0D0C14" stroke="#B8A88A" stroke-width="0.5" />
-        <circle cx="340" cy="140" r="22" fill="#1A1916" />
-        <circle cx="338" cy="138" r="18" fill="#0D0C14" />
-        <ellipse cx="305" cy="130" rx="28" ry="28" fill="#1A1830" opacity="0.9" />
-      </svg>
       <div style="position:relative; z-index:1;">
         <div class="nw-badge" style="font-size:2.1rem; padding: 10px 32px; margin-bottom: 32px;">12 · agosto · 2026
         </div>
@@ -950,10 +918,10 @@
 
       <div class="nw-prod-tabs">
         <button class="nw-prod-tab active" onclick="filterProds('todos',this)">todos</button>
-        <button class="nw-prod-tab" onclick="filterProds('prepararse',this)">para prepararse</button>
-        <button class="nw-prod-tab" onclick="filterProds('vivirlo',this)">para vivirlo juntos</button>
-        <button class="nw-prod-tab" onclick="filterProds('observar',this)">para observar</button>
-        <button class="nw-prod-tab" onclick="filterProds('recordar',this)">para recordar</button>
+        <button class="nw-prod-tab" onclick="filterProds('prepararse',this)">prepararse</button>
+        <button class="nw-prod-tab" onclick="filterProds('vivirlo juntos',this)">vivirlo juntos</button>
+        <button class="nw-prod-tab" onclick="filterProds('observar',this)">observar</button>
+        <button class="nw-prod-tab" onclick="filterProds('recordar',this)">recordar</button>
       </div>
 
       <div class="nw-prod-grid">
@@ -965,7 +933,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para prepararse</div>
+            <div class="nw-prod-tag">prepararse</div>
             <div class="nw-prod-name">Cuaderno de observación astronómica</div>
             <div class="nw-prod-price">desde 8 €</div>
             <a class="nw-prod-add" href="https://amzn.to/4t1bO5w" target="_blank" rel="noopener noreferrer">ver opciones
@@ -979,7 +947,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para prepararse</div>
+            <div class="nw-prod-tag">prepararse</div>
             <div class="nw-prod-name">Linterna frontal LED recargable</div>
             <div class="nw-prod-price">desde 11 €</div>
             <a class="nw-prod-add" href="https://amzn.to/41ZUGlK" target="_blank" rel="noopener noreferrer">ver opciones
@@ -993,7 +961,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para prepararse</div>
+            <div class="nw-prod-tag">prepararse</div>
             <div class="nw-prod-name">Chaqueta cortavientos</div>
             <div class="nw-prod-price">desde 15 €</div>
             <a class="nw-prod-add" href="https://amzn.to/48yGKTp" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1007,7 +975,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para prepararse</div>
+            <div class="nw-prod-tag">prepararse</div>
             <div class="nw-prod-name">Juego educativo sistema solar</div>
             <div class="nw-prod-price">desde 15 €</div>
             <a class="nw-prod-add" href="https://amzn.to/3Pb3an8" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1021,7 +989,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para observar</div>
+            <div class="nw-prod-tag">observar</div>
             <div class="nw-prod-name">Telescopio portátil de iniciación</div>
             <div class="nw-prod-price">desde 60 €</div>
             <a class="nw-prod-add" href="https://amzn.to/4mV6Rtu" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1035,7 +1003,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para observar</div>
+            <div class="nw-prod-tag">observar</div>
             <div class="nw-prod-name">Gafas para eclipse</div>
             <div class="nw-prod-price">desde 11 €</div>
             <a class="nw-prod-add" href="https://amzn.to/4sZGpQU" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1049,7 +1017,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para observar</div>
+            <div class="nw-prod-tag">observar</div>
             <div class="nw-prod-name">Filtro telescopio</div>
             <div class="nw-prod-price">desde 25 €</div>
             <a class="nw-prod-add" href="https://amzn.to/4t3X1Hr" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1057,12 +1025,12 @@
           </div>
         </div>
 
-        <div class="nw-prod-card visible" data-cat="vivirlo">
+        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
           <div class="nw-prod-img">
             <img src="images/manta-picnic.jpg" alt="Manta de picnic" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para vivirlo juntos</div>
+            <div class="nw-prod-tag">vivirlo juntos</div>
             <div class="nw-prod-name">Manta de picnic</div>
             <div class="nw-prod-price">desde 19 €</div>
             <a class="nw-prod-add" href="https://amzn.to/4cSpWIi" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1070,12 +1038,12 @@
           </div>
         </div>
 
-        <div class="nw-prod-card visible" data-cat="vivirlo">
+        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
           <div class="nw-prod-img">
             <img src="images/cesta-picnic.jpg" alt="Cesta de picnic" style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para vivirlo juntos</div>
+            <div class="nw-prod-tag">vivirlo juntos</div>
             <div class="nw-prod-name">Cesta de picnic</div>
             <div class="nw-prod-price">desde 20 €</div>
             <a class="nw-prod-add" href="https://amzn.to/48unIxt" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1088,7 +1056,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para recordar</div>
+            <div class="nw-prod-tag">recordar</div>
             <div class="nw-prod-name">Diario de observación astronómica</div>
             <div class="nw-prod-price">desde 8 €</div>
             <a class="nw-prod-add" href="https://amzn.to/42Ap1ra" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1101,7 +1069,7 @@
               style="width:100%;height:100%;object-fit:cover;">
           </div>
           <div class="nw-prod-info">
-            <div class="nw-prod-tag">para recordar</div>
+            <div class="nw-prod-tag">recordar</div>
             <div class="nw-prod-name">Lámina astronómica personalizada</div>
             <div class="nw-prod-price">desde 8 €</div>
             <a class="nw-prod-add" href="https://amzn.to/4n3vKne" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1115,7 +1083,7 @@
                 style="width:100%;height:100%;object-fit:cover;">
             </div>
             <div class="nw-prod-info">
-              <div class="nw-prod-tag">para recordar</div>
+              <div class="nw-prod-tag">recordar</div>
               <div class="nw-prod-name">Lámpara estelar personalizada</div>
               <div class="nw-prod-price">desde 11 €</div>
               <a class="nw-prod-add" href="https://amzn.to/4tHRnfd" target="_blank" rel="noopener noreferrer">ver opciones
@@ -1149,7 +1117,7 @@
 
   <section class="nw-quote container-main">
     <span class="nw-quote-mark">"</span>
-    <blockquote>España se lleva el gran premio del eclipse total<br>de agosto de 2026.</div>
+    <blockquote>España se lleva el gran premio del eclipse total de agosto</div>
   </section>
 
   <section class="nw-products" style="padding-top:36px; padding-bottom:32px; text-align:center; border-bottom:none;">
@@ -1285,8 +1253,8 @@
       document.querySelectorAll('.nw-prod-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.nw-prod-card').forEach(c => {
-        // Si hay varias categorías en data-cat, separar por coma o espacio
-        const cats = (c.dataset.cat || '').split(/[, ]+/);
+        // Si hay varias categorías en data-cat, separar solo por coma
+        const cats = (c.dataset.cat || '').split(',').map(s => s.trim());
         if (cat === 'todos' || cats.includes(cat)) {
           c.classList.add('visible');
         } else {
