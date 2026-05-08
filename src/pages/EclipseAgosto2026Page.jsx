@@ -20,44 +20,6 @@ export default function EclipseAgosto2026Page() {
       />
     </div>
   );
-              <li style={{flex: '1 1 320px', minWidth: 260, maxWidth: 400, background: 'var(--cream)', borderRadius: '1.1rem', boxShadow: '0 4px 18px -8px rgba(0,0,0,0.07)', padding: '1.2rem 1.3rem', margin: 0}}>
-                <span style={{fontSize: '1.25rem'}}>🛡️</span> <strong>Gafas homologadas</strong><br />Cumplen la norma ISO 12312-2 y están diseñadas específicamente para la observación directa del sol.
-              </li>
-              <li style={{flex: '1 1 320px', minWidth: 260, maxWidth: 400, background: 'var(--cream)', borderRadius: '1.1rem', boxShadow: '0 4px 18px -8px rgba(0,0,0,0.07)', padding: '1.2rem 1.3rem', margin: 0}}>
-                <span style={{fontSize: '1.25rem'}}>🎉</span> <strong>Pack de 12 — ideal para grupos</strong><br />Perfecto para familias, colegios o actividades en grupo. Todos pueden vivir la experiencia juntos de forma segura.
-              </li>
-            </ul>
-            <div style={{textAlign: 'center', marginBottom: '1.7rem'}}>
-              <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style={{display: 'inline-block', background: '#1A1830', color: '#fff', fontWeight: 700, fontSize: '1.08rem', padding: '0.85rem 2.2rem', borderRadius: '2rem', textDecoration: 'none', boxShadow: '0 2px 8px -2px rgba(0,0,0,0.13)', transition: 'background 0.18s, box-shadow 0.18s', border: '1.5px solid #B8A88A', letterSpacing: '0.03em'}}>Ver pack de gafas en Amazon</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="nw-products container-main" id="nw-productos">
-        <div className="nw-section-header">
-          <div className="nw-section-eyebrow">selección curada · eclipse 2026</div>
-          <h2>El regalo que convierte el eclipse en <em>una historia</em></h2>
-        </div>
-        <div className="nw-prod-grid" style={{display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap:16}}>
-          {/* Producto ejemplo 1 */}
-          <div className="nw-prod-card visible" data-cat="prepararse">
-            <div className="nw-prod-img">
-              <img src="/images/diario-observacion.jpg" alt="Cuaderno de observación astronómica" style={{width:'100%',height:'100%',objectFit:'cover'}} />
-            </div>
-            <div className="nw-prod-info">
-              <div className="nw-prod-tag">prepararse</div>
-              <div className="nw-prod-name">Cuaderno de observación astronómica</div>
-              <div className="nw-prod-price">desde 8 €</div>
-              <a className="nw-prod-add" href="https://amzn.to/4t1bO5w" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-            </div>
-          </div>
-          {/* Producto ejemplo 2 */}
-          <div className="nw-prod-card visible" data-cat="prepararse">
-            <div className="nw-prod-img">
-              <img src="/images/linterna-frontal-eclipse.jpg" alt="Linterna frontal LED recargable" style={{width:'100%',height:'100%',objectFit:'cover'}} />
-            </div>
-            <div className="nw-prod-info">
               <div className="nw-prod-tag">prepararse</div>
               <div className="nw-prod-name">Linterna frontal LED recargable</div>
               <div className="nw-prod-price">desde 11 €</div>
