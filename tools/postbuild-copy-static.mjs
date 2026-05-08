@@ -15,6 +15,14 @@ if (fs.existsSync(source)) {
   console.warn('[postbuild] Source file not found:', source);
 }
 
+// Copy .htaccess
+const htaccessSource = path.join(root, 'public', '.htaccess');
+const htaccessTarget = path.join(targetDir, '.htaccess');
+if (fs.existsSync(htaccessSource)) {
+  fs.copyFileSync(htaccessSource, htaccessTarget);
+  console.log('[postbuild] Copied .htaccess to dist:', htaccessTarget);
+}
+
 // Copy _redirects
 const redirectsSource = path.join(root, 'public', '_redirects');
 const redirectsTarget = path.join(targetDir, '_redirects');
