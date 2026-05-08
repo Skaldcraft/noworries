@@ -20,62 +20,6 @@ export default function EclipseAgosto2026Page() {
       />
     </div>
   );
-              <div className="nw-prod-tag">prepararse</div>
-              <div className="nw-prod-name">Linterna frontal LED recargable</div>
-              <div className="nw-prod-price">desde 11 €</div>
-              <a className="nw-prod-add" href="https://amzn.to/41ZUGlK" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-            </div>
-          </div>
-          {/* Producto ejemplo 3 */}
-          <div className="nw-prod-card visible" data-cat="observar">
-            <div className="nw-prod-img">
-              <img src="/images/telescopio-iniciacion.jpg" alt="Telescopio de iniciación" style={{width:'100%',height:'100%',objectFit:'cover'}} />
-            </div>
-            <div className="nw-prod-info">
-              <div className="nw-prod-tag">observar</div>
-              <div className="nw-prod-name">Telescopio portátil de iniciación</div>
-              <div className="nw-prod-price">desde 60 €</div>
-              <a className="nw-prod-add" href="https://amzn.to/4mV6Rtu" target="_blank" rel="noopener noreferrer">ver opciones →</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="nw-solar-warning" style={{maxWidth:720, margin:'36px auto 0 auto', padding:'38px 36px 26px 36px', background:'var(--sand)', borderRadius:'1.1rem', boxShadow:'0 2px 12px -6px rgba(0,0,0,0.07)', border:'1.5px solid var(--gold)'}}>
-        <div style={{fontSize:'1.13rem', fontWeight:'bold', color:'var(--ink)', marginBottom:'0.5em', textAlign:'center'}}>⚠️ ¡IMPORTANTE!</div>
-        <div style={{fontSize:'1.13rem', color:'var(--ink2)', marginBottom:'0.5em', fontWeight:600, textAlign:'center'}}>Si vas a usar telescopio, prismáticos o cualquier óptica<br />¡también es imprescindible un filtro solar homologado!</div>
-        <div style={{fontSize:'1.13rem', color:'var(--ink2)', marginBottom:'0.5em', fontWeight:400}}>Apuntar un telescopio al sol sin filtro específico puede causar ceguera permanente en segundos, incluso antes de que sientas dolor. El filtro debe colocarse siempre en la parte frontal del tubo, nunca en el ocular.</div>
-        <div style={{fontSize:'1rem', color:'var(--ink2)', fontWeight:400, marginBottom:'0.7em'}}>Durante los minutos de totalidad sí puedes retirar el filtro — pero en cuanto reaparezca el primer destello de sol, vuélvelo a poner de inmediato.</div>
-        <div style={{textAlign:'right', fontSize:'0.98rem', marginTop:'0.7em'}}>
-          <a href="https://www.trioeclipses.es/salud" target="_blank" rel="noopener noreferrer" style={{color:'var(--ink2)', textDecoration:'underline', fontWeight:500}}>Cómo proteger tus ojos durante un eclipse</a>
-          <span style={{color:'var(--ink3)', fontSize:'0.97em'}}> (Mº de Ciencia, Innovación y Universidades)</span>
-        </div>
-      </div>
-
-      <div style={{height: 38}} />
-
-      <section className="nw-profiles" style={{padding:'44px 40px', borderBottom:'0.5px solid var(--taupe)'}}>
-        <div className="nw-section-header">
-          <div className="nw-section-eyebrow">Hazlo bien · Hazlo seguro</div>
-          <h2 style={{fontSize:'1.45rem', fontWeight:700, color:'var(--ink)', marginBottom:'1.2rem'}}>Recomendaciones para disfrutar el eclipse con seguridad</h2>
-        </div>
-        <div className="nw-safety-tips" style={{display:'flex', flexDirection:'column', gap:'1.5rem', maxWidth:700, margin:'0 auto'}}>
-          <div style={{background:'var(--cream)', borderRadius:'1.1rem', boxShadow:'0 2px 12px -6px rgba(0,0,0,0.07)', border:'1.5px solid var(--gold)', padding:'1.3rem 1.4rem', fontSize:'1.13rem', color:'var(--ink2)'}}>
-            <strong style={{color:'var(--ink)', fontWeight:700}}>Las gafas de eclipse no son gafas de sol normales.</strong> Para que sean seguras deben cumplir la norma ISO 12312-2. Comprueba que la certificación figure en la montura antes de usarlas. No uses gafas dañadas, rayadas o de más de tres años. Y recuerda: solo son válidas para mirar el sol directamente — no para conducir ni para ningún otro uso.
-          </div>
-          <div style={{background:'var(--cream)', borderRadius:'1.1rem', boxShadow:'0 2px 12px -6px rgba(0,0,0,0.07)', border:'1.5px solid var(--gold)', padding:'1.3rem 1.4rem', fontSize:'1.13rem', color:'var(--ink2)'}}>
-            <strong style={{color:'var(--ink)', fontWeight:700}}>No apuntes la cámara de tu móvil al sol sin protección.</strong> El sensor puede dañarse, y si usas el visor en lugar de la pantalla, también tus ojos. Usa un adaptador con filtro solar o dispara "a ciegas" apuntando con cuidado. Durante la totalidad sí puedes fotografiar libremente.
-          </div>
-          <div style={{background:'var(--cream)', borderRadius:'1.1rem', boxShadow:'0 2px 12px -6px rgba(0,0,0,0.07)', border:'1.5px solid var(--gold)', padding:'1.3rem 1.4rem', fontSize:'1.13rem', color:'var(--ink2)'}}>
-            <strong style={{color:'var(--ink)', fontWeight:700}}>El eclipse tendrá lugar al atardecer (≈20:30–21:30h).</strong> Si vas a un lugar abierto o a las afueras para verlo mejor, ten en cuenta que nada más terminar la totalidad caerá la noche rápidamente. Lleva linterna, ropa de abrigo (agosto en la montaña refresca) y comparte tu ubicación con alguien si vas a un sitio poco transitado.
-          </div>
-        </div>
-      </section>
-
-      {/* Lógica de cuenta atrás en React */}
-      <CountdownScript />
-    </div>
-  );
 }
 
 // Componente para la lógica de cuenta atrás
