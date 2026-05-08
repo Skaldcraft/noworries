@@ -3,66 +3,24 @@ import '@/index.css';
 
 export default function EclipseAgosto2026Page() {
   return (
-    <div className="container-main" style={{ background: 'var(--cream)' }}>
-      <header className="container-main" style={{padding: '1.8rem 0 1rem', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: '1.1rem'}}>
-          <span style={{fontSize: '1.32rem', color: 'var(--ink2)', fontFamily: 'Playfair Display, serif', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'lowercase'}}>visita ⮕</span>
-          <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer"
-            style={{textDecoration: 'none', color: 'inherit', fontFamily: 'Playfair Display, serif', fontWeight: 700, fontSize: '1.75rem', letterSpacing: '-0.05em', display: 'inline-block'}}>
-            noworries.gift 🎁
-          </a>
-        </div>
-      </header>
-      {/* HERO con fondo oscuro, imagen y estrellas */}
-      <section className="nw-hero" style={{background: 'var(--night)', padding: '44px 40px 40px', position: 'relative', overflow: 'hidden', textAlign: 'center'}}>
-        {/* Imagen de cabecera */}
-        <img src="/images/gafas-eclipse-0.png" alt="Gafas eclipse homologadas" style={{position:'absolute', top:0, left:0, width:'100%', height:'100%', objectFit:'cover', opacity:0.13, zIndex:0, pointerEvents:'none'}} />
-        {/* Estrellas decorativas */}
-        <svg className="nw-stars" width="100%" height="100%" style={{position:'absolute', inset:0, zIndex:1, pointerEvents:'none'}} viewBox="0 0 1100 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="100" cy="60" r="1.5" fill="#E8E0CC" opacity="0.7"/>
-          <circle cx="300" cy="120" r="1.2" fill="#E8E0CC" opacity="0.5"/>
-          <circle cx="900" cy="80" r="1.7" fill="#E8E0CC" opacity="0.7"/>
-          <circle cx="700" cy="200" r="1.1" fill="#E8E0CC" opacity="0.4"/>
-          <circle cx="500" cy="50" r="1.3" fill="#E8E0CC" opacity="0.6"/>
-        </svg>
-        <div style={{position:'relative', zIndex:2}}>
-          <div className="nw-badge" style={{fontSize:'2.1rem', padding:'10px 32px', marginBottom:'24px', color:'var(--gold)', border:'0.5px solid var(--gold)', display:'inline-block'}}>12 · agosto · 2026</div>
-          <p className="nw-hero-sup" style={{fontSize:'12px', color:'var(--star)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'14px', opacity:0.6}}>Eclipse solar sobre España</p>
-          <h1 style={{fontFamily: 'Playfair Display, Georgia, serif', fontSize:38, fontWeight:400, lineHeight:1.2, color:'#F5F2EB', marginBottom:8}}>Un instante de conmoción<br /><em style={{fontStyle:'italic', color:'var(--gold)'}}>¿Con quién quieres vivirlo?</em></h1>
-          <p className="nw-hero-sub" style={{fontSize:'14px', color:'var(--star)', opacity:0.65, lineHeight:1.5, maxWidth:380, margin:'0 auto 28px', fontFamily:'Georgia, serif', fontWeight:400}}>Algunos momentos no avisan. Este sí. Tienes fecha, tienes hora y tienes la persona perfecta en mente. Solo te falta el regalo.</p>
-          <div className="nw-hero-ctas" style={{display:'flex', alignItems:'center', justifyContent:'center', gap:4, flexWrap:'wrap'}}>
-            <a href="#nw-productos" className="nw-cta-primary" style={{display:'inline-block', background:'var(--cream)', color:'var(--ink)', fontFamily:'Georgia, serif', fontSize:12, letterSpacing:'0.1em', textTransform:'lowercase', padding:'13px 32px', border:'none', cursor:'pointer', margin:'0 auto'}}>ver la selección</a>
-          </div>
-        </div>
-      </section>
-      {/* Cuenta atrás visual fiel al original */}
-      <section className="nw-countdown" id="nw-countdown-section" style={{background:'var(--sand)', padding:'20px 40px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:20, borderBottom:'0.5px solid var(--taupe)', flexWrap:'wrap'}}>
-        <div>
-          <div className="nw-countdown-label" style={{fontSize:11, letterSpacing:'0.1em', textTransform:'uppercase', color:'var(--ink3)'}}>Cuenta atrás para el eclipse</div>
-        </div>
-        <div className="nw-countdown-numbers" style={{display:'flex', gap:20, alignItems:'baseline'}}>
-          <div className="nw-cd-unit" style={{textAlign:'center'}}>
-            <div className="nw-cd-num" id="cd-d" style={{fontSize:28, fontWeight:500, color:'var(--ink)', lineHeight:1}}>--</div>
-            <div className="nw-cd-lbl" style={{fontSize:10, color:'var(--ink3)', letterSpacing:'0.08em', textTransform:'lowercase'}}>días</div>
-          </div>
-          <div className="nw-cd-sep" style={{fontSize:20, color:'var(--taupe)', paddingBottom:4}}>·</div>
-          <div className="nw-cd-unit" style={{textAlign:'center'}}>
-            <div className="nw-cd-num" id="cd-h" style={{fontSize:28, fontWeight:500, color:'var(--ink)', lineHeight:1}}>--</div>
-            <div className="nw-cd-lbl" style={{fontSize:10, color:'var(--ink3)', letterSpacing:'0.08em', textTransform:'lowercase'}}>horas</div>
-          </div>
-          <div className="nw-cd-sep" style={{fontSize:20, color:'var(--taupe)', paddingBottom:4}}>·</div>
-          <div className="nw-cd-unit" style={{textAlign:'center'}}>
-            <div className="nw-cd-num" id="cd-m" style={{fontSize:28, fontWeight:500, color:'var(--ink)', lineHeight:1}}>--</div>
-            <div className="nw-cd-lbl" style={{fontSize:10, color:'var(--ink3)', letterSpacing:'0.08em', textTransform:'lowercase'}}>min</div>
-          </div>
-          <div className="nw-cd-sep" style={{fontSize:20, color:'var(--taupe)', paddingBottom:4}}>·</div>
-          <div className="nw-cd-unit" style={{textAlign:'center'}}>
-            <div className="nw-cd-num" id="cd-s" style={{fontSize:28, fontWeight:500, color:'var(--ink)', lineHeight:1}}>--</div>
-            <div className="nw-cd-lbl" style={{fontSize:10, color:'var(--ink3)', letterSpacing:'0.08em', textTransform:'lowercase'}}>seg</div>
-          </div>
-        </div>
-        <div className="nw-shipping-note" id="nw-shipping-note" style={{fontSize:12, color:'var(--ink2)', fontStyle:'italic', fontFamily:'Georgia, serif'}}>No dejes que un descuido arruine esta ocasión tan especial</div>
-      </section>
+    <div style={{width:'100vw', minHeight:'100vh', background:'var(--cream)', margin:0, padding:0}}>
+      <iframe
+        src="/eclipse-agosto-2026/index.html"
+        title="Eclipse Agosto 2026"
+        style={{
+          width: '100vw',
+          minHeight: '100vh',
+          border: 'none',
+          display: 'block',
+          background: 'var(--cream)',
+          overflow: 'auto',
+        }}
+        allowFullScreen
+        loading="eager"
+      />
+    </div>
+  );
+}
 
       <section className="nw-countdown" id="nw-countdown-section" style={{marginTop: 24}}>
         <div>
