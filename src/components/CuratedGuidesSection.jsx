@@ -40,7 +40,7 @@ const guides = [
     tag: "OCASIÓN · 6 ENE",
     emoji: "✨",
     title: "Reyes Magos",
-    desc: "La lista de deseos de quien ya no pide juguetes. Selección para adultos que merecen un regalo de verdad.",
+    // Eliminado: reemplazado por GuidesSection.jsx
     highlight: false
   }
 ];

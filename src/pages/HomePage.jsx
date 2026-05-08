@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import { Activity, ChevronUp, ChevronDown, RefreshCw, Trash2 } from 'lucide-react';
 import Footer from '@/components/Footer';
-import CuratedGuidesSection from '@/components/CuratedGuidesSection';
+import GuidesSection from '@/components/GuidesSection';
 import SeasonalBanner from '@/components/SeasonalBanner';
 import { GiftSteps } from '@/components/GiftSteps';
 import { ProfilesSelector } from '@/components/ProfilesSelector';
@@ -620,7 +620,7 @@ function HomePage() {
           </div>
         </main>
 
-        <CuratedGuidesSection />
+        <GuidesSection />
         <Footer />
         <Toaster />
 

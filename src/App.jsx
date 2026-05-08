@@ -3,6 +3,7 @@ import { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 
+
 const HomePage = lazy(() => import('./pages/HomePage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
@@ -11,6 +12,7 @@ const ComoFuncionaPage = lazy(() => import('./pages/ComoFuncionaPage'));
 const AvisoLegalPage = lazy(() => import('./pages/AvisoLegalPage'));
 const PoliticaPrivacidadPage = lazy(() => import('./pages/PoliticaPrivacidadPage'));
 const PoliticaCookiesPage = lazy(() => import('./pages/PoliticaCookiesPage'));
+const EclipseAgosto2026Page = lazy(() => import('./pages/EclipseAgosto2026Page'));
 
 function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -25,6 +27,7 @@ function App() {
           <Route path="/producto/:asin" element={<ProductDetailPage />} />
           <Route path="/regalos-sin-estrés" element={<PromotionPage />} />
           <Route path="/regalos-sin-estres" element={<PromotionPage />} />
+          <Route path="/eclipse-agosto-2026" element={<EclipseAgosto2026Page />} />
           <Route path="/aviso-legal" element={<AvisoLegalPage />} />
           <Route path="/como-funciona" element={<ComoFuncionaPage />} />
           <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
