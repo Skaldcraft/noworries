@@ -1143,6 +1143,34 @@
       "calor"
     ]
   },
+{
+    "id": "for-fitness-under15-gorra-upf50",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B07C4HBKPN",
+    "product_name": "Gorra plegable UPF50+ transpirable",
+    "justification": "Sol fuerte, caminatas largas o días de turismo sin sombra: te protege y no estorba. Bloquea los rayos UV con UPF50+ (salvo las zonas de malla), ventila por los laterales y se pliega para guardarla en un bolsillo. Ligera, de secado rápido y cómoda para llevarla todo el día.",
+    "why_it_works": "Pensada para jornadas al aire libre: la guardas al entrar a un museo y la sacas al volver al sol. Cubre y transpira en rutas, playas o ciudades, y aguanta uso continuo sin perder forma. Acompaña desde escapadas cortas hasta viajes más largos sin que ocupe espacio.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07C4HBKPN/?tag=skaldcraft-21",
+    "image": "/images/gorra-hombre.jpg",
+    "profileTags": ["viajeros"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["viajar"],
+    "searchTerms": [
+      "gorra",
+      "upf50",
+      "proteccion solar",
+      "transpirable",
+      "plegable",
+      "viaje",
+      "sol",
+      "verano"
+    ]
+  },
   {
     "id": "for-fitness-15-35-almohadilla-terapeutica",
     "recipient": "PARA DEPORTISTAS",

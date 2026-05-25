@@ -82,6 +82,16 @@ export const estrella_products = [
     image_url: '/images/portadocumentos.jpg',
     section: 'viaje',
   },
+  {
+    id: 'estrella-gorra-upf50',
+    badge: BADGE_VALUES.PARA_EL_VIAJE_DE_SU_VIDA,
+    name: 'Gorra plegable UPF50+ transpirable',
+    description:
+      'Sol fuerte, caminatas largas o días de turismo sin sombra: te protege y no estorba. Se pliega para el bolsillo, ventila por los laterales y bloquea los rayos UV con UPF50+. Ligera, de secado rápido y cómoda para llevarla todo el día sin que ocupe espacio.',
+    amazon_url: 'https://www.amazon.es/dp/B07C4HBKPN/?tag=skaldcraft-21',
+    image_url: '/images/gorra-hombre.jpg',
+    section: 'viaje',
+  },
 ];
 
 /**
