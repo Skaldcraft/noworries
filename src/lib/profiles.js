@@ -1,3 +1,5 @@
+import baseGifts from '@/data/gifts.json';
+
 export const idToProfileMap = {
   'for-couple': 'pareja',
   'for-mom': 'mama',
@@ -92,45 +94,25 @@ export const profileSEOTitles = {
   basicos_utiles: 'Regalos básicos útiles: ideas prácticas que siempre vienen bien',
 };
 
-// Emojis por perfil (fuente única para que no se desincronicen)
-export const profileEmojis = {
-  pareja: '�',
-  mama: '👩',
-  papa: '👨',
-  bebes: '👨‍🍼👩‍🍼',
-  ninos: '👦👧',
-  adolescentes: '🧑‍🦱🧑‍🦰',
-  abuelos: '👴👵',
-  mejor_amigo: '👯‍♂️',
-  companeros: '👨‍💼👩‍💼',
-  cuidarse: '🧖',
-  deportistas: '�‍♀️',
-  viajeros: '🚂',
-  mascotas: '🐾',
-  gente_tecnologica: '�️',
-  para_videojugadores: '🎮',
-  manitas: '�️',
-  nuevo_hogar: '🏡',
-  cocinillas: '👨‍🍳',
-  creativos: '🎨',
-  lectores: '�',
-  ecologistas: '🌿',
-  gente_casera: '🛋️',
-  amigo_invisible: '🕵️‍♂️',
-  nueva_etapa: '🌟',
-  sin_ocasion_especial: '🎁',
-  quien_lo_tiene_todo: '🪄',
-  basicos_utiles: '🧲',
-};
+// Emojis por perfil — derivados automáticamente de gifts.json (fuente única).
+// Cada regalo en gifts.json lleva el campo `emoji` de su perfil;
+// al añadir un regalo nuevo con nuevo prefijo de id, el emoji llega solo.
+export const profileEmojis = (() => {
+  const map = {};
+  for (const gift of baseGifts) {
+    const baseId = Object.keys(idToProfileMap).find((prefix) => gift.id.startsWith(prefix));
+    const profileId = baseId ? idToProfileMap[baseId] : null;
+    if (profileId && !map[profileId] && gift.emoji) {
+      map[profileId] = gift.emoji;
+    }
+  }
+  return map;
+})();
 
 /**
  * Devuelve el emoji canónico del perfil para un giftId dado.
- * Fuente única: profileEmojis arriba. Usar esto en lugar del campo
- * gift.emoji para evitar inconsistencias al añadir nuevos regalos.
- *
- * Convención al añadir un regalo:
- *   emoji: getProfileEmoji(id) ?? '🎁'
- * o consultar profileEmojis[profileId] directamente.
+ * El emoji se obtiene de profileEmojis, que a su vez se deriva de gifts.json.
+ * Al añadir un regalo nuevo, basta con poner el campo `emoji` correcto en gifts.json.
  */
 export function getProfileEmoji(giftId) {
   const profileId = getProfileIdFromGiftId(giftId);
