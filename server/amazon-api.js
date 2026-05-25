@@ -124,10 +124,17 @@ export async function handleProductsRequest(req, res) {
     });
   }
 
-  const { asin, tag } = req.body ?? {};
+  const { asins, asin, tag } = req.body ?? {};
 
-  if (!asin || typeof asin !== 'string' || !/^[A-Z0-9]{10}$/.test(asin)) {
-    return res.status(400).json({ error: 'Invalid or missing ASIN.' });
+  let targetAsins = [];
+  if (Array.isArray(asins)) {
+    targetAsins = asins.slice(0, 10);
+  } else if (asin && typeof asin === 'string') {
+    targetAsins = [asin];
+  }
+
+  if (targetAsins.length === 0 || !targetAsins.every(a => /^[A-Z0-9]{10}$/.test(a))) {
+    return res.status(400).json({ error: 'Invalid or missing ASINs.' });
   }
 
   const region      = regionFromTag(tag);
@@ -141,7 +148,7 @@ export async function handleProductsRequest(req, res) {
   const dateStamp = amzDate.slice(0, 8);
 
   const payload = JSON.stringify({
-    ItemIds:     [asin],
+    ItemIds:     targetAsins,
     Resources:   RESOURCES,
     PartnerTag:  partnerTag,
     PartnerType: 'Associates',
@@ -173,19 +180,29 @@ export async function handleProductsRequest(req, res) {
     }
 
     const data = await response.json();
-    const item = data?.ItemsResult?.Items?.[0];
+    const items = data?.ItemsResult?.Items || [];
 
-    if (!item) {
-      return res.status(404).json({ error: 'Product not found.' });
+    if (items.length === 0) {
+      return res.status(404).json({ error: 'Products not found.' });
     }
 
-    const title         = item.ItemInfo?.Title?.DisplayValue ?? null;
-    const price         = item.Offers?.Listings?.[0]?.Price?.Amount ?? null;
-    const available     = !!item.Offers?.Listings?.[0];
-    const image         = item.Images?.Primary?.Large?.URL ?? null;
-    const affiliate_url = `https://${marketplace}/dp/${asin}/?tag=${partnerTag}`;
+    const results = {};
+    items.forEach(item => {
+      const currentAsin = item.ASIN;
+      const title         = item.ItemInfo?.Title?.DisplayValue ?? null;
+      const price         = item.Offers?.Listings?.[0]?.Price?.Amount ?? null;
+      const available     = !!item.Offers?.Listings?.[0];
+      const image         = item.Images?.Primary?.Large?.URL ?? null;
+      const affiliate_url = `https://${marketplace}/dp/${currentAsin}/?tag=${partnerTag}`;
 
-    return res.json({ title, price, available, image, affiliate_url });
+      results[currentAsin] = { title, price, available, image, affiliate_url };
+    });
+
+    if (asin && !asins) {
+      return res.json(results[targetAsins[0]] || { error: 'Not found' });
+    }
+
+    return res.json(results);
 
   } catch (err) {
     console.error('[amazon-api] Network error:', err.message);

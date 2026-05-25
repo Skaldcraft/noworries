@@ -1,3 +1,5 @@
+import { getProfileIdFromGiftId } from './profiles.js';
+
 function cleanRecipient(recipient = '') {
   return String(recipient)
     .replace(/^\s*(PARA|EL|LA|LOS|LAS)\s+/i, '')
@@ -14,13 +16,14 @@ function extractLeadingBrand(productName = '') {
   const normalized = String(productName || '').trim();
   if (!normalized) return '';
 
-  const firstWord = normalized.split(/\s+/)[0] || '';
-  const lettersOnly = firstWord.replace(/[^A-Za-z0-9]/g, '');
-
-  if (lettersOnly.length < 3) return '';
-  if (!/^[A-Z0-9][A-Za-z0-9]+$/.test(lettersOnly)) return '';
-  if (/^[A-Z0-9]+$/.test(lettersOnly)) return lettersOnly;
-  if (lettersOnly[0] === lettersOnly[0].toUpperCase()) return lettersOnly;
+  const brandRegex = /^([A-Z0-9][A-Za-z0-9\-]+(?:\s+[A-Z0-9][A-Za-z0-9\-]+)?)/;
+  const match = normalized.match(brandRegex);
+  
+  if (match) {
+    const brand = match[1];
+    if (brand.replace(/[^A-Za-z0-9]/g, '').length < 3) return '';
+    return brand;
+  }
 
   return '';
 }
@@ -58,34 +61,36 @@ function pick(seed, options) {
   return options[toKey(seed) % options.length];
 }
 
-function getProfileFocus(recipientRaw = '') {
-  const recipient = recipientRaw.toLowerCase();
+function getProfileFocus(gift) {
+  const profileId = (gift && gift.id) ? getProfileIdFromGiftId(gift.id) : '';
+  const recipient = (gift?.recipient || '').toLowerCase();
+  const idOrRec = (profileId || recipient).toLowerCase();
 
-  if (recipient.includes('pareja')) {
+  if (idOrRec.includes('pareja')) {
     return {
       profile: 'tu pareja',
       useCase: 'cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos',
       context: 'tiempo compartido y conexión',
     };
   }
-  if (recipient.includes('mama')) return { profile: 'mamá', useCase: 'para su rutina de casa, descanso o autocuidado', context: 'comodidad y bienestar diario' };
-  if (recipient.includes('papa')) return { profile: 'papá', useCase: 'para trabajo, ocio o uso diario', context: 'practicidad y continuidad' };
-  if (recipient.includes('abuel')) return { profile: 'abuelos', useCase: 'para lectura, descanso o tareas tranquilas en casa', context: 'comodidad y autonomía' };
-  if (recipient.includes('adolescent')) return { profile: 'adolescentes', useCase: 'para música, estudio o entretenimiento', context: 'uso intensivo y sencillo' };
-  if (recipient.includes('beb')) return { profile: 'bebés y nuevos padres', useCase: 'para etapas de cuidado y descanso', context: 'seguridad y practicidad' };
-  if (recipient.includes('ninos')) return { profile: 'niños', useCase: 'para juego activo o creativo', context: 'diversión sostenida' };
-  if (recipient.includes('amigo invisible')) return { profile: 'amigo invisible', useCase: 'para intercambios con presupuesto ajustado', context: 'impacto inmediato' };
-  if (recipient.includes('tecnolog') || recipient.includes('gamer')) return { profile: 'gente tecnológica y gamers', useCase: 'para setup, trabajo y ocio digital', context: 'mejora real del uso diario' };
-  if (recipient.includes('viajer')) return { profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera', context: 'movilidad y orden' };
-  if (recipient.includes('casera')) return { profile: 'gente casera', useCase: 'para salón, dormitorio o rincón de descanso', context: 'confort en casa' };
-  if (recipient.includes('deport')) return { profile: 'deportistas', useCase: 'para entrenamiento, recuperación o actividad al aire libre', context: 'rendimiento y continuidad' };
-  if (recipient.includes('ecolog')) return { profile: 'personas con foco ecológico', useCase: 'para hábitos sostenibles de cada día', context: 'uso responsable y duradero' };
-  if (recipient.includes('cocin')) return { profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad' };
-  if (recipient.includes('lectores')) return { profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante' };
-  if (recipient.includes('creativ')) return { profile: 'creativos', useCase: 'para sesiones de dibujo, pintura o trabajo manual', context: 'flujo creativo' };
+  if (idOrRec.includes('mama')) return { profile: 'mamá', useCase: 'para su rutina de casa, descanso o autocuidado', context: 'comodidad y bienestar diario' };
+  if (idOrRec.includes('papa')) return { profile: 'papá', useCase: 'para trabajo, ocio o uso diario', context: 'practicidad y continuidad' };
+  if (idOrRec.includes('abuel')) return { profile: 'abuelos', useCase: 'para lectura, descanso o tareas tranquilas en casa', context: 'comodidad y autonomía' };
+  if (idOrRec.includes('adolescent') || idOrRec.includes('teen')) return { profile: 'adolescentes', useCase: 'para música, estudio o entretenimiento', context: 'uso intensivo y sencillo' };
+  if (idOrRec.includes('beb') || idOrRec.includes('newparent')) return { profile: 'bebés y nuevos padres', useCase: 'para etapas de cuidado y descanso', context: 'seguridad y practicidad' };
+  if (idOrRec.includes('nino') || idOrRec.includes('kid')) return { profile: 'niños', useCase: 'para juego activo o creativo', context: 'diversión sostenida' };
+  if ((idOrRec.includes('amigo') && idOrRec.includes('invisible')) || idOrRec.includes('invisible-friend')) return { profile: 'amigo invisible', useCase: 'para intercambios con presupuesto ajustado', context: 'impacto inmediato' };
+  if (idOrRec.includes('tecnolog') || idOrRec.includes('gamer') || idOrRec.includes('techie')) return { profile: 'gente tecnológica y gamers', useCase: 'para setup, trabajo y ocio digital', context: 'mejora real del uso diario' };
+  if (idOrRec.includes('viajer') || idOrRec.includes('travel')) return { profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera', context: 'movilidad y orden' };
+  if (idOrRec.includes('casera') || idOrRec.includes('home')) return { profile: 'gente casera', useCase: 'para salón, dormitorio o rincón de descanso', context: 'confort en casa' };
+  if (idOrRec.includes('deport') || idOrRec.includes('fit')) return { profile: 'deportistas', useCase: 'para entrenamiento, recuperación o actividad al aire libre', context: 'rendimiento y continuidad' };
+  if (idOrRec.includes('ecolog') || idOrRec.includes('eco')) return { profile: 'personas con foco ecológico', useCase: 'para hábitos sostenibles de cada día', context: 'uso responsable y duradero' };
+  if (idOrRec.includes('cocin') || idOrRec.includes('cook')) return { profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad' };
+  if (idOrRec.includes('lector') || idOrRec.includes('reader')) return { profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante' };
+  if (idOrRec.includes('creativ') || idOrRec.includes('diy') || idOrRec.includes('manitas')) return { profile: 'creativos y manitas', useCase: 'para proyectos, dibujo o trabajo manual', context: 'flujo creativo y práctico' };
 
   return {
-    profile: cleanRecipient(recipientRaw || 'ese perfil').toLowerCase(),
+    profile: cleanRecipient(recipient || 'ese perfil').toLowerCase(),
     useCase: 'para su rutina concreta',
     context: 'uso real y repetido',
   };
@@ -126,7 +131,7 @@ function buildAutoJustification(gift) {
   const brandRelevant = isBrandRelevant(gift);
   const item = getCopyTitle(gift);
   const brand = extractLeadingBrand(gift.product_name);
-  const { profile, useCase, context } = getProfileFocus(gift.recipient || '');
+  const { profile, useCase, context } = getProfileFocus(gift);
   const opening = pick(gift.id + '_open', [
     `${item} encaja con ${profile} ${useCase}.`,
     `${item} tiene sentido para ${profile} ${useCase}.`,
@@ -155,7 +160,7 @@ function buildAutoJustification(gift) {
 }
 
 function buildAutoWhyItWorks(gift) {
-  const { profile } = getProfileFocus(gift.recipient || '');
+  const { profile } = getProfileFocus(gift);
   const item = firstNounPhrase(gift.product_name);
   const productType = detectProductType(gift.product_name, gift.tier);
 
@@ -175,7 +180,7 @@ function buildAutoWhyItWorks(gift) {
 
 function buildSearchableTail(gift) {
   const item = firstNounPhrase(gift.product_name).toLowerCase();
-  const { profile, useCase, context } = getProfileFocus(gift.recipient || '');
+  const { profile, useCase, context } = getProfileFocus(gift);
   const productType = detectProductType(gift.product_name, gift.tier);
 
   return [
@@ -190,11 +195,11 @@ function buildSearchableTail(gift) {
 }
 
 function isStrongCopy(text) {
-  return text.trim().length >= 180;
+  return text.trim().length >= 100;
 }
 
 function buildFitSnippet(gift) {
-  const { context } = getProfileFocus(gift.recipient || '');
+  const { context } = getProfileFocus(gift);
   return pick(gift.id + '_fit', [
     `Ideal para ${context}.`,
     `Pensado para ${context}.`,
@@ -218,12 +223,19 @@ export function enrichGiftCopy(gift) {
   const generatedJustification = buildAutoJustification(gift).trim();
   const generatedWhy = buildAutoWhyItWorks(gift).trim();
 
+  const sharesWords = (a, b) => {
+    const wordsA = a.toLowerCase().split(/\s+/).filter(w => w.length > 4);
+    const wordsB = b.toLowerCase().split(/\s+/).filter(w => w.length > 4);
+    const overlap = wordsA.filter(w => wordsB.includes(w)).length;
+    return overlap >= 3;
+  };
+
   const mergedJustification = baseJustification
-    ? (isStrongCopy(baseJustification) ? baseJustification : `${baseJustification} ${generatedJustification}`)
+    ? (isStrongCopy(baseJustification) || sharesWords(baseJustification, generatedJustification) ? baseJustification : `${baseJustification} ${generatedJustification}`)
     : generatedJustification;
 
   const mergedWhy = baseWhy
-    ? (isStrongCopy(baseWhy) ? baseWhy : `${baseWhy} ${generatedWhy}`)
+    ? (isStrongCopy(baseWhy) || sharesWords(baseWhy, generatedWhy) ? baseWhy : `${baseWhy} ${generatedWhy}`)
     : generatedWhy;
 
   const searchableText = [

@@ -42,7 +42,6 @@ export const profileDisplayLabels = {
   abuelos: 'Para los abuelos',
   mejor_amigo: 'Para tu mejor amigo/a',
   companeros: 'Para compañero/a',
-  cumpleanios: 'Para cumpleañeros',
   cuidarse: 'Para quienes se cuidan',
   deportistas: 'Para deportistas',
   viajeros: 'Para gente viajera',
@@ -51,7 +50,6 @@ export const profileDisplayLabels = {
   para_videojugadores: 'Para videojugadores',
   manitas: 'Para manitas',
   nuevo_hogar: 'Nuevo hogar',
-  nuevo_trabajo: 'Nuevo trabajo / ascenso',
   cocinillas: 'Para cocinillas',
   creativos: 'Para creativos',
   lectores: 'Para lectores',
@@ -128,7 +126,7 @@ export const profileEmojis = {
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
 
-export const hiddenProfiles = ['despedida', 'nuevo_trabajo', 'cumpleanios'];
+export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cumpleanios'];
 
 export const profileFAQ = {
   mama: [
@@ -355,8 +353,8 @@ export const PRICE_COLORS = {
   '70-150': '#a88fd5',
 };
 
-const getPriceRank = (priceRange) => PRICE_ORDER[priceRange] ?? 99;
-const normalizePriceRange = (priceRange) => {
+export const getPriceRank = (priceRange) => PRICE_ORDER[priceRange] ?? 99;
+export const normalizePriceRange = (priceRange) => {
   if (priceRange === 'under-15') return 'under15';
   return priceRange;
 };

@@ -12,9 +12,14 @@ function getCached(asin) {
   try {
     const raw = sessionStorage.getItem(CACHE_PREFIX + asin);
     if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.timestamp && (Date.now() - parsed.timestamp > 24 * 60 * 60 * 1000)) {
+        clearCached(asin);
+        return null;
+      }
       recordCacheHit(asin);
       telemetry.log('PAAPI', `Cache hit for ${asin}`);
-      return JSON.parse(raw);
+      return parsed.timestamp ? parsed.data : parsed;
     }
   } catch (err) { 
     telemetry.error('PAAPI', 'SessionStorage access error', err);
@@ -25,7 +30,7 @@ function getCached(asin) {
 
 function setCache(asin, data) {
   try {
-    sessionStorage.setItem(CACHE_PREFIX + asin, JSON.stringify(data));
+    sessionStorage.setItem(CACHE_PREFIX + asin, JSON.stringify({ data, timestamp: Date.now() }));
   } catch (err) { 
     telemetry.log('PAAPI', 'SessionStorage full, skipping cache write');
   }
@@ -118,12 +123,78 @@ export async function fetchProductData(asin, tag) {
   }
 }
 
+export async function fetchProductsBatch(asins, tag) {
+  if (AMAZON_CONFIG.MANUAL_PRODUCT_MODE || AMAZON_CONFIG.DEBUG_MODE) {
+    return asins.reduce((acc, asin) => {
+      acc[asin] = generateMockData(asin, tag);
+      return acc;
+    }, {});
+  }
+
+  const results = {};
+  const missingAsins = [];
+  
+  for (const asin of asins) {
+    if (!asin || asin === 'ASIN_PLACEHOLDER') {
+      results[asin] = makeFallback(asin || 'unknown', tag);
+      continue;
+    }
+    const cached = getCached(asin);
+    if (cached && !(cached.isMock && AMAZON_CONFIG.DEBUG_MODE !== true)) {
+      results[asin] = cached;
+    } else {
+      missingAsins.push(asin);
+      recordCacheMiss(asin);
+    }
+  }
+
+  if (missingAsins.length === 0) return results;
+
+  const proxyUrl = AMAZON_CONFIG.API_ENDPOINT || '/api/products';
+  
+  try {
+    const res = await fetch(proxyUrl, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ asins: missingAsins, tag: tag || AMAZON_CONFIG.PARTNER_TAG })
+    });
+
+    if (!res.ok) {
+      missingAsins.forEach(asin => results[asin] = makeFallback(asin, tag));
+      return results;
+    }
+
+    const data = await res.json();
+    missingAsins.forEach(asin => {
+      const productData = data[asin] || makeFallback(asin, tag);
+      setCache(asin, productData);
+      results[asin] = productData;
+    });
+
+  } catch (err) {
+    missingAsins.forEach(asin => results[asin] = makeFallback(asin, tag));
+  }
+  
+  return results;
+}
+
 export async function fetchAllProducts(gifts) {
-  const results = await Promise.allSettled(
-    gifts.map(g => fetchProductData(g.asin, g.tag, g.marketplace))
-  );
-  return results.map((r, i) => ({
-    asin: gifts[i].asin,
-    data: r.status === 'fulfilled' ? r.value : makeFallback(gifts[i].asin, gifts[i].tag)
+  const asinsToFetch = gifts.map(g => ({ asin: g.asin, tag: g.tag })).filter(g => g.asin);
+  const chunks = [];
+  for (let i = 0; i < asinsToFetch.length; i += 10) {
+    chunks.push(asinsToFetch.slice(i, i + 10));
+  }
+
+  const allResults = {};
+  for (const chunk of chunks) {
+    const asins = chunk.map(c => c.asin);
+    const tag = chunk[0].tag;
+    const batchResult = await fetchProductsBatch(asins, tag);
+    Object.assign(allResults, batchResult);
+  }
+
+  return gifts.map(g => ({
+    asin: g.asin,
+    data: allResults[g.asin] || makeFallback(g.asin, g.tag)
   }));
 }

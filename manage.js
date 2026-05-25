@@ -9,6 +9,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import process from 'node:process';
+import { profileDisplayLabels, normalizePriceRange } from './src/lib/profiles.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -69,8 +70,12 @@ function loadData() {
 }
 
 function saveData(gifts, secondary) {
-    fs.writeFileSync(GIFTS_PATH, JSON.stringify(gifts, null, 2), 'utf8');
-    fs.writeFileSync(SECONDARY_PATH, JSON.stringify(secondary, null, 2), 'utf8');
+    const tmpGifts = GIFTS_PATH + '.tmp';
+    const tmpSecondary = SECONDARY_PATH + '.tmp';
+    fs.writeFileSync(tmpGifts, JSON.stringify(gifts, null, 2), 'utf8');
+    fs.writeFileSync(tmpSecondary, JSON.stringify(secondary, null, 2), 'utf8');
+    fs.renameSync(tmpGifts, GIFTS_PATH);
+    fs.renameSync(tmpSecondary, SECONDARY_PATH);
 }
 
 function status() {
@@ -116,30 +121,20 @@ function promote(idOrAsin) {
 
     // REFUERZO: Convertir profile_fit (string) en profiles (array) con el nombre de perfil correcto
     if (product.profile_fit && !product.profiles) {
-        // Mapeo simple de profile_fit a profiles (ajustar según los perfiles reales del catálogo)
         const fit = product.profile_fit.trim();
-        let profileName = '';
-        switch (fit) {
-            case 'amigo-invisible':
-                profileName = 'Para amigo invisible'; break;
-            case 'detalle':
-                profileName = 'Para el detalle'; break;
-            case 'solo-porque-si':
-                profileName = 'Solo porque sí'; break;
-            case 'quien-lo-tiene-todo':
-                profileName = 'Para quien lo tiene todo'; break;
-            case 'basicos-utiles':
-                profileName = 'Básicos útiles'; break;
-            case 'abuelos':
-                profileName = 'Para los abuelos'; break;
-            case 'ninos':
-                profileName = 'Para niños (5–12 años)'; break;
-            case 'pareja':
-                profileName = 'Para tu pareja'; break;
-            // Añadir más casos según los perfiles del catálogo
-            default:
-                // Si no hay mapeo, usar el valor tal cual pero capitalizado
-                profileName = 'Perfil: ' + fit;
+        const normalizedFit = fit.replace('-', '_');
+        let profileName = profileDisplayLabels[fit] || profileDisplayLabels[normalizedFit] || '';
+        
+        if (!profileName) {
+            switch (fit) {
+                case 'amigo-invisible': profileName = 'Para amigo invisible'; break;
+                case 'detalle': profileName = 'Para el detalle'; break;
+                case 'solo-porque-si': profileName = 'Solo porque sí'; break;
+                case 'quien-lo-tiene-todo': profileName = 'Para quien lo tiene todo'; break;
+                case 'basicos-utiles': profileName = 'Básicos útiles'; break;
+                case 'ninos': profileName = 'Para niños (5–12 años)'; break;
+                default: profileName = 'Perfil: ' + fit;
+            }
         }
         product.profiles = [profileName];
     }
@@ -221,11 +216,11 @@ function promote(idOrAsin) {
             const gProfile = getProfileFromId(g.id);
             if (productTier2 === 'occasion') {
                 if (g.tier === 'occasion' && gProfile === productProfile2) {
-                    return order.indexOf(g.price_range) > order.indexOf(product.price_range);
+                    return order.indexOf(normalizePriceRange(g.price_range)) > order.indexOf(normalizePriceRange(product.price_range));
                 }
             } else {
                 if (g.tier === productTier2 && gProfile === productProfile2) {
-                    return order.indexOf(g.price_range) > order.indexOf(product.price_range);
+                    return order.indexOf(normalizePriceRange(g.price_range)) > order.indexOf(normalizePriceRange(product.price_range));
                 }
             }
             return false;
@@ -249,7 +244,7 @@ function promote(idOrAsin) {
             if (insertIndex === -1) {
                 insertIndex = gifts.findIndex(g => {
                     if (productTier2 === 'occasion') {
-                        return g.tier === 'occasion' && order.indexOf(g.price_range) > order.indexOf(product.price_range);
+                        return g.tier === 'occasion' && order.indexOf(normalizePriceRange(g.price_range)) > order.indexOf(normalizePriceRange(product.price_range));
                     } else {
                         return g.tier === productTier2 && order.indexOf(getProfileFromId(g.id)) > order.indexOf(productProfile2);
                     }
