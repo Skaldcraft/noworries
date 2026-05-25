@@ -133,6 +133,18 @@ app.use((req, res, next) => {
   return next();
 });
 
+// 301 redirects for merged profiles
+const PROFILE_301_REDIRECTS = {
+  '/perfil/manitas': '/perfil/para-papa',
+  '/perfil/para-manitas': '/perfil/para-papa',
+  '/perfil/para-lectores': '/perfil/para-creativos',
+};
+app.use((req, res, next) => {
+  const target = PROFILE_301_REDIRECTS[req.path];
+  if (target) return res.redirect(301, target);
+  return next();
+});
+
 // 0. Health check
 app.get('/ping', (req, res) => res.send('pong'));
 

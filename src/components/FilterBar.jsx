@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
-import { getProfileIdFromGiftId, profileDisplayLabels, featuredAccessProfiles } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileDisplayLabels, featuredAccessProfiles, hiddenProfiles } from '@/lib/profiles';
 
 function FilterBar({ onFilterChange, activeFilters }) {
   const { t } = useTranslation();
@@ -36,13 +36,11 @@ function FilterBar({ onFilterChange, activeFilters }) {
     mascotas: 'personality',
     gente_tecnologica: 'personality',
     para_videojugadores: 'personality',
-    manitas: 'personality',
     cuidarse: 'personality',
     deportistas: 'personality',
     viajeros: 'personality',
     cocinillas: 'personality',
     creativos: 'personality',
-    lectores: 'personality',
     ecologistas: 'personality',
     gente_casera: 'personality',
     nuevo_hogar: 'occasion',
@@ -67,7 +65,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
     const seen = new Set();
 
     standardProfileOrder.forEach((profileId) => {
-      if (featuredAccessProfiles.includes(profileId) || seen.has(profileId)) return;
+      if (featuredAccessProfiles.includes(profileId) || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId];
       if (!segment) return;
 
@@ -78,7 +76,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
 
     giftsData.forEach((gift) => {
       const profileId = getProfileIdFromGiftId(gift.id);
-      if (!profileId || featuredAccessProfiles.includes(profileId) || seen.has(profileId)) return;
+      if (!profileId || featuredAccessProfiles.includes(profileId) || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId] || gift.tier;
       if (!grouped[segment]) return;
 

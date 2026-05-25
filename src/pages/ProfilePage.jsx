@@ -41,6 +41,9 @@ function ProfilePage() {
     'nueva-etapa': 'nueva_etapa',
     'despedida': 'nueva_etapa',
     'nuevo-trabajo': 'nueva_etapa',
+    'manitas': 'papa',
+    'para-manitas': 'papa',
+    'para-lectores': 'creativos',
   };
   const profileId = profileSlugMap[slug] || slug;
   const [searchParams] = useSearchParams();
