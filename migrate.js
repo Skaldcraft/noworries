@@ -1,5 +1,6 @@
+/* eslint-env node */
+/* eslint-disable no-undef */
 const { Client } = require('pg');
-
 async function runMigrations() {
   const client = new Client({
     user: 'postgres',

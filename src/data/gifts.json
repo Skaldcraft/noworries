@@ -476,8 +476,8 @@
   },
   {
     "id": "for-babies-under15-set-muselinas",
-    "recipient": "PARA BEBÉS",
-    "emoji": "👶",
+    "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
+    "emoji": "👨‍🍼👩‍🍼",
     "tier": "person",
     "price_range": "under15",
     "asin": "B0FPXKK5N5",
@@ -498,8 +498,8 @@
   },
   {
     "id": "for-babies-15-35-sophie-jirafa",
-    "recipient": "PARA BEBÉS",
-    "emoji": "👶",
+    "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
+    "emoji": "👨‍🍼👩‍🍼",
     "tier": "person",
     "price_range": "15-35",
     "asin": "B002YT8DQ8",
@@ -523,8 +523,8 @@
   },
   {
     "id": "for-babies-35-70-gimnasio-actividades",
-    "recipient": "PARA BEBÉS",
-    "emoji": "👶",
+    "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
+    "emoji": "👨‍🍼👩‍🍼",
     "tier": "person",
     "price_range": "35-70",
     "asin": "B0DMR1LB4F",
@@ -660,6 +660,41 @@
     ]
   },
   {
+    "id": "for-kids-70-150-porteria-jardin",
+    "recipient": "PARA NIÑOS (5–12 AÑOS)",
+    "emoji": "🧒",
+    "tier": "person",
+    "price_range": "70-150",
+    "asin": "B0FQ47MWNV",
+    "product_name": "Portería para jardín",
+    "justification": "Portería de fútbol metálica pensada para que los peques (y no tan peques) monten su propio campo en el jardín y se pasen la tarde tirando a puerta. Se monta rápido gracias a los tubos etiquetados y al sistema de encaje sencillo, incluye pared de tiro para practicar puntería y una red resistente que aguanta sin problema los chutazos diarios.",
+    "why_it_works": "Porque invita a jugar sin complicaciones: se monta en poco tiempo, el marco de acero y el recubrimiento resistente a la intemperie la hacen estable y duradera en exterior, y la pared de tiro convierte cada disparo en un reto que engancha a niños y adultos. La red de malla fina está preparada para uso frecuente y entrenamientos en el jardín, ofreciendo una sensación de 'portería de verdad' que anima a repetir partido una y otra vez.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FQ47MWNV/?tag=skaldcraft-21",
+    "image": "/images/porteria-jardin.jpg",
+    "profileTags": [
+      "ninos"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos",
+      "aficionado-experto"
+    ],
+    "searchTerms": [
+      "porteria",
+      "futbol",
+      "jardin",
+      "infantil",
+      "nino",
+      "nina",
+      "gol",
+      "entrenamiento"
+    ]
+  },
+  {
     "id": "for-teens-under15-tripode-movil",
     "recipient": "PARA ADOLESCENTES",
     "emoji": "🧑‍🦱🧑‍🦰",
@@ -673,6 +708,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FSD7M3CC/?tag=skaldcraft-21",
     "image": "/images/tripode-movil.jpg",
+    "profileTags": ["adolescentes", "tecnologicos"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["animacion", "recuerdos"],
     "searchTerms": [
       "kit vlogging movil",
       "tripode movil",
@@ -695,6 +733,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C3HCD34R/?tag=skaldcraft-21",
     "image": "/images/auriculares-soundcore.jpg",
+    "profileTags": ["tecnologicos"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["ver-en-casa", "ambiente"],
     "searchTerms": [
       "adolescente",
       "teen",
@@ -706,6 +747,24 @@
       "soundcore",
       "q20i"
     ]
+  },
+  {
+    "id": "for-teens-15-35-quizz-futbol",
+    "recipient": "PARA ADOLESCENTES",
+    "emoji": "🧑‍🦱🧑‍🦰",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0D81C92T7",
+    "product_name": "Quizz de fútbol",
+    "justification": "Fanzone es un juego de mesa de fútbol pensado para jugar rápido y con tensión desde el primer momento. Un Game Master electrónico lanza datos y preguntas, y los jugadores tienen que decidir si son verdaderos o falsos antes que nadie. Entre el timbre, los puntos que cambian de manos y las preguntas de mundiales, jugadores o curiosidades, la partida se vuelve bastante competitiva sin darse cuenta.",
+    "why_it_works": "Para grupos de amigos apasionados del fútbol no es otro juego más, sino que encaja directamente con algo que ya les gusta y con los que les gustará picarse. Saca ese punto de competir, discutir datos y querer tener razón, sobre todo cuando hay más gente viendo un partido o quedando en casa.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D81C92T7/?tag=skaldcraft-21",
+    "image": "/images/preguntas-futbol.jpg",
+    "profileTags": [],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["entre-partidos"]
   },
   {
     "id": "for-grandparents-under15-calentador-manos",
@@ -818,6 +877,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0B5Y9RLVW/?tag=skaldcraft-21",
     "image": "/images/throw-juego.jpg",
+    "profileTags": ["mejor_amigo", "gente_casera"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["entre-partidos"],
     "searchTerms": [
       "throw",
       "avocado",
@@ -842,6 +904,30 @@
       "tablas",
       "bambu",
       "receta"
+    ]
+  },
+  {
+    "id": "for-best-friend-35-70-karaoke-portatil",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0FL793JTL",
+    "product_name": "Karaoke portátil con pantalla",
+    "justification": "No es algo que se suela comprar por iniciativa propia, pero cuando aparece en una reunión cambia la dinámica por completo: de estar viendo algo a participar, cantar y reírse un rato. Es más una experiencia compartida que un objeto, y por eso suele funcionar especialmente bien.",
+    "why_it_works": "Este karaoke todo en uno reúne altavoz potente, pantalla con letras y dos micrófonos inalámbricos en un solo equipo. Permite buscar canciones directamente, seguirlas sin depender del móvil y montar algo parecido a un mini escenario en casa o fuera. Funciona también conectado a la TV, lo que amplía bastante la experiencia cuando hay más gente.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FL793JTL/?tag=skaldcraft-21",
+    "image": "/images/karaoke-amiga.jpg",
+    "searchTerms": [
+      "karaoke",
+      "cantar",
+      "fiesta",
+      "reunion",
+      "musica",
+      "microfono",
+      "altavoz"
     ]
   },
   {
@@ -953,6 +1039,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07TFGZ33M/?tag=skaldcraft-21",
     "image": "/images/altavoz-system-urban.jpg",
+    "profileTags": ["tecnologicos"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["ver-en-casa", "ambiente"],
     "searchTerms": [
       "altavoz",
       "bluetooth",
@@ -974,6 +1063,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09296GQ55/?tag=skaldcraft-21",
     "image": "/images/cluebox.jpg",
+    "profileTags": ["gente_casera", "mejor_amigo"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["entre-partidos", "aficionado-experto"],
     "searchTerms": [
       "juego",
       "escape",
@@ -1133,6 +1225,40 @@
     ]
   },
   {
+    "id": "for-fitness-35-70-camiseta-seleccion",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0D5C1ZFY3",
+    "product_name": "Camiseta de la selección con tu nombre",
+    "justification": "Vive el Mundial 2026 con la camiseta de España puesta desde el primer himno hasta el último minuto añadido. Es de esas prendas que te apetece llevar en casa, en el bar o en el estadio, porque deja claro desde lejos de qué lado estás. El hecho de poder personalizarla con tu nombre, el de tu ídolo o tu dorsal talismán la convierte en algo más que una camiseta: es tu 'armadura' para cada partido.",
+    "why_it_works": "El tejido es ligero y transpirable, pensado para aguantar nervios, saltos y celebraciones sin agobiar, tanto si la llevas para animar como para jugar tu propio partido después. Y cuando acabe el Mundial, te queda como recuerdo de todo lo vivido… y lista para sacar otra vez en la próxima convocatoria de La Roja.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D5C1ZFY3/?tag=skaldcraft-21",
+    "image": "/images/camiseta-mundial.jpg",
+    "profileTags": [
+      "deportistas"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "animacion",
+      "recuerdos"
+    ],
+    "searchTerms": [
+      "camiseta",
+      "seleccion",
+      "espana",
+      "mundial",
+      "futbol",
+      "personalizada",
+      "roja"
+    ]
+  },
+  {
     "id": "for-traveler-under15-botella-agua",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚄",
@@ -1146,6 +1272,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DQ8JRWWM/?tag=skaldcraft-21",
     "image": "/images/botella-plegable.jpg",
+    "profileTags": ["viajeros"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["viajar"],
     "searchTerms": [
       "botella",
       "agua",
@@ -1170,6 +1299,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DBLWY1SG/?tag=skaldcraft-21",
     "image": "/images/lavadora-viaje.jpg",
+    "profileTags": ["viajeros"],
+    "eventTags": [],
+    "useCaseTags": ["viajar"],
     "searchTerms": [
       "lavadora",
       "viaje",
@@ -1190,9 +1322,79 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C23CTDTV/?tag=skaldcraft-21",
     "image": "/images/organizador-maleta.jpg",
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
+    ],
     "searchTerms": [
       "organizadores",
       "maleta"
+    ]
+  },
+  {
+    "id": "for-traveler-70-150-osprey-fairview",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚄",
+    "tier": "personality",
+    "price_range": "70-150",
+    "asin": "B0FGXXL2V2",
+    "product_name": "Mochila de alta calidad Osprey Fairview 40",
+    "justification": "Osprey Fairview 40 Backpack combina materiales resistentes y construcción ligera para soportar años de aeropuertos y trayectos sin añadir peso innecesario. El sistema de hombreras y cinturón lumbar se guarda cuando la facturas o la llevas como bolso, y el ajuste del respaldo está pensado para resultar cómodo durante horas, con versiones específicas para hombre y mujer y compatibilidad con mochila de día acoplable. Al contar con certificación bluesign, garantiza tejidos y procesos seleccionados bajo criterios ambientales y sociales más estrictos, reforzando la idea de mochila duradera y responsable.",
+    "why_it_works": "Una mochila de viaje que aúna ligereza, resistencia y versatilidad para acompañar años de desplazamientos. Su construcción con materiales duraderos, el sistema de transporte que se guarda al facturar y la compatibilidad con una mochila de día la convierten en una herramienta de viaje completa que se adapta a cualquier tipo de desplazamiento.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FGXXL2V2/?tag=skaldcraft-21",
+    "image": "/images/osprey-fairview.jpg",
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
+    ],
+    "searchTerms": [
+      "mochila",
+      "viaje",
+      "osprey",
+      "fairview",
+      "cabina",
+      "equipaje",
+      "mochilon"
+    ]
+  },
+  {
+    "id": "for-traveler-under15-candado-cable",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "",
+    "product_name": "Candado TSA con cable flexible y combinación",
+    "justification": "Viaja sin preocupaciones: protege maletas y mochilas sin que las rompan en controles. Cable de acero flexible que se adapta a cualquier cremallera, combinación de 3 dígitos fácil de ajustar y cuerpo resistente que se nota sólido desde el primer uso.",
+    "why_it_works": "Se usa siempre: en aeropuertos, hostales, gimnasio o taquilla. No necesita llaves, no se atasca y dura viajes y rutinas diarias. Compacto, fiable y versátil, acompaña tanto escapadas cortas como largos recorridos.",
+    "note": "En los aeropuertos de EE.UU. y en cualquier aeropuerto con destino a este país, la seguridad puede abrir tu maleta sin avisarte. Un candado TSA tiene una cerradura especial que solo ellos pueden abrir. El equipaje quedará protegido y podrán revisarlo sin romper el candado.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://amzn.to/4e6yVXd",
+    "image": "/images/candados-tsa.jpg",
+    "profileTags": ["viajeros"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["viajar"],
+    "searchTerms": [
+      "candado",
+      "cable",
+      "combinacion",
+      "maleta",
+      "viaje",
+      "seguridad",
+      "tsa"
     ]
   },
   {
@@ -1237,7 +1439,7 @@
   },
   {
     "id": "for-techies-15-35-barra-luz",
-    "recipient": "PARA TECNOLÓGICOS/GAMERS",
+    "recipient": "PARA TECNOLÓGICOS",
     "emoji": "🖥️",
     "tier": "personality",
     "price_range": "15-35",
@@ -1260,7 +1462,7 @@
   },
   {
     "id": "for-techies-15-35-teclado-plegable",
-    "recipient": "PARA TECNOLÓGICOS/GAMERS",
+    "recipient": "PARA TECNOLÓGICOS",
     "emoji": "🖥️",
     "tier": "personality",
     "price_range": "15-35",
@@ -1284,7 +1486,7 @@
   },
   {
     "id": "for-techies-35-70-camara-web",
-    "recipient": "PARA TECNOLÓGICOS/GAMERS",
+    "recipient": "PARA TECNOLÓGICOS",
     "emoji": "🖥️",
     "tier": "personality",
     "price_range": "35-70",
@@ -1299,6 +1501,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BX94BJFR/?tag=skaldcraft-21",
     "image": "/images/camara-web.jpg",
+    "profileTags": ["tecnologicos", "gente_casera"],
+    "eventTags": [],
+    "useCaseTags": ["ver-en-casa", "recuerdos"],
     "searchTerms": [
       "camara",
       "emeet",
@@ -1307,16 +1512,17 @@
     ]
   },
   {
-    "id": "for-techies-35-70-microfono-tonor",
-    "recipient": "PARA TECNOLÓGICOS/GAMERS",
-    "emoji": "🖥️",
+    "id": "for-gamers-35-70-microfono-tonor",
+    "recipient": "PARA VIDEOJUGADORES",
+    "emoji": "🎮",
     "tier": "personality",
     "price_range": "35-70",
     "asin": "B0CCVBQRFX",
     "product_name": "Micrófono dinámico TONOR TD510+ USB/XLR con brazo y mute",
     "profiles": [
-      "Para tecnológicos/gamers"
+      "Para videojugadores"
     ],
+    "profileTags": ["para_videojugadores"],
     "justification": "Encaja muy bien en setups de gaming, streaming y podcast porque eleva la calidad de voz sin complicar la puesta en marcha. Su patron cardioide y la supresion de ruido ayudan a recortar ambiente, y la doble conexion USB/XLR permite empezar facil y escalar a interfaz o mezclador cuando el usuario quiere un salto de calidad.",
     "why_it_works": "Tiene uso real y repetido: control de volumen integrado, boton mute y monitorizacion por jack 3,5 mm para ajustar la voz en tiempo real. Con respuesta de 60 Hz-17 kHz y buen margen de SPL, mantiene una captura clara y calida tanto en directos como en grabaciones, por lo que no se queda en capricho puntual.",
     "tag": "skaldcraft-21",
@@ -1379,7 +1585,7 @@
   },
   {
     "id": "for-newparents-15-35-body-mama-bebe",
-    "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+    "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
     "emoji": "👨‍🍼👩‍🍼",
     "tier": "occasion",
     "price_range": "15-35",
@@ -1391,6 +1597,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0F3D2D96L/?tag=skaldcraft-21",
     "image": "/images/body-mama-bebe.jpg",
+    "profileTags": ["bebes"],
+    "eventTags": [],
+    "useCaseTags": ["animacion", "recuerdos"],
     "searchTerms": [
       "body",
       "camiseta mujer",
@@ -1400,7 +1609,7 @@
   },
   {
     "id": "for-newparents-35-70-vigilabebes-audio",
-    "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+    "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
     "emoji": "👨‍🍼👩‍🍼",
     "tier": "occasion",
     "price_range": "35-70",
@@ -1440,7 +1649,7 @@
   },
   {
     "id": "new-job-15-35-mini-bloc",
-    "recipient": "NUEVO TRABAJO/ASCENSO",
+    "recipient": "NUEVA ETAPA",
     "emoji": "📈",
     "tier": "occasion",
     "price_range": "15-35",
@@ -1602,6 +1811,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DJH35HTB/?tag=skaldcraft-21",
     "image": "/images/botella-termica.jpg",
+    "profileTags": ["viajeros", "ecologistas"],
+    "eventTags": [],
+    "useCaseTags": ["viajar"],
     "searchTerms": [
       "filtro",
       "infusor",
@@ -1680,6 +1892,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07X8CVLRP/?tag=skaldcraft-21",
     "image": "/images/guatafac.jpg",
+    "profileTags": ["gente_casera", "mejor_amigo"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["entre-partidos", "aficionado-experto"],
     "searchTerms": [
       "guatafac",
       "juego de mesa adultos",
@@ -1706,10 +1921,76 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
     "image": "/images/reposabrazos.jpg",
+    "profileTags": [],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["ver-en-casa"],
     "searchTerms": [
       "organizador",
       "antideslizante",
       "reposabrazos"
+    ]
+  },
+  {
+    "id": "for-homebodies-35-70-mesa-auxiliar",
+    "recipient": "PARA GENTE CASERA",
+    "emoji": "🛋️",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B09D7MPQTR",
+    "product_name": "Mesa auxiliar con enchufes y USB",
+    "justification": "La mesa auxiliar VASAGLE combina superficie, almacenaje y puntos de carga en un formato estrecho que encaja bien junto al sofá o la cama. Permite tener a mano lo habitual (móvil, bebida, mando, libro) mientras cargas varios dispositivos sin depender de enchufes lejanos. La bolsa lateral y el estante inferior añaden espacio útil sin recargar visualmente.",
+    "why_it_works": "Práctico regalo que resuelve varios pequeños inconvenientes de golpe: cables que no llegan, cosas desperdigadas, falta de sitio cerca del sofá o la mesilla. No es un cambio llamativo, pero sí de los que se integran en la rutina y se agradecen todos los días, especialmente en espacios donde cada centímetro cuenta.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09D7MPQTR/?tag=skaldcraft-21",
+    "image": "/images/mesa-auxiliar.jpg",
+    "profileTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "mesa",
+      "auxiliar",
+      "sofá",
+      "enchufes",
+      "usb",
+      "almacenaje",
+      "vasagle"
+    ]
+  },
+  {
+    "id": "for-homebodies-70-150-barra-sonido",
+    "recipient": "PARA GENTE CASERA",
+    "emoji": "🛋️",
+    "tier": "personality",
+    "price_range": "70-150",
+    "asin": "B0CL6ZMTCG",
+    "product_name": "Barra de sonido 2.2 potente y versátil",
+    "justification": "La ULTIMEA Apollo S40 Pro mejora justo lo que más se nota en una tele: las voces y los graves. Los diálogos se entienden mejor incluso con volumen bajo, y el sonido gana cuerpo en películas, música o retransmisiones deportivas, donde el ambiente y los comentarios se perciben mucho más claros. Su diseño divisible también permite colocarla según el espacio, adaptándose bien tanto a muebles pequeños como a setups más abiertos.",
+    "why_it_works": "Encaja muy bien como regalo porque cambia bastante la experiencia sin meterse en compras grandes o complicadas. Es el típico upgrade que no suele priorizarse frente a una tele nueva, pero cuando lo pruebas, hace que todo suene más lleno y más fácil de seguir. Para alguien que pasa tiempo viendo contenido en casa, se nota más de lo que cuesta.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CL6ZMTCG/?tag=skaldcraft-21",
+    "image": "/images/barra-sonido.jpg",
+    "profileTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa",
+      "ambiente"
+    ],
+    "searchTerms": [
+      "barra",
+      "sonido",
+      "altavoz",
+      "tv",
+      "cine",
+      "deportes",
+      "ultimea"
     ]
   },
   {
@@ -1756,7 +2037,7 @@
   },
   {
     "id": "farewell-15-35-caja-chocolates",
-    "recipient": "DESPEDIDA",
+    "recipient": "NUEVA ETAPA",
     "emoji": "👋",
     "tier": "occasion",
     "price_range": "15-35",
@@ -1777,7 +2058,7 @@
   },
   {
     "id": "small-gift-under15-set-te",
-    "recipient": "EL DETALLE",
+    "recipient": "UN DETALLE SIN MÁS",
     "emoji": "🙏",
     "tier": "occasion",
     "price_range": "under15",
@@ -1796,7 +2077,7 @@
   },
   {
     "id": "small-gift-under15-taza-magica",
-    "recipient": "EL DETALLE",
+    "recipient": "UN DETALLE SIN MÁS",
     "emoji": "🙏",
     "tier": "occasion",
     "price_range": "under15",
@@ -1817,7 +2098,7 @@
   },
   {
     "id": "just-because-15-35-germinador-microgreens",
-    "recipient": "SOLO PORQUE SÍ",
+    "recipient": "UN DETALLE SIN MÁS",
     "emoji": "💪",
     "tier": "occasion",
     "price_range": "15-35",
@@ -1899,6 +2180,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09PG6JYPW/?tag=skaldcraft-21",
     "image": "/images/organizador-cables.jpg",
+    "profileTags": ["tecnologicos"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["ver-en-casa"],
     "searchTerms": [
       "organizador",
       "protector",
@@ -1919,6 +2203,9 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DFYN7K8H/?tag=skaldcraft-21",
     "image": "/images/comprobador-enchufes.jpg",
+    "profileTags": ["basicos_utiles", "viajeros"],
+    "eventTags": [],
+    "useCaseTags": ["viajar"],
     "searchTerms": [
       "comprobador",
       "enchufes",

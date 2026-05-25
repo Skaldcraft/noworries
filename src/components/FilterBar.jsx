@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
-import { getProfileIdFromGiftId, profileDisplayLabels } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileDisplayLabels, featuredAccessProfiles } from '@/lib/profiles';
 
 function FilterBar({ onFilterChange, activeFilters }) {
   const { t } = useTranslation();
@@ -33,9 +33,9 @@ function FilterBar({ onFilterChange, activeFilters }) {
     abuelos: 'person',
     mejor_amigo: 'person',
     companeros: 'person',
-    nuevos_papis: 'person',
     mascotas: 'personality',
     gente_tecnologica: 'personality',
+    para_videojugadores: 'personality',
     manitas: 'personality',
     cuidarse: 'personality',
     deportistas: 'personality',
@@ -45,15 +45,12 @@ function FilterBar({ onFilterChange, activeFilters }) {
     lectores: 'personality',
     ecologistas: 'personality',
     gente_casera: 'personality',
-    quien_lo_tiene_todo: 'personality',
-    basicos_utiles: 'personality',
     cumpleanios: 'occasion',
     nuevo_hogar: 'occasion',
     nuevo_trabajo: 'occasion',
     amigo_invisible: 'occasion',
-    despedida: 'occasion',
-    detalle: 'occasion',
-    solo_porque_si: 'occasion'
+    sin_ocasion_especial: 'occasion',
+    nueva_etapa: 'occasion'
   };
 
   const standardProfileOrder = useMemo(
@@ -71,8 +68,9 @@ function FilterBar({ onFilterChange, activeFilters }) {
     const seen = new Set();
 
     standardProfileOrder.forEach((profileId) => {
+      if (featuredAccessProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId];
-      if (!segment || seen.has(profileId)) return;
+      if (!segment) return;
 
       const label = profileDisplayLabels[profileId] || styleGuide.profiles?.[profileId]?.title || profileId;
       grouped[segment].push({ id: profileId, label });
@@ -81,21 +79,15 @@ function FilterBar({ onFilterChange, activeFilters }) {
 
     giftsData.forEach((gift) => {
       const profileId = getProfileIdFromGiftId(gift.id);
+      if (!profileId || featuredAccessProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId] || gift.tier;
-      if (!profileId || !grouped[segment] || seen.has(profileId)) return;
+      if (!grouped[segment]) return;
 
       grouped[segment].push({
         id: profileId,
         label: profileDisplayLabels[profileId] || gift.recipient || profileId
       });
       seen.add(profileId);
-    });
-
-    grouped.personality = grouped.personality.sort((a, b) => {
-      const priority = ['quien_lo_tiene_todo', 'basicos_utiles'];
-      const indexA = priority.includes(a.id) ? priority.indexOf(a.id) : 99;
-      const indexB = priority.includes(b.id) ? priority.indexOf(b.id) : 99;
-      return indexA - indexB;
     });
 
     return grouped;

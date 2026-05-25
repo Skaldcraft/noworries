@@ -1,0 +1,66 @@
+/**
+ * EstrellaCard.jsx
+ * -----------------
+ * Tarjeta de producto para los "Regalos Estrella" de /mundial-futbol-2026.
+ * Usa el mismo sistema visual que ThemedGiftCard (clases themed-gift-card)
+ * más el badge y el precio específicos de esta feature.
+ *
+ * EXCLUSIVA de esta página. No importar desde fuera de MundialFutbol2026Page
+ * ni de ThemedProductGroups.
+ */
+
+import { BADGE_VALUES } from '@/data/estrella-products';
+
+export default function EstrellaCard({ product }) {
+  const { name, description, amazon_url, image_url, badge } = product;
+
+  return (
+    <article className="themed-gift-card estrella-card">
+      {/* Badge */}
+      <div className="estrella-card__badge-wrap">
+        <span className="worldcup-guide__badge estrella-card__badge">
+          {product.badge === BADGE_VALUES.MAS_ALLA_DEL_MUNDIAL ? 'Para muchos eventos' : product.badge}
+        </span>
+      </div>
+
+      {/* Imagen */}
+      <div className="themed-gift-card__image-wrap">
+        {image_url && image_url !== 'placeholder' ? (
+          <a href={amazon_url} target="_blank" rel="noopener noreferrer">
+            <img
+              src={image_url}
+              alt={name}
+              className="themed-gift-card__image"
+              loading="lazy"
+              onError={(e) => {
+                if (!e.currentTarget.src.includes('/images/placeholder.jpg')) {
+                  e.currentTarget.src = '/images/placeholder.jpg';
+                }
+              }}
+            />
+          </a>
+        ) : (
+          <div className="themed-gift-card__placeholder estrella-card__placeholder-icon">
+            ⭐
+          </div>
+        )}
+      </div>
+
+      {/* Nombre y descripción */}
+      <h3 className="themed-gift-card__title estrella-card__title">{name}</h3>
+
+      <p className="estrella-card__description">{description}</p>
+
+      {/* CTA → Amazon */}
+      <a
+        href={amazon_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="themed-gift-card__button estrella-card__cta"
+        aria-label={`Ver en Amazon: ${name}`}
+      >
+        Ver en Amazon
+      </a>
+    </article>
+  );
+}

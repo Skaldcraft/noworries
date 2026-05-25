@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, Share2, Check, Tag, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Clock, Share2, Check, Tag, ExternalLink, ChevronRight } from 'lucide-react';
 
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
@@ -16,6 +16,13 @@ import {
   getPriceLabel,
   getProfileGiftCollections,
   getProfileIdFromGiftId,
+  getProfileSlug,
+  profileSegmentById,
+  profileDisplayLabels,
+  relatedProfilesMap,
+  profileSEOTitles,
+  profileFAQ,
+  profileEmojis,
 } from '@/lib/profiles';
 
 const PRICE_COPY = {
@@ -26,7 +33,17 @@ const PRICE_COPY = {
 };
 
 function ProfilePage() {
-  const { profileId } = useParams();
+  const { profileId: slug } = useParams();
+  const profileSlugMap = {
+    'regalos-autocuidado': 'cuidarse',
+    'sin-ocasion-especial': 'sin_ocasion_especial',
+    'detalle': 'sin_ocasion_especial',
+    'solo_porque_si': 'sin_ocasion_especial',
+    'nueva-etapa': 'nueva_etapa',
+    'despedida': 'nueva_etapa',
+    'nuevo-trabajo': 'nueva_etapa',
+  };
+  const profileId = profileSlugMap[slug] || slug;
   const [searchParams] = useSearchParams();
   const selectedId = searchParams.get('id');
   const [copied, setCopied] = useState(false);
@@ -63,6 +80,26 @@ function ProfilePage() {
     }));
   }, [currentGift, displaced, primary]);
 
+  const relatedProfiles = useMemo(() => {
+    const ids = relatedProfilesMap[profileId];
+    if (!ids) return [];
+    return ids
+      .map((id) => ({
+        id,
+        title: id === 'basicos_utiles' ? 'Voy con prisa' : (profileDisplayLabels[id] || styleGuide.profiles[id]?.title || id),
+      }))
+      .filter((p) => styleGuide.profiles[p.id]);
+  }, [profileId]);
+
+  const faqItems = useMemo(() => {
+    return profileFAQ[profileId] || [];
+  }, [profileId]);
+
+  const isQuickPick = profileId === 'basicos_utiles';
+  const isToughPick = profileId === 'quien_lo_tiene_todo';
+  const pageTitle = isQuickPick ? 'Voy con prisa' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
+  const pageSubtitle = isQuickPick ? 'Ideas seguras que siempre funcionan' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
+
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -93,8 +130,8 @@ function ProfilePage() {
   return (
     <>
       <Helmet>
-        <title>{profileInfo.title} | OneClickFix</title>
-        <meta property="og:title" content={`${profileInfo.title} | Ideas de Regalo`} />
+        <title>{profileSEOTitles[profileId] || profileInfo.title} | OneClickFix</title>
+        <meta property="og:title" content={`${profileSEOTitles[profileId] || profileInfo.title} | Ideas de Regalo`} />
         <meta property="og:description" content={profileInfo.public_description} />
       </Helmet>
 
@@ -102,16 +139,22 @@ function ProfilePage() {
         <Header />
 
         <div className="bg-card border-b border-border py-5 sm:py-6">
-          <div className="max-w-[860px] mx-auto px-6 animate-in fade-in slide-in-from-bottom duration-700">
+          <div className="max-w-[860px] mx-auto px-6 animate-in slide-in-from-bottom duration-700">
             <Link to="/" className="inline-flex items-center gap-2 text-[13px] text-muted-foreground hover:text-foreground mb-4 transition-colors group">
               <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Volver a la selección
             </Link>
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left">
               <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-muted/5 rounded-full shrink-0 shadow-inner border border-border/50">
-                <span className="text-[40px] sm:text-[48px] leading-none shrink-0 filter drop-shadow-md">{currentGift?.emoji || '🎁'}</span>
+                <span className="text-[40px] sm:text-[48px] leading-none shrink-0 filter drop-shadow-md">{profileEmojis[profileId] || currentGift?.emoji || '🎁'}</span>
               </div>
               <div>
-                <h1 className="text-[22px] sm:text-[28px] font-black text-foreground leading-tight mb-1 uppercase tracking-tight">{profileInfo.title}</h1>
+                <div className="flex items-center gap-2 mb-1 justify-center sm:justify-start">
+                  <h1 className="text-[22px] sm:text-[28px] font-black text-foreground leading-tight uppercase tracking-tight">{pageTitle}</h1>
+                  <span className="text-[9px] font-bold text-[#1B4332] bg-[#1B4332]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">Selección cuidada</span>
+                </div>
+                {pageSubtitle && (
+                  <p className="text-[12px] sm:text-[13px] font-semibold text-muted-foreground/60 uppercase tracking-[0.18em] mb-2">{pageSubtitle}</p>
+                )}
                 <div className="h-1.5 w-16 bg-primary mb-3 rounded-full mx-auto sm:mx-0" />
                 <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed max-w-[600px] font-medium">{profileInfo.public_description}</p>
                 {profileInfo.support_text && (
@@ -157,6 +200,9 @@ function ProfilePage() {
                   <div className="bg-muted/5 rounded-xl p-4 sm:p-5 mb-6 border border-border/50">
                     <p className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">Por qué funciona</p>
                     <p className="text-[14px] sm:text-[15px] text-muted-foreground leading-[1.7] font-medium">{currentGift.why_it_works}</p>
+                    {currentGift.note && (
+                      <p className="text-[13px] sm:text-[14px] text-muted-foreground/80 leading-[1.7] italic mt-3">{currentGift.note}</p>
+                    )}
                   </div>
                   <div className="flex flex-col sm:flex-row gap-4">
                     <motion.a
@@ -165,19 +211,18 @@ function ProfilePage() {
                       href={currentGift.affiliate_url_format}
                       target="_blank"
                       rel="noopener noreferrer sponsored"
-                      className="flex-1 flex items-center justify-center gap-3 bg-[#FF9900] hover:bg-[#FF8C00] text-white py-2.5 px-5 rounded-full transition-all shadow-md shadow-orange-500/10 text-[1.08rem]"
+                      className="flex-1 flex items-center justify-center gap-2 bg-[#FF9900] hover:bg-[#FF8C00] text-white py-1 px-5 rounded-full transition-all shadow-md shadow-orange-500/10 text-[1rem]"
                       style={{ textDecoration: 'none' }}
                     >
-                      <AmazonMarkIcon size={22} className="shrink-0 text-white" />
-                      <span style={{ fontSize: '1.13em', fontWeight: 500, letterSpacing: '-0.01em', fontFamily: 'Montserrat, Arial, sans-serif', textDecoration: 'none', textTransform: 'none', display: 'inline-block', marginLeft: 2 }}>Ver en Amazon</span>
+                      <AmazonMarkIcon size={20} className="shrink-0 text-white" />
+                      <span style={{ fontWeight: 600, letterSpacing: '-0.01em', fontFamily: 'Montserrat, Arial, sans-serif', textDecoration: 'none', textTransform: 'none' }}>Ver en Amazon</span>
                     </motion.a>
                     <motion.button
                       whileTap={{ scale: 0.98 }}
                       onClick={handleShare}
-                      className={`flex-1 flex items-center justify-center gap-4 font-bold py-2.5 px-5 rounded-full border transition-all text-[1.08rem] ${copied ? 'bg-white border-green-400 text-green-600' : 'bg-white text-muted-foreground border-[#C8E63A] hover:border-[#A8C420]'}`}
-                      style={{ justifyContent: 'center', alignItems: 'center' }}
+                      className={`flex-1 flex items-center justify-center gap-2 font-bold py-1 px-5 rounded-full border transition-all text-[1rem] ${copied ? 'bg-white border-green-400 text-green-600' : 'bg-white text-muted-foreground border-[#C8E63A] hover:border-[#A8C420]'}`}
                     >
-                      {copied ? (<><Check size={24} style={{ marginRight: 10, verticalAlign: 'middle' }} /> <span style={{ fontSize: '1.18em', fontWeight: 800, verticalAlign: 'middle' }}>¡Copiado!</span></>) : (<><Share2 size={24} style={{ marginRight: 10, verticalAlign: 'middle' }} /> <span style={{ fontSize: '1.18em', fontWeight: 800, verticalAlign: 'middle' }}>Compartir</span></>)}
+                      {copied ? (<><Check size={20} /> <span style={{ fontWeight: 800 }}>¡Copiado!</span></>) : (<><Share2 size={20} /> <span style={{ fontWeight: 800 }}>Compartir</span></>)}
                     </motion.button>
                   </div>
                 </motion.div>
@@ -186,12 +231,13 @@ function ProfilePage() {
 
             {historyProducts.length > 0 && (
               <section>
-                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] flex items-center gap-2 mb-8 opacity-70">
+                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] flex items-center gap-2 mb-1 opacity-70">
                   <Clock size={16} /> Más regalos para este perfil
                 </h2>
+                <p className="text-[11px] text-muted-foreground/60 mb-6 font-medium">Pocas ideas, bien elegidas</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                   {historyProducts.map((item, index) => (
-                    <div key={item.id} className={`bg-card rounded-2xl border border-border overflow-hidden flex flex-col p-5 shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1 animate-in fade-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
+                    <div key={item.id} className={`bg-card rounded-2xl border border-border overflow-hidden flex flex-col p-5 shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1 animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
                       {item.image && (
                         <div className="h-[170px] mb-5 flex items-center justify-center bg-muted/5 rounded-xl border border-border/50">
                           <img
@@ -220,6 +266,96 @@ function ProfilePage() {
                         </Link>
                       </div>
                     </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {styleGuide.profiles?.basicos_utiles && (
+              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
+                <h2 className="text-[15px] font-black text-foreground mb-2">Si quieres algo fácil de acertar</h2>
+                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed font-medium mb-3">
+                  {styleGuide.profiles.basicos_utiles.public_description}
+                </p>
+                <Link to={`/perfil/${getProfileSlug('basicos_utiles')}`} className="inline-flex items-center gap-1.5 text-[14px] font-bold transition-all hover:gap-2" style={{ color: '#008000' }}>
+                  Ver ideas seguras <ChevronRight size={14} />
+                </Link>
+              </section>
+            )}
+
+            {styleGuide.profiles?.quien_lo_tiene_todo && (
+              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6" style={{ borderColor: 'rgba(123, 45, 38, 0.2)' }}>
+                <h2 className="text-[15px] font-black text-foreground mb-2">El clásico «tiene de todo»</h2>
+                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed font-medium mb-3">
+                  {styleGuide.profiles.quien_lo_tiene_todo.public_description}
+                </p>
+                <Link to={`/perfil/${getProfileSlug('quien_lo_tiene_todo')}`} className="inline-flex items-center gap-1.5 text-[14px] font-bold transition-all hover:gap-2" style={{ color: '#7B2D26' }}>
+                  Ver ideas originales <ChevronRight size={14} />
+                </Link>
+              </section>
+            )}
+
+            {relatedProfiles.length > 0 && (
+              <section>
+                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-4 opacity-70">
+                  También te puede interesar
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {relatedProfiles.map((profile) => (
+                    <Link
+                      key={profile.id}
+                      to={`/perfil/${getProfileSlug(profile.id)}`}
+                      className="px-4 py-2 rounded-full border border-[#C8E63A] bg-[#f7f7f2] text-[12px] font-medium hover:bg-[#c8e63a] transition-colors"
+                      style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
+                    >
+                      {profile.title}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {['cuidarse', 'deportistas', 'ecologistas'].includes(profileId) && (
+              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
+                <h2 className="text-[15px] font-black text-foreground mb-3">También puede interesarte</h2>
+                <div className="space-y-3">
+                  {profileId !== 'deportistas' && (
+                    <Link to={`/perfil/${getProfileSlug('deportistas')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                      <p className="text-[14px] font-bold text-foreground">Si buscas regalos para deportistas</p>
+                      <p className="text-[12px] text-muted-foreground font-medium">Equipamiento y accesorios para quienes entrenan a diario.</p>
+                    </Link>
+                  )}
+                  {profileId !== 'ecologistas' && (
+                    <Link to={`/perfil/${getProfileSlug('ecologistas')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                      <p className="text-[14px] font-bold text-foreground">Si buscas regalos para ecologistas</p>
+                      <p className="text-[12px] text-muted-foreground font-medium">Productos sostenibles y respetuosos con el medio ambiente.</p>
+                    </Link>
+                  )}
+                  {profileId !== 'cuidarse' && (
+                    <Link to={`/perfil/${getProfileSlug('cuidarse')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                      <p className="text-[14px] font-bold text-foreground">Si buscas regalos de bienestar y autocuidado</p>
+                      <p className="text-[12px] text-muted-foreground font-medium">Wellness, cuidado personal y pequeños lujos cotidianos.</p>
+                    </Link>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {faqItems.length > 0 && (
+              <section>
+                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-4 opacity-70">
+                  Preguntas frecuentes
+                </h2>
+                <div className="space-y-3">
+                  {faqItems.map((faq, idx) => (
+                    <details key={idx} className="bg-card rounded-xl border border-border/50 overflow-hidden group">
+                      <summary className="cursor-pointer px-4 py-3.5 text-[14px] font-bold text-foreground hover:bg-muted/5 transition-colors list-none flex items-center justify-between">
+                        {faq.q}
+                      </summary>
+                      <div className="px-4 pb-4 pt-1">
+                        <p className="text-[13px] text-muted-foreground leading-relaxed font-medium">{faq.a}</p>
+                      </div>
+                    </details>
                   ))}
                 </div>
               </section>

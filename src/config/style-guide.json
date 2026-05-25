@@ -41,12 +41,12 @@
             "examples": ["kit herramientas marca", "maquinilla afeitar clásica", "billetera cuero", "termo doble pared"]
         },
         "bebes": {
-            "title": "PARA BEBÉS",
-            "public_description": "Encuentra aquí regalos prácticos que los padres agradecerán. Porque el bebé, mientras esté a gusto... También regalos bonitos sin peligro de colores o tallas no deseados.",
-            "description": "El receptor es el bebé, el agradecimiento es de los padres. Necesidad práctica de los primeros meses. Evitar ropa (tallas) y juguetes plástico genéricos. Incluir también regalos no tan prácticos pero sin problemas de tallas: mantas, juguetes móviles ecológicos, almohada para la silla del coche, mordedores naturales o sacos de dormir.",
-            "keywords": ["práctico", "seguridad", "comodidad", "calidad"],
-            "exclusions": ["ropa", "juguetes plástico baratos"],
-            "examples": ["monitor bebé", "saco dormir", "humidificador ultrasónico", "manta muselina orgánica"]
+            "title": "PARA BEBÉS / NUEVOS PAPÁS",
+            "public_description": "Encuentra aquí regalos prácticos que los padres agradecerán. Porque el bebé, mientras esté a gusto... También regalos bonitos sin peligro de colores o tallas no deseados, y detalles pensados para que los nuevos papás y mamás se cuiden un poco.",
+            "description": "El receptor es el bebé, el agradecimiento es de los padres. Necesidad práctica de los primeros meses. Incluye también regalos para los padres: alivio, descanso o autocuidado. Evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja.",
+            "keywords": ["práctico", "seguridad", "comodidad", "calidad", "autocuidado padres"],
+            "exclusions": ["ropa", "juguetes plástico baratos", "tecnológico"],
+            "examples": ["monitor bebé", "saco dormir", "humidificador ultrasónico", "manta muselina orgánica", "set de infusiones relajantes", "termo premium"]
         },
         "ninos": {
             "title": "PARA NIÑOS (5-12 AÑOS)",
@@ -81,8 +81,8 @@
             "examples": ["planta escritorio cuidada", "set snacks gourmet", "agenda diseño marca"]
         },
         "cuidarse": {
-            "title": "PARA QUIENES SE CUIDAN",
-            "public_description": "Ese lujo cotidiano que siempre tienen en favoritos y nunca se compran. Productos de referencia para los que se toman en serio su bienestar.",
+            "title": "REGALOS PARA QUIENES SE CUIDAN",
+            "public_description": "Regalos wellness, regalos autocuidado y regalos bienestar para quien se toma en serio su cuidado personal. Pequeños lujos cotidianos que siempre tienen en favoritos y nunca se compran.",
             "description": "Atención consciente al cuerpo: piel, sueño, bienestar. Productos de referencia con barrera de precio. Evitar suplementos y aparatos ejercicio.",
             "keywords": ["skincare", "aromaterapia", "sueño ergonómico", "bienestar"],
             "exclusions": ["suplementos alimenticios", "mancuernas/pesas", "máquinas gimnasio"],
@@ -136,14 +136,6 @@
             "exclusions": ["velas genéricas", "ropa", "tecnología específica", "tazas aburridas"],
             "examples": ["kits de experiencia", "objetos de diseño con sorpresa", "productos de placer personal", "caprichos gourmet"]
         },
-        "nuevos_papis": {
-            "title": "PARA NUEVOS PAPÁS Y MAMÁS",
-            "public_description": "Regalos pensados para darles un respiro y recordarles que lo están haciendo genial.",
-            "description": "Para los padres, no para el bebé. Alivio, descanso o autocuidado. Evitar centrado en el bebé.",
-            "keywords": ["autocuidado padres", "descanso", "facilitar vida", "confort"],
-            "exclusions": ["ropa bebé", "juguetes", "pañales", "tecnológico"],
-            "examples": ["infusiones relajantes", "bálsamos", "termos premium", "mantas sofá"]
-        },
         "nuevo_hogar": {
             "title": "NUEVO HOGAR",
             "public_description": "Detalles bonitos y útiles para convertir cajas en calma.",
@@ -168,13 +160,21 @@
             "exclusions": ["tallas", "íntimo", "estética marcada", "dependiente de afición"],
             "examples": ["gadgets de escritorio curiosos", "objetos de confort universales", "detalles sensoriales básicos"]
         },
-        "detalle": {
-            "title": "EL DETALLE",
-            "public_description": "Ese gesto de cortesía que te hace quedar estupendamente. Pequeños lujos visuales y prácticos para cualquier visita.",
-            "description": "Situaciones informales. Atractivo visual, pequeño, neutro. Gastronomía refinada, velas diseño, plantas pequeñas. Presupuesto bajo (hasta 20€).",
-            "keywords": ["cortaría", "atractivo visual", "pequeño lujo", "considerado"],
-            "exclusions": ["tallas", "personal", "barato de relleno"],
-            "examples": ["gastronomía gourmet mini", "velas de diseño", "plantas decorativas pequeñas"]
+        "nueva_etapa": {
+            "title": "REGALOS PARA QUIEN EMPIEZA ALGO NUEVO",
+            "public_description": "Regalos para una nueva etapa: despedidas, nuevos trabajos y ascensos. Ideas para celebrar un cambio importante y empezar con buen pie.",
+            "description": "Agrupa despedidas y comienzos laborales. Dos contextos: fin de etapa (jubilación, mudanza, cambio) y nuevo comienzo profesional (trabajo nuevo, ascenso). Productos emotivos o inspiradores. Evitar lo efímero o excesivamente técnico.",
+            "keywords": ["nueva etapa", "despedida", "nuevo trabajo", "comienzo", "transición"],
+            "exclusions": ["efímero", "flores", "técnico complejo"],
+            "examples": ["caja de bombones premium", "miniblock notas diseño", "objetos de escritorio con significado", "accesorios para nueva rutina"]
+        },
+        "sin_ocasion_especial": {
+            "title": "UN DETALLE SIN MÁS MOTIVO QUE EL QUERER",
+            "public_description": "Regalos sin ocasión especial: pequeños detalles para alegrar el día, sorpresas espontáneas y gestos bonitos sin esperar una fecha señalada.",
+            "description": "Fusión de detalle y solo porque sí. Presupuesto bajo-medio (hasta 35€). Atractivo visual, espontáneo, capricho. Neutro pero con personalidad. Evitar lo funcional y predecible. Clave: espontaneidad, atención y gesto bonito.",
+            "keywords": ["detalle", "espontáneo", "capricho", "gesto bonito", "sorpresa"],
+            "exclusions": ["tallas", "personal", "barato de relleno", "funcional o cotidiano"],
+            "examples": ["set de té de hierbas orgánicas", "taza mágica sensible al calor", "germinador de microgreens", "gastronomía gourmet mini", "velas de diseño"]
         },
         "cocinillas": {
             "title": "PARA COCINILLAS",
@@ -184,13 +184,21 @@
             "exclusions": ["sartén teflón barata", "cuchillos genéricos", "tablas plástico", "utensilios básicos"],
             "examples": ["kit fermentación", "especias de origen", "aceite oliva varietal", "rallador especializado Microplane"]
         },
+        "para_videojugadores": {
+            "title": "PARA VIDEOJUGADORES",
+            "public_description": "Regalos para gamers de PC, consola, retro y móvil: periféricos gaming, accesorios para streaming, merchandising y coleccionables para los que disfrutan jugando.",
+            "description": "Videojugadores de cualquier plataforma. Gaming como afición principal. Periféricos con estética gaming (RGB, marcas gaming), merchandising oficial, accesorios para streaming. Evitar tecnología premium sin enfoque gaming (teclados sin RGB, webcams de oficina, ratones productividad).",
+            "keywords": ["gaming", "periféricos gaming", "streaming", "coleccionismo", "eSports", "retrogaming", "gamer", "videojuegos"],
+            "exclusions": ["tecnología premium sin enfoque gaming", "ropa de talla específica", "juegos en formato físico sin conocer gustos"],
+            "examples": ["micrófono USB/XLR con brazo", "iluminación LED para setup", "teclados mecánicos gaming", "silla gaming", "figuras coleccionables", "mandos adicionales"]
+        },
         "gente_tecnologica": {
-            "title": "PARA TECNOLÓGICOS / GAMERS",
-            "public_description": "Gadgets con criterio para los que saben de qué hablan. Accesorios de calidad y periféricos que marcan la diferencia en su setup diario.",
-            "description": "Sigue la actualidad tecnológica, juega habitualmente o consume digital intenso. Evitar accesorios obvios/genéricos. Priorizar calidad técnica: accesorios gaming setup (iluminación, soportes, mandos), gadgets diseño diferencial, merchandising calidad, teclados mecánicos. Criterio: reputación en la comunidad.",
-            "keywords": ["especializado", "rendimiento", "setup", "gaming", "tecnología"],
+            "title": "PARA TECNOLÓGICOS",
+            "public_description": "Gadgets con criterio para los que saben de qué hablan. Accesorios de calidad y periféricos que marcan la diferencia en su día a día digital.",
+            "description": "Sigue la actualidad tecnológica o consume digital intenso. Evitar accesorios obvios/genéricos. Priorizar calidad técnica: gadgets de diseño diferencial, periféricos premium para productividad, iluminación ambiental, teclados mecánicos. Criterio: reputación en la comunidad.",
+            "keywords": ["especializado", "rendimiento", "tecnología", "productividad", "periféricos premium"],
             "exclusions": ["fundas móvil genéricas", "cables básicos", "ratones oficina estándar", "regalo tecnológico de Google"],
-            "examples": ["teclado mecánico calidad", "iluminación LED setup", "soporte mandos diseño", "alfombrillas premium gran tamaño"]
+            "examples": ["teclado mecánico calidad", "iluminación LED escritorio", "webcam HD para teletrabajo", "cargador multipuerto GaN"]
         },
         "creativos": {
             "title": "PARA CREATIVOS",
@@ -231,14 +239,6 @@
             "keywords": ["recuerdo", "nueva etapa", "simbólico", "continuidad"],
             "exclusions": ["efímero", "flores", "comida común", "doméstico pesado"],
             "examples": ["libretas de calidad para proyectos", "objetos de escritorio con significado", "accesorios de viaje premium"]
-        },
-        "solo_porque_si": {
-            "title": "SOLO PORQUE SÍ",
-            "public_description": "Sorpresas espontáneas para alegrar el día a alguien querido. Regalos con un toque de capricho que dicen 'estaba pensando en ti'.",
-            "description": "Sin ocasión. Alto factor sorpresa o placer inmediato. Evitar lo funcional o cotidiano. Clave: espontaneidad y atención.",
-            "keywords": ["espontaneidad", "sorpresa", "afecto", "capricho"],
-            "exclusions": ["funcional", "cotidiano", "predecible"],
-            "examples": ["objetos curiosos de placer inmediato", "detalles de diseño inesperados", "caprichos sensoriales"]
         },
         "quien_lo_tiene_todo": {
             "title": "PARA QUIEN LO TIENE TODO",

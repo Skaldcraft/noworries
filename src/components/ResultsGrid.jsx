@@ -2,7 +2,7 @@
 import Fuse from 'fuse.js';
 import { Search, X } from 'lucide-react';
 import GiftCard from '@/components/GiftCard';
-import { getProfileIdFromGiftId, profileSegmentById } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileSegmentById, profileGroupMap } from '@/lib/profiles';
 import { useEffect, useMemo, useRef } from 'react';
 import {
   SEARCH_STOP_TERMS,
@@ -73,8 +73,9 @@ export function ResultsGrid({
 
       const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
-      // Compare only normalized profileId
-      const profileMatch = profileId === 'all' || !profileId || normalizedProfileId === profileId;
+      // Resolve aggregate profiles (e.g. nueva_etapa = despedida + nuevo_trabajo)
+      const resolvedProfiles = profileGroupMap[profileId] || [profileId];
+      const profileMatch = profileId === 'all' || !profileId || resolvedProfiles.includes(normalizedProfileId);
 
       return tierMatch && budgetMatch && profileMatch;
     });
@@ -93,111 +94,96 @@ export function ResultsGrid({
 
       const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
-      const profileMatch = hasSearchText ? true : (profileId === 'all' || !profileId || normalizedProfileId === profileId);
+      const resolvedProfiles = profileGroupMap[profileId] || [profileId];
+      const profileMatch = hasSearchText ? true : (profileId === 'all' || !profileId || resolvedProfiles.includes(normalizedProfileId));
 
       return tierMatch && budgetMatch && profileMatch;
     });
   }, [budget, profileId, searchableGifts, searchQuery, tier]);
 
   const visibleGifts = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return filteredByFilters;
-    const normalizedQuery = normalizeSpanishText(q);
+  if (!searchQuery.trim()) {
+    return filteredByFilters;
+  }
 
-    // Cuando la búsqueda viene del backend, la lista ya llega filtrada por término.
-    if (isServerSearchActive) {
-      return searchFilteredGifts;
-    }
+  const q = searchQuery.trim().toLowerCase();
+  const normalizedQuery = normalizeSpanishText(q);
 
-    const queryTokens = tokenizeQuery(searchQuery)
-      .filter((token) => token && !SEARCH_STOP_TERMS.has(token));
+  const queryTokens = tokenizeQuery(searchQuery).filter(token => token && !SEARCH_STOP_TERMS.has(token));
+  const expandedTokens = expandQueryTokens(queryTokens).filter(token => token && !SEARCH_STOP_TERMS.has(token));
+  const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
+  const expandedQuery = expandedTokens.join(' ').trim();
+  const fuseQuery = expandedQuery || q;
+  const isSingleTermQuery = queryTokens.length <= 1;
 
-    const expandedTokens = expandQueryTokens(queryTokens)
-      .filter((token) => token && !SEARCH_STOP_TERMS.has(token));
-    const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
-    const expandedQuery = expandedTokens.join(' ').trim();
-    const fuseQuery = expandedQuery || q;
-    const isSingleTermQuery = queryTokens.length <= 1;
+  const fuse = new Fuse(searchFilteredGifts, {
+    includeScore: true,
+    threshold: q.length <= 4 ? 0.28 : 0.34,
+    ignoreLocation: true,
+    minMatchCharLength: 2,
+    keys: [
+      { name: 'descriptionShort', weight: 0.42 },
+      { name: 'product_name', weight: 0.22 },
+      { name: 'recipient', weight: 0.16 },
+      { name: 'searchable_text', weight: 0.10 },
+      { name: 'searchTerms', weight: 0.10 },
+    ],
+  });
 
-    const fuse = new Fuse(searchFilteredGifts, {
-      includeScore: true,
-      threshold: q.length <= 4 ? 0.28 : 0.34,
-      ignoreLocation: true,
-      minMatchCharLength: 2,
-      keys: [
-        { name: 'descriptionShort', weight: 0.42 },
-        { name: 'product_name', weight: 0.22 },
-        { name: 'recipient', weight: 0.16 },
-        { name: 'searchable_text', weight: 0.10 },
-        { name: 'searchTerms', weight: 0.10 },
-      ],
-    });
+  const fuzzyScoreById = new Map(
+    fuse.search(fuseQuery, { limit: 120 }).map(result => [result.item.id, result.score ?? 1])
+  );
 
-    const fuzzyScoreById = new Map(
-      fuse.search(fuseQuery, { limit: 120 }).map((result) => [result.item.id, result.score ?? 1])
-    );
+  const maxFuzzyScore = isSingleTermQuery
+    ? (normalizedQuery.length <= 4 ? 0.06 : 0.10)
+    : 0.18;
 
-    const maxFuzzyScore = isSingleTermQuery
-      ? (normalizedQuery.length <= 4 ? 0.06 : 0.10)
-      : 0.18;
+  return searchFilteredGifts.filter(gift => {
+    const textFields = [
+      gift.descriptionShort,
+      gift.titleShort,
+      gift.product_name,
+      gift.recipient,
+      gift.public_description,
+      gift.description,
+      gift.searchable_text,
+    ].filter(Boolean);
 
-    return searchFilteredGifts.filter((gift) => {
-      const textFields = [
-        gift.descriptionShort,
-        gift.titleShort,
-        gift.product_name,
-        gift.recipient,
-        gift.public_description,
-        gift.description,
-        gift.searchable_text,
-      ].filter(Boolean);
+    const tagValues = Array.isArray(gift.tags)
+      ? gift.tags
+      : typeof gift.tags === 'string'
+        ? gift.tags.split(',')
+        : [];
 
-      const tagValues = Array.isArray(gift.tags)
-        ? gift.tags
-        : typeof gift.tags === 'string'
-          ? gift.tags.split(',')
-          : [];
+    const searchTerms = Array.isArray(gift.searchTerms)
+      ? gift.searchTerms
+      : typeof gift.searchTerms === 'string'
+        ? gift.searchTerms.split(',')
+        : [];
 
-      const searchTerms = Array.isArray(gift.searchTerms)
-        ? gift.searchTerms
-        : typeof gift.searchTerms === 'string'
-          ? gift.searchTerms.split(',')
-          : [];
+    const haystack = normalizeSpanishText([...textFields, ...tagValues, ...searchTerms].join(' '));
+    const haystackTokens = haystack.split(' ').filter(Boolean);
 
-      const haystack = normalizeSpanishText([
-        ...textFields,
-        ...tagValues,
-        ...searchTerms,
-      ].join(' '));
-      const haystackTokens = haystack.split(' ').filter(Boolean);
-
-      const featureIntentMatch = requiredFeatureTerms.length === 0
-        || requiredFeatureTerms.some((term) => haystack.includes(term));
-
-      const directPhraseMatch = normalizedQuery.length >= 2 && haystack.includes(normalizedQuery);
-
-      const tokenMatch = expandedTokens.some((token) => {
-        const normalizedToken = normalizeSpanishText(token);
-        if (!normalizedToken) return false;
-
-        return haystackTokens.some((entry) => (
-          entry === normalizedToken
-          || (normalizedToken.length >= 4 && entry.startsWith(normalizedToken))
-        ));
-      });
-
-      const fuzzyScore = fuzzyScoreById.get(gift.id);
-      const fuzzyStrongMatch = typeof fuzzyScore === 'number' && fuzzyScore <= maxFuzzyScore;
-
-      const semanticMatch = isSingleTermQuery
-        ? (directPhraseMatch || tokenMatch || fuzzyStrongMatch)
-        : (directPhraseMatch || tokenMatch || fuzzyStrongMatch);
-
-      return (
-        featureIntentMatch && semanticMatch
+    const featureIntentMatch = requiredFeatureTerms.length === 0 || requiredFeatureTerms.some(term => haystack.includes(term));
+    const directPhraseMatch = normalizedQuery.length >= 2 && haystack.includes(normalizedQuery);
+    const tokenMatch = expandedTokens.some(token => {
+      const normalizedToken = normalizeSpanishText(token);
+      if (!normalizedToken) return false;
+      return haystackTokens.some(entry =>
+        entry === normalizedToken || (normalizedToken.length >= 4 && entry.startsWith(normalizedToken))
       );
     });
-  }, [filteredByFilters, isServerSearchActive, searchFilteredGifts, searchQuery]);
+
+    const fuzzyScore = fuzzyScoreById.get(gift.id);
+    const fuzzyStrongMatch = typeof fuzzyScore === 'number' && fuzzyScore <= maxFuzzyScore;
+
+    const semanticMatch = isSingleTermQuery
+      ? (directPhraseMatch || tokenMatch || fuzzyStrongMatch)
+      : (directPhraseMatch || tokenMatch || fuzzyStrongMatch);
+
+    return featureIntentMatch && semanticMatch;
+  });
+}, [searchQuery, filteredByFilters, searchFilteredGifts, isServerSearchActive]);
 
   const dedupedVisibleGifts = useMemo(() => {
     const seen = new Set();
@@ -225,11 +211,9 @@ export function ResultsGrid({
       const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
       const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const key = `${profile}::${normalizedRange}`;
-
       if (seenProfileAndRange.has(key)) {
         return false;
       }
-
       seenProfileAndRange.add(key);
       return true;
     });
@@ -303,7 +287,7 @@ export function ResultsGrid({
   return (
     <section className="nw-results" aria-busy={isLoading}>
       {!isInitialLoading && (
-        <div className="animate-in fade-in duration-700">
+        <div className="animate-in duration-700">
           <div className="nw-search hero-search w-full max-w-4xl mx-auto bg-white p-4 rounded-xl shadow-lg flex items-center gap-3">
             <Search size={24} className="text-gray-500" />
             <input
@@ -423,7 +407,7 @@ export function ResultsGrid({
         <>
           <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {dedupedVisibleGifts.map((gift, index) => (
-              <div key={gift.id} className={`gift-card animate-in fade-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
+              <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
                 <GiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} />
               </div>
             ))}

@@ -85,11 +85,11 @@ export function ComoFuncionaPage() {
             Después eliges para quién es el regalo.
           </p>
           <p>
-            Puedes ir a <strong>“Personas”</strong> (mamá, papá, pareja,
+            Puedes ir a <strong>“Para quién es”</strong> (mamá, papá, pareja,
             mejor amigo/a, compañero/a de trabajo, abuelos, niños, “para
-            cualquiera”…), a <strong>“Características”</strong> (“para quien lo
-            tiene todo”, “muy casero/a”, “muy techie”, minimalista, eco /
-            sostenible, friki de algo, viajero/a…), o a <strong>“Ocasiones”</strong>
+            cualquiera”…), a <strong>“Cómo es”</strong> (“para quien lo
+
+            sostenible, friki de algo, viajero/a…), o a <strong>“Qué ocasión”</strong>
             {" "}
             (cumpleaños, aniversario, Día de la Madre o del Padre, Navidad / Reyes,
             amigo invisible, final de curso, “solo porque sí”…).
@@ -121,7 +121,7 @@ export function ComoFuncionaPage() {
           <ul className="nw-list">
             <li>Un resumen rápido del regalo.</li>
             <li>
-              Un botón <strong>“Ver por qué puede encajar”</strong>, donde te
+              Un botón <strong>“Por qué elegirlo”</strong>, donde te
               contamos en sencillo por qué puede funcionar para ese tipo de
               persona.
             </li>

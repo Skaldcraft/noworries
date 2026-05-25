@@ -47,6 +47,7 @@ export const RELATED_PROFILE_TERMS = {
   abuelos: ['abuela', 'abuelo', 'abuelos', 'mayores', 'senior'],
   mama: ['mama', 'madre', 'mujer'],
   papa: ['papa', 'padre', 'hombre'],
+  para_videojugadores: ['gamer', 'gamers', 'gaming', 'videojuegos', 'videojugador', 'videojugadores', 'jugador', 'jugadores', 'streamer', 'streaming', 'esports', 'consola', 'nintendo', 'playstation', 'xbox', 'steam', 'retrogaming', 'setup gamer', 'perifericos gaming', 'pc gaming'],
 };
 
 export const FEATURE_INTENT_RULES = {

@@ -1,4 +1,4 @@
-import React from 'react';
+/* eslint-disable no-unused-vars */
 import { ProfileTabs } from './ProfilesSelector';
 
 export function GiftSteps({

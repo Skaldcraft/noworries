@@ -11,9 +11,9 @@
     "cta": "Ideas de regalo para perfiles y presupuestos a medida. ¡Utiliza los filtros y encuentra buenas opciones sin complicarte!",
     "categories": {
       "all": "Todos",
-      "person": "Personas",
-      "personality": "Características",
-      "occasion": "Ocasiones"
+      "person": "Para quién es",
+      "personality": "Cómo es",
+      "occasion": "Qué ocasión"
     },
     "budget_ranges": {
       "all": "Todos",
@@ -28,7 +28,7 @@
     }
   },
   "card": {
-    "view_details": "Por qué puede encajar",
+    "view_details": "Por qué elegirlo",
     "error": "Error al cargar datos",
     "unavailable": "No disponible",
     "no_image": "Sin imagen",
