@@ -10,6 +10,7 @@ import Footer from '@/components/Footer';
 import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
+import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import {
   getPriceColor,
   getPriceLabel,
@@ -20,6 +21,7 @@ import {
   profileDisplayLabels,
   relatedProfilesMap,
   profileSEOTitles,
+  profileMetaDescriptions,
   profileFAQ,
   profileEmojis,
 } from '@/lib/profiles';
@@ -133,8 +135,10 @@ function ProfilePage() {
     <>
       <Helmet>
         <title>{profileSEOTitles[profileId] || profileInfo.title} | OneClickFix</title>
+        <link rel="canonical" href={`${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`} />
+        <meta name="description" content={profileMetaDescriptions[profileId] || profileInfo.public_description} />
         <meta property="og:title" content={`${profileSEOTitles[profileId] || profileInfo.title} | Ideas de Regalo`} />
-        <meta property="og:description" content={profileInfo.public_description} />
+        <meta property="og:description" content={profileMetaDescriptions[profileId] || profileInfo.public_description} />
       </Helmet>
 
       <div className="min-h-screen bg-background flex flex-col">
