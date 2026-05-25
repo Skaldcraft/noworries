@@ -159,7 +159,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
                     key={budget.value}
                     onClick={() => onFilterChange('budget', budget.value)}
                     aria-pressed={activeFilters.budget === budget.value}
-                    className={`filter-button px-3 sm:px-4 lg:px-3 xl:px-4 py-2 sm:py-2.5 lg:py-2 flex flex-col items-center justify-center min-w-[92px] sm:min-w-[102px] lg:min-w-[94px] xl:min-w-[102px] ${activeFilters.budget === budget.value ? 'is-active' : ''}`}
+                    className={`filter-button px-3 sm:px-4 lg:px-3 xl:px-4 py-2 sm:py-2.5 lg:py-2 min-h-[44px] lg:min-h-[40px] flex flex-col items-center justify-center min-w-[92px] sm:min-w-[102px] lg:min-w-[94px] xl:min-w-[102px] ${activeFilters.budget === budget.value ? 'is-active' : ''}`}
                   >
                     <div className="text-[9px] sm:text-[10px] lg:text-[9px] xl:text-[10px] font-semibold uppercase tracking-[0.08em] leading-tight">
                       {budget.label}
@@ -189,7 +189,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
                       onFilterChange('tier', segment.key);
                     }}
                     aria-pressed={activeFilters.tier === segment.key}
-                    className={`filter-button px-4 sm:px-5 lg:px-3.5 xl:px-5 py-2.5 lg:py-2 min-h-[40px] lg:min-h-[36px] ${activeFilters.tier === segment.key ? 'is-active' : ''}`}
+                    className={`filter-button px-4 sm:px-5 lg:px-3.5 xl:px-5 py-2.5 lg:py-2 min-h-[44px] lg:min-h-[40px] ${activeFilters.tier === segment.key ? 'is-active' : ''}`}
                   >
                     {segment.label}
                   </button>
@@ -223,7 +223,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
                     type="button"
                     onClick={() => onFilterChange('profile', profile.id)}
                     aria-pressed={activeFilters.profile === profile.id}
-                    className={`profile-chip shrink-0 px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
+                    className={`profile-chip shrink-0 px-4 py-2.5 min-h-[44px] text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
                         ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
                         : 'bg-white border-[#C8E63A] font-medium'
                       }`}
@@ -272,7 +272,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
                               setShowAllProfiles(false);
                             }}
                             aria-pressed={activeFilters.profile === profile.id}
-                            className={`profile-chip px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
+                            className={`profile-chip px-4 py-2.5 min-h-[44px] text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
                                 ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
                                 : 'bg-white border-[#C8E63A] font-medium'
                               }`}

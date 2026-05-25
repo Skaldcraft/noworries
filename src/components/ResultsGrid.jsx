@@ -1,23 +1,17 @@
-/* eslint-disable no-unused-vars */
-import Fuse from 'fuse.js';
 import { Search, X } from 'lucide-react';
-import GiftCard from '@/components/GiftCard';
+import GiftCard, { MemoGiftCard } from '@/components/GiftCard';
 import { getProfileIdFromGiftId, profileSegmentById, profileGroupMap } from '@/lib/profiles';
-import { useEffect, useMemo, useRef } from 'react';
-import {
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';import { BUDGET_RANGE_MAP } from '@/config';import {
   SEARCH_STOP_TERMS,
+  SEARCH_SYNONYMS_MAP,
   expandQueryTokens,
   inferRequiredFeatureTerms,
+  isLikelyTypoMatch,
   normalizeSpanishText,
   tokenizeQuery,
 } from '@/lib/searchSynonyms';
 
-const budgetRangeMap = {
-  low: 'under15',
-  mid: '15-35',
-  high: '35-70',
-  wow: '70-150',
-};
+
 
 function GiftCardSkeleton() {
   return (
@@ -39,7 +33,33 @@ function productDedupeKey(gift) {
   return `id::${gift?.id || Math.random().toString(36).slice(2)}`;
 }
 
-export function ResultsGrid({
+// Build a searchable string from product-specific fields only (no editorial text)
+function buildGiftCorpus(gift) {
+  const terms = Array.isArray(gift.searchTerms)
+    ? gift.searchTerms
+    : typeof gift.searchTerms === 'string'
+      ? gift.searchTerms.split(',').map((t) => t.trim())
+      : [];
+  return normalizeSpanishText([gift.product_name || '', ...terms].join(' '));
+}
+
+// Get all acceptable forms of a token: itself + direct synonyms from the map
+function getTokenForms(token) {
+  const forms = new Set([token]);
+  (SEARCH_SYNONYMS_MAP[token] || []).forEach((s) => forms.add(normalizeSpanishText(s)));
+  return [...forms];
+}
+
+// Check if a query token matches a corpus entry (exact, prefix, or 1-edit typo)
+function tokenMatchesEntry(token, entry) {
+  if (entry === token) return true;
+  if (token.length >= 4 && entry.startsWith(token)) return true; // 'auricular' -> 'auriculares'
+  if (entry.length >= 4 && token.startsWith(entry)) return true; // 'mantas' -> 'manta'
+  if (token.length >= 4 && entry.length >= 4) return isLikelyTypoMatch(token, entry);
+  return false;
+}
+
+function ResultsGridInner({
   gifts,
   searchGifts,
   autocompleteSuggestions = [],
@@ -60,10 +80,32 @@ export function ResultsGrid({
   serverTotalCount = 0,
 }) {
   const loadMoreRef = useRef(null);
+  const logTimerRef = useRef(null);
   const filterSourceGifts = searchGifts || gifts;
 
+  // Log client-side searches to the server after the user stops typing (1.5 s debounce).
+  // Only fires when server search is NOT active (those are already logged server-side).
+  const logClientSearch = useCallback((query, resultCount, tier) => {
+    if (!query.trim() || isServerSearchActive) return;
+    fetch('/api/search/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query_text: query.trim(),
+        normalized_query: query.trim().toLowerCase(),
+        tier_filter: tier || null,
+        price_range_filter: budget !== 'all' ? budget : null,
+        recipient_filter: profileId !== 'all' ? profileId : null,
+        returned_count: resultCount,
+        has_results: resultCount > 0,
+        search_tier: tier || 'client',
+        client_session: null,
+      }),
+    }).catch(() => { /* silent — never block the UI */ });
+  }, [isServerSearchActive, budget, profileId]);
+
   const filteredByFilters = useMemo(() => {
-    const budgetRange = budgetRangeMap[budget] || budget;
+    const budgetRange = BUDGET_RANGE_MAP[budget] || budget;
 
     return filterSourceGifts.filter((gift) => {
       // Always derive normalized profileId for filtering
@@ -81,109 +123,114 @@ export function ResultsGrid({
     });
   }, [budget, filterSourceGifts, profileId, tier]);
 
-  const searchableGifts = searchGifts || gifts;
 
-  const searchFilteredGifts = useMemo(() => {
-    const hasSearchText = searchQuery.trim().length > 0;
-    const budgetRange = budgetRangeMap[budget] || budget;
 
-    return searchableGifts.filter((gift) => {
-      const normalizedProfileId = getProfileIdFromGiftId(gift.id);
-      const giftTier = profileSegmentById[normalizedProfileId] || gift.tier || 'all';
-      const tierMatch = hasSearchText ? true : (tier === 'all' || giftTier === tier);
+  // Tier A: ALL query tokens must match in product_name + searchTerms (strict AND).
+  // Used as primary results and as the base for similar suggestions.
+  const tierAGifts = useMemo(() => {
+    if (!searchQuery.trim() || isServerSearchActive) return [];
 
-      const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
-      const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
-      const resolvedProfiles = profileGroupMap[profileId] || [profileId];
-      const profileMatch = hasSearchText ? true : (profileId === 'all' || !profileId || resolvedProfiles.includes(normalizedProfileId));
+    const cleanTokens = tokenizeQuery(searchQuery).filter(
+      (t) => t && !SEARCH_STOP_TERMS.has(t)
+    );
+    if (cleanTokens.length === 0) return [];
 
-      return tierMatch && budgetMatch && profileMatch;
-    });
-  }, [budget, profileId, searchableGifts, searchQuery, tier]);
+    const requiredFeatureTerms = inferRequiredFeatureTerms(cleanTokens);
 
-  const visibleGifts = useMemo(() => {
-  if (!searchQuery.trim()) {
-    return filteredByFilters;
-  }
+    return filteredByFilters.filter((gift) => {
+      const corpus = buildGiftCorpus(gift);
 
-  const q = searchQuery.trim().toLowerCase();
-  const normalizedQuery = normalizeSpanishText(q);
+      if (requiredFeatureTerms.length > 0) {
+        if (!requiredFeatureTerms.some((term) => corpus.includes(term))) return false;
+      }
 
-  const queryTokens = tokenizeQuery(searchQuery).filter(token => token && !SEARCH_STOP_TERMS.has(token));
-  const expandedTokens = expandQueryTokens(queryTokens).filter(token => token && !SEARCH_STOP_TERMS.has(token));
-  const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
-  const expandedQuery = expandedTokens.join(' ').trim();
-  const fuseQuery = expandedQuery || q;
-  const isSingleTermQuery = queryTokens.length <= 1;
-
-  const fuse = new Fuse(searchFilteredGifts, {
-    includeScore: true,
-    threshold: q.length <= 4 ? 0.28 : 0.34,
-    ignoreLocation: true,
-    minMatchCharLength: 2,
-    keys: [
-      { name: 'descriptionShort', weight: 0.42 },
-      { name: 'product_name', weight: 0.22 },
-      { name: 'recipient', weight: 0.16 },
-      { name: 'searchable_text', weight: 0.10 },
-      { name: 'searchTerms', weight: 0.10 },
-    ],
-  });
-
-  const fuzzyScoreById = new Map(
-    fuse.search(fuseQuery, { limit: 120 }).map(result => [result.item.id, result.score ?? 1])
-  );
-
-  const maxFuzzyScore = isSingleTermQuery
-    ? (normalizedQuery.length <= 4 ? 0.06 : 0.10)
-    : 0.18;
-
-  return searchFilteredGifts.filter(gift => {
-    const textFields = [
-      gift.descriptionShort,
-      gift.titleShort,
-      gift.product_name,
-      gift.recipient,
-      gift.public_description,
-      gift.description,
-      gift.searchable_text,
-    ].filter(Boolean);
-
-    const tagValues = Array.isArray(gift.tags)
-      ? gift.tags
-      : typeof gift.tags === 'string'
-        ? gift.tags.split(',')
-        : [];
-
-    const searchTerms = Array.isArray(gift.searchTerms)
-      ? gift.searchTerms
-      : typeof gift.searchTerms === 'string'
-        ? gift.searchTerms.split(',')
-        : [];
-
-    const haystack = normalizeSpanishText([...textFields, ...tagValues, ...searchTerms].join(' '));
-    const haystackTokens = haystack.split(' ').filter(Boolean);
-
-    const featureIntentMatch = requiredFeatureTerms.length === 0 || requiredFeatureTerms.some(term => haystack.includes(term));
-    const directPhraseMatch = normalizedQuery.length >= 2 && haystack.includes(normalizedQuery);
-    const tokenMatch = expandedTokens.some(token => {
-      const normalizedToken = normalizeSpanishText(token);
-      if (!normalizedToken) return false;
-      return haystackTokens.some(entry =>
-        entry === normalizedToken || (normalizedToken.length >= 4 && entry.startsWith(normalizedToken))
+      const corpusTokens = corpus.split(' ').filter(Boolean);
+      return cleanTokens.every((token) =>
+        getTokenForms(token).some((form) =>
+          corpusTokens.some((entry) => tokenMatchesEntry(form, entry))
+        )
       );
     });
+  }, [searchQuery, filteredByFilters, isServerSearchActive]);
 
-    const fuzzyScore = fuzzyScoreById.get(gift.id);
-    const fuzzyStrongMatch = typeof fuzzyScore === 'number' && fuzzyScore <= maxFuzzyScore;
+  const visibleGifts = useMemo(() => {
+    if (!searchQuery.trim()) return filteredByFilters;
 
-    const semanticMatch = isSingleTermQuery
-      ? (directPhraseMatch || tokenMatch || fuzzyStrongMatch)
-      : (directPhraseMatch || tokenMatch || fuzzyStrongMatch);
+    // When server search is active, results are already keyword-matched by the server.
+    // Apply active filters (budget/profile/tier) and return directly — no client re-filter.
+    if (isServerSearchActive) return filteredByFilters;
 
-    return featureIntentMatch && semanticMatch;
-  });
-}, [searchQuery, filteredByFilters, searchFilteredGifts, isServerSearchActive]);
+    const cleanTokens = tokenizeQuery(searchQuery).filter(
+      (t) => t && !SEARCH_STOP_TERMS.has(t)
+    );
+    if (cleanTokens.length === 0) return filteredByFilters;
+
+    // Tier A (strict AND): use if any results found
+    if (tierAGifts.length > 0) return tierAGifts;
+
+    // Tier B fallback (broad ANY with synonyms): when Tier A finds nothing
+    const requiredFeatureTerms = inferRequiredFeatureTerms(cleanTokens);
+    const expandedTokens = expandQueryTokens(cleanTokens).filter(
+      (t) => t && !SEARCH_STOP_TERMS.has(t)
+    );
+
+    return filteredByFilters.filter((gift) => {
+      const corpus = buildGiftCorpus(gift);
+
+      if (requiredFeatureTerms.length > 0) {
+        if (!requiredFeatureTerms.some((term) => corpus.includes(term))) return false;
+      }
+
+      const corpusTokens = corpus.split(' ').filter(Boolean);
+      return expandedTokens.some((token) => {
+        const normalizedToken = normalizeSpanishText(token);
+        if (!normalizedToken) return false;
+        return corpusTokens.some((entry) => tokenMatchesEntry(normalizedToken, entry));
+      });
+    });
+  }, [searchQuery, filteredByFilters, isServerSearchActive, tierAGifts]);
+
+  // Similar suggestions: gifts not in Tier A results that share searchTerms keywords.
+  // Only shown when Tier A has a small result set (≤ 6) so suggestions add real value.
+  const similarGifts = useMemo(() => {
+    if (!searchQuery.trim() || isServerSearchActive || tierAGifts.length === 0 || tierAGifts.length > 6) {
+      return [];
+    }
+
+    const primaryIds = new Set(tierAGifts.map((g) => g.id));
+
+    const resultKeywords = new Set();
+    tierAGifts.forEach((gift) => {
+      const terms = Array.isArray(gift.searchTerms) ? gift.searchTerms : [];
+      terms.forEach((t) => resultKeywords.add(normalizeSpanishText(t)));
+    });
+    if (resultKeywords.size === 0) return [];
+
+    return filteredByFilters
+      .filter((g) => !primaryIds.has(g.id))
+      .map((g) => {
+        const terms = Array.isArray(g.searchTerms)
+          ? g.searchTerms.map((t) => normalizeSpanishText(t))
+          : [];
+        const shared = terms.filter((t) => resultKeywords.has(t)).length;
+        return { gift: g, shared };
+      })
+      .filter(({ shared }) => shared >= 1)
+      .sort((a, b) => b.shared - a.shared)
+      .slice(0, 4)
+      .map(({ gift }) => gift);
+  }, [searchQuery, filteredByFilters, tierAGifts, isServerSearchActive]);
+
+  // Debounced search log: fires 1.5 s after the user stops typing.
+  useEffect(() => {
+    clearTimeout(logTimerRef.current);
+    if (!searchQuery.trim() || isServerSearchActive) return;
+    logTimerRef.current = setTimeout(() => {
+      const tier = tierAGifts.length > 0 ? 'A' : (visibleGifts.length > 0 ? 'B' : 'none');
+      logClientSearch(searchQuery, visibleGifts.length, tier);
+    }, 1500);
+    return () => clearTimeout(logTimerRef.current);
+  }, [searchQuery, visibleGifts.length, tierAGifts.length, isServerSearchActive, logClientSearch]);
 
   const dedupedVisibleGifts = useMemo(() => {
     const seen = new Set();
@@ -219,7 +266,7 @@ export function ResultsGrid({
     });
   }, [budget, profileId, searchQuery, tier, visibleGifts]);
 
-  const hasAnyGifts = (searchQuery.trim() ? searchFilteredGifts : filteredByFilters).length > 0;
+  const hasAnyGifts = filteredByFilters.length > 0;
   const hasVisibleGifts = dedupedVisibleGifts.length > 0;
   const hasQuery = searchQuery.trim().length > 0;
   const isInitialLoading = isLoading && gifts.length === 0;
@@ -408,10 +455,23 @@ export function ResultsGrid({
           <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {dedupedVisibleGifts.map((gift, index) => (
               <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
-                <GiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} />
+                <MemoGiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} eager={index < 4} />
               </div>
             ))}
           </div>
+
+          {hasQuery && similarGifts.length > 0 && (
+            <div className="mt-12">
+              <p className="text-center text-sm font-semibold text-[#6a6a6a] mb-6">También podría interesarte</p>
+              <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+                {similarGifts.map((gift, index) => (
+                  <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
+                    <MemoGiftCard gift={gift} productData={productDataMap[gift.id]} loading={false} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {isServerSearchActive && isLoadingMore && (
             <p className="mt-8 text-center text-sm font-medium text-[#666]">
@@ -437,3 +497,5 @@ export function ResultsGrid({
     </section>
   );
 }
+
+export const ResultsGrid = React.memo(ResultsGridInner);

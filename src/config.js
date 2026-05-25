@@ -60,3 +60,11 @@ export const isConfigured = () => {
 export const validateCredentials = () => {
   return true; // Las credenciales reales (API keys) ahora se gestionan de forma segura en el proxy backend
 };
+
+// Shared budget-to-price-range mapping (used by ResultsGrid, FilterBar, etc.)
+export const BUDGET_RANGE_MAP = {
+  low: 'under15',
+  mid: '15-35',
+  high: '35-70',
+  wow: '70-150',
+};

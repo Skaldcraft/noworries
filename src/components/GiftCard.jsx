@@ -1,21 +1,16 @@
-/* eslint-disable no-unused-vars */
+import React from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../utils/getImageUrl';
-import { idToProfileMap, profileEmojis } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileEmojis } from '@/lib/profiles';
 
-function GiftCard({ gift, productData, loading, compact = false }) {
+function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const navigate = useNavigate();
   const { t } = useTranslation();
-
-  const getProfileIdFromGiftId = (giftId) => {
-      const baseId = Object.keys(idToProfileMap).find(prefix => giftId.startsWith(prefix));
-      return baseId ? idToProfileMap[baseId] : null;
-  };
 
   const isUnavailable = !loading && productData && !productData.available && !productData.hasApiError && !productData.isMock;
   const hasError = !loading && productData?.hasApiError;
@@ -137,9 +132,11 @@ function GiftCard({ gift, productData, loading, compact = false }) {
             <img
               src={getImageUrl(gift.image || productData?.image)}
               alt={displayTitle}
-              className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-all duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+              className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
               style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
-              loading="lazy"
+              loading={eager ? 'eager' : 'lazy'}
+              fetchPriority={eager ? 'high' : 'auto'}
+              decoding="async"
               onLoad={() => setImageLoaded(true)}
               onError={(e) => {
                 setImageLoaded(true);
@@ -201,3 +198,13 @@ function GiftCard({ gift, productData, loading, compact = false }) {
 }
 
 export default GiftCard;
+
+export const MemoGiftCard = React.memo(GiftCard, (prev, next) => {
+  return (
+    prev.gift === next.gift &&
+    prev.productData === next.productData &&
+    prev.loading === next.loading &&
+    prev.compact === next.compact &&
+    prev.eager === next.eager
+  );
+});

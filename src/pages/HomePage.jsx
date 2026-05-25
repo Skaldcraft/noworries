@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { useEffect, useCallback, useMemo, useLayoutEffect, useState, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
@@ -15,16 +14,9 @@ import { Toaster } from '@/components/ui/toaster';
 import { fetchProductData } from '@/lib/paapi';
 import { getCacheStats, getCacheSize, getCacheContents, clearCache } from '@/lib/cacheDebug';
 import { useGiftFilters } from '@/hooks/useGiftFilters';
-import { AMAZON_CONFIG } from '@/config';
+import { AMAZON_CONFIG, BUDGET_RANGE_MAP } from '@/config';
 import { getMarketGifts } from '@/data/market-gifts';
 import { getSortedUniqueGifts } from '@/lib/profiles';
-
-const BUDGET_TO_PRICE_RANGE_MAP = {
-  low: 'under15',
-  mid: '15-35',
-  high: '35-70',
-  wow: '70-150',
-};
 
 const HOME_STATE_KEY = 'nw_home_state';
 
@@ -259,7 +251,7 @@ function HomePage() {
   useEffect(() => {
     const term = searchQuery.trim();
     const tierFilter = '';
-    const priceRange = BUDGET_TO_PRICE_RANGE_MAP[budget] || budget;
+    const priceRange = BUDGET_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
 
     if (!term) {
@@ -469,7 +461,7 @@ function HomePage() {
     if (!term || isLoadingMoreServerSearch || isServerSearching) return;
 
     const tierFilter = '';
-    const priceRange = BUDGET_TO_PRICE_RANGE_MAP[budget] || budget;
+    const priceRange = BUDGET_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
     const nextOffset = serverSearchGifts.length;
 

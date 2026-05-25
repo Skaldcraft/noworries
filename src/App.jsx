@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';

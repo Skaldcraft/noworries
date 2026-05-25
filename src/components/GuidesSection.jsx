@@ -1,16 +1,6 @@
-/* eslint-disable no-unused-vars */
-import React from 'react';
 import { useLocation } from 'react-router-dom';
 
 const guides = [
-  {
-    url: '/eclipse-agosto-2026',
-    tag: 'EVENTO · 12 AGO 2026',
-    emoji: '🌑',
-    title: 'Eclipse solar sobre España',
-    desc: 'La primera totalidad visible desde la Península desde 1912. ¿Con quién quieres vivirlo?',
-    highlight: true
-  },
   {
     url: '/mundial-futbol-2026',
     tag: 'EVENTO · 11 JUN 2026',
@@ -18,6 +8,14 @@ const guides = [
     title: 'Mundial de Fútbol 2026',
     desc: 'Guía para vivir la Copa del Mundo desde casa o viajando: accesorios, ideas y productos para aficionados.',
     highlight: false
+  },
+  {
+    url: '/eclipse-agosto-2026',
+    tag: 'EVENTO · 12 AGO 2026',
+    emoji: '🌑',
+    title: 'Eclipse solar sobre España',
+    desc: 'La primera totalidad visible desde la Península desde 1912. ¿Con quién quieres vivirlo?',
+    highlight: true
   }
 ];
 

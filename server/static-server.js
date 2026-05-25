@@ -9,6 +9,7 @@
  */
 
 import express from 'express';
+import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -79,6 +80,43 @@ function getAnonymizedIp(req) {
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '16kb' }));
 
+// Security headers
+app.use((req, res, next) => {
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('X-Frame-Options', 'DENY');
+  res.set('X-XSS-Protection', '1; mode=block');
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.set(
+    'Content-Security-Policy',
+    [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://consent.cookiebot.com https://consentcdn.cookiebot.com https://www.googletagmanager.com https://www.google-analytics.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "font-src 'self' https://fonts.gstatic.com",
+      "img-src 'self' data: https: blob:",
+      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com",
+      "frame-src https://consent.cookiebot.com",
+      "object-src 'none'",
+      "base-uri 'self'",
+    ].join('; ')
+  );
+  next();
+});
+
+// Rate limiter for public search/suggest/log endpoints (60 req/min per IP)
+const searchRateLimit = rateLimit({
+  windowMs: 60 * 1000,
+  max: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests. Please wait a moment.' },
+  skip: (req) => {
+    const host = (req.headers.host || '').split(':')[0];
+    return host === 'localhost' || host === '127.0.0.1';
+  },
+});
+
 // HTTPS and www normalization (without apex domain redirect)
 app.use((req, res, next) => {
   const rawHost = (req.headers.host || '').split(':')[0].toLowerCase();
@@ -103,12 +141,15 @@ app.get('/ping', (req, res) => res.send('pong'));
 app.post('/api/products', amazonRateLimit, handleProductsRequest);
 
 // 1.1 Full-text search endpoint for gifts table.
-app.get('/api/gifts/search', async (req, res) => {
+app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
   const startedAt = Date.now();
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   const tier = typeof req.query.tier === 'string' ? req.query.tier.trim() : '';
   const priceRange = typeof req.query.price_range === 'string' ? req.query.price_range.trim() : '';
   const recipient = typeof req.query.recipient === 'string' ? req.query.recipient.trim() : '';
+
+  if (q.length > 200) return res.status(400).json({ error: 'Query too long.' });
+  if (recipient.length > 100) return res.status(400).json({ error: 'Recipient too long.' });
 
   const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SEARCH_LIMIT), MAX_SEARCH_LIMIT);
   const offset = toNonNegativeInt(req.query.offset, 0);
@@ -394,12 +435,68 @@ app.get('/api/gifts/search', async (req, res) => {
   }
 });
 
-app.get('/api/gifts/suggest', async (req, res) => {
+app.post('/api/search/log', searchRateLimit, async (req, res) => {
+  try {
+    const {
+      query_text,
+      normalized_query,
+      tier_filter,
+      price_range_filter,
+      recipient_filter,
+      returned_count,
+      has_results,
+      search_tier,
+      client_session,
+    } = req.body || {};
+
+    if (!query_text || typeof query_text !== 'string' || query_text.trim().length < 2) {
+      return res.status(400).json({ error: 'query_text required' });
+    }
+
+    await dbPool.query(
+      `INSERT INTO search_logs (
+        query_text, normalized_query,
+        tier_filter, price_range_filter, recipient_filter,
+        returned_count, total_count, has_results,
+        response_ms, client_session, request_path, source,
+        ip_anonymized, user_agent
+      ) VALUES (
+        $1, $2, $3, $4, $5,
+        $6, $6, $7,
+        0, $8, '/client', $9,
+        $10, $11
+      )`,
+      [
+        query_text.trim().slice(0, 200),
+        (normalized_query || query_text).trim().toLowerCase().slice(0, 200),
+        tier_filter || null,
+        price_range_filter || null,
+        recipient_filter || null,
+        typeof returned_count === 'number' ? returned_count : null,
+        has_results === true || has_results === false ? has_results : null,
+        client_session || null,
+        search_tier || 'client',
+        req.ip ? req.ip.replace(/\d+$/, '0') : null,
+        (req.headers['user-agent'] || '').slice(0, 300),
+      ]
+    );
+
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('[search/log]', err.message);
+    return res.status(500).json({ error: 'log_failed' });
+  }
+});
+
+app.get('/api/gifts/suggest', searchRateLimit, async (req, res) => {
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SUGGEST_LIMIT), MAX_SUGGEST_LIMIT);
 
   if (!q || q.length < 2) {
     return res.json({ query: q, suggestions: [] });
+  }
+  if (q.length > 200) {
+    return res.status(400).json({ error: 'Query too long.' });
   }
 
   const normalized = normalizeSpanishText(q);
