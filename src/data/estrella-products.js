@@ -39,7 +39,7 @@ export const estrella_products = [
     description:
       'Con este televisor TCL 98T8C de 98 pulgadas (2,18 m de ancho) tu salón se convierte en el lugar donde se vive el Mundial: pantalla gigante, colores potentes y movimiento fluido para disfrutar cada jugada como si estuvierais en el estadio. El HDR completo, el sonido envolvente y el tamaño hacen el resto cuando se llena la casa de gente, y después del Mundial sigue siendo una apuesta a largo plazo para muchas más temporadas, finales, pelis, series y videojuegos.',
     amazon_url: 'https://amzn.to/4eXo57R',
-    image_url: '/images/tv-mundial.jpg',
+    image_url: '/images/tv-mundial-620x400.jpg',
     section: 'casa',
   },
   {
@@ -49,7 +49,7 @@ export const estrella_products = [
     description:
       'Este mini proyector XGIMI MoGo 2 Pro es como tener un televisor enorme para los partidos sin gastarse más de la cuenta ni ocupar el salón con una tele gigante: lo colocas donde quieras y proyectas ajustado al tamaño de tu pared más despejada. Con imagen Full HD, ángulo ajustable de 120°, Google TV con Netflix y miles de apps, WiFi, Bluetooth y dos altavoces de 8 W con Dolby Audio. Así tendrás fútbol, cine y series a lo grande en cualquier habitación.',
     amazon_url: 'https://amzn.to/4dYJnAY',
-    image_url: '/images/proyector-altavoces.jpg',
+    image_url: '/images/proyector-altavoces-620x400.jpg',
     section: 'casa',
   },
   {
@@ -59,7 +59,7 @@ export const estrella_products = [
     description:
       'Cuando termina el partido, el anfitrión no deja que la noche se apague, la transforma. Con la pantalla y los micrófonos listos, el salón pasa de ver fútbol a convertirse en el centro de la fiesta, donde todos acaban participando. Un regalo que le da ese papel de quien crea el ambiente y hace que las quedadas tengan algo especial. No se queda en un día concreto: vuelve a aparecer en celebraciones, cenas o fines de semana donde alguien decide que esa noche merece algo más.',
     amazon_url: 'https://amzn.to/4wIF5oC',
-    image_url: '/images/karaoke-mundial.jpg',
+    image_url: '/images/karaoke-mundial-620x400.jpg',
     section: 'casa',
   },
   {
@@ -69,8 +69,18 @@ export const estrella_products = [
     description:
       'Vive la emoción del Mundial en casa con esta mesa de futbolín compacta, ideal para niños, jóvenes y familias que quieren celebrar cada gol como si estuvieran en la final. Su diseño resistente en MDF y acero soporta partidos intensos, mientras que las varillas suaves, los mangos antideslizantes y las patas ajustables garantizan comodidad y control. Perfecta para tardes de juego, fiestas y retos llenos de pasión.',
     amazon_url: 'https://amzn.to/43nKx2N',
-    image_url: '/images/futbolin.jpg',
+    image_url: '/images/futbolin-620x400.jpg',
     section: 'compartir',
+  },
+  {
+    id: 'estrella-portadocumentos-rfid',
+    badge: BADGE_VALUES.PARA_EL_VIAJE_DE_SU_VIDA,
+    name: 'Portadocumentos de cuello impermeable con RFID',
+    description:
+      'Va colgado y oculto bajo la ropa, lo que permite pasar controles y moverse por aglomeraciones con pasaporte, tarjetas y efectivo siempre a mano y protegidos. El bloqueo RFID evita la lectura inalámbrica de las tarjetas, y el nylon impermeable con cremalleras firmes aguanta tanto escapadas rápidas como viajes largos.',
+    amazon_url: 'https://www.amazon.es/dp/B0G7GVJ8TD/?tag=skaldcraft-21',
+    image_url: '/images/portadocumentos.jpg',
+    section: 'viaje',
   },
 ];
 

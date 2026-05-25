@@ -1314,6 +1314,33 @@
     ]
   },
   {
+    "id": "for-traveler-under15-portadocumentos-rfid",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "✈️",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0G7GVJ8TD",
+    "product_name": "Portadocumentos de cuello impermeable con RFID",
+    "justification": "Pasar controles, subir a un tren o moverte por un mercado con todo localizado y a salvo. Va colgado y oculto bajo la ropa, ligero y transpirable. Protege pasaporte, tarjetas y efectivo con tejido impermeable y bloqueo RFID, que evita la lectura inalámbrica de tus tarjetas por terceros.",
+    "why_it_works": "Pensado para trayectos con cambios y aglomeraciones: enseñas el pasaporte sin rebuscar, llevas dinero y tarjetas separados y reduces el riesgo de pérdida o copia. El nylon resistente y las cremalleras firmes aguantan el uso continuo, acompañando tanto escapadas como viajes largos.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0G7GVJ8TD/?tag=skaldcraft-21",
+    "image": "/images/portadocumentos.jpg",
+    "profileTags": ["viajeros"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["viajar"],
+    "searchTerms": [
+      "portadocumentos",
+      "cuello",
+      "rfid",
+      "pasaporte",
+      "viaje",
+      "impermeable",
+      "seguridad"
+    ]
+  },
+  {
     "id": "for-traveler-15-35-lavadora-viaje",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚄",
