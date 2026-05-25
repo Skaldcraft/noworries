@@ -33,7 +33,7 @@ export const idToProfileMap = {
 };
 
 export const profileDisplayLabels = {
-  pareja: 'Para tu pareja',
+  pareja: '💕',
   mama: 'Para mamá',
   papa: 'Para papá',
   bebes: 'Para bebés / nuevos papás',
@@ -43,23 +43,23 @@ export const profileDisplayLabels = {
   mejor_amigo: 'Para tu mejor amigo/a',
   companeros: 'Para compañero/a',
   cuidarse: 'Para quienes se cuidan',
-  deportistas: 'Para deportistas',
+  deportistas: '🏃‍♀️',
   viajeros: 'Para gente viajera',
   mascotas: 'Para amantes de mascotas',
-  gente_tecnologica: 'Gente Tecnológica',
+  gente_tecnologica: '🖥️',
   para_videojugadores: 'Para videojugadores',
-  manitas: 'Para manitas',
+  manitas: '🛠️',
   nuevo_hogar: 'Nuevo hogar',
   cocinillas: 'Para cocinillas',
   creativos: 'Para creativos',
-  lectores: 'Para lectores',
+  lectores: '📖',
   ecologistas: 'Para ecologistas',
   gente_casera: 'Para gente casera',
-  amigo_invisible: 'Para amigo invisible',
+  amigo_invisible: '🕵️‍♂️',
   nueva_etapa: 'Nueva etapa',
   sin_ocasion_especial: 'Un detalle sin más',
-  quien_lo_tiene_todo: 'Para quien lo tiene todo',
-  basicos_utiles: 'Básicos útiles'
+  quien_lo_tiene_todo: '🪄',
+  basicos_utiles: '🧲'
 };
 
 export const profileSEOTitles = {
@@ -94,7 +94,7 @@ export const profileSEOTitles = {
 
 // Emojis por perfil (fuente única para que no se desincronicen)
 export const profileEmojis = {
-  pareja: '💑',
+  pareja: '�',
   mama: '👩',
   papa: '👨',
   bebes: '👨‍🍼👩‍🍼',
@@ -104,24 +104,38 @@ export const profileEmojis = {
   mejor_amigo: '👯‍♂️',
   companeros: '👨‍💼👩‍💼',
   cuidarse: '🧖',
-  deportistas: '🏋️',
+  deportistas: '�‍♀️',
   viajeros: '🚂',
   mascotas: '🐾',
-  gente_tecnologica: '💻',
+  gente_tecnologica: '�️',
   para_videojugadores: '🎮',
-  manitas: '🔧',
+  manitas: '�️',
   nuevo_hogar: '🏡',
   cocinillas: '👨‍🍳',
   creativos: '🎨',
-  lectores: '📚',
+  lectores: '�',
   ecologistas: '🌿',
   gente_casera: '🛋️',
-  amigo_invisible: '🎭',
+  amigo_invisible: '🕵️‍♂️',
   nueva_etapa: '🌟',
   sin_ocasion_especial: '🎁',
-  quien_lo_tiene_todo: '👑',
-  basicos_utiles: '🛠️',
+  quien_lo_tiene_todo: '🪄',
+  basicos_utiles: '🧲',
 };
+
+/**
+ * Devuelve el emoji canónico del perfil para un giftId dado.
+ * Fuente única: profileEmojis arriba. Usar esto en lugar del campo
+ * gift.emoji para evitar inconsistencias al añadir nuevos regalos.
+ *
+ * Convención al añadir un regalo:
+ *   emoji: getProfileEmoji(id) ?? '🎁'
+ * o consultar profileEmojis[profileId] directamente.
+ */
+export function getProfileEmoji(giftId) {
+  const profileId = getProfileIdFromGiftId(giftId);
+  return profileId ? (profileEmojis[profileId] ?? null) : null;
+}
 
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
@@ -411,7 +425,7 @@ export const getSortedUniqueGifts = (gifts) => {
     const profilePriceKey = `${candidate.profileId}::${normalizedPriceRange}`;
     const existing = latestByProfileAndPrice.get(profilePriceKey);
 
-    if (!existing || candidate.index > existing.index) {
+    if (!existing || candidate.index < existing.index) {
       latestByProfileAndPrice.set(profilePriceKey, candidate);
     }
   });
@@ -455,8 +469,7 @@ export const getProfileGiftCollections = (gifts, profileId) => {
     };
 
     if (latestByPrice.has(key)) {
-      displaced.push(latestByPrice.get(key));
-      latestByPrice.set(key, entry);
+      displaced.push(entry);
     } else {
       latestByPrice.set(key, entry);
     }

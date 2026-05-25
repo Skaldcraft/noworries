@@ -111,12 +111,41 @@ function checkDuplicateIds() {
   }
 }
 
+function checkEmojiConsistency() {
+  logSection('Emoji Consistency');
+
+  // Only check gifts.json (main catalog)
+  const data = JSON.parse(fs.readFileSync('src/data/gifts.json', 'utf8'));
+  const canonical = new Map(); // recipient -> first emoji seen
+  let localErrors = 0;
+
+  for (const item of data) {
+    const { id = '(no-id)', recipient, emoji } = item;
+    if (!recipient || !emoji) continue;
+    if (!canonical.has(recipient)) {
+      canonical.set(recipient, emoji);
+    } else if (emoji !== canonical.get(recipient)) {
+      console.log(
+        `ERROR ${id}: emoji '${emoji}' differs from canonical '${canonical.get(recipient)}' for recipient '${recipient}'`
+      );
+      localErrors++;
+    }
+  }
+
+  if (localErrors === 0) {
+    console.log('OK: all emojis consistent per recipient');
+  } else {
+    errors += localErrors;
+  }
+}
+
 function main() {
   console.log('Running prepublish catalog checks...');
 
   runDescriptionValidator();
   checkImagePaths();
   checkDuplicateIds();
+  checkEmojiConsistency();
 
   console.log(`\nSummary: errors=${errors} warnings=${warnings}`);
   if (errors > 0) {
