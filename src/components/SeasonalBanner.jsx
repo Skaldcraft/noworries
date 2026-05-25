@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 
 const BANNER_SCHEDULE = [
   // ENERO
-  { month: 0,  from: 1,  to: 3,  text: "👑 Última oportunidad Reyes: solo si usas envío urgente",                                   path: "/perfil/festividades" },
+  { month: 0,  from: 1,  to: 3,  text: "👑 Última oportunidad Reyes: solo si usas envío urgente",                                   path: "/perfil/ninos" },
   { month: 0,  from: 4,  to: 15, text: "❄️ Rebajas y Básicos: el momento de renovar lo que usas a diario",                          path: "/perfil/basicos_utiles" },
   { month: 0,  from: 16, to: 24, text: "🏃‍♂️ Un empujón al eterno propósito de ponerse en forma",                                     path: "/perfil/deportistas" },
   { month: 0,  from: 25, to: 31, text: "💖 San Valentín a la vista: regala sin las prisas de última hora",                          path: "/perfil/pareja" },
@@ -33,10 +33,10 @@ const BANNER_SCHEDULE = [
 
   // JULIO
   { month: 6,  from: 1,  to: 20, text: "☀️ Verano: viajes, piscina y excusas para un pequeño regalo",                               path: "/perfil/viajeros" },
-  { month: 6,  from: 21, to: 31, text: "😎 Verano tranquilo: libros, juegos y planes para desconectar",                             path: "/perfil/lectores" },
+  { month: 6,  from: 21, to: 31, text: "😎 Verano tranquilo: libros, juegos y planes para desconectar",                             path: "/perfil/creativos" },
 
   // AGOSTO
-  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                  path: "/perfil/gente_casera" },
+  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                  path: "/perfil/para-gente-casera" },
   { month: 7,  from: 16, to: 31, text: "🗂️ Vuelta suave: adelántate al caos de septiembre y anticípate",                            path: "/perfil/basicos_utiles" },
 
   // SEPTIEMBRE
@@ -44,17 +44,17 @@ const BANNER_SCHEDULE = [
   { month: 8,  from: 16, to: 30, text: "💼 Nuevo curso y oficina: empieza con buen pie con los compañeros",                         path: "/perfil/companeros" },
 
   // OCTUBRE
-  { month: 9,  from: 1,  to: 20, text: "🎃 Octubre todavía deja hueco para planes tranquilos y pequeños caprichos",                   path: "/perfil/gente_casera" },
+  { month: 9,  from: 1,  to: 20, text: "🎃 Octubre todavía deja hueco para planes tranquilos y pequeños caprichos",                   path: "/perfil/para-gente-casera" },
   { month: 9,  from: 21, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
 
   // NOVIEMBRE
   { month: 10, from: 1,  to: 14, text: "🍂 Noviembre empieza suave: regalos útiles para cuidar a los tuyos",                         path: "/perfil/sin-ocasion-especial" },
-  { month: 10, from: 15, to: 30, text: "🎄 Navidad se acerca: adelántate para vivir diciembre con menos estrés",                     path: "/perfil/festividades" },
+  { month: 10, from: 15, to: 30, text: "🎄 Navidad se acerca: adelántate para vivir diciembre con menos estrés",                     path: "/perfil/amigo_invisible" },
 
   // DICIEMBRE
-  { month: 11, from: 1,  to: 15, text: "🎄 Navidad: pide ahora, en tu sofá, y ahorra el estrés de los retrasos por mensajería",     path: "/perfil/festividades" },
-  { month: 11, from: 16, to: 23, text: "🎅 ¡Última llamada Navidad!: busca entregas exprés o no llegarán a tiempo",                 path: "/perfil/festividades" },
-  { month: 11, from: 24, to: 31, text: "👑 Reyes Magos: encarga hoy tus regalos y evita las compras impulsivas",                    path: "/perfil/festividades" },
+  { month: 11, from: 1,  to: 15, text: "🎄 Navidad: pide ahora, en tu sofá, y ahorra el estrés de los retrasos por mensajería",     path: "/perfil/amigo_invisible" },
+  { month: 11, from: 16, to: 23, text: "🎅 ¡Última llamada Navidad!: busca entregas exprés o no llegarán a tiempo",                 path: "/perfil/amigo_invisible" },
+  { month: 11, from: 24, to: 31, text: "👑 Reyes Magos: encarga hoy tus regalos y evita las compras impulsivas",                    path: "/perfil/ninos" },
 ];
 
 function createDate(year, month, day) {
