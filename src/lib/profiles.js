@@ -426,7 +426,7 @@ export const getSortedUniqueGifts = (gifts) => {
     const profilePriceKey = `${candidate.profileId}::${normalizedPriceRange}`;
     const existing = latestByProfileAndPrice.get(profilePriceKey);
 
-    if (!existing || candidate.index > existing.index) {
+    if (!existing || candidate.index < existing.index) {
       latestByProfileAndPrice.set(profilePriceKey, candidate);
     }
   });
@@ -470,10 +470,10 @@ export const getProfileGiftCollections = (gifts, profileId) => {
     };
 
     if (latestByPrice.has(key)) {
-      displaced.push(latestByPrice.get(key));
+      displaced.push(entry);
+    } else {
+      latestByPrice.set(key, entry);
     }
-
-    latestByPrice.set(key, entry);
   });
 
   const primary = [...latestByPrice.values()].sort((a, b) => {

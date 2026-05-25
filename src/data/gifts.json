@@ -1258,6 +1258,34 @@
       "roja"
     ]
   },
+ {
+    "id": "for-traveler-under15-candado-cable",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B07KBHNPLP",
+    "product_name": "Candado TSA con cable flexible y combinación",
+    "justification": "Viaja sin preocupaciones: protege maletas y mochilas sin que las rompan en controles. Cable de acero flexible que se adapta a cualquier cremallera, combinación de 3 dígitos fácil de ajustar y cuerpo resistente que se nota sólido desde el primer uso.",
+    "why_it_works": "Se usa siempre: en aeropuertos, hostales, gimnasio o taquilla. No necesita llaves, no se atasca y dura viajes y rutinas diarias. Compacto, fiable y versátil, acompaña tanto escapadas cortas como largos recorridos.",
+    "note": "En los aeropuertos de EE.UU. y en cualquier aeropuerto con destino a este país, la seguridad puede abrir tu maleta sin avisarte. Un candado TSA tiene una cerradura especial que solo ellos pueden abrir. El equipaje quedará protegido y podrán revisarlo sin romperte el candado.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://amzn.to/4fFO9EJ",
+    "image": "/images/candados-tsa.jpg",
+    "profileTags": ["viajeros"],
+    "eventTags": ["mundial-2026"],
+    "useCaseTags": ["viajar"],
+    "searchTerms": [
+      "candado",
+      "cable",
+      "combinacion",
+      "maleta",
+      "viaje",
+      "seguridad",
+      "tsa"
+    ]
+  },
   {
     "id": "for-traveler-under15-botella-agua",
     "recipient": "PARA GENTE VIAJERA",
@@ -1369,35 +1397,7 @@
       "mochilon"
     ]
   },
-  {
-    "id": "for-traveler-under15-candado-cable",
-    "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚂",
-    "tier": "personality",
-    "price_range": "under15",
-    "asin": "",
-    "product_name": "Candado TSA con cable flexible y combinación",
-    "justification": "Viaja sin preocupaciones: protege maletas y mochilas sin que las rompan en controles. Cable de acero flexible que se adapta a cualquier cremallera, combinación de 3 dígitos fácil de ajustar y cuerpo resistente que se nota sólido desde el primer uso.",
-    "why_it_works": "Se usa siempre: en aeropuertos, hostales, gimnasio o taquilla. No necesita llaves, no se atasca y dura viajes y rutinas diarias. Compacto, fiable y versátil, acompaña tanto escapadas cortas como largos recorridos.",
-    "note": "En los aeropuertos de EE.UU. y en cualquier aeropuerto con destino a este país, la seguridad puede abrir tu maleta sin avisarte. Un candado TSA tiene una cerradura especial que solo ellos pueden abrir. El equipaje quedará protegido y podrán revisarlo sin romper el candado.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://amzn.to/4e6yVXd",
-    "image": "/images/candados-tsa.jpg",
-    "profileTags": ["viajeros"],
-    "eventTags": ["mundial-2026"],
-    "useCaseTags": ["viajar"],
-    "searchTerms": [
-      "candado",
-      "cable",
-      "combinacion",
-      "maleta",
-      "viaje",
-      "seguridad",
-      "tsa"
-    ]
-  },
-  {
+   {
     "id": "for-petowner-under15-cepillo-vapor",
     "recipient": "AMANTES DE LOS ANIMALES",
     "emoji": "🐾",
