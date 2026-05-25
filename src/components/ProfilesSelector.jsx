@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
-import { getProfileIdFromGiftId, featuredAccessProfiles } from '@/lib/profiles';
+import { getProfileIdFromGiftId, featuredAccessProfiles, profileSegmentById, hiddenProfiles } from '@/lib/profiles';
 
 const segmentLabels = {
   all: 'Todos',
@@ -11,35 +11,7 @@ const segmentLabels = {
   occasion: 'Qué ocasión',
 };
 
-const profileSegmentById = {
-  pareja: 'person',
-  mama: 'person',
-  papa: 'person',
-  bebes: 'person',
-  ninos: 'person',
-  adolescentes: 'person',
-  abuelos: 'person',
-  mejor_amigo: 'person',
-  companeros: 'person',
-  mascotas: 'personality',
-  gente_tecnologica: 'personality',
-  para_videojugadores: 'personality',
-  manitas: 'personality',
-  cuidarse: 'personality',
-  deportistas: 'personality',
-  viajeros: 'personality',
-  cocinillas: 'personality',
-  creativos: 'personality',
-  lectores: 'personality',
-  ecologistas: 'personality',
-  gente_casera: 'personality',
 
-  cumpleanios: 'occasion',
-  nuevo_hogar: 'occasion',
-  amigo_invisible: 'occasion',
-  sin_ocasion_especial: 'occasion',
-  nueva_etapa: 'occasion',
-};
 
 const allProfileOption = {
   id: 'all',
@@ -117,7 +89,7 @@ export function ProfilesSelector({
 
     giftsData.forEach((gift) => {
       const profileId = getProfileIdFromGiftId(gift.id);
-      if (!profileId || featuredAccessProfiles.includes(profileId) || seen.has(profileId)) return;
+      if (!profileId || featuredAccessProfiles.includes(profileId) || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId] || gift.tier;
       if (!segment) return;
       profiles.push({
@@ -129,7 +101,7 @@ export function ProfilesSelector({
     });
 
     Object.keys(styleGuide.profiles || {}).forEach((profileId) => {
-      if (featuredAccessProfiles.includes(profileId) || seen.has(profileId)) return;
+      if (featuredAccessProfiles.includes(profileId) || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId];
       if (!segment) return;
       profiles.push({

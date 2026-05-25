@@ -59,8 +59,6 @@ export const profileDisplayLabels = {
   gente_casera: 'Para gente casera',
   amigo_invisible: 'Para amigo invisible',
   nueva_etapa: 'Nueva etapa',
-  despedida: 'Despedida',
-  nuevo_trabajo: 'Nuevo trabajo / ascenso',
   sin_ocasion_especial: 'Un detalle sin más',
   quien_lo_tiene_todo: 'Para quien lo tiene todo',
   basicos_utiles: 'Básicos útiles'
@@ -89,13 +87,10 @@ export const profileSEOTitles = {
   ecologistas: 'Regalos para ecologistas: ideas sostenibles y coherentes',
   gente_casera: 'Regalos para gente casera: confort y bienestar en casa',
   quien_lo_tiene_todo: 'Regalos para quien lo tiene todo: ideas originales y únicas',
-  cumpleanios: 'Regalos de cumpleaños: ideas originales para acertar',
   nuevo_hogar: 'Regalos para nuevo hogar: detalles para una casa acogedora',
-  nuevo_trabajo: 'Regalos para nuevo trabajo o ascenso: ideas para empezar con buen pie',
   amigo_invisible: 'Regalos para amigo invisible: ideas originales con presupuesto ajustado',
   sin_ocasion_especial: 'Regalos sin ocasión especial',
   nueva_etapa: 'Regalos para una nueva etapa',
-  despedida: 'Regalos de despedida: ideas con significado para una nueva etapa',
   basicos_utiles: 'Regalos básicos útiles: ideas prácticas que siempre vienen bien',
 };
 
@@ -110,7 +105,6 @@ export const profileEmojis = {
   abuelos: '👴👵',
   mejor_amigo: '👯‍♂️',
   companeros: '👨‍💼👩‍💼',
-  cumpleanios: '🎂',
   cuidarse: '🧖',
   deportistas: '🏋️',
   viajeros: '🚂',
@@ -119,7 +113,6 @@ export const profileEmojis = {
   para_videojugadores: '🎮',
   manitas: '🔧',
   nuevo_hogar: '🏡',
-  nuevo_trabajo: '💼',
   cocinillas: '👨‍🍳',
   creativos: '🎨',
   lectores: '📚',
@@ -127,7 +120,6 @@ export const profileEmojis = {
   gente_casera: '🛋️',
   amigo_invisible: '🎭',
   nueva_etapa: '🌟',
-  despedida: '👋',
   sin_ocasion_especial: '🎁',
   quien_lo_tiene_todo: '👑',
   basicos_utiles: '🛠️',
@@ -135,6 +127,8 @@ export const profileEmojis = {
 
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
+
+export const hiddenProfiles = ['despedida', 'nuevo_trabajo', 'cumpleanios'];
 
 export const profileFAQ = {
   mama: [
@@ -221,7 +215,6 @@ export const profileSegmentById = {
   ecologistas: 'personality',
   gente_casera: 'personality',
 
-  cumpleanios: 'occasion',
   nuevo_hogar: 'occasion',
   amigo_invisible: 'occasion',
   sin_ocasion_especial: 'occasion',
@@ -279,11 +272,9 @@ export const relatedProfilesMap = {
   quien_lo_tiene_todo: ['pareja', 'viajeros', 'creativos'],
   cumpleanios: ['sin_ocasion_especial', 'mejor_amigo', 'basicos_utiles'],
   nuevo_hogar: ['mama', 'gente_casera', 'basicos_utiles'],
-  nuevo_trabajo: ['nueva_etapa', 'companeros', 'basicos_utiles'],
   amigo_invisible: ['companeros', 'sin_ocasion_especial', 'cumpleanios'],
   sin_ocasion_especial: ['cumpleanios', 'companeros', 'mejor_amigo'],
-  despedida: ['nuevo_trabajo', 'viajeros', 'basicos_utiles'],
-  nueva_etapa: ['nuevo_hogar', 'companeros', 'cumpleanios'],
+  nueva_etapa: ['nuevo_hogar', 'companeros', 'cumpleanios', 'viajeros', 'basicos_utiles'],
   basicos_utiles: ['viajeros', 'gente_casera', 'sin_ocasion_especial'],
 };
 
