@@ -17,10 +17,8 @@ const pills = [
     { emoji: '🎧', text: 'Adolescentes' },
     { emoji: '✈️', text: 'Viajeros' },
     { emoji: '🍳', text: 'Cocinillas' },
-    { emoji: '🛠️', text: 'Manitas' },
-    { emoji: '🐾', text: 'Mascotas' },
+    { emoji: '�', text: 'Mascotas' },
     { emoji: '🕹️', text: 'Gamers / Tecnológicos' },
-    { emoji: '📚', text: 'Lectores' },
     { emoji: '✨', text: 'Y muchos más' }
 ];
 

@@ -146,7 +146,7 @@ export function getProfileEmoji(giftId) {
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
 
-export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cuidarse', 'ecologistas', 'gente_casera'];
+export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cuidarse', 'ecologistas', 'gente_casera', 'mascotas'];
 
 export const profileFAQ = {
   mama: [
@@ -267,26 +267,26 @@ export const relatedProfilesMap = {
   papa: ['deportistas', 'basicos_utiles', 'viajeros'],
   bebes: ['mama', 'cuidarse', 'basicos_utiles'],
   ninos: ['bebes', 'adolescentes', 'basicos_utiles'],
-  adolescentes: ['ninos', 'gente_tecnologica', 'para_videojugadores'],
+  adolescentes: ['para_videojugadores', 'gente_tecnologica', 'ninos'],
   abuelos: ['gente_casera', 'sin_ocasion_especial', 'cuidarse'],
   companeros: ['amigo_invisible', 'sin_ocasion_especial', 'nueva_etapa'],
-  mejor_amigo: ['pareja', 'sin_ocasion_especial'],
-  cuidarse: ['deportistas', 'ecologistas', 'gente_casera'],
-  deportistas: ['viajeros', 'cuidarse', 'ecologistas'],
+  mejor_amigo: ['creativos', 'sin_ocasion_especial', 'pareja'],
+  cuidarse: ['ecologistas', 'deportistas', 'gente_casera'],
+  deportistas: ['cuidarse', 'ecologistas', 'papa'],
   viajeros: ['deportistas', 'gente_tecnologica', 'para_videojugadores'],
   mascotas: ['gente_casera', 'basicos_utiles', 'sin_ocasion_especial'],
-  cocinillas: ['creativos', 'viajeros', 'basicos_utiles'],
-  gente_tecnologica: ['adolescentes', 'creativos', 'para_videojugadores'],
+  cocinillas: ['gente_casera', 'nuevo_hogar', 'creativos'],
+  gente_tecnologica: ['para_videojugadores', 'adolescentes', 'creativos'],
   para_videojugadores: ['gente_tecnologica', 'adolescentes', 'creativos'],
-  creativos: ['gente_tecnologica', 'para_videojugadores', 'cocinillas'],
-  ecologistas: ['viajeros', 'cuidarse', 'deportistas'],
-  gente_casera: ['cuidarse', 'mascotas', 'sin_ocasion_especial'],
-  quien_lo_tiene_todo: ['pareja', 'viajeros', 'creativos'],
-  nuevo_hogar: ['mama', 'gente_casera', 'basicos_utiles'],
+  creativos: ['mejor_amigo', 'sin_ocasion_especial', 'cocinillas'],
+  ecologistas: ['cuidarse', 'deportistas', 'viajeros'],
+  gente_casera: ['nuevo_hogar', 'cocinillas', 'cuidarse'],
+  quien_lo_tiene_todo: ['basicos_utiles', 'sin_ocasion_especial', 'pareja'],
+  nuevo_hogar: ['gente_casera', 'cocinillas', 'mama'],
   amigo_invisible: ['companeros', 'sin_ocasion_especial'],
-  sin_ocasion_especial: ['companeros', 'mejor_amigo'],
+  sin_ocasion_especial: ['creativos', 'mejor_amigo', 'basicos_utiles', 'quien_lo_tiene_todo'],
   nueva_etapa: ['nuevo_hogar', 'companeros', 'viajeros', 'basicos_utiles'],
-  basicos_utiles: ['viajeros', 'gente_casera', 'sin_ocasion_especial'],
+  basicos_utiles: ['sin_ocasion_especial', 'quien_lo_tiene_todo', 'papa'],
 };
 
 // Perfiles agregados: agrupan productos de varios perfiles internos

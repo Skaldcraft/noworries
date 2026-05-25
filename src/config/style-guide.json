@@ -104,14 +104,6 @@
             "exclusions": ["maletas grandes", "guías físicas", "objetos pesados"],
             "examples": ["cubos compresión", "almohada viaje ergonómica", "adaptador universal USB"]
         },
-        "manitas": {
-            "title": "PARA MANITAS",
-            "public_description": "Accesorios de calidad para sus proyectos que no encontrarán en cualquier ferretería.",
-            "description": "Buscar productos para regalar a personas que disfrutan del bricolaje, la reparación o la creación manual sistemática (DIY). No es un perfil de aficionado básico que compra lo primero en la ferretería; es alguien que valora el diferencial de calidad, el diseño de la herramienta y la durabilidad. Evitar herramientas de marca blanca, sets genéricos de baja calidad o herramientas que ya suelen estar en cualquier caja básica. Priorizar marcas de referencia con reputación en el sector o gadgets innovadores de precisión que agilicen el trabajo.",
-            "keywords": ["precisión pro", "organización taller", "proyectos", "durabilidad", "diseño industrial"],
-            "exclusions": ["herramientas de oferta", "sets básicos ferretería", "marcas blancas", "desechable"],
-            "examples": ["set brocas Bosch Professional", "nivel láser líneas verdes", "linterna frontal alta potencia", "Wera Kraftform Kompakt"]
-        },
         "mascotas": {
             "title": "PARA AMANTES DE MASCOTAS",
             "public_description": "Regalos para el animal que manda en casa. Si la mascota está feliz, el dueño está encantado. Así de sencillo.",
@@ -199,14 +191,6 @@
             "keywords": ["proceso creativo", "calidad material", "artesanía", "diseño herramienta", "sensibilidad"],
             "exclusions": ["papelería básica", "estética artista estereotipo", "herramientas juguete", "ornamental sin uso"],
             "examples": ["cuadernos papel alto gramaje", "rotuladores técnicos fines", "kit iniciación cerámica", "accesorios foto analógica"]
-        },
-        "lectores": {
-            "title": "PARA LECTORES",
-            "public_description": "Todo lo que rodea y mejora el ritual de leer. Accesorios con diseño y detalles que convierten cada libro en una experiencia única.",
-            "description": "NO RECOMENDAR LIBROS. Mejorar la experiencia de lectura. Priorizar: accesorios diseño (marcapáginas cuero, lámparas calidad), entorno (velas aroma lectura, mantas ligeras), libretas escritura calidad, accesorios e-reader. Evitar tazas 'I love books' kitsch.",
-            "keywords": ["ritual lectura", "entorno lectura", "diseño editorial", "comodidad", "pausa"],
-            "exclusions": ["libros", "tazas kitsch", "mensajes obvios", "objetos infantilizantes"],
-            "examples": ["lámpara lectura calidez", "marcapáginas cuero artesano", "funda e-reader diseño", "vela aroma biblioteca"]
         },
         "ecologistas": {
             "title": "PARA ECOLOGISTAS",
