@@ -63,16 +63,6 @@ export const estrella_products = [
     section: 'casa',
   },
   {
-    id: 'estrella-camara-insta360',
-    badge: BADGE_VALUES.MAS_ALLA_DEL_MUNDIAL,
-    name: 'Cámara de acción Insta360 GO 3S · 4K · 35g',
-    description:
-      'La cámara más pequeña para capturar la atmósfera del estadio y las celebraciones. Lo que grabe en el Mundial lo tendrá para siempre. Pesa menos que un llavero.',
-    amazon_url: 'https://www.amazon.es/dp/B0CXXXXXX6',
-    image_url: 'placeholder',
-    section: 'viaje',
-  },
-  {
     id: 'estrella-futbolin-acero',
     badge: BADGE_VALUES.EL_QUE_LO_SABE_TODO,
     name: 'Futbolín de acero',
@@ -81,26 +71,6 @@ export const estrella_products = [
     amazon_url: 'https://amzn.to/43nKx2N',
     image_url: '/images/futbolin.jpg',
     section: 'compartir',
-  },
-  {
-    id: 'estrella-camiseta-argentina',
-    badge: BADGE_VALUES.UNA_VEZ_EN_LA_VIDA,
-    name: 'Camiseta oficial retro Argentina 1986 · Réplica premium',
-    description:
-      'Para el aficionado que ya tiene todos los cromos y todas las opiniones. Una pieza de colección que no se compra impulsivamente. Por eso es el regalo perfecto.',
-    amazon_url: 'https://www.amazon.es/dp/B0CXXXXXX8',
-    image_url: 'placeholder',
-    section: 'animar',
-  },
-  {
-    id: 'estrella-porteria-hudora',
-    badge: BADGE_VALUES.PARA_CRECER_JUGANDO,
-    name: 'Portería plegable de jardín Hudora · 240 x 160 cm · Acero',
-    description:
-      'Para el que no para de recrear los goles en el patio o el jardín. Se monta y desmonta en minutos y aguanta temporadas. Sigue ahí cuando el torneo haya terminado.',
-    amazon_url: 'https://www.amazon.es/dp/B0CXXXXXX9',
-    image_url: 'placeholder',
-    section: 'animar',
   },
 ];
 
