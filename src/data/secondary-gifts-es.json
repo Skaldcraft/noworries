@@ -185,8 +185,8 @@
   },
   {
     "id": "detalle-under15-Calcetines-divertidos",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -200,8 +200,8 @@
   },
   {
     "id": "detalle-under15-Luz-nocturna-wc",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -215,8 +215,8 @@
   },
   {
     "id": "detalle-under15-Mini-lavadora-portatil",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -230,8 +230,8 @@
   },
   {
     "id": "detalle-under15-Guia-corte-pan",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -245,8 +245,8 @@
   },
   {
     "id": "detalle-under15-Parches-granos",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -260,8 +260,8 @@
   },
   {
     "id": "detalle-under15-Pajitas-reutilizables",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -275,8 +275,8 @@
   },
   {
     "id": "detalle-15-35-Dispensador-jabon-mason",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -290,8 +290,8 @@
   },
   {
     "id": "detalle-15-35-Soporte-movil-Flexi-T",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -305,8 +305,8 @@
   },
   {
     "id": "detalle-15-35-Teclado-plegable",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -317,12 +317,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "detalle"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "detalle-15-35-Mini-aire-acondicionado",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -333,12 +333,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "detalle"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "detalle-15-35-Proyector-estrellas",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -349,12 +349,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "detalle"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "detalle-15-35-Cepillo-fregadero",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -365,12 +365,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "detalle"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "detalle-15-35-Posavasos-copas-vino",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -381,12 +381,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "detalle"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "solo-porque-si-under15-Juguete-antiestres-rompecabezas",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -400,8 +400,8 @@
   },
   {
     "id": "solo-porque-si-under15-Moldes-bolas-nieve",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -415,8 +415,8 @@
   },
   {
     "id": "solo-porque-si-under15-Pepinillo-canta",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -430,8 +430,8 @@
   },
   {
     "id": "solo-porque-si-under15-Jabon-acero-quirurgico",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -445,8 +445,8 @@
   },
   {
     "id": "solo-porque-si-15-35-Proyector-galaxia",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -460,8 +460,8 @@
   },
   {
     "id": "solo-porque-si-15-35-Lampara-ilusion-optica",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -472,12 +472,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "solo-porque-si"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "solo-porque-si-15-35-Tablet-escritura-LCD",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -488,12 +488,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "solo-porque-si"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "solo-porque-si-15-35-Globo-terraqueo-levitante",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -504,12 +504,12 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "solo-porque-si"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "solo-porque-si-15-35-Minicepillos-alambre",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "",
@@ -520,7 +520,7 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "",
-    "profile_fit": "solo-porque-si"
+    "profile_fit": "sin-ocasion-especial"
   },
   {
     "id": "quien-lo-tiene-todo-under15-Peluche-mascota",
@@ -1250,8 +1250,8 @@
   },
   {
     "id": "just-because-under15-B093R7R4QB",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "B093R7R4QB",
@@ -1265,8 +1265,8 @@
   },
   {
     "id": "just-because-si-under15-Juguete-antiestres-slider",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -1280,8 +1280,8 @@
   },
   {
     "id": "just-because-under15-Guirnaldas-LED",
-    "recipient": "SOLO PORQUE SÍ",
-    "emoji": "💪",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -1295,8 +1295,8 @@
   },
   {
     "id": "detalle-under15-Espejitos-bolso",
-    "recipient": "EL DETALLE",
-    "emoji": "🙏",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",

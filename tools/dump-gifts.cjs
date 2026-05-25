@@ -9,7 +9,7 @@ const themePages = {
         label: 'Selección para casa',
         title: 'Para ver el Mundial en casa',
         useCaseTags: ['ver-en-casa', 'ambiente'],
-        profileTags: ['gente_casera', 'tecnologicos'],
+        profileTags: ['gente_tecnologica', 'basicos_utiles'],
         limit: 4,
       },
       {
@@ -25,7 +25,7 @@ const themePages = {
         label: 'Selección para compartir',
         title: 'Para los ratos entre partidos',
         useCaseTags: ['entre-partidos', 'aficionado-experto'],
-        profileTags: ['gente_casera', 'mejor_amigo'],
+        profileTags: ['mejor_amigo', 'sin_ocasion_especial'],
         limit: 4,
       },
       {

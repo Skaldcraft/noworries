@@ -24,7 +24,6 @@ export const idToProfileMap = {
   'for-creative-persons': 'creativos',
   'for-readers': 'creativos',
   'for-eco-friendly': 'ecologistas',
-  'for-homebodies': 'gente_casera',
   'for-invisible-friend': 'amigo_invisible',
   'farewell': 'nueva_etapa',
   'small-gift': 'sin_ocasion_especial',
@@ -54,7 +53,6 @@ export const profileDisplayLabels = {
   cocinillas: 'Para cocinillas',
   creativos: 'Para creativos y lectores',
   ecologistas: 'Para ecologistas',
-  gente_casera: 'Para gente casera',
   amigo_invisible: '🕵️‍♂️',
   nueva_etapa: 'Nueva etapa',
   sin_ocasion_especial: 'Un detalle sin más',
@@ -81,7 +79,6 @@ export const profileSEOTitles = {
   mascotas: 'Regalos para amantes de mascotas — ideas para perros, gatos y sus dueños',
   cuidarse: 'Regalos de bienestar y autocuidado — para rutinas de cuidado personal y descanso',
   ecologistas: 'Regalos para ecologistas — opciones sostenibles, naturales y coherentes',
-  gente_casera: 'Regalos para gente casera — confort, ambiente y bienestar en casa',
   quien_lo_tiene_todo: 'Regalos para quien lo tiene todo — ideas originales para personas difíciles de sorprender',
   nuevo_hogar: 'Regalos para nuevo hogar — detalles para estrenar casa con buen pie',
   amigo_invisible: 'Regalos para amigo invisible — ideas originales con presupuesto ajustado',
@@ -109,7 +106,6 @@ export const profileMetaDescriptions = {
   para_videojugadores: 'Regalos para gamers que ya tienen lo básico. Periféricos y accesorios de calidad para elevar el setup al siguiente nivel.',
   creativos: 'Regalos para creativos y lectores con personalidad. Materiales artísticos, libros y accesorios que inspiran de verdad.',
   ecologistas: 'Regalos para ecologistas coherentes con sus valores. Ideas sostenibles con calidad real, sin greenwashing ni simbolismo vacío.',
-  gente_casera: 'Regalos para gente casera que disfruta del hogar. Confort, iluminación y rituales que hacen la casa más acogedora.',
   quien_lo_tiene_todo: 'Ideas de regalo para quien parece tenerlo todo. Originales y con personalidad para los más difíciles de sorprender.',
   nuevo_hogar: 'Regalos para estrenar hogar que hacen la casa acogedora desde el primer día. Detalles prácticos y bonitos para empezar bien.',
   amigo_invisible: 'Regalos para amigo invisible que se notan pensados, no escogidos con prisas. Ideas originales con presupuesto ajustado.',
@@ -146,7 +142,7 @@ export function getProfileEmoji(giftId) {
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
 
-export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cuidarse', 'ecologistas', 'gente_casera', 'mascotas'];
+export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cuidarse', 'ecologistas', 'mascotas'];
 
 export const profileFAQ = {
   mama: [
@@ -191,9 +187,6 @@ export const profileFAQ = {
   cocinillas: [
     { q: 'Regalos para alguien que le gusta cocinar', a: 'Los cocinillas agradecen utensilios especializados que amplíen su repertorio: especias de calidad, herramientas de precisión o kits para técnicas nuevas. Algo que no comprarían ellos mismos pero que usarán siempre.' },
   ],
-  gente_casera: [
-    { q: 'Qué regalar a alguien que le gusta estar en casa', a: 'Lo que mejor funciona son cosas que hagan su casa más acogedora: textiles de calidad, iluminación ambiental o kits para sus rituales domésticos. Nada orientado al exterior ni al deporte.' },
-  ],
   para_videojugadores: [
     { q: 'Qué regalar a un gamer que lo tiene todo', a: 'Cuando ya tiene los periféricos básicos, apuesta por accesorios de calidad: un micrófono para streaming, iluminación para su setup o merchandising de su franquicia favorita. Los detalles pensados marcan más que un mando genérico.' },
     { q: 'Cuál es el mejor regalo para un jugador de PC', a: 'Un buen micrófono, iluminación ambiental o accesorios que mejoren su experiencia sin cambiar componentes. Los periféricos de calidad marcan más la diferencia que un juego que igual ya tiene.' },
@@ -223,7 +216,6 @@ export const profileSegmentById = {
   cocinillas: 'personality',
   creativos: 'personality',
   ecologistas: 'personality',
-  gente_casera: 'personality',
 
   nuevo_hogar: 'occasion',
   amigo_invisible: 'occasion',
@@ -251,6 +243,8 @@ export const taxonomyChangeLog = {
   manitas: { oldSegment: 'personality', newSegment: 'papa', reason: 'fusionado en papa: perfil demasiado específico con catálogo muy pequeño; redirige /perfil/manitas y /perfil/para-manitas → /perfil/para-papa' },
   // Fusionado en creativos
   lectores: { oldSegment: 'personality', newSegment: 'creativos', reason: 'fusionado en creativos: catálogo pequeño, afinidad temática alta; redirige /perfil/para-lectores → /perfil/para-creativos' },
+  // Distribuido en basicos_utiles, mejor_amigo, sin_ocasion_especial, quien_lo_tiene_todo
+  gente_casera: { oldSegment: 'personality', newSegment: null, reason: 'eliminado: catálogo distribuido entre basicos_utiles, mejor_amigo, sin_ocasion_especial y quien_lo_tiene_todo; redirige /perfil/para-gente-casera → /perfil/basicos-utiles' },
 };
 
 // Etiquetas anteriores de navegación (pre-migración)
@@ -268,21 +262,20 @@ export const relatedProfilesMap = {
   bebes: ['mama', 'cuidarse', 'basicos_utiles'],
   ninos: ['bebes', 'adolescentes', 'basicos_utiles'],
   adolescentes: ['para_videojugadores', 'gente_tecnologica', 'ninos'],
-  abuelos: ['gente_casera', 'sin_ocasion_especial', 'cuidarse'],
+  abuelos: ['nuevo_hogar', 'sin_ocasion_especial', 'cuidarse'],
   companeros: ['amigo_invisible', 'sin_ocasion_especial', 'nueva_etapa'],
   mejor_amigo: ['creativos', 'sin_ocasion_especial', 'pareja'],
-  cuidarse: ['ecologistas', 'deportistas', 'gente_casera'],
+  cuidarse: ['ecologistas', 'deportistas', 'sin_ocasion_especial'],
   deportistas: ['cuidarse', 'ecologistas', 'papa'],
   viajeros: ['deportistas', 'gente_tecnologica', 'para_videojugadores'],
-  mascotas: ['gente_casera', 'basicos_utiles', 'sin_ocasion_especial'],
-  cocinillas: ['gente_casera', 'nuevo_hogar', 'creativos'],
+  mascotas: ['basicos_utiles', 'sin_ocasion_especial', 'mejor_amigo'],
+  cocinillas: ['nuevo_hogar', 'creativos', 'sin_ocasion_especial'],
   gente_tecnologica: ['para_videojugadores', 'adolescentes', 'creativos'],
   para_videojugadores: ['gente_tecnologica', 'adolescentes', 'creativos'],
   creativos: ['mejor_amigo', 'sin_ocasion_especial', 'cocinillas'],
   ecologistas: ['cuidarse', 'deportistas', 'viajeros'],
-  gente_casera: ['nuevo_hogar', 'cocinillas', 'cuidarse'],
   quien_lo_tiene_todo: ['basicos_utiles', 'sin_ocasion_especial', 'pareja'],
-  nuevo_hogar: ['gente_casera', 'cocinillas', 'mama'],
+  nuevo_hogar: ['cocinillas', 'mama', 'sin_ocasion_especial'],
   amigo_invisible: ['companeros', 'sin_ocasion_especial'],
   sin_ocasion_especial: ['creativos', 'mejor_amigo', 'basicos_utiles', 'quien_lo_tiene_todo'],
   nueva_etapa: ['nuevo_hogar', 'companeros', 'viajeros', 'basicos_utiles'],
@@ -296,7 +289,6 @@ export const profileGroupMap = {
 const profileSlugOverrides = {
   cuidarse: 'regalos-autocuidado',
   ecologistas: 'para-ecologistas',
-  gente_casera: 'para-gente-casera',
   sin_ocasion_especial: 'sin-ocasion-especial',
   nueva_etapa: 'nueva-etapa',
 };

@@ -138,6 +138,7 @@ const PROFILE_301_REDIRECTS = {
   '/perfil/manitas': '/perfil/para-papa',
   '/perfil/para-manitas': '/perfil/para-papa',
   '/perfil/para-lectores': '/perfil/para-creativos',
+  '/perfil/para-gente-casera': '/perfil/basicos-utiles',
 };
 app.use((req, res, next) => {
   const target = PROFILE_301_REDIRECTS[req.path];

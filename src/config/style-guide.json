@@ -200,14 +200,6 @@
             "exclusions": ["greenwashing", "plástico reciclado feo", "imagen renuncia/austeridad", "eco cosmético sin respaldo"],
             "examples": ["botella acero diseño", "kit huerto urbano", "envoltorios cera abeja", "cosmética sólida premium"]
         },
-        "gente_casera": {
-            "title": "PARA GENTE CASERA",
-            "public_description": "Convierte su casa en el mejor refugio del mundo. Detalles premium y rituales domésticos para los profesionales del sofá y el buen gusto.",
-            "description": "Para quien disfruta genuinamente de estar en casa. Mejorar la experiencia doméstica. Priorizar textiles de calidad (mantas, cojines), iluminación ambiental, rituales (té, lectura), gadgets con diseño. Evitar productos orientados al exterior o deporte fuera.",
-            "keywords": ["refugio", "confort premium", "rituales domésticos", "estética", "bienestar"],
-            "exclusions": ["exterior", "viajes", "deporte aire libre", "funcionalidad pura sin diseño"],
-            "examples": ["mantas de lana virgen", "kits de té de autor", "iluminación ambiental diseño", "ropa de estar por casa premium"]
-        },
         "despedida": {
             "title": "DESPEDIDA",
             "public_description": "Un recuerdo especial para cerrar una etapa. Regalos simbólicos o prácticos que acompañan en el nuevo camino.",

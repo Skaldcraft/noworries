@@ -36,7 +36,7 @@ const BANNER_SCHEDULE = [
   { month: 6,  from: 21, to: 31, text: "😎 Verano tranquilo: libros, juegos y planes para desconectar",                             path: "/perfil/creativos" },
 
   // AGOSTO
-  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                  path: "/perfil/para-gente-casera" },
+  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                  path: "/perfil/basicos_utiles" },
   { month: 7,  from: 16, to: 31, text: "🗂️ Vuelta suave: adelántate al caos de septiembre y anticípate",                            path: "/perfil/basicos_utiles" },
 
   // SEPTIEMBRE
@@ -44,7 +44,7 @@ const BANNER_SCHEDULE = [
   { month: 8,  from: 16, to: 30, text: "💼 Nuevo curso y oficina: empieza con buen pie con los compañeros",                         path: "/perfil/companeros" },
 
   // OCTUBRE
-  { month: 9,  from: 1,  to: 20, text: "🎃 Octubre todavía deja hueco para planes tranquilos y pequeños caprichos",                   path: "/perfil/para-gente-casera" },
+  { month: 9,  from: 1,  to: 20, text: "🎃 Octubre todavía deja hueco para planes tranquilos y pequeños caprichos",                   path: "/perfil/basicos_utiles" },
   { month: 9,  from: 21, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
 
   // NOVIEMBRE

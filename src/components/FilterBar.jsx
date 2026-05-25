@@ -42,7 +42,6 @@ function FilterBar({ onFilterChange, activeFilters }) {
     cocinillas: 'personality',
     creativos: 'personality',
     ecologistas: 'personality',
-    gente_casera: 'personality',
     nuevo_hogar: 'occasion',
     nuevo_trabajo: 'occasion',
     amigo_invisible: 'occasion',

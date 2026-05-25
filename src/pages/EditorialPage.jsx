@@ -253,7 +253,7 @@ function EditorialPage() {
                     <p className="text-[14px] font-bold text-foreground">Si además crea contenido, diseña o edita vídeo</p>
                     <p className="text-[12px] text-muted-foreground font-medium">Herramientas para streamers y creadores.</p>
                   </Link>
-                  <Link to="/perfil/gente_casera" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                  <Link to="/perfil/nuevo_hogar" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
                     <p className="text-[14px] font-bold text-foreground">Si disfruta de largas sesiones de juego en casa</p>
                     <p className="text-[12px] text-muted-foreground font-medium">Confort y bienestar para el hogar.</p>
                   </Link>

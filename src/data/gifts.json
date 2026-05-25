@@ -971,8 +971,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0B5Y9RLVW/?tag=skaldcraft-21",
     "image": "/images/throw-juego.jpg",
     "profileTags": [
-      "mejor_amigo",
-      "gente_casera"
+      "mejor_amigo"
     ],
     "eventTags": [
       "mundial-2026"
@@ -1169,10 +1168,10 @@
     ]
   },
   {
-    "id": "for-sinocasionespecial-35-70-juego-escape",
-    "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🎁",
-    "tier": "occasion",
+    "id": "for-best-friend-35-70-juego-escape-cluebox",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
     "price_range": "35-70",
     "asin": "B09296GQ55",
     "product_name": "Juego de Escape Room en caja | Cluebox",
@@ -1183,7 +1182,6 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B09296GQ55/?tag=skaldcraft-21",
     "image": "/images/cluebox.jpg",
     "profileTags": [
-      "gente_casera",
       "mejor_amigo"
     ],
     "eventTags": [
@@ -1265,8 +1263,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0BX94BJFR/?tag=skaldcraft-21",
     "image": "/images/camara-web.jpg",
     "profileTags": [
-      "tecnologicos",
-      "gente_casera"
+      "tecnologicos"
     ],
     "eventTags": [],
     "useCaseTags": [
@@ -1793,9 +1790,9 @@
   },
   {
     "id": "for-diy-15-35-linterna-frontal",
-    "recipient": "PARA MANITAS",
-    "emoji": "🛠️",
-    "tier": "personality",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
     "price_range": "15-35",
     "asin": "B0D44YJBTG",
     "product_name": "Linterna Frontal LED 210000 Lux",
@@ -1813,9 +1810,9 @@
   },
   {
     "id": "for-diy-35-70-laser-lineas",
-    "recipient": "PARA MANITAS",
-    "emoji": "🛠️",
-    "tier": "personality",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
     "price_range": "35-70",
     "asin": "B0CGXRFF6M",
     "product_name": "Láser de líneas cruzadas con trípode",
@@ -1959,8 +1956,8 @@
   },
   {
     "id": "for-readers-under15-gafas-perezosas",
-    "recipient": "PARA LECTORES",
-    "emoji": "📖",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
     "tier": "personality",
     "price_range": "under15",
     "asin": "B0CT3WB8WW",
@@ -1984,8 +1981,8 @@
   },
   {
     "id": "for-readers-15-35-sujeta-libros",
-    "recipient": "PARA LECTORES",
-    "emoji": "📖",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
     "tier": "personality",
     "price_range": "15-35",
     "asin": "B0FP4PWJQW",
@@ -2005,8 +2002,8 @@
   },
   {
     "id": "for-readers-15-35-atril-rotacion",
-    "recipient": "PARA LECTORES",
-    "emoji": "📖",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
     "tier": "personality",
     "price_range": "15-35",
     "asin": "B0FQHY8LBR",
@@ -2084,15 +2081,15 @@
     ]
   },
   {
-    "id": "for-homebodies-15-35-organizador-antideslizante",
-    "recipient": "PARA GENTE CASERA",
-    "emoji": "🛋️",
-    "tier": "personality",
+    "id": "basicos-utiles-15-35-organizador-antideslizante",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0DYJG6CYY",
     "product_name": "Organizador de reposabrazos con portavasos",
     "profiles": [
-      "Para gente casera"
+      "Básicos útiles"
     ],
     "justification": "Es un acierto para este perfil porque mejora momentos reales de organizador y antideslizante, como opcion equilibrada de precio y sin complicaciones innecesarias.",
     "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
@@ -2114,15 +2111,15 @@
     ]
   },
   {
-    "id": "for-homebodies-15-35-juego-mesa-guatafac",
-    "recipient": "PARA GENTE CASERA",
-    "emoji": "🛋️",
-    "tier": "personality",
+    "id": "for-best-friend-15-35-juego-guatafac",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
     "price_range": "15-35",
     "asin": "B07X8CVLRP",
     "product_name": "ATM Gaming Guatafac - Juegos de Mesa Adultos - Juego de Cartas Divertido para Fiestas y Previas",
     "profiles": [
-      "Para gente casera"
+      "Para tu mejor amigo/a"
     ],
     "justification": "Para gente casera encaja muy bien porque activa cualquier tarde o noche en casa sin montar nada complejo. Es un regalo facil de acertar cuando se busca risas rapidas y dinamica de grupo desde la primera ronda.",
     "why_it_works": "Las reglas son directas, las partidas arrancan en segundos y el limite de tiempo mantiene el ritmo alto todo el rato. Con muchas cartas y preguntas locas, evita que se vuelva repetitivo y acaba saliendo una y otra vez en reuniones.",
@@ -2131,7 +2128,6 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B07X8CVLRP/?tag=skaldcraft-21",
     "image": "/images/guatafac.jpg",
     "profileTags": [
-      "gente_casera",
       "mejor_amigo"
     ],
     "eventTags": [
@@ -2151,16 +2147,13 @@
     ]
   },
   {
-    "id": "for-homebodies-15-35-humidificador-ultrasonico",
-    "recipient": "PARA GENTE CASERA",
-    "emoji": "🛋️",
-    "tier": "personality",
+    "id": "just-because-15-35-humidificador-ultrasonico",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
     "price_range": "15-35",
     "asin": "B07MSJDB8M",
     "product_name": "Humidificador ultrasónico y difusor de aromas",
-    "profiles": [
-      "Para gente casera"
-    ],
     "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para este perfil; resuelve una necesidad concreta de forma simple y constante, como opcion equilibrada de precio.",
     "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
     "tag": "skaldcraft-21",
@@ -2175,10 +2168,10 @@
     ]
   },
   {
-    "id": "for-homebodies-35-70-mesa-auxiliar",
-    "recipient": "PARA GENTE CASERA",
-    "emoji": "🛋️",
-    "tier": "personality",
+    "id": "basicos-utiles-35-70-mesa-auxiliar",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
     "price_range": "35-70",
     "asin": "B09D7MPQTR",
     "product_name": "Mesa auxiliar con enchufes y USB",
@@ -2203,12 +2196,15 @@
       "usb",
       "almacenaje",
       "vasagle"
+    ],
+    "profiles": [
+      "Básicos útiles"
     ]
   },
   {
-    "id": "for-homebodies-70-150-barra-sonido",
-    "recipient": "PARA GENTE CASERA",
-    "emoji": "🛋️",
+    "id": "for-someone-who-has-everything-70-150-barra-sonido",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "🪄",
     "tier": "personality",
     "price_range": "70-150",
     "asin": "B0CL6ZMTCG",

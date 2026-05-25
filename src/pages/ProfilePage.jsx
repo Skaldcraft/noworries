@@ -46,6 +46,7 @@ function ProfilePage() {
     'manitas': 'papa',
     'para-manitas': 'papa',
     'para-lectores': 'creativos',
+    'basicos-utiles': 'basicos_utiles',
   };
   const profileId = profileSlugMap[slug] || slug;
   const [searchParams] = useSearchParams();

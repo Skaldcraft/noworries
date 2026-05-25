@@ -124,7 +124,9 @@ export function ProfilesSelector({
   }, [orderedProfiles]);
 
   const activeSegment = selectedTier !== 'all' ? selectedTier : 'all';
-  const visibleProfiles = selectedTier === 'all' ? orderedProfiles : (profilesBySegment[selectedTier] || []);
+  const visibleProfiles = selectedTier === 'all'
+    ? orderedProfiles.filter((p) => p.segment !== 'occasion')
+    : (profilesBySegment[selectedTier] || []);
   const visibleWithAll = [allProfileOption, ...visibleProfiles];
   const showAllButton = false;
 

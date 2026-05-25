@@ -45,7 +45,6 @@ function runTest(profile) {
 
 // Puedes añadir más perfiles aquí según tu catálogo
 const profilesToTest = [
-  'Para gente casera',
   'Para tecnológicos/gamers',
   'Para niños (5–12 años)',
   'Para tu pareja',
