@@ -128,14 +128,6 @@
             "exclusions": ["genérico", "predecible", "políticamente correcto aburrido"],
             "examples": ["juegos de mesa atrevidos", "kits de actividad compartida", "objetos con humor inteligente", "experiencias gastronómicas únicas"]
         },
-        "cumpleanios": {
-            "title": "PARA CUMPLEAÑEROS",
-            "public_description": "La solución rápida cuando no sabes qué llevar. Regalos con buena presencia que gustan a todo el mundo y te hacen quedar genial.",
-            "description": "Buscar productos que funcionen como regalo de cumpleaños entre personas adultas con relación cercana pero no íntima. Excluir regalos genéricos (velas, tazas sin personalidad). Priorizar productos con factor sorpresa o experiencia. Relacionado con el disfrute personal, capricho, no utilidad cotidiana.",
-            "keywords": ["celebración", "sorpresa", "capricho especial", "estética"],
-            "exclusions": ["velas genéricas", "ropa", "tecnología específica", "tazas aburridas"],
-            "examples": ["kits de experiencia", "objetos de diseño con sorpresa", "productos de placer personal", "caprichos gourmet"]
-        },
         "nuevo_hogar": {
             "title": "NUEVO HOGAR",
             "public_description": "Detalles bonitos y útiles para convertir cajas en calma.",

@@ -45,7 +45,6 @@ function FilterBar({ onFilterChange, activeFilters }) {
     lectores: 'personality',
     ecologistas: 'personality',
     gente_casera: 'personality',
-    cumpleanios: 'occasion',
     nuevo_hogar: 'occasion',
     nuevo_trabajo: 'occasion',
     amigo_invisible: 'occasion',

@@ -546,7 +546,7 @@
   {
     "id": "for-kids-15-35-lego-classic",
     "recipient": "PARA NIÑOS (5–12 AÑOS)",
-    "emoji": "🧒",
+    "emoji": "👦👧",
     "tier": "person",
     "price_range": "15-35",
     "asin": "B00NVDP3ZU",
@@ -576,7 +576,7 @@
   {
     "id": "for-kids-15-35-presas-escalada",
     "recipient": "PARA NIÑOS (5–12 AÑOS)",
-    "emoji": "🧒",
+    "emoji": "👦👧",
     "tier": "person",
     "price_range": "15-35",
     "asin": "B0D6FGGR79",
@@ -605,7 +605,7 @@
   {
     "id": "for-kids-35-70-zapatillas-ruedas-retractiles",
     "recipient": "PARA NIÑOS (5–12 AÑOS)",
-    "emoji": "🧒",
+    "emoji": "👦👧",
     "tier": "person",
     "price_range": "35-70",
     "asin": "B0FM3CJNV2",
@@ -634,7 +634,7 @@
   {
     "id": "for-kids-35-70-kit-completo",
     "recipient": "PARA NIÑOS (5–12 AÑOS)",
-    "emoji": "🧒",
+    "emoji": "👦👧",
     "tier": "person",
     "price_range": "35-70",
     "asin": "B0CT8FP9JH",
@@ -662,7 +662,7 @@
   {
     "id": "for-kids-70-150-porteria-jardin",
     "recipient": "PARA NIÑOS (5–12 AÑOS)",
-    "emoji": "🧒",
+    "emoji": "👦👧",
     "tier": "person",
     "price_range": "70-150",
     "asin": "B0FQ47MWNV",
@@ -978,9 +978,9 @@
     ]
   },
   {
-    "id": "for-birthday-under15-vela-aromatica",
-    "recipient": "PARA CUMPLEAÑEROS",
-    "emoji": "🎂",
+    "id": "for-sinocasionespecial-under15-vela-aromatica",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "",
@@ -1000,10 +1000,10 @@
     ]
   },
   {
-    "id": "for-birthday-15-35-maquina-burbujas",
-    "recipient": "PARA CUMPLEAÑEROS",
-    "emoji": "🎂",
-    "tier": "occasion",
+    "id": "for-kids-15-35-maquina-burbujas",
+    "recipient": "PARA NIÑOS (5–12 AÑOS)",
+    "emoji": "🧒",
+    "tier": "person",
     "price_range": "15-35",
     "asin": "B08BMW9VKK",
     "product_name": "JOYIN Máquina de Burbujas Verde para Niño",
@@ -1026,10 +1026,10 @@
     ]
   },
   {
-    "id": "for-birthday-35-70-altavoz-bluetooth",
-    "recipient": "PARA CUMPLEAÑEROS",
-    "emoji": "🎂",
-    "tier": "occasion",
+    "id": "for-techies-35-70-altavoz-bluetooth",
+    "recipient": "PARA TECNOLÓGICOS",
+    "emoji": "🖥️",
+    "tier": "personality",
     "price_range": "35-70",
     "asin": "B07TFGZ33M",
     "product_name": "Altavoz Bluetooth Energy Sistem Urban Box 2",
@@ -1050,9 +1050,9 @@
     ]
   },
   {
-    "id": "for-birthday-35-70-juego-escape",
-    "recipient": "PARA CUMPLEAÑEROS",
-    "emoji": "🎂",
+    "id": "for-sinocasionespecial-35-70-juego-escape",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "35-70",
     "asin": "B09296GQ55",
@@ -1076,7 +1076,7 @@
   {
     "id": "for-selfcare-under15-cuenco-facial",
     "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧴",
+    "emoji": "🧖",
     "tier": "personality",
     "price_range": "under15",
     "asin": "B0FFBCD4YN",
@@ -1101,7 +1101,7 @@
   {
     "id": "for-selfcare-35-70-almohada-cervical",
     "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧴",
+    "emoji": "🧖",
     "tier": "personality",
     "price_range": "35-70",
     "asin": "B0CSFDSW4P",
@@ -1126,7 +1126,7 @@
   {
     "id": "for-selfcare-35-70-masajeador-ojos",
     "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧴",
+    "emoji": "🧖",
     "tier": "personality",
     "price_range": "35-70",
     "asin": "B0F8J374CL",
@@ -1157,7 +1157,7 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07C4HBKPN/?tag=skaldcraft-21",
     "image": "/images/gorra-hombre.jpg",
-    "profileTags": ["viajeros"],
+    "profileTags": ["deportistas"],
     "eventTags": ["mundial-2026"],
     "useCaseTags": ["viajar"],
     "searchTerms": [
@@ -1317,7 +1317,7 @@
   {
     "id": "for-traveler-under15-botella-agua",
     "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚄",
+    "emoji": "🚂",
     "tier": "personality",
     "price_range": "under15",
     "asin": "B0DQ8JRWWM",
@@ -1344,7 +1344,7 @@
   {
     "id": "for-traveler-under15-portadocumentos-rfid",
     "recipient": "PARA GENTE VIAJERA",
-    "emoji": "✈️",
+    "emoji": "🚂",
     "tier": "personality",
     "price_range": "under15",
     "asin": "B0G7GVJ8TD",
@@ -1371,7 +1371,7 @@
   {
     "id": "for-traveler-15-35-lavadora-viaje",
     "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚄",
+    "emoji": "🚂",
     "tier": "personality",
     "price_range": "15-35",
     "asin": "B0DBLWY1SG",
@@ -1394,7 +1394,7 @@
   {
     "id": "for-traveler-15-35-set-7",
     "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚄",
+    "emoji": "🚂",
     "tier": "personality",
     "price_range": "15-35",
     "asin": "B0C23CTDTV",
@@ -1422,7 +1422,7 @@
   {
     "id": "for-traveler-70-150-osprey-fairview",
     "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚄",
+    "emoji": "🚂",
     "tier": "personality",
     "price_range": "70-150",
     "asin": "B0FGXXL2V2",
@@ -1684,7 +1684,7 @@
   {
     "id": "new-home-15-35-velas-aromaticas",
     "recipient": "NUEVO HOGAR",
-    "emoji": "📦",
+    "emoji": "🏡",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0G69384QL",
@@ -1705,7 +1705,7 @@
   {
     "id": "new-job-15-35-mini-bloc",
     "recipient": "NUEVA ETAPA",
-    "emoji": "📈",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0DP3JFY1Q",
@@ -1726,7 +1726,7 @@
   {
     "id": "for-cooks-15-35-rallador-microplane",
     "recipient": "PARA COCINILLAS",
-    "emoji": "🍳",
+    "emoji": "👨‍🍳",
     "tier": "personality",
     "price_range": "15-35",
     "asin": "B00151WA06",
@@ -2093,7 +2093,7 @@
   {
     "id": "farewell-15-35-caja-chocolates",
     "recipient": "NUEVA ETAPA",
-    "emoji": "👋",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B08LP1F4V9",
@@ -2114,7 +2114,7 @@
   {
     "id": "small-gift-under15-set-te",
     "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🙏",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "B0CCPFDRH5",
@@ -2133,7 +2133,7 @@
   {
     "id": "small-gift-under15-taza-magica",
     "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🙏",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "B0056ST0XO",
@@ -2154,7 +2154,7 @@
   {
     "id": "just-because-15-35-germinador-microgreens",
     "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "💪",
+    "emoji": "🎁",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0BFVFYJWF",

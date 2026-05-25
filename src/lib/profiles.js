@@ -8,7 +8,6 @@ export const idToProfileMap = {
   'for-grandparents': 'abuelos',
   'for-best-friend': 'mejor_amigo',
   'for-coworker': 'companeros',
-  'for-birthday': 'cumpleanios',
   'for-selfcare': 'cuidarse',
   'for-fitness': 'deportistas',
   'for-traveler': 'viajeros',
@@ -28,6 +27,7 @@ export const idToProfileMap = {
   'farewell': 'nueva_etapa',
   'small-gift': 'sin_ocasion_especial',
   'just-because': 'sin_ocasion_especial',
+  'for-sinocasionespecial': 'sin_ocasion_especial',
   'for-someone-who-has-everything': 'quien_lo_tiene_todo',
   'basicos-utiles': 'basicos_utiles'
 };
@@ -126,7 +126,7 @@ export const profileEmojis = {
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
 
-export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cumpleanios'];
+export const hiddenProfiles = ['despedida', 'nuevotrabajo'];
 
 export const profileFAQ = {
   mama: [
@@ -158,9 +158,6 @@ export const profileFAQ = {
   ],
   amigo_invisible: [
     { q: 'Regalo fácil para amigo invisible con poco presupuesto', a: 'Con 10 a 25 euros hay opciones originales y útiles: gadgets de escritorio curiosos, objetos de confort o detalles sensoriales. La clave es que parezca elegido con intención, no con prisas.' },
-  ],
-  cumpleanios: [
-    { q: 'Regalos de cumpleaños originales para alguien que no conoces bien', a: 'Cuando no sabes bien sus gustos, apuesta por regalos con buena presencia que funcionan para casi cualquiera: objetos de diseño, pequeños lujos o caprichos. Algo especial sin arriesgar demasiado.' },
   ],
   mejor_amigo: [
     { q: 'Qué regalar a tu mejor amigo o amiga', a: 'El mejor regalo para un amigo es el que solo tú podrías elegir: algo con personalidad, humor o un capricho que no se compraría solo. Piensa en algo que refleje vuestra complicidad.' },
@@ -254,7 +251,7 @@ export const relatedProfilesMap = {
   adolescentes: ['ninos', 'gente_tecnologica', 'para_videojugadores'],
   abuelos: ['gente_casera', 'lectores', 'sin_ocasion_especial'],
   companeros: ['amigo_invisible', 'sin_ocasion_especial', 'nueva_etapa'],
-  mejor_amigo: ['pareja', 'sin_ocasion_especial', 'cumpleanios'],
+  mejor_amigo: ['pareja', 'sin_ocasion_especial'],
   cuidarse: ['deportistas', 'ecologistas', 'gente_casera'],
   deportistas: ['viajeros', 'cuidarse', 'ecologistas'],
   viajeros: ['deportistas', 'gente_tecnologica', 'para_videojugadores'],
@@ -268,11 +265,10 @@ export const relatedProfilesMap = {
   ecologistas: ['viajeros', 'cuidarse', 'deportistas'],
   gente_casera: ['lectores', 'cuidarse', 'mascotas'],
   quien_lo_tiene_todo: ['pareja', 'viajeros', 'creativos'],
-  cumpleanios: ['sin_ocasion_especial', 'mejor_amigo', 'basicos_utiles'],
   nuevo_hogar: ['mama', 'gente_casera', 'basicos_utiles'],
-  amigo_invisible: ['companeros', 'sin_ocasion_especial', 'cumpleanios'],
-  sin_ocasion_especial: ['cumpleanios', 'companeros', 'mejor_amigo'],
-  nueva_etapa: ['nuevo_hogar', 'companeros', 'cumpleanios', 'viajeros', 'basicos_utiles'],
+  amigo_invisible: ['companeros', 'sin_ocasion_especial'],
+  sin_ocasion_especial: ['companeros', 'mejor_amigo'],
+  nueva_etapa: ['nuevo_hogar', 'companeros', 'viajeros', 'basicos_utiles'],
   basicos_utiles: ['viajeros', 'gente_casera', 'sin_ocasion_especial'],
 };
 
@@ -415,7 +411,7 @@ export const getSortedUniqueGifts = (gifts) => {
     const profilePriceKey = `${candidate.profileId}::${normalizedPriceRange}`;
     const existing = latestByProfileAndPrice.get(profilePriceKey);
 
-    if (!existing || candidate.index < existing.index) {
+    if (!existing || candidate.index > existing.index) {
       latestByProfileAndPrice.set(profilePriceKey, candidate);
     }
   });
@@ -459,7 +455,8 @@ export const getProfileGiftCollections = (gifts, profileId) => {
     };
 
     if (latestByPrice.has(key)) {
-      displaced.push(entry);
+      displaced.push(latestByPrice.get(key));
+      latestByPrice.set(key, entry);
     } else {
       latestByPrice.set(key, entry);
     }
