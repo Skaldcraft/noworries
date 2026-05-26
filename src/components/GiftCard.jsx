@@ -113,9 +113,46 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
         </div>
       )}
 
-      {/* 2. Imagen */}
+      {/* 2. Imagen — se carga desde assets locales inmediatamente, sin esperar a PAAPI */}
       <div className="relative bg-muted/5 rounded-2xl mb-4 flex items-center justify-center overflow-hidden group shadow-inner border border-border/50" style={{ minHeight: compact ? 210 : 180, maxHeight: compact ? 230 : 200, padding: 12 }}>
-        {loading ? (
+        {gift.image ? (
+          <>
+            <picture>
+              <source srcSet={getImageUrl(gift.image.replace(/\.(jpg|jpeg|png)$/i, '.webp'))} type="image/webp" />
+              <img
+                src={getImageUrl(gift.image)}
+                alt={displayTitle}
+                className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+                style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
+                loading={eager ? 'eager' : 'lazy'}
+                fetchPriority={eager ? 'high' : 'auto'}
+                decoding="async"
+                onLoad={() => setImageLoaded(true)}
+                onError={(e) => {
+                  setImageLoaded(true);
+                  if (!e.target.src.includes('placeholder')) {
+                      e.target.src = '/images/placeholder.jpg';
+                  }
+                }}
+              />
+            </picture>
+            {loading && (
+              <div className="absolute top-2 right-2 w-6 h-6 border-[3px] border-primary/20 border-t-primary rounded-full animate-spin" title={t('card.verifying')} />
+            )}
+            {hasError && (
+              <div className="absolute top-2 right-2">
+                <AlertCircle className="text-destructive/70" size={20} />
+              </div>
+            )}
+            {isUnavailable && (
+              <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px] flex items-center justify-center rounded-lg">
+                <p className="bg-card text-foreground px-4 py-2 rounded-lg font-black text-[12px] shadow-lg uppercase tracking-wider border border-border">
+                  {t('card.unavailable')}
+                </p>
+              </div>
+            )}
+          </>
+        ) : loading ? (
           <div className="w-full h-[180px] flex flex-col items-center justify-center rounded-lg p-4 bg-white/50 backdrop-blur-sm">
             <div className="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-3"></div>
             <p className="text-[10px] text-primary font-bold tracking-widest uppercase animate-pulse">
@@ -127,32 +164,6 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
             <AlertCircle className="text-destructive/50 mb-2" size={32} />
             <p className="text-destructive text-xs font-bold uppercase tracking-tight">{t('card.error')}</p>
           </div>
-        ) : (productData?.image || gift.image) ? (
-          <>
-            <img
-              src={getImageUrl(gift.image || productData?.image)}
-              alt={displayTitle}
-              className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
-              style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
-              loading={eager ? 'eager' : 'lazy'}
-              fetchPriority={eager ? 'high' : 'auto'}
-              decoding="async"
-              onLoad={() => setImageLoaded(true)}
-              onError={(e) => {
-                setImageLoaded(true);
-                if (!e.target.src.includes('placeholder')) {
-                    e.target.src = '/images/placeholder.jpg';
-                }
-              }}
-            />
-            {isUnavailable && (
-              <div className="absolute inset-0 bg-background/60 backdrop-blur-[2px] flex items-center justify-center rounded-lg">
-                <p className="bg-card text-foreground px-4 py-2 rounded-lg font-black text-[12px] shadow-lg uppercase tracking-wider border border-border">
-                  {t('card.unavailable')}
-                </p>
-              </div>
-            )}
-          </>
         ) : (
           <div className="w-full h-[160px] bg-muted/10 flex items-center justify-center rounded-lg text-muted-foreground font-medium text-xs">
             {t('card.no_image')}
