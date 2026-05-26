@@ -139,6 +139,10 @@ const PROFILE_301_REDIRECTS = {
   '/perfil/para-manitas': '/perfil/para-papa',
   '/perfil/para-lectores': '/perfil/para-creativos',
   '/perfil/para-gente-casera': '/perfil/basicos-utiles',
+  '/perfil/cuidarse': '/perfil/vidaconsciente',
+  '/perfil/para-cuidarse': '/perfil/vidaconsciente',
+  '/perfil/ecologistas': '/perfil/vidaconsciente',
+  '/perfil/para-ecologistas': '/perfil/vidaconsciente',
 };
 app.use((req, res, next) => {
   const target = PROFILE_301_REDIRECTS[req.path];
