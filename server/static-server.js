@@ -45,6 +45,14 @@ const dbPool = new Pool({
   password: process.env.PGPASSWORD || 'postgres',
 });
 
+// Prevent idle connection errors from crashing the process.
+// pg.Pool emits 'error' on the EventEmitter when a client connection drops
+// unexpectedly (network hiccup, server-side timeout). Without this listener,
+// Node.js treats it as an unhandled 'error' event and terminates the process.
+dbPool.on('error', (err) => {
+  console.error('[db-pool] Unexpected client error:', err.message);
+});
+
 function toPositiveInt(value, fallback) {
   const parsed = Number.parseInt(String(value ?? ''), 10);
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
