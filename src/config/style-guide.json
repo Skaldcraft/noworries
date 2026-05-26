@@ -40,6 +40,22 @@
             "exclusions": ["corbatas", "colonia genérica", "herramientas baratas"],
             "examples": ["kit herramientas marca", "maquinilla afeitar clásica", "billetera cuero", "termo doble pared"]
         },
+        "mejor_amigo": {
+            "title": "PARA TU MEJOR AMIGO/A",
+            "public_description": "Ese regalo que solo tú podrías elegir. Detalles con personalidad, humor y ese punto atrevido que vuestra amistad permite.",
+            "description": "Regalo para la persona de mayor confianza. Puede ser atrevido, personal y con humor. Evitar lo genérico y seguro. Priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. Criterio: 'solo tú me regalarías esto'.",
+            "keywords": ["personalidad", "humor", "atrevido", "compartir", "confianza"],
+            "exclusions": ["genérico", "predecible", "políticamente correcto aburrido"],
+            "examples": ["juegos de mesa atrevidos", "kits de actividad compartida", "objetos con humor inteligente", "experiencias gastronómicas únicas"]
+        },
+        "abuelos": {
+            "title": "PARA LOS ABUELOS",
+            "public_description": "Detalles que transmiten cariño y consideración. Regalos que valoran la calidad, el confort y los placeres de siempre.",
+            "description": "Personas entre 60–80 años. Valoran calidad y detalle sobre novedad. Evitar tecnología compleja o infantilizantes. Líneas: Confort físico (mantas, ergonomía) y Disfrute (lectura, jardinería, puzzles).",
+            "keywords": ["confort", "bienestar", "calidad clásica", "intuitivo", "tradicional"],
+            "exclusions": ["configuración técnica", "apps móviles", "moda urbana", "cultura pop reciente", "infantilizante"],
+            "examples": ["mantas de calidad", "puzzles de arte", "productos gastronómicos selectos", "kits de jardinería intuitivos"]
+        },
         "bebes": {
             "title": "PARA BEBÉS / NUEVOS PAPÁS",
             "public_description": "Encuentra aquí regalos prácticos que los padres agradecerán. Porque el bebé, mientras esté a gusto... También regalos bonitos sin peligro de colores o tallas no deseados, y detalles pensados para que los nuevos papás y mamás se cuiden un poco.",
@@ -64,14 +80,6 @@
             "exclusions": ["infantil", "libros genéricos", "ropa de vestir"],
             "examples": ["luz LED ambiental", "cámara instantánea", "mochila urbana", "altavoz bluetooth"]
         },
-        "abuelos": {
-            "title": "PARA LOS ABUELOS",
-            "public_description": "Detalles que transmiten cariño y consideración. Regalos que valoran la calidad, el confort y los placeres de siempre.",
-            "description": "Personas entre 60–80 años. Valoran calidad y detalle sobre novedad. Evitar tecnología compleja o infantilizantes. Líneas: Confort físico (mantas, ergonomía) y Disfrute (lectura, jardinería, puzzles).",
-            "keywords": ["confort", "bienestar", "calidad clásica", "intuitivo", "tradicional"],
-            "exclusions": ["configuración técnica", "apps móviles", "moda urbana", "cultura pop reciente", "infantilizante"],
-            "examples": ["mantas de calidad", "puzzles de arte", "productos gastronómicos selectos", "kits de jardinería intuitivos"]
-        },
         "companeros": {
             "title": "PARA COMPAÑERO/A",
             "public_description": "El detalle perfecto para quedar bien sin pasarse. Simpático y profesional.",
@@ -80,93 +88,13 @@
             "exclusions": ["merchandising barato", "perfumes", "ropa interior"],
             "examples": ["planta escritorio cuidada", "set snacks gourmet", "agenda diseño marca"]
         },
-        "cuidarse": {
-            "title": "REGALOS PARA QUIENES SE CUIDAN",
-            "public_description": "Regalos wellness, regalos autocuidado y regalos bienestar para quien se toma en serio su cuidado personal. Pequeños lujos cotidianos que siempre tienen en favoritos y nunca se compran.",
-            "description": "Atención consciente al cuerpo: piel, sueño, bienestar. Productos de referencia con barrera de precio. Evitar suplementos y aparatos ejercicio.",
-            "keywords": ["skincare", "aromaterapia", "sueño ergonómico", "bienestar"],
-            "exclusions": ["suplementos alimenticios", "mancuernas/pesas", "máquinas gimnasio"],
-            "examples": ["sérum marca", "antifaz seda", "almohada cervical ergonómica", "cepillo facial sónico"]
-        },
-        "deportistas": {
-            "title": "PARA DEPORTISTAS",
-            "public_description": "Material de calidad para mejorar su rendimiento sin líos de tallas o suplementos.",
-            "description": "Recuperación, rendimiento o comodidad. Evitar ropa deportiva y suplementos.",
-            "keywords": ["rendimiento", "recuperación", "tecnología deportiva"],
-            "exclusions": ["ropa deportiva tallaje", "suplementos nutrición"],
-            "examples": ["masajeador percusión", "botella térmica acero", "foam roller vibrador"]
-        },
-        "viajeros": {
-            "title": "PARA GENTE VIAJERA",
-            "public_description": "Accesorios que hacen que viajar sea más fácil y organizado.",
-            "description": "Organización y comodidad en tránsito. Evitar maletas grandes y guías.",
-            "keywords": ["organización", "tránsito", "universal", "compacto"],
-            "exclusions": ["maletas grandes", "guías físicas", "objetos pesados"],
-            "examples": ["cubos compresión", "almohada viaje ergonómica", "adaptador universal USB"]
-        },
         "mascotas": {
-            "title": "PARA AMANTES DE MASCOTAS",
+            "title": "Para Pet lovers",
             "public_description": "Regalos para el animal que manda en casa. Si la mascota está feliz, el dueño está encantado. Así de sencillo.",
             "description": "Mejorar la vida del animal para llegar al dueño. Perros y gatos por igual. Algo que el dueño no haya priorizado comprar.",
             "keywords": ["bienestar animal", "diseño mascotas", "práctico", "vínculo"],
             "exclusions": ["comida genérica", "juguetes destrucción rápida"],
             "examples": ["cama ortopédica", "collar GPS", "árbol rascador diseño", "comedero interactivo"]
-        },
-        "mejor_amigo": {
-            "title": "PARA TU MEJOR AMIGO/A",
-            "public_description": "Ese regalo que solo tú podrías elegir. Detalles con personalidad, humor y ese punto atrevido que vuestra amistad permite.",
-            "description": "Regalo para la persona de mayor confianza. Puede ser atrevido, personal y con humor. Evitar lo genérico y seguro. Priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. Criterio: 'solo tú me regalarías esto'.",
-            "keywords": ["personalidad", "humor", "atrevido", "compartir", "confianza"],
-            "exclusions": ["genérico", "predecible", "políticamente correcto aburrido"],
-            "examples": ["juegos de mesa atrevidos", "kits de actividad compartida", "objetos con humor inteligente", "experiencias gastronómicas únicas"]
-        },
-        "nuevo_hogar": {
-            "title": "NUEVO HOGAR",
-            "public_description": "Detalles bonitos y útiles para convertir cajas en calma.",
-            "description": "Espacio acogedor, práctico y bonito. Nada técnico que requiera instalación.",
-            "keywords": ["acogedor", "nuevo comienzo", "calma", "confort"],
-            "exclusions": ["electrodomésticos grandes", "específicos color", "montaje complejo"],
-            "examples": ["velas premium", "jarrones minimalistas", "mantas sofá"]
-        },
-        "nuevo_trabajo": {
-            "title": "NUEVO TRABAJO / ASCENSO",
-            "public_description": "Detalles que dan confianza, orden y buen humor para la nueva etapa laboral.",
-            "description": "Organización y confianza. Nada corporativo ni técnico.",
-            "keywords": ["confianza", "orden", "organización", "escritorio"],
-            "exclusions": ["corporativo maletines", "tecnología cara", "frases motivacionales cursis"],
-            "examples": ["organizadores escritorio diseño", "cuadernos premium", "bolígrafos de marca"]
-        },
-        "amigo_invisible": {
-            "title": "PARA AMIGO INVISIBLE",
-            "public_description": "El regalo perfecto para cuando conoces poco a la persona. Detalles originales, útiles o divertidos que respetan el presupuesto.",
-            "description": "Presupuesto ajustado (10–25€). Producto neutro, originalidad, humor suave o utilidad con toque especial. Evitar tallas u objetos íntimos.",
-            "keywords": ["originalidad", "neutro", "humor suave", "útil y gracioso"],
-            "exclusions": ["tallas", "íntimo", "estética marcada", "dependiente de afición"],
-            "examples": ["gadgets de escritorio curiosos", "objetos de confort universales", "detalles sensoriales básicos"]
-        },
-        "nueva_etapa": {
-            "title": "REGALOS PARA QUIEN EMPIEZA ALGO NUEVO",
-            "public_description": "Regalos para una nueva etapa: despedidas, nuevos trabajos y ascensos. Ideas para celebrar un cambio importante y empezar con buen pie.",
-            "description": "Agrupa despedidas y comienzos laborales. Dos contextos: fin de etapa (jubilación, mudanza, cambio) y nuevo comienzo profesional (trabajo nuevo, ascenso). Productos emotivos o inspiradores. Evitar lo efímero o excesivamente técnico.",
-            "keywords": ["nueva etapa", "despedida", "nuevo trabajo", "comienzo", "transición"],
-            "exclusions": ["efímero", "flores", "técnico complejo"],
-            "examples": ["caja de bombones premium", "miniblock notas diseño", "objetos de escritorio con significado", "accesorios para nueva rutina"]
-        },
-        "sin_ocasion_especial": {
-            "title": "UN DETALLE SIN MÁS MOTIVO QUE EL QUERER",
-            "public_description": "Regalos sin ocasión especial: pequeños detalles para alegrar el día, sorpresas espontáneas y gestos bonitos sin esperar una fecha señalada.",
-            "description": "Fusión de detalle y solo porque sí. Presupuesto bajo-medio (hasta 35€). Atractivo visual, espontáneo, capricho. Neutro pero con personalidad. Evitar lo funcional y predecible. Clave: espontaneidad, atención y gesto bonito.",
-            "keywords": ["detalle", "espontáneo", "capricho", "gesto bonito", "sorpresa"],
-            "exclusions": ["tallas", "personal", "barato de relleno", "funcional o cotidiano"],
-            "examples": ["set de té de hierbas orgánicas", "taza mágica sensible al calor", "germinador de microgreens", "gastronomía gourmet mini", "velas de diseño"]
-        },
-        "cocinillas": {
-            "title": "PARA COCINILLAS",
-            "public_description": "Herramientas que cualquier chef envidiaría. Regalos para elevar sus platos al siguiente nivel sin que tú tengas que saber cocinar.",
-            "description": "Cocina por placer, le gusta experimentar. Evitar utensilios básicos (sartenes estándar, cuchillos genéricos). Priorizar: ingredientes calidad (especias raras, aceites varietales), utensilios especializados (fermentación, cocina japonesa), libros técnica autor, diseño cuidado. Criterio: ampliar repertorio.",
-            "keywords": ["gastronomía", "técnica", "especializado", "calidad ingrediente", "aficionado entusiasta"],
-            "exclusions": ["sartén teflón barata", "cuchillos genéricos", "tablas plástico", "utensilios básicos"],
-            "examples": ["kit fermentación", "especias de origen", "aceite oliva varietal", "rallador especializado Microplane"]
         },
         "para_videojugadores": {
             "title": "PARA VIDEOJUGADORES",
@@ -184,6 +112,38 @@
             "exclusions": ["fundas móvil genéricas", "cables básicos", "ratones oficina estándar", "regalo tecnológico de Google"],
             "examples": ["teclado mecánico calidad", "iluminación LED escritorio", "webcam HD para teletrabajo", "cargador multipuerto GaN"]
         },
+        "deportistas": {
+            "title": "PARA DEPORTISTAS",
+            "public_description": "Material de calidad para mejorar su rendimiento sin líos de tallas o suplementos.",
+            "description": "Recuperación, rendimiento o comodidad. Evitar ropa deportiva y suplementos.",
+            "keywords": ["rendimiento", "recuperación", "tecnología deportiva"],
+            "exclusions": ["ropa deportiva tallaje", "suplementos nutrición"],
+            "examples": ["masajeador percusión", "botella térmica acero", "foam roller vibrador"]
+        },
+        "vidaconsciente": {
+            "title": "REGALOS PARA VIDA CONSCIENTE",
+            "public_description": "Bienestar, productos naturales, sostenibilidad y autocuidado para quienes viven de forma más consciente. Skincare, aromaterapia, mindfulness y cuidado del entorno.",
+            "description": "Personas que integran bienestar físico y mental, cuidado del planeta y consumo responsable. Skincare con ingredientes naturales, descanso de calidad, aromaterapia, productos orgánicos, sostenibilidad real, mindfulness. Evitar suplementos sin respaldo, productos greenwashing o moda pasajera.",
+            "keywords": ["bienestar", "autocuidado", "skincare", "natural", "sostenibilidad", "aromaterapia", "mindfulness", "orgánico"],
+            "exclusions": ["suplementos sin respaldo", "greenwashing", "moda pasajera"],
+            "examples": ["kit de skincare natural", "difusor de aceites esenciales", "almohada cervical ergonómica", "germinador de semillas", "set de té orgánico"]
+        },
+        "viajeros": {
+            "title": "PARA GENTE VIAJERA",
+            "public_description": "Accesorios que hacen que viajar sea más fácil y organizado.",
+            "description": "Organización y comodidad en tránsito. Evitar maletas grandes y guías.",
+            "keywords": ["organización", "tránsito", "universal", "compacto"],
+            "exclusions": ["maletas grandes", "guías físicas", "objetos pesados"],
+            "examples": ["cubos compresión", "almohada viaje ergonómica", "adaptador universal USB"]
+        },
+        "cocinillas": {
+            "title": "PARA COCINILLAS",
+            "public_description": "Herramientas que cualquier chef envidiaría. Regalos para elevar sus platos al siguiente nivel sin que tú tengas que saber cocinar.",
+            "description": "Cocina por placer, le gusta experimentar. Evitar utensilios básicos (sartenes estándar, cuchillos genéricos). Priorizar: ingredientes calidad (especias raras, aceites varietales), utensilios especializados (fermentación, cocina japonesa), libros técnica autor, diseño cuidado. Criterio: ampliar repertorio.",
+            "keywords": ["gastronomía", "técnica", "especializado", "calidad ingrediente", "aficionado entusiasta"],
+            "exclusions": ["sartén teflón barata", "cuchillos genéricos", "tablas plástico", "utensilios básicos"],
+            "examples": ["kit fermentación", "especias de origen", "aceite oliva varietal", "rallador especializado Microplane"]
+        },
         "creativos": {
             "title": "PARA CREATIVOS",
             "public_description": "Herramientas de calidad para los que disfrutan creando. Materiales con reputación que inspiran nuevos proyectos artísticos.",
@@ -192,13 +152,37 @@
             "exclusions": ["papelería básica", "estética artista estereotipo", "herramientas juguete", "ornamental sin uso"],
             "examples": ["cuadernos papel alto gramaje", "rotuladores técnicos fines", "kit iniciación cerámica", "accesorios foto analógica"]
         },
-        "ecologistas": {
-            "title": "PARA ECOLOGISTAS",
-            "public_description": "Sostenibilidad real sin renunciar al diseño. Alternativas conscientes y coherentes con el cuidado del planeta.",
-            "description": "Conciencia medioambiental real. No greenwashing. Priorizar: materiales certificados/trazables, alternativas sostenibles cotidianas con diseño (botellas calidad, bolsas tela diseño), cosmética natural ingredientes verificables, cultivo casa. Criterio: calidad + coherencia.",
-            "keywords": ["sostenibilidad", "coherencia", "material trazable", "consciente", "calidad eco"],
-            "exclusions": ["greenwashing", "plástico reciclado feo", "imagen renuncia/austeridad", "eco cosmético sin respaldo"],
-            "examples": ["botella acero diseño", "kit huerto urbano", "envoltorios cera abeja", "cosmética sólida premium"]
+        "amigo_invisible": {
+            "title": "PARA AMIGO INVISIBLE",
+            "public_description": "El regalo perfecto para cuando conoces poco a la persona. Detalles originales, útiles o divertidos que respetan el presupuesto.",
+            "description": "Presupuesto ajustado (10–25€). Producto neutro, originalidad, humor suave o utilidad con toque especial. Evitar tallas u objetos íntimos.",
+            "keywords": ["originalidad", "neutro", "humor suave", "útil y gracioso"],
+            "exclusions": ["tallas", "íntimo", "estética marcada", "dependiente de afición"],
+            "examples": ["gadgets de escritorio curiosos", "objetos de confort universales", "detalles sensoriales básicos"]
+        },
+        "nuevo_hogar": {
+            "title": "NUEVO HOGAR",
+            "public_description": "Detalles bonitos y útiles para convertir cajas en calma.",
+            "description": "Espacio acogedor, práctico y bonito. Nada técnico que requiera instalación.",
+            "keywords": ["acogedor", "nuevo comienzo", "calma", "confort"],
+            "exclusions": ["electrodomésticos grandes", "específicos color", "montaje complejo"],
+            "examples": ["velas premium", "jarrones minimalistas", "mantas sofá"]
+        },
+        "nueva_etapa": {
+            "title": "REGALOS PARA QUIEN EMPIEZA ALGO NUEVO",
+            "public_description": "Regalos para una nueva etapa: despedidas, nuevos trabajos y ascensos. Ideas para celebrar un cambio importante y empezar con buen pie.",
+            "description": "Agrupa despedidas y comienzos laborales. Dos contextos: fin de etapa (jubilación, mudanza, cambio) y nuevo comienzo profesional (trabajo nuevo, ascenso). Productos emotivos o inspiradores. Evitar lo efímero o excesivamente técnico.",
+            "keywords": ["nueva etapa", "despedida", "nuevo trabajo", "comienzo", "transición"],
+            "exclusions": ["efímero", "flores", "técnico complejo"],
+            "examples": ["caja de bombones premium", "miniblock notas diseño", "objetos de escritorio con significado", "accesorios para nueva rutina"]
+        },
+        "sin_ocasion_especial": {
+            "title": "UN DETALLE SIN MÁS MOTIVO QUE EL QUERER",
+            "public_description": "Regalos sin ocasión especial: pequeños detalles para alegrar el día, sorpresas espontáneas y gestos bonitos sin esperar una fecha señalada.",
+            "description": "Fusión de detalle y solo porque sí. Presupuesto bajo-medio (hasta 35€). Atractivo visual, espontáneo, capricho. Neutro pero con personalidad. Evitar lo funcional y predecible. Clave: espontaneidad, atención y gesto bonito.",
+            "keywords": ["detalle", "espontáneo", "capricho", "gesto bonito", "sorpresa"],
+            "exclusions": ["tallas", "personal", "barato de relleno", "funcional o cotidiano"],
+            "examples": ["set de té de hierbas orgánicas", "taza mágica sensible al calor", "germinador de microgreens", "gastronomía gourmet mini", "velas de diseño"]
         },
         "despedida": {
             "title": "DESPEDIDA",
@@ -207,6 +191,14 @@
             "keywords": ["recuerdo", "nueva etapa", "simbólico", "continuidad"],
             "exclusions": ["efímero", "flores", "comida común", "doméstico pesado"],
             "examples": ["libretas de calidad para proyectos", "objetos de escritorio con significado", "accesorios de viaje premium"]
+        },
+        "nuevo_trabajo": {
+            "title": "NUEVO TRABAJO / ASCENSO",
+            "public_description": "Detalles que dan confianza, orden y buen humor para la nueva etapa laboral.",
+            "description": "Organización y confianza. Nada corporativo ni técnico.",
+            "keywords": ["confianza", "orden", "organización", "escritorio"],
+            "exclusions": ["corporativo maletines", "tecnología cara", "frases motivacionales cursis"],
+            "examples": ["organizadores escritorio diseño", "cuadernos premium", "bolígrafos de marca"]
         },
         "quien_lo_tiene_todo": {
             "title": "PARA QUIEN LO TIENE TODO",

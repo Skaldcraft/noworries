@@ -10,7 +10,7 @@ export const idToProfileMap = {
   'for-grandparents': 'abuelos',
   'for-best-friend': 'mejor_amigo',
   'for-coworker': 'companeros',
-  'for-selfcare': 'cuidarse',
+  'for-selfcare': 'vidaconsciente',
   'for-fitness': 'deportistas',
   'for-traveler': 'viajeros',
   'for-petowner': 'mascotas',
@@ -23,7 +23,7 @@ export const idToProfileMap = {
   'for-cooks': 'cocinillas',
   'for-creative-persons': 'creativos',
   'for-readers': 'creativos',
-  'for-eco-friendly': 'ecologistas',
+  'for-eco-friendly': 'vidaconsciente',
   'for-invisible-friend': 'amigo_invisible',
   'farewell': 'nueva_etapa',
   'small-gift': 'sin_ocasion_especial',
@@ -32,6 +32,13 @@ export const idToProfileMap = {
   'for-someone-who-has-everything': 'quien_lo_tiene_todo',
   'basicos-utiles': 'basicos_utiles'
 };
+
+export const PROFILE_DISPLAY_ORDER = [
+  'pareja', 'mama', 'papa', 'mejor_amigo', 'abuelos', 'bebes', 'ninos', 'adolescentes', 'companeros',
+  'mascotas', 'para_videojugadores', 'gente_tecnologica', 'deportistas', 'vidaconsciente', 'viajeros', 'cocinillas', 'creativos',
+  'amigo_invisible', 'nuevo_hogar', 'nueva_etapa', 'sin_ocasion_especial',
+  'quien_lo_tiene_todo', 'basicos_utiles',
+];
 
 export const profileDisplayLabels = {
   pareja: '💕',
@@ -43,16 +50,15 @@ export const profileDisplayLabels = {
   abuelos: 'Para los abuelos',
   mejor_amigo: 'Para tu mejor amigo/a',
   companeros: 'Para compañero/a',
-  cuidarse: 'Para quienes se cuidan',
   deportistas: '🏃‍♀️',
+  vidaconsciente: 'vida consciente',
   viajeros: 'Para gente viajera',
-  mascotas: 'Para amantes de mascotas',
+  mascotas: '🐾',
   gente_tecnologica: '🖥️',
   para_videojugadores: 'Para videojugadores',
   nuevo_hogar: 'Nuevo hogar',
   cocinillas: 'Para cocinillas',
   creativos: 'Para creativos y lectores',
-  ecologistas: 'Para ecologistas',
   amigo_invisible: '🕵️‍♂️',
   nueva_etapa: 'Nueva etapa',
   sin_ocasion_especial: 'Un detalle sin más',
@@ -76,9 +82,8 @@ export const profileSEOTitles = {
   para_videojugadores: 'Regalos para gamers — periféricos, setup y coleccionables gaming',
   cocinillas: 'Regalos para cocinillas — utensilios y accesorios que amplían el repertorio',
   creativos: 'Regalos para creativos y lectores — materiales, libros y objetos con alma',
-  mascotas: 'Regalos para amantes de mascotas — ideas para perros, gatos y sus dueños',
-  cuidarse: 'Regalos de bienestar y autocuidado — para rutinas de cuidado personal y descanso',
-  ecologistas: 'Regalos para ecologistas — opciones sostenibles, naturales y coherentes',
+  mascotas: 'Regalos para pet lovers — ideas para perros, gatos y sus dueños',
+  vidaconsciente: 'Regalos de bienestar y autocuidado — ideas para quienes cuidan su cuerpo, su mente y el planeta',
   quien_lo_tiene_todo: 'Regalos para quien lo tiene todo — ideas originales para personas difíciles de sorprender',
   nuevo_hogar: 'Regalos para nuevo hogar — detalles para estrenar casa con buen pie',
   amigo_invisible: 'Regalos para amigo invisible — ideas originales con presupuesto ajustado',
@@ -97,15 +102,14 @@ export const profileMetaDescriptions = {
   abuelos: 'Regalos para los abuelos que transmiten cariño con calidad. Detalles que se disfrutan sin configuraciones complicadas.',
   companeros: 'El regalo perfecto para compañero de trabajo: simpático, profesional y que queda bien sin pasarse de personal.',
   mejor_amigo: 'Regalos para tu mejor amigo/a con personalidad y humor. El capricho que no se compraría solo pero que le encantará.',
-  cuidarse: 'Regalos de bienestar y autocuidado para quienes lo merecen. Productos para descansar, recuperarse y sentirse mejor.',
+  vidaconsciente: 'Regalos para personas que valoran el bienestar, los productos naturales, el autocuidado y vivir de forma más consciente. Ideas que de verdad encajan.',
   deportistas: 'Regalos para deportistas que mejoran el rendimiento o la recuperación. Accesorios de calidad que se usan, no de adorno.',
   viajeros: 'Regalos para viajeros que hacen cada viaje más cómodo y organizado. Pequeños detalles con gran impacto en la maleta.',
-  mascotas: 'Regalos para amantes de mascotas: ideas para perros, gatos y los dueños que los quieren como a personas.',
+  mascotas: 'Regalos para pet lovers: ideas para perros, gatos y los dueños que los quieren como a personas.',
   cocinillas: 'Regalos para cocinillas que amplían el repertorio en la cocina. Utensilios especializados que no se comprarían solos.',
   gente_tecnologica: 'Regalos para tecnológicos con criterio: gadgets, periféricos y accesorios que mejoran el setup sin caer en lo genérico.',
   para_videojugadores: 'Regalos para gamers que ya tienen lo básico. Periféricos y accesorios de calidad para elevar el setup al siguiente nivel.',
   creativos: 'Regalos para creativos y lectores con personalidad. Materiales artísticos, libros y accesorios que inspiran de verdad.',
-  ecologistas: 'Regalos para ecologistas coherentes con sus valores. Ideas sostenibles con calidad real, sin greenwashing ni simbolismo vacío.',
   quien_lo_tiene_todo: 'Ideas de regalo para quien parece tenerlo todo. Originales y con personalidad para los más difíciles de sorprender.',
   nuevo_hogar: 'Regalos para estrenar hogar que hacen la casa acogedora desde el primer día. Detalles prácticos y bonitos para empezar bien.',
   amigo_invisible: 'Regalos para amigo invisible que se notan pensados, no escogidos con prisas. Ideas originales con presupuesto ajustado.',
@@ -142,7 +146,7 @@ export function getProfileEmoji(giftId) {
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
 
-export const hiddenProfiles = ['despedida', 'nuevotrabajo', 'cuidarse', 'ecologistas', 'mascotas'];
+export const hiddenProfiles = ['despedida', 'nuevotrabajo'];
 
 export const profileFAQ = {
   mama: [
@@ -210,17 +214,18 @@ export const profileSegmentById = {
   mascotas: 'personality',
   gente_tecnologica: 'personality',
   para_videojugadores: 'personality',
-  cuidarse: 'personality',
   deportistas: 'personality',
+  vidaconsciente: 'personality',
   viajeros: 'personality',
   cocinillas: 'personality',
   creativos: 'personality',
-  ecologistas: 'personality',
 
   nuevo_hogar: 'occasion',
   amigo_invisible: 'occasion',
   sin_ocasion_especial: 'occasion',
-  nueva_etapa: 'occasion'
+  nueva_etapa: 'occasion',
+  basicos_utiles: 'occasion',
+  quien_lo_tiene_todo: 'personality'
 };
 
 // Mapa de compatibilidad: taxonomía anterior → nueva
@@ -245,6 +250,9 @@ export const taxonomyChangeLog = {
   lectores: { oldSegment: 'personality', newSegment: 'creativos', reason: 'fusionado en creativos: catálogo pequeño, afinidad temática alta; redirige /perfil/para-lectores → /perfil/para-creativos' },
   // Distribuido en basicos_utiles, mejor_amigo, sin_ocasion_especial, quien_lo_tiene_todo
   gente_casera: { oldSegment: 'personality', newSegment: null, reason: 'eliminado: catálogo distribuido entre basicos_utiles, mejor_amigo, sin_ocasion_especial y quien_lo_tiene_todo; redirige /perfil/para-gente-casera → /perfil/basicos-utiles' },
+  // Fusionado en vidaconsciente
+  cuidarse: { oldSegment: 'personality', newSegment: 'vidaconsciente', reason: 'fusionado en vidaconsciente: perfil que absorbía cuidarse y ecologistas en un único perfil de bienestar y vida consciente; redirige /perfil/regalos-autocuidado → /perfil/regalos-bienestar-autocuidado' },
+  ecologistas: { oldSegment: 'personality', newSegment: 'vidaconsciente', reason: 'fusionado en vidaconsciente: perfil que absorbía cuidarse y ecologistas en un único perfil de bienestar y vida consciente; redirige /perfil/para-ecologistas → /perfil/regalos-bienestar-autocuidado' },
 };
 
 // Etiquetas anteriores de navegación (pre-migración)
@@ -257,23 +265,22 @@ export const legacyNavLabels = {
 // Enlaces relacionados manuales entre perfiles (máx. 3 por perfil)
 export const relatedProfilesMap = {
   pareja: ['mejor_amigo', 'sin_ocasion_especial', 'quien_lo_tiene_todo'],
-  mama: ['cuidarse', 'nuevo_hogar', 'sin_ocasion_especial'],
+  mama: ['vidaconsciente', 'nuevo_hogar', 'sin_ocasion_especial'],
   papa: ['deportistas', 'basicos_utiles', 'viajeros'],
-  bebes: ['mama', 'cuidarse', 'basicos_utiles'],
+  bebes: ['mama', 'vidaconsciente', 'basicos_utiles'],
   ninos: ['bebes', 'adolescentes', 'basicos_utiles'],
   adolescentes: ['para_videojugadores', 'gente_tecnologica', 'ninos'],
-  abuelos: ['nuevo_hogar', 'sin_ocasion_especial', 'cuidarse'],
+  abuelos: ['nuevo_hogar', 'sin_ocasion_especial', 'vidaconsciente'],
   companeros: ['amigo_invisible', 'sin_ocasion_especial', 'nueva_etapa'],
-  mejor_amigo: ['creativos', 'sin_ocasion_especial', 'pareja'],
-  cuidarse: ['ecologistas', 'deportistas', 'sin_ocasion_especial'],
-  deportistas: ['cuidarse', 'ecologistas', 'papa'],
+  mejor_amigo: ['vidaconsciente', 'sin_ocasion_especial', 'creativos'],
+  vidaconsciente: ['deportistas', 'mama', 'sin_ocasion_especial'],
+  deportistas: ['vidaconsciente', 'papa', 'viajeros'],
   viajeros: ['deportistas', 'gente_tecnologica', 'para_videojugadores'],
   mascotas: ['basicos_utiles', 'sin_ocasion_especial', 'mejor_amigo'],
   cocinillas: ['nuevo_hogar', 'creativos', 'sin_ocasion_especial'],
   gente_tecnologica: ['para_videojugadores', 'adolescentes', 'creativos'],
   para_videojugadores: ['gente_tecnologica', 'adolescentes', 'creativos'],
   creativos: ['mejor_amigo', 'sin_ocasion_especial', 'cocinillas'],
-  ecologistas: ['cuidarse', 'deportistas', 'viajeros'],
   quien_lo_tiene_todo: ['basicos_utiles', 'sin_ocasion_especial', 'pareja'],
   nuevo_hogar: ['cocinillas', 'mama', 'sin_ocasion_especial'],
   amigo_invisible: ['companeros', 'sin_ocasion_especial'],
@@ -287,8 +294,7 @@ export const profileGroupMap = {
 };
 
 const profileSlugOverrides = {
-  cuidarse: 'regalos-autocuidado',
-  ecologistas: 'para-ecologistas',
+  vidaconsciente: 'regalos-bienestar-autocuidado',
   sin_ocasion_especial: 'sin-ocasion-especial',
   nueva_etapa: 'nueva-etapa',
   mascotas: 'amantes-de-los-animales',
@@ -428,8 +434,6 @@ export const getSortedUniqueGifts = (gifts) => {
     }
   });
 
-  const profileOrder = getProfileOrderFromGifts(gifts);
-
   return [...latestByProfileAndPrice.values()]
     .map(({ gift, index, profileId, priceRank }) => ({
       ...gift,
@@ -438,7 +442,9 @@ export const getSortedUniqueGifts = (gifts) => {
       __priceRank: priceRank,
     }))
     .sort((a, b) => {
-      const profileDiff = profileOrder.indexOf(a.__profileId) - profileOrder.indexOf(b.__profileId);
+      const orderA = PROFILE_DISPLAY_ORDER.indexOf(a.__profileId);
+      const orderB = PROFILE_DISPLAY_ORDER.indexOf(b.__profileId);
+      const profileDiff = (orderA === -1 ? 999 : orderA) - (orderB === -1 ? 999 : orderB);
       if (profileDiff !== 0) return profileDiff;
 
       const priceDiff = a.__priceRank - b.__priceRank;

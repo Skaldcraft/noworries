@@ -11,7 +11,7 @@ import { ProfilesSelector } from '@/components/ProfilesSelector';
 import { ResultsGrid } from '@/components/ResultsGrid';
 import { useToast } from '@/hooks/use-toast';
 import { Toaster } from '@/components/ui/toaster';
-import { fetchProductData } from '@/lib/paapi';
+import { fetchProductsBatch } from '@/lib/paapi';
 import { getCacheStats, getCacheSize, getCacheContents, clearCache } from '@/lib/cacheDebug';
 import { useGiftFilters } from '@/hooks/useGiftFilters';
 import { AMAZON_CONFIG, BUDGET_RANGE_MAP } from '@/config';
@@ -172,73 +172,64 @@ function HomePage() {
     let failedArr = [];
     let lastErr = null;
 
-    const fetchPromises = giftsToFetch.map(async (gift) => {
-      setLoadingProducts(prev => [...prev, gift.asin]);
+    const asinList = giftsToFetch
+      .filter((g) => g.asin && g.asin !== 'ASIN_PLACEHOLDER')
+      .map((g) => ({ id: g.id, asin: g.asin, tag: g.tag }));
+    const allAsins = asinList.map((g) => g.asin);
+    setLoadingProducts(allAsins);
+
+    const results = [];
+    for (let i = 0; i < asinList.length; i += 10) {
+      const chunk = asinList.slice(i, i + 10);
+      const asins = chunk.map((g) => g.asin);
+      const tag = chunk[0].tag;
+
       try {
-        const data = await fetchProductData(gift.asin, gift.tag, gift.marketplace);
-
+        const batchData = await fetchProductsBatch(asins, tag);
         calls++;
-        timeAcc += (data.timingMs || 0);
-
-        if (data.isMock) {
-          usingMockData = true;
+        for (const { id, asin } of chunk) {
+          const data = batchData[asin];
+          if (!data || data.hasApiError) {
+            fail++;
+            failedArr.push(asin);
+            if (data?.hasApiError) lastErr = data;
+            results.push({ id, data: data || { hasApiError: true, error: 'Product data unavailable.', available: false, image: null, title: null, price: null } });
+          } else {
+            success++;
+            if (data.isMock) usingMockData = true;
+            results.push({ id, data });
+          }
         }
-
-        if (data.hasApiError) {
-          fail++;
-          failedArr.push(gift.asin);
-          lastErr = data;
-        } else {
-          success++;
-        }
-
-        setLoadingProducts(prev => prev.filter(a => a !== gift.asin));
-        return { id: gift.id, data };
       } catch (error) {
         calls++;
-        fail++;
-        failedArr.push(gift.asin);
-        setLoadingProducts(prev => prev.filter(a => a !== gift.asin));
-        console.error('Error al obtener producto ' + gift.id + ':', error);
-
-        const errObj = {
-          title: gift.product_name,
-          price: gift.price_range,
-          available: false,
-          image: null,
-          affiliate_url: 'https://' + gift.marketplace + '/dp/' + gift.asin + '?tag=' + gift.tag,
-          error: 'Tenemos problemas para obtener los datos del producto. Inténtalo de nuevo más tarde.',
-          errorType: 'UNKNOWN',
-          hasApiError: true,
-          isMock: false
-        };
-        lastErr = errObj;
-        return { id: gift.id, data: errObj };
+        fail += chunk.length;
+        failedArr.push(...asins);
+        lastErr = error;
+        for (const { id, asin } of chunk) {
+          results.push({ id, data: { hasApiError: true, error: error.message, available: false, image: null, title: null, price: null, isMock: false } });
+        }
       }
-    });
+      setLoadingProducts((prev) => prev.filter((a) => !asins.includes(a)));
+    }
 
-    const results = await Promise.allSettled(fetchPromises);
-
-    setDebugStats(prev => ({
+    setDebugStats((prev) => ({
       totalCalls: prev.totalCalls + calls,
       successes: prev.successes + success,
       failures: prev.failures + fail,
       totalTimeMs: prev.totalTimeMs + timeAcc,
       lastAttempt: new Date().toISOString(),
       lastError: lastErr || prev.lastError,
-      failedProducts: failedArr
+      failedProducts: failedArr,
     }));
     updateCacheInfo();
 
     const dataMap = {};
-    results.forEach((result) => {
-      if (result.status === 'fulfilled' && result.value) {
-        dataMap[result.value.id] = result.value.data;
-      }
-    });
+    for (const { id, data } of results) {
+      if (id && data) dataMap[id] = data;
+    }
 
     setShowDemoBanner(usingMockData);
-    setProductDataMap(prev => ({ ...prev, ...dataMap }));
+    setProductDataMap((prev) => ({ ...prev, ...dataMap }));
     setLoading(false);
   }, [isManualProductMode, updateCacheInfo]);
 

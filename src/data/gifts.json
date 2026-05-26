@@ -406,6 +406,26 @@
     ]
   },
   {
+    "id": "for-diy-15-35-linterna-frontal",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0D44YJBTG",
+    "product_name": "Linterna Frontal LED 210000 Lux",
+    "justification": "Funciona muy bien para ninos: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D44YJBTG/?tag=skaldcraft-21",
+    "image": "/images/linterna-frontal-led.jpg",
+    "searchTerms": [
+      "linterna",
+      "frontal",
+      "210000"
+    ]
+  },
+  {
     "id": "for-dad-35-70-mini-compresor",
     "recipient": "PARA PAPÁ",
     "emoji": "👨",
@@ -425,6 +445,27 @@
       "coche",
       "neumaticos",
       "papa"
+    ]
+  },
+  {
+    "id": "for-diy-35-70-laser-lineas",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0CGXRFF6M",
+    "product_name": "Láser de líneas cruzadas con trípode",
+    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para ninos; resuelve una necesidad concreta de forma simple y constante, como regalo con mas presencia.",
+    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de ninos, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CGXRFF6M/?tag=skaldcraft-21",
+    "image": "/images/laser-lineas.jpg",
+    "searchTerms": [
+      "laser",
+      "lineas",
+      "cruzadas",
+      "tripode"
     ]
   },
   {
@@ -472,6 +513,243 @@
       "caja",
       "experiencias",
       "conduccion"
+    ]
+  },
+  {
+    "id": "for-best-friend-15-35-throw-throw",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0B5Y9RLVW",
+    "product_name": "Throw Throw Avocado juego de cartas",
+    "justification": "Tiene sentido para este perfil porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
+    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0B5Y9RLVW/?tag=skaldcraft-21",
+    "image": "/images/throw-juego.jpg",
+    "profileTags": [
+      "mejor_amigo"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
+    "searchTerms": [
+      "throw",
+      "avocado",
+      "juego"
+    ]
+  },
+  {
+    "id": "for-best-friend-15-35-juego-guatafac",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B07X8CVLRP",
+    "product_name": "ATM Gaming Guatafac - Juegos de Mesa Adultos - Juego de Cartas Divertido para Fiestas y Previas",
+    "profiles": [
+      "Para tu mejor amigo/a"
+    ],
+    "justification": "Para gente casera encaja muy bien porque activa cualquier tarde o noche en casa sin montar nada complejo. Es un regalo facil de acertar cuando se busca risas rapidas y dinamica de grupo desde la primera ronda.",
+    "why_it_works": "Las reglas son directas, las partidas arrancan en segundos y el limite de tiempo mantiene el ritmo alto todo el rato. Con muchas cartas y preguntas locas, evita que se vuelva repetitivo y acaba saliendo una y otra vez en reuniones.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07X8CVLRP/?tag=skaldcraft-21",
+    "image": "/images/guatafac.jpg",
+    "profileTags": [
+      "mejor_amigo"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos",
+      "aficionado-experto"
+    ],
+    "searchTerms": [
+      "guatafac",
+      "juego de mesa adultos",
+      "juego de cartas",
+      "fiestas",
+      "previas",
+      "atm gaming"
+    ]
+  },
+  {
+    "id": "for-best-friend-35-70-karaoke-portatil",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0FL793JTL",
+    "product_name": "Karaoke portátil con pantalla",
+    "justification": "No es algo que se suela comprar por iniciativa propia, pero cuando aparece en una reunión cambia la dinámica por completo: de estar viendo algo a participar, cantar y reírse un rato. Es más una experiencia compartida que un objeto, y por eso suele funcionar especialmente bien.",
+    "why_it_works": "Este karaoke todo en uno reúne altavoz potente, pantalla con letras y dos micrófonos inalámbricos en un solo equipo. Permite buscar canciones directamente, seguirlas sin depender del móvil y montar algo parecido a un mini escenario en casa o fuera. Funciona también conectado a la TV, lo que amplía bastante la experiencia cuando hay más gente.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FL793JTL/?tag=skaldcraft-21",
+    "image": "/images/karaoke-amiga.jpg",
+    "searchTerms": [
+      "karaoke",
+      "cantar",
+      "fiesta",
+      "reunion",
+      "musica",
+      "microfono",
+      "altavoz"
+    ]
+  },
+  {
+    "id": "for-best-friend-35-70-set-tablas",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0D7HPG1M2",
+    "product_name": "Set tablas de bambú - Receta para mejor amigo/a",
+    "justification": "Set tablas de bambú tiene sentido para tu mejor amigo/a para su rutina concreta. En este caso, la marca Set suma confianza por calidad y consistencia. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+    "why_it_works": "Set tablas de bambú ataca un problema concreto de tu mejor amigo/a: ordena la tarea, reduce friccion y deja un resultado visible desde el primer uso. No pide curva de aprendizaje larga y se integra rapido en la rutina.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D7HPG1M2/?tag=skaldcraft-21",
+    "image": "/images/tabla-cortar.jpg",
+    "searchTerms": [
+      "tablas",
+      "bambu",
+      "receta"
+    ]
+  },
+  {
+    "id": "for-best-friend-35-70-juego-escape-cluebox",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B09296GQ55",
+    "product_name": "Juego de Escape Room en caja | Cluebox",
+    "justification": "Juego de Escape Room en caja funciona bien para cumpleañeros para su rutina concreta. En este caso, la marca Juego suma confianza por calidad y consistencia. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+    "why_it_works": "Juego de Escape Room en caja se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda despues es un recuerdo claro del momento vivido.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09296GQ55/?tag=skaldcraft-21",
+    "image": "/images/cluebox.jpg",
+    "profileTags": [
+      "mejor_amigo"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos",
+      "aficionado-experto"
+    ],
+    "searchTerms": [
+      "juego",
+      "escape",
+      "room",
+      "caja"
+    ]
+  },
+  {
+    "id": "for-grandparents-under15-calentador-manos",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B0FLK3K9HJ",
+    "product_name": "Calentador de manos recargable compacto (2 en 1, 6000mAh, LCD)",
+    "justification": "Alivio inmediato y seguro para manos frías o con molestias: este calentador portátil ofrece calor ajustable en segundos y cabe en cualquier bolsillo. Es especialmente útil para personas mayores que buscan confort en casa, paseos o actividades al aire libre, sin depender de mantas o bolsas de agua. El diseño magnético permite usarlo en ambas manos a la vez o compartirlo, y la batería dura toda la jornada. Un detalle asequible que aporta bienestar real y autonomía diaria, sin complicaciones ni riesgos.",
+    "why_it_works": "La clave está en la facilidad de uso y la autonomía: se enciende con un botón, muestra la temperatura y batería en pantalla, y se recarga como un móvil. El formato compacto y el peso ligero lo hacen cómodo incluso para manos con movilidad reducida. No requiere instalación ni instrucciones complejas, y su uso es intuitivo para cualquier edad. Es un regalo que se agradece cada invierno y que mejora la calidad de vida sin esfuerzo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FLK3K9HJ/?tag=skaldcraft-21",
+    "image": "/images/calentador-manos.jpg",
+    "searchTerms": [
+      "calentador manos",
+      "calor",
+      "invierno",
+      "abuelos",
+      "regalo invierno",
+      "recargable",
+      "magnetico",
+      "ergonomico"
+    ]
+  },
+  {
+    "id": "for-grandparents-15-35-lampara-cuello",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0BX98DM61",
+    "product_name": "Lámpara de cuello recargable LED",
+    "justification": "Tiene sentido para abuelos porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
+    "why_it_works": "Se integra rapido en la rutina de abuelos: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0BX98DM61/?tag=skaldcraft-21",
+    "image": "/images/lampara-cuello.jpg",
+    "searchTerms": [
+      "abuela",
+      "abuelo",
+      "abuelos",
+      "persona mayor",
+      "mayores",
+      "lampara",
+      "cuello",
+      "recargable"
+    ]
+  },
+  {
+    "id": "for-grandparents-35-70-cojin-masaje",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "",
+    "product_name": "Cojín de masaje shiatsu con calor cervical y espalda",
+    "justification": "Cuando hay tension en cuello o espalda, un alivio comodo en casa se agradece mucho. Para los abuelos es un regalo util, agradable y facil de incorporar al descanso diario.",
+    "why_it_works": "Combina masaje y calor en sesiones cortas que no requieren aprendizaje. Se usa en sofa o sillon, aporta bienestar inmediato y suele mantenerse en uso constante.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/almohadilla-terapeutica.jpg",
+    "searchTerms": [
+      "cojin masaje",
+      "shiatsu",
+      "calor",
+      "cervical",
+      "abuelos"
+    ]
+  },
+  {
+    "id": "for-grandparents-70-150-caja-regalo",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "70-150",
+    "asin": "B07Z5M6GP9",
+    "product_name": "Caja regalo escapada rural - Noche + Desayuno y cena para dos",
+    "justification": "Caja regalo escapada rural tiene sentido para abuelos para lectura, descanso o tareas tranquilas en casa. La marca Caja aporta un punto extra de fiabilidad en este tipo de producto. Su punto fuerte es que aterriza una necesidad concreta de comodidad y autonomía. Aporta un salto claro en experiencia y acabados.",
+    "why_it_works": "Caja regalo escapada rural se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda despues es un recuerdo claro del momento vivido.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07Z5M6GP9/?tag=skaldcraft-21",
+    "image": "/images/escapada-deliciosa.jpg",
+    "searchTerms": [
+      "abuela",
+      "abuelo",
+      "abuelos",
+      "persona mayor",
+      "mayores",
+      "caja",
+      "escapada",
+      "rural"
     ]
   },
   {
@@ -860,176 +1138,6 @@
     ]
   },
   {
-    "id": "for-grandparents-under15-calentador-manos",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0FLK3K9HJ",
-    "product_name": "Calentador de manos recargable compacto (2 en 1, 6000mAh, LCD)",
-    "justification": "Alivio inmediato y seguro para manos frías o con molestias: este calentador portátil ofrece calor ajustable en segundos y cabe en cualquier bolsillo. Es especialmente útil para personas mayores que buscan confort en casa, paseos o actividades al aire libre, sin depender de mantas o bolsas de agua. El diseño magnético permite usarlo en ambas manos a la vez o compartirlo, y la batería dura toda la jornada. Un detalle asequible que aporta bienestar real y autonomía diaria, sin complicaciones ni riesgos.",
-    "why_it_works": "La clave está en la facilidad de uso y la autonomía: se enciende con un botón, muestra la temperatura y batería en pantalla, y se recarga como un móvil. El formato compacto y el peso ligero lo hacen cómodo incluso para manos con movilidad reducida. No requiere instalación ni instrucciones complejas, y su uso es intuitivo para cualquier edad. Es un regalo que se agradece cada invierno y que mejora la calidad de vida sin esfuerzo.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FLK3K9HJ/?tag=skaldcraft-21",
-    "image": "/images/calentador-manos.jpg",
-    "searchTerms": [
-      "calentador manos",
-      "calor",
-      "invierno",
-      "abuelos",
-      "regalo invierno",
-      "recargable",
-      "magnetico",
-      "ergonomico"
-    ]
-  },
-  {
-    "id": "for-grandparents-15-35-lampara-cuello",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B0BX98DM61",
-    "product_name": "Lámpara de cuello recargable LED",
-    "justification": "Tiene sentido para abuelos porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
-    "why_it_works": "Se integra rapido en la rutina de abuelos: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0BX98DM61/?tag=skaldcraft-21",
-    "image": "/images/lampara-cuello.jpg",
-    "searchTerms": [
-      "abuela",
-      "abuelo",
-      "abuelos",
-      "persona mayor",
-      "mayores",
-      "lampara",
-      "cuello",
-      "recargable"
-    ]
-  },
-  {
-    "id": "for-grandparents-35-70-cojin-masaje",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "",
-    "product_name": "Cojín de masaje shiatsu con calor cervical y espalda",
-    "justification": "Cuando hay tension en cuello o espalda, un alivio comodo en casa se agradece mucho. Para los abuelos es un regalo util, agradable y facil de incorporar al descanso diario.",
-    "why_it_works": "Combina masaje y calor en sesiones cortas que no requieren aprendizaje. Se usa en sofa o sillon, aporta bienestar inmediato y suele mantenerse en uso constante.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "/images/almohadilla-terapeutica.jpg",
-    "searchTerms": [
-      "cojin masaje",
-      "shiatsu",
-      "calor",
-      "cervical",
-      "abuelos"
-    ]
-  },
-  {
-    "id": "for-grandparents-70-150-caja-regalo",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
-    "price_range": "70-150",
-    "asin": "B07Z5M6GP9",
-    "product_name": "Caja regalo escapada rural - Noche + Desayuno y cena para dos",
-    "justification": "Caja regalo escapada rural tiene sentido para abuelos para lectura, descanso o tareas tranquilas en casa. La marca Caja aporta un punto extra de fiabilidad en este tipo de producto. Su punto fuerte es que aterriza una necesidad concreta de comodidad y autonomía. Aporta un salto claro en experiencia y acabados.",
-    "why_it_works": "Caja regalo escapada rural se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda despues es un recuerdo claro del momento vivido.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B07Z5M6GP9/?tag=skaldcraft-21",
-    "image": "/images/escapada-deliciosa.jpg",
-    "searchTerms": [
-      "abuela",
-      "abuelo",
-      "abuelos",
-      "persona mayor",
-      "mayores",
-      "caja",
-      "escapada",
-      "rural"
-    ]
-  },
-  {
-    "id": "for-best-friend-15-35-throw-throw",
-    "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "👯‍♂️",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B0B5Y9RLVW",
-    "product_name": "Throw Throw Avocado juego de cartas",
-    "justification": "Tiene sentido para este perfil porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
-    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0B5Y9RLVW/?tag=skaldcraft-21",
-    "image": "/images/throw-juego.jpg",
-    "profileTags": [
-      "mejor_amigo"
-    ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "entre-partidos"
-    ],
-    "searchTerms": [
-      "throw",
-      "avocado",
-      "juego"
-    ]
-  },
-  {
-    "id": "for-best-friend-35-70-karaoke-portatil",
-    "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "👯‍♂️",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B0FL793JTL",
-    "product_name": "Karaoke portátil con pantalla",
-    "justification": "No es algo que se suela comprar por iniciativa propia, pero cuando aparece en una reunión cambia la dinámica por completo: de estar viendo algo a participar, cantar y reírse un rato. Es más una experiencia compartida que un objeto, y por eso suele funcionar especialmente bien.",
-    "why_it_works": "Este karaoke todo en uno reúne altavoz potente, pantalla con letras y dos micrófonos inalámbricos en un solo equipo. Permite buscar canciones directamente, seguirlas sin depender del móvil y montar algo parecido a un mini escenario en casa o fuera. Funciona también conectado a la TV, lo que amplía bastante la experiencia cuando hay más gente.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FL793JTL/?tag=skaldcraft-21",
-    "image": "/images/karaoke-amiga.jpg",
-    "searchTerms": [
-      "karaoke",
-      "cantar",
-      "fiesta",
-      "reunion",
-      "musica",
-      "microfono",
-      "altavoz"
-    ]
-  },
-  {
-    "id": "for-best-friend-35-70-set-tablas",
-    "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "👯‍♂️",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B0D7HPG1M2",
-    "product_name": "Set tablas de bambú - Receta para mejor amigo/a",
-    "justification": "Set tablas de bambú tiene sentido para tu mejor amigo/a para su rutina concreta. En este caso, la marca Set suma confianza por calidad y consistencia. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
-    "why_it_works": "Set tablas de bambú ataca un problema concreto de tu mejor amigo/a: ordena la tarea, reduce friccion y deja un resultado visible desde el primer uso. No pide curva de aprendizaje larga y se integra rapido en la rutina.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D7HPG1M2/?tag=skaldcraft-21",
-    "image": "/images/tabla-cortar.jpg",
-    "searchTerms": [
-      "tablas",
-      "bambu",
-      "receta"
-    ]
-  },
-  {
     "id": "for-coworker-under15-temporizador-visual",
     "recipient": "PARA COMPAÑERO/A",
     "emoji": "👨‍💼👩‍💼",
@@ -1077,125 +1185,82 @@
     ]
   },
   {
-    "id": "small-gift-under15-taza-magica",
-    "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🎁",
-    "tier": "occasion",
+    "id": "for-petowner-under15-cepillo-vapor",
+    "recipient": "Para Pet lovers",
+    "emoji": "🐾",
+    "tier": "personality",
     "price_range": "under15",
-    "asin": "B0056ST0XO",
-    "product_name": "Taza mágica sensible al calor",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, con presupuesto ajustado.",
-    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
+    "asin": "B0D3V6WJR3",
+    "product_name": "Cepillo de vapor 3 en 1 para perros y gatos, autolimpiable",
+    "justification": "Cepillo de vapor 3 en 1 para perros y gatos encaja con amantes de los animales para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+    "why_it_works": "Cepillo de vapor 3 en 1 para perros y gatos funciona porque tiene uso repetido y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0056ST0XO/?tag=skaldcraft-21",
-    "image": "/images/taza-magica.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D3V6WJR3/?tag=skaldcraft-21",
+    "image": "/images/cepillo-mascotas.jpg",
+    "profileTags": [
+      "basicos_utiles"
+    ],
     "searchTerms": [
-      "taza",
-      "magica",
-      "sensible",
-      "calor"
+      "cepillo",
+      "vapor",
+      "perros"
     ]
   },
   {
-    "id": "small-gift-under15-set-te",
-    "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🎁",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "B0CCPFDRH5",
-    "product_name": "Set de té de hierbas orgánicas",
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de hierbas y organicas, con presupuesto ajustado y sin complicaciones innecesarias.",
-    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
-    "image": "/images/set-te.jpg",
-    "searchTerms": [
-      "hierbas",
-      "organicas"
-    ]
-  },
-  {
-    "id": "for-sinocasionespecial-under15-vela-aromatica",
-    "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🎁",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "",
-    "product_name": "Vela aromática decorativa en tarro reutilizable",
-    "justification": "Para un cumpleanos, este tipo de detalle entra por los ojos y queda bien al instante. Tiene buena presencia, no complica y encaja en casi cualquier estilo de casa.",
-    "why_it_works": "Aporta ambiente en momentos de lectura, cena o desconexion, y el tarro se puede reutilizar despues. Es sencillo, agradable y mantiene valor mas alla del primer dia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "/images/vela-aromatica.jpg",
-    "searchTerms": [
-      "vela aromatica",
-      "tarro",
-      "reutilizable",
-      "cumpleanos",
-      "detalle"
-    ]
-  },
-  {
-    "id": "just-because-15-35-germinador-microgreens",
-    "recipient": "UN DETALLE SIN MÁS",
-    "emoji": "🎁",
-    "tier": "occasion",
+    "id": "for-petowner-15-35-cama-impermeable",
+    "recipient": "Para Pet lovers",
+    "emoji": "🐾",
+    "tier": "personality",
     "price_range": "15-35",
-    "asin": "B0BFVFYJWF",
-    "product_name": "Germinador de microgreens Elho (maceta con bandeja de cultivo)",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "asin": "B0D6FYSNX2",
+    "product_name": "Cama impermeable para perro",
+    "justification": "Tiene sentido para ninos porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
     "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0BFVFYJWF/?tag=skaldcraft-21",
-    "image": "/images/germinador.jpg",
-    "searchTerms": [
-      "germinador",
-      "microgreens",
-      "elho",
-      "maceta",
-      "jardineria",
-      "semillas",
-      "huerto",
-      "plantas",
-      "ecologico",
-      "sostenible",
-      "renovable",
-      "reutilizable"
-    ]
-  },
-  {
-    "id": "for-best-friend-35-70-juego-escape-cluebox",
-    "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "👯‍♂️",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B09296GQ55",
-    "product_name": "Juego de Escape Room en caja | Cluebox",
-    "justification": "Juego de Escape Room en caja funciona bien para cumpleañeros para su rutina concreta. En este caso, la marca Juego suma confianza por calidad y consistencia. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
-    "why_it_works": "Juego de Escape Room en caja se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda despues es un recuerdo claro del momento vivido.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09296GQ55/?tag=skaldcraft-21",
-    "image": "/images/cluebox.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D6FYSNX2/?tag=skaldcraft-21",
+    "image": "/images/cama-perro.jpg",
     "profileTags": [
       "mejor_amigo"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "entre-partidos",
-      "aficionado-experto"
-    ],
     "searchTerms": [
-      "juego",
-      "escape",
-      "room",
-      "caja"
+      "cama",
+      "impermeable",
+      "perro"
+    ]
+  },
+  {
+    "id": "for-gamers-35-70-microfono-tonor",
+    "recipient": "PARA VIDEOJUGADORES",
+    "emoji": "🎮",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0CCVBQRFX",
+    "product_name": "Micrófono dinámico TONOR TD510+ USB/XLR con brazo y mute",
+    "profiles": [
+      "Para videojugadores"
+    ],
+    "profileTags": [
+      "para_videojugadores"
+    ],
+    "justification": "Encaja muy bien en setups de gaming, streaming y podcast porque eleva la calidad de voz sin complicar la puesta en marcha. Su patron cardioide y la supresion de ruido ayudan a recortar ambiente, y la doble conexion USB/XLR permite empezar facil y escalar a interfaz o mezclador cuando el usuario quiere un salto de calidad.",
+    "why_it_works": "Tiene uso real y repetido: control de volumen integrado, boton mute y monitorizacion por jack 3,5 mm para ajustar la voz en tiempo real. Con respuesta de 60 Hz-17 kHz y buen margen de SPL, mantiene una captura clara y calida tanto en directos como en grabaciones, por lo que no se queda en capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CCVBQRFX/?tag=skaldcraft-21",
+    "image": "/images/gaming-microfono.jpg",
+    "searchTerms": [
+      "microfono dinamico",
+      "tonor td510",
+      "usb xlr",
+      "cardioide",
+      "cancelacion de ruido",
+      "jack 3 5 mm",
+      "streaming",
+      "podcasting",
+      "gaming",
+      "grabacion vocal"
     ]
   },
   {
@@ -1309,82 +1374,35 @@
     ]
   },
   {
-    "id": "for-selfcare-under15-cuenco-facial",
-    "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧖",
+    "id": "for-techies-70-150-barra-sonido",
+    "recipient": "PARA TECNOLÓGICOS",
+    "emoji": "🖥️",
     "tier": "personality",
-    "price_range": "under15",
-    "asin": "B0FFBCD4YN",
-    "product_name": "Cuenco facial de hielo de silicona con cubitera integrada MAOYING",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, con presupuesto ajustado.",
-    "why_it_works": "Su cubitera integrada permite congelar y usar al momento, y la silicona flexible mantiene comodidad y estabilidad durante la aplicacion en el rostro. Tambien se puede combinar con tonico o suero para potenciar la rutina diaria, y al ser plegable se guarda facil en banos pequenos o para viaje.",
+    "price_range": "70-150",
+    "asin": "B0CL6ZMTCG",
+    "product_name": "Barra de sonido 2.2 potente y versátil",
+    "justification": "La ULTIMEA Apollo S40 Pro mejora justo lo que más se nota en una tele: las voces y los graves. Los diálogos se entienden mejor incluso con volumen bajo, y el sonido gana cuerpo en películas, música o retransmisiones deportivas, donde el ambiente y los comentarios se perciben mucho más claros. Su diseño divisible también permite colocarla según el espacio, adaptándose bien tanto a muebles pequeños como a setups más abiertos.",
+    "why_it_works": "Encaja muy bien como regalo porque cambia bastante la experiencia sin meterse en compras grandes o complicadas. Es el típico upgrade que no suele priorizarse frente a una tele nueva, pero cuando lo pruebas, hace que todo suene más lleno y más fácil de seguir. Para alguien que pasa tiempo viendo contenido en casa, se nota más de lo que cuesta.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FFBCD4YN/?tag=skaldcraft-21",
-    "image": "/images/hielo-facial.jpg",
-    "profileTags": [
-      "creativos"
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CL6ZMTCG/?tag=skaldcraft-21",
+    "image": "/images/barra-sonido.jpg",
+    "profileTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa",
+      "ambiente"
     ],
     "searchTerms": [
-      "cuenco facial",
-      "hielo facial",
-      "mascarilla fria",
-      "desinflamar",
-      "poros",
-      "cuidado de la piel",
-      "silicona",
-      "plegable"
-    ]
-  },
-  {
-    "id": "for-selfcare-35-70-masajeador-ojos",
-    "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧖",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0F8J374CL",
-    "product_name": "Masajeador de ojos con calor",
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de masajeador y ojos, como regalo con mas presencia y sin complicaciones innecesarias.",
-    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a masajeador y ojos, termina repitiendose de forma natural en el dia a dia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0F8J374CL/?tag=skaldcraft-21",
-    "image": "/images/masajeador-ojos.jpg",
-    "profileTags": [
-      "creativos"
-    ],
-    "searchTerms": [
-      "masajeador",
-      "ojos",
-      "calor"
-    ]
-  },
-  {
-    "id": "for-selfcare-35-70-almohada-cervical",
-    "recipient": "PARA QUIENES SE CUIDAN",
-    "emoji": "🧖",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0CSFDSW4P",
-    "product_name": "Almohada cervical ergonomica 2 en 1 con funda refrescante",
-    "justification": "Almohada cervical ergonomica HOMCA 2 en 1 con funda refrescante encaja con quienes se cuidan para su rutina concreta. Su punto fuerte es que combina ergonomia real con dos alturas para adaptar postura y descanso en una rutina diaria de sueño reparador. Se nota como una opcion cuidada, pensada para uso frecuente.",
-    "why_it_works": "Su diseno ergonomico ayuda a alinear cabeza, cuello y hombros, mientras la espuma viscoelastica CertiPUR reparte presion sin deformarse con el uso. La funda Q-Max 0.4 Arc-Chill aporta frescor y transpirabilidad para dormir mas comodo toda la noche y mantener el habito de descanso en el tiempo.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CSFDSW4P/?tag=skaldcraft-21",
-    "image": "/images/almohada-cervical.jpg",
-    "profileTags": [
-      "deportistas"
-    ],
-    "searchTerms": [
-      "almohada cervical",
-      "almohada ergonomica",
-      "espuma de memoria",
-      "soporte cuello",
-      "alivio cervical",
-      "funda refrescante",
-      "arc chill",
-      "homca"
+      "barra",
+      "sonido",
+      "altavoz",
+      "tv",
+      "cine",
+      "deportes",
+      "ultimea"
     ]
   },
   {
@@ -1534,6 +1552,147 @@
       "bolos",
       "finlandeses",
       "madera"
+    ]
+  },
+  {
+    "id": "for-selfcare-under15-cuenco-facial",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0FFBCD4YN",
+    "product_name": "Cuenco facial de hielo de silicona con cubitera integrada MAOYING",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, con presupuesto ajustado.",
+    "why_it_works": "Su cubitera integrada permite congelar y usar al momento, y la silicona flexible mantiene comodidad y estabilidad durante la aplicacion en el rostro. Tambien se puede combinar con tonico o suero para potenciar la rutina diaria, y al ser plegable se guarda facil en banos pequenos o para viaje.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FFBCD4YN/?tag=skaldcraft-21",
+    "image": "/images/hielo-facial.jpg",
+    "profileTags": [
+      "creativos"
+    ],
+    "searchTerms": [
+      "cuenco facial",
+      "hielo facial",
+      "mascarilla fria",
+      "desinflamar",
+      "poros",
+      "cuidado de la piel",
+      "silicona",
+      "plegable"
+    ]
+  },
+  {
+    "id": "for-eco-friendly-15-35-germinador-semillas",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🌿",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B09GVWNR5N",
+    "product_name": "Germinador de Semillas Cerámico",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09GVWNR5N/?tag=skaldcraft-21",
+    "image": "/images/germinador-ceramico.jpg",
+    "profileTags": [
+      "creativos"
+    ],
+    "searchTerms": [
+      "germinador",
+      "semillas",
+      "ceramico",
+      "jardineria",
+      "huerto",
+      "plantas",
+      "ecologico",
+      "sostenible",
+      "renovable",
+      "reutilizable"
+    ]
+  },
+  {
+    "id": "for-eco-friendly-15-35-filtro-infusor",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🌿",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0DJH35HTB",
+    "product_name": "Filtro Infusor de Té y Fruta",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DJH35HTB/?tag=skaldcraft-21",
+    "image": "/images/botella-termica.jpg",
+    "profileTags": [
+      "viajeros",
+      "vidaconsciente"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "viajar"
+    ],
+    "searchTerms": [
+      "filtro",
+      "infusor",
+      "fruta",
+      "ecologico",
+      "sostenible",
+      "reutilizable",
+      "sin plastico"
+    ]
+  },
+  {
+    "id": "for-selfcare-35-70-masajeador-ojos",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0F8J374CL",
+    "product_name": "Masajeador de ojos con calor",
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de masajeador y ojos, como regalo con mas presencia y sin complicaciones innecesarias.",
+    "why_it_works": "Aporta resultado visible desde el primer uso y, al estar ligado a masajeador y ojos, termina repitiendose de forma natural en el dia a dia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0F8J374CL/?tag=skaldcraft-21",
+    "image": "/images/masajeador-ojos.jpg",
+    "profileTags": [
+      "creativos"
+    ],
+    "searchTerms": [
+      "masajeador",
+      "ojos",
+      "calor"
+    ]
+  },
+  {
+    "id": "for-selfcare-35-70-almohada-cervical",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0CSFDSW4P",
+    "product_name": "Almohada cervical ergonomica 2 en 1 con funda refrescante",
+    "justification": "Almohada cervical ergonomica HOMCA 2 en 1 con funda refrescante encaja con quienes se cuidan para su rutina concreta. Su punto fuerte es que combina ergonomia real con dos alturas para adaptar postura y descanso en una rutina diaria de sueño reparador. Se nota como una opcion cuidada, pensada para uso frecuente.",
+    "why_it_works": "Su diseno ergonomico ayuda a alinear cabeza, cuello y hombros, mientras la espuma viscoelastica CertiPUR reparte presion sin deformarse con el uso. La funda Q-Max 0.4 Arc-Chill aporta frescor y transpirabilidad para dormir mas comodo toda la noche y mantener el habito de descanso en el tiempo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CSFDSW4P/?tag=skaldcraft-21",
+    "image": "/images/almohada-cervical.jpg",
+    "profileTags": [
+      "deportistas"
+    ],
+    "searchTerms": [
+      "almohada cervical",
+      "almohada ergonomica",
+      "espuma de memoria",
+      "soporte cuello",
+      "alivio cervical",
+      "funda refrescante",
+      "arc chill",
+      "homca"
     ]
   },
   {
@@ -1725,123 +1884,132 @@
     ]
   },
   {
-    "id": "for-petowner-under15-cepillo-vapor",
-    "recipient": "AMANTES DE LOS ANIMALES",
-    "emoji": "🐾",
-    "tier": "personality",
-    "price_range": "under15",
-    "asin": "B0D3V6WJR3",
-    "product_name": "Cepillo de vapor 3 en 1 para perros y gatos, autolimpiable",
-    "justification": "Cepillo de vapor 3 en 1 para perros y gatos encaja con amantes de los animales para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Cepillo de vapor 3 en 1 para perros y gatos funciona porque tiene uso repetido y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D3V6WJR3/?tag=skaldcraft-21",
-    "image": "/images/cepillo-mascotas.jpg",
-    "profileTags": [
-      "basicos_utiles"
-    ],
-    "searchTerms": [
-      "cepillo",
-      "vapor",
-      "perros"
-    ]
-  },
-  {
-    "id": "for-petowner-15-35-cama-impermeable",
-    "recipient": "AMANTES DE LOS ANIMALES",
-    "emoji": "🐾",
+    "id": "for-cooks-15-35-rallador-microplane",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
     "tier": "personality",
     "price_range": "15-35",
-    "asin": "B0D6FYSNX2",
-    "product_name": "Cama impermeable para perro",
-    "justification": "Tiene sentido para ninos porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
-    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D6FYSNX2/?tag=skaldcraft-21",
-    "image": "/images/cama-perro.jpg",
-    "profileTags": [
-      "mejor_amigo"
-    ],
-    "searchTerms": [
-      "cama",
-      "impermeable",
-      "perro"
-    ]
-  },
-  {
-    "id": "for-gamers-35-70-microfono-tonor",
-    "recipient": "PARA VIDEOJUGADORES",
-    "emoji": "🎮",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0CCVBQRFX",
-    "product_name": "Micrófono dinámico TONOR TD510+ USB/XLR con brazo y mute",
-    "profiles": [
-      "Para videojugadores"
-    ],
-    "profileTags": [
-      "para_videojugadores"
-    ],
-    "justification": "Encaja muy bien en setups de gaming, streaming y podcast porque eleva la calidad de voz sin complicar la puesta en marcha. Su patron cardioide y la supresion de ruido ayudan a recortar ambiente, y la doble conexion USB/XLR permite empezar facil y escalar a interfaz o mezclador cuando el usuario quiere un salto de calidad.",
-    "why_it_works": "Tiene uso real y repetido: control de volumen integrado, boton mute y monitorizacion por jack 3,5 mm para ajustar la voz en tiempo real. Con respuesta de 60 Hz-17 kHz y buen margen de SPL, mantiene una captura clara y calida tanto en directos como en grabaciones, por lo que no se queda en capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CCVBQRFX/?tag=skaldcraft-21",
-    "image": "/images/gaming-microfono.jpg",
-    "searchTerms": [
-      "microfono dinamico",
-      "tonor td510",
-      "usb xlr",
-      "cardioide",
-      "cancelacion de ruido",
-      "jack 3 5 mm",
-      "streaming",
-      "podcasting",
-      "gaming",
-      "grabacion vocal"
-    ]
-  },
-  {
-    "id": "for-diy-15-35-linterna-frontal",
-    "recipient": "PARA PAPÁ",
-    "emoji": "👨",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B0D44YJBTG",
-    "product_name": "Linterna Frontal LED 210000 Lux",
-    "justification": "Funciona muy bien para ninos: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
-    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D44YJBTG/?tag=skaldcraft-21",
-    "image": "/images/linterna-frontal-led.jpg",
-    "searchTerms": [
-      "linterna",
-      "frontal",
-      "210000"
-    ]
-  },
-  {
-    "id": "for-diy-35-70-laser-lineas",
-    "recipient": "PARA PAPÁ",
-    "emoji": "👨",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B0CGXRFF6M",
-    "product_name": "Láser de líneas cruzadas con trípode",
-    "justification": "Cuando se busca algo que no quede en un cajon, esta propuesta destaca para ninos; resuelve una necesidad concreta de forma simple y constante, como regalo con mas presencia.",
+    "asin": "B00151WA06",
+    "product_name": "Rallador Microplane Master Series (Nogal) + Set Sales",
+    "justification": "Es un acierto para ninos porque mejora momentos reales de rallador y microplane, como opcion equilibrada de precio y sin complicaciones innecesarias.",
     "why_it_works": "El valor esta en la constancia: encaja en contextos reales de ninos, ahorra friccion y conserva presencia despues del efecto inicial.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CGXRFF6M/?tag=skaldcraft-21",
-    "image": "/images/laser-lineas.jpg",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00151WA06/?tag=skaldcraft-21",
+    "image": "/images/rallador.jpg",
     "searchTerms": [
-      "laser",
-      "lineas",
-      "cruzadas",
-      "tripode"
+      "rallador",
+      "microplane",
+      "master",
+      "series"
+    ]
+  },
+  {
+    "id": "for-creative-persons-under15-bloc-papel",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B08MWLHFN6",
+    "product_name": "Bloc de papel de acuarela 300 g grano fino",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, con presupuesto ajustado.",
+    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B08MWLHFN6/?tag=skaldcraft-21",
+    "image": "/images/papel-acuarela.jpg",
+    "searchTerms": [
+      "bloc",
+      "papel",
+      "acuarela",
+      "grano"
+    ]
+  },
+  {
+    "id": "for-readers-under15-gafas-perezosas",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0CT3WB8WW",
+    "product_name": "Gafas perezosas de prisma 90°",
+    "justification": "Tiene sentido para este perfil porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, con presupuesto ajustado.",
+    "why_it_works": "El prisma de reflexion horizontal de 90 grados cambia el angulo de vision para leer en cama, de lado o semireclinado sin perder claridad. Su interior amplio permite usar gafas graduadas y el vidrio optico de alta definicion ayuda a reducir fatiga ocular en sesiones largas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CT3WB8WW/?tag=skaldcraft-21",
+    "image": "/images/gafas-perezosas.jpg",
+    "searchTerms": [
+      "gafas perezosas",
+      "prisma 90 grados",
+      "leer tumbado",
+      "lectura en cama",
+      "relajar cuello",
+      "vidrio optico",
+      "fatiga ocular",
+      "akozon"
+    ]
+  },
+  {
+    "id": "for-creative-persons-15-35-kit-caligrafia",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B00OAOOUC6",
+    "product_name": "Kit de Caligrafía China 10 piezas",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00OAOOUC6/?tag=skaldcraft-21",
+    "image": "/images/juego-pinceles.jpg",
+    "searchTerms": [
+      "caligrafia",
+      "china",
+      "piezas"
+    ]
+  },
+  {
+    "id": "for-readers-15-35-sujeta-libros",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0FP4PWJQW",
+    "product_name": "Sujeta­libros de cerámica de figuras humanas",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FP4PWJQW/?tag=skaldcraft-21",
+    "image": "/images/sujetalibros.jpg",
+    "searchTerms": [
+      "sujeta",
+      "libros",
+      "ceramica",
+      "figuras"
+    ]
+  },
+  {
+    "id": "for-readers-15-35-atril-rotacion",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0FQHY8LBR",
+    "product_name": "Atril con Rotación 360°, plegable – Bambú y base metálica",
+    "justification": "Atril con Rotación 360° encaja con lectores para lectura cómoda y orden de biblioteca. La propuesta se centra en ritmo tranquilo y uso constante, sin añadir complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+    "why_it_works": "Atril con Rotación 360° funciona porque tiene uso repetido y encaja en contextos reales de lectores. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FQHY8LBR/?tag=skaldcraft-21",
+    "image": "/images/atril.jpg",
+    "searchTerms": [
+      "atril",
+      "rotacion",
+      "plegable",
+      "bambu"
     ]
   },
   {
@@ -1908,260 +2076,94 @@
     ]
   },
   {
-    "id": "for-cooks-15-35-rallador-microplane",
-    "recipient": "PARA COCINILLAS",
-    "emoji": "👨‍🍳",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B00151WA06",
-    "product_name": "Rallador Microplane Master Series (Nogal) + Set Sales",
-    "justification": "Es un acierto para ninos porque mejora momentos reales de rallador y microplane, como opcion equilibrada de precio y sin complicaciones innecesarias.",
-    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de ninos, ahorra friccion y conserva presencia despues del efecto inicial.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B00151WA06/?tag=skaldcraft-21",
-    "image": "/images/rallador.jpg",
-    "searchTerms": [
-      "rallador",
-      "microplane",
-      "master",
-      "series"
-    ]
-  },
-  {
-    "id": "for-creative-persons-under15-bloc-papel",
-    "recipient": "PARA CREATIVOS",
-    "emoji": "🎨",
-    "tier": "personality",
+    "id": "small-gift-under15-taza-magica",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
     "price_range": "under15",
-    "asin": "B08MWLHFN6",
-    "product_name": "Bloc de papel de acuarela 300 g grano fino",
+    "asin": "B0056ST0XO",
+    "product_name": "Taza mágica sensible al calor",
     "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, con presupuesto ajustado.",
-    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B08MWLHFN6/?tag=skaldcraft-21",
-    "image": "/images/papel-acuarela.jpg",
-    "searchTerms": [
-      "bloc",
-      "papel",
-      "acuarela",
-      "grano"
-    ]
-  },
-  {
-    "id": "for-creative-persons-15-35-kit-caligrafia",
-    "recipient": "PARA CREATIVOS",
-    "emoji": "🎨",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B00OAOOUC6",
-    "product_name": "Kit de Caligrafía China 10 piezas",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
-    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B00OAOOUC6/?tag=skaldcraft-21",
-    "image": "/images/juego-pinceles.jpg",
-    "searchTerms": [
-      "caligrafia",
-      "china",
-      "piezas"
-    ]
-  },
-  {
-    "id": "for-readers-under15-gafas-perezosas",
-    "recipient": "PARA CREATIVOS",
-    "emoji": "🎨",
-    "tier": "personality",
-    "price_range": "under15",
-    "asin": "B0CT3WB8WW",
-    "product_name": "Gafas perezosas de prisma 90°",
-    "justification": "Tiene sentido para este perfil porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, con presupuesto ajustado.",
-    "why_it_works": "El prisma de reflexion horizontal de 90 grados cambia el angulo de vision para leer en cama, de lado o semireclinado sin perder claridad. Su interior amplio permite usar gafas graduadas y el vidrio optico de alta definicion ayuda a reducir fatiga ocular en sesiones largas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CT3WB8WW/?tag=skaldcraft-21",
-    "image": "/images/gafas-perezosas.jpg",
-    "searchTerms": [
-      "gafas perezosas",
-      "prisma 90 grados",
-      "leer tumbado",
-      "lectura en cama",
-      "relajar cuello",
-      "vidrio optico",
-      "fatiga ocular",
-      "akozon"
-    ]
-  },
-  {
-    "id": "for-readers-15-35-sujeta-libros",
-    "recipient": "PARA CREATIVOS",
-    "emoji": "🎨",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0FP4PWJQW",
-    "product_name": "Sujeta­libros de cerámica de figuras humanas",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
-    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FP4PWJQW/?tag=skaldcraft-21",
-    "image": "/images/sujetalibros.jpg",
-    "searchTerms": [
-      "sujeta",
-      "libros",
-      "ceramica",
-      "figuras"
-    ]
-  },
-  {
-    "id": "for-readers-15-35-atril-rotacion",
-    "recipient": "PARA CREATIVOS",
-    "emoji": "🎨",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0FQHY8LBR",
-    "product_name": "Atril con Rotación 360°, plegable – Bambú y base metálica",
-    "justification": "Atril con Rotación 360° encaja con lectores para lectura cómoda y orden de biblioteca. La propuesta se centra en ritmo tranquilo y uso constante, sin añadir complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
-    "why_it_works": "Atril con Rotación 360° funciona porque tiene uso repetido y encaja en contextos reales de lectores. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FQHY8LBR/?tag=skaldcraft-21",
-    "image": "/images/atril.jpg",
-    "searchTerms": [
-      "atril",
-      "rotacion",
-      "plegable",
-      "bambu"
-    ]
-  },
-  {
-    "id": "for-eco-friendly-15-35-germinador-semillas",
-    "recipient": "PARA ECOLOGISTAS",
-    "emoji": "🌿",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B09GVWNR5N",
-    "product_name": "Germinador de Semillas Cerámico",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
     "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09GVWNR5N/?tag=skaldcraft-21",
-    "image": "/images/germinador-ceramico.jpg",
-    "profileTags": [
-      "creativos"
-    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B0056ST0XO/?tag=skaldcraft-21",
+    "image": "/images/taza-magica.jpg",
+    "searchTerms": [
+      "taza",
+      "magica",
+      "sensible",
+      "calor"
+    ]
+  },
+  {
+    "id": "small-gift-under15-set-te",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0CCPFDRH5",
+    "product_name": "Set de té de hierbas orgánicas",
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de hierbas y organicas, con presupuesto ajustado y sin complicaciones innecesarias.",
+    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
+    "image": "/images/set-te.jpg",
+    "searchTerms": [
+      "hierbas",
+      "organicas"
+    ]
+  },
+  {
+    "id": "for-sinocasionespecial-under15-vela-aromatica",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "",
+    "product_name": "Vela aromática decorativa en tarro reutilizable",
+    "justification": "Para un cumpleanos, este tipo de detalle entra por los ojos y queda bien al instante. Tiene buena presencia, no complica y encaja en casi cualquier estilo de casa.",
+    "why_it_works": "Aporta ambiente en momentos de lectura, cena o desconexion, y el tarro se puede reutilizar despues. Es sencillo, agradable y mantiene valor mas alla del primer dia.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/vela-aromatica.jpg",
+    "searchTerms": [
+      "vela aromatica",
+      "tarro",
+      "reutilizable",
+      "cumpleanos",
+      "detalle"
+    ]
+  },
+  {
+    "id": "just-because-15-35-germinador-microgreens",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B0BFVFYJWF",
+    "product_name": "Germinador de microgreens Elho (maceta con bandeja de cultivo)",
+    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
+    "why_it_works": "No exige pasos complejos para aprovecharlo; precisamente por eso se convierte en un recurso frecuente y no en un capricho puntual.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0BFVFYJWF/?tag=skaldcraft-21",
+    "image": "/images/germinador.jpg",
     "searchTerms": [
       "germinador",
-      "semillas",
-      "ceramico",
+      "microgreens",
+      "elho",
+      "maceta",
       "jardineria",
+      "semillas",
       "huerto",
       "plantas",
       "ecologico",
       "sostenible",
       "renovable",
       "reutilizable"
-    ]
-  },
-  {
-    "id": "for-eco-friendly-15-35-filtro-infusor",
-    "recipient": "PARA ECOLOGISTAS",
-    "emoji": "🌿",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0DJH35HTB",
-    "product_name": "Filtro Infusor de Té y Fruta",
-    "justification": "Funciona muy bien para este perfil: aporta utilidad desde el primer dia, encaja facil en la rutina y se percibe como un regalo bien pensado, como opcion equilibrada de precio.",
-    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DJH35HTB/?tag=skaldcraft-21",
-    "image": "/images/botella-termica.jpg",
-    "profileTags": [
-      "viajeros",
-      "ecologistas"
-    ],
-    "eventTags": [],
-    "useCaseTags": [
-      "viajar"
-    ],
-    "searchTerms": [
-      "filtro",
-      "infusor",
-      "fruta",
-      "ecologico",
-      "sostenible",
-      "reutilizable",
-      "sin plastico"
-    ]
-  },
-  {
-    "id": "basicos-utiles-15-35-organizador-antideslizante",
-    "recipient": "BÁSICOS ÚTILES",
-    "emoji": "🧲",
-    "tier": "occasion",
-    "price_range": "15-35",
-    "asin": "B0DYJG6CYY",
-    "product_name": "Organizador de reposabrazos con portavasos",
-    "profiles": [
-      "Básicos útiles"
-    ],
-    "justification": "Es un acierto para este perfil porque mejora momentos reales de organizador y antideslizante, como opcion equilibrada de precio y sin complicaciones innecesarias.",
-    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
-    "image": "/images/reposabrazos.jpg",
-    "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "ver-en-casa"
-    ],
-    "searchTerms": [
-      "organizador",
-      "antideslizante",
-      "reposabrazos"
-    ]
-  },
-  {
-    "id": "for-best-friend-15-35-juego-guatafac",
-    "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "👯‍♂️",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B07X8CVLRP",
-    "product_name": "ATM Gaming Guatafac - Juegos de Mesa Adultos - Juego de Cartas Divertido para Fiestas y Previas",
-    "profiles": [
-      "Para tu mejor amigo/a"
-    ],
-    "justification": "Para gente casera encaja muy bien porque activa cualquier tarde o noche en casa sin montar nada complejo. Es un regalo facil de acertar cuando se busca risas rapidas y dinamica de grupo desde la primera ronda.",
-    "why_it_works": "Las reglas son directas, las partidas arrancan en segundos y el limite de tiempo mantiene el ritmo alto todo el rato. Con muchas cartas y preguntas locas, evita que se vuelva repetitivo y acaba saliendo una y otra vez en reuniones.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B07X8CVLRP/?tag=skaldcraft-21",
-    "image": "/images/guatafac.jpg",
-    "profileTags": [
-      "mejor_amigo"
-    ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "entre-partidos",
-      "aficionado-experto"
-    ],
-    "searchTerms": [
-      "guatafac",
-      "juego de mesa adultos",
-      "juego de cartas",
-      "fiestas",
-      "previas",
-      "atm gaming"
     ]
   },
   {
@@ -2183,72 +2185,6 @@
       "ultrasonico",
       "difusor",
       "aromas"
-    ]
-  },
-  {
-    "id": "basicos-utiles-35-70-mesa-auxiliar",
-    "recipient": "BÁSICOS ÚTILES",
-    "emoji": "🧲",
-    "tier": "occasion",
-    "price_range": "35-70",
-    "asin": "B09D7MPQTR",
-    "product_name": "Mesa auxiliar con enchufes y USB",
-    "justification": "La mesa auxiliar VASAGLE combina superficie, almacenaje y puntos de carga en un formato estrecho que encaja bien junto al sofá o la cama. Permite tener a mano lo habitual (móvil, bebida, mando, libro) mientras cargas varios dispositivos sin depender de enchufes lejanos. La bolsa lateral y el estante inferior añaden espacio útil sin recargar visualmente.",
-    "why_it_works": "Práctico regalo que resuelve varios pequeños inconvenientes de golpe: cables que no llegan, cosas desperdigadas, falta de sitio cerca del sofá o la mesilla. No es un cambio llamativo, pero sí de los que se integran en la rutina y se agradecen todos los días, especialmente en espacios donde cada centímetro cuenta.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09D7MPQTR/?tag=skaldcraft-21",
-    "image": "/images/mesa-auxiliar.jpg",
-    "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "ver-en-casa"
-    ],
-    "searchTerms": [
-      "mesa",
-      "auxiliar",
-      "sofá",
-      "enchufes",
-      "usb",
-      "almacenaje",
-      "vasagle"
-    ],
-    "profiles": [
-      "Básicos útiles"
-    ]
-  },
-  {
-    "id": "for-someone-who-has-everything-70-150-barra-sonido",
-    "recipient": "PARA QUIEN LO TIENE TODO",
-    "emoji": "🪄",
-    "tier": "personality",
-    "price_range": "70-150",
-    "asin": "B0CL6ZMTCG",
-    "product_name": "Barra de sonido 2.2 potente y versátil",
-    "justification": "La ULTIMEA Apollo S40 Pro mejora justo lo que más se nota en una tele: las voces y los graves. Los diálogos se entienden mejor incluso con volumen bajo, y el sonido gana cuerpo en películas, música o retransmisiones deportivas, donde el ambiente y los comentarios se perciben mucho más claros. Su diseño divisible también permite colocarla según el espacio, adaptándose bien tanto a muebles pequeños como a setups más abiertos.",
-    "why_it_works": "Encaja muy bien como regalo porque cambia bastante la experiencia sin meterse en compras grandes o complicadas. Es el típico upgrade que no suele priorizarse frente a una tele nueva, pero cuando lo pruebas, hace que todo suene más lleno y más fácil de seguir. Para alguien que pasa tiempo viendo contenido en casa, se nota más de lo que cuesta.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CL6ZMTCG/?tag=skaldcraft-21",
-    "image": "/images/barra-sonido.jpg",
-    "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "ver-en-casa",
-      "ambiente"
-    ],
-    "searchTerms": [
-      "barra",
-      "sonido",
-      "altavoz",
-      "tv",
-      "cine",
-      "deportes",
-      "ultimea"
     ]
   },
   {
@@ -2294,47 +2230,6 @@
     ]
   },
   {
-    "id": "for-someone-who-has-everything-under15-convierte-caos",
-    "recipient": "PARA QUIEN LO TIENE TODO",
-    "emoji": "🪄",
-    "tier": "personality",
-    "price_range": "under15",
-    "asin": "B0GRVMNN5P",
-    "product_name": "Organizador plegable de armario para camisetas",
-    "justification": "Convierte el caos en orden sin pensar: doblas funciona bien para quien lo tiene todo para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Convierte el caos en orden sin pensar: doblas ataca un problema concreto de quien lo tiene todo: ordena la tarea, reduce friccion y deja un resultado visible desde el primer uso. No pide curva de aprendizaje larga y se integra rapido en la rutina.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0GRVMNN5P/?tag=skaldcraft-21",
-    "image": "/images/organizador-armario.jpg",
-    "searchTerms": [
-      "convierte",
-      "caos",
-      "orden",
-      "pensar"
-    ]
-  },
-  {
-    "id": "for-someone-who-has-everything-15-35-kit-autocultivo",
-    "recipient": "PARA QUIEN LO TIENE TODO",
-    "emoji": "🪄",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0154TI9TU",
-    "product_name": "Kit de autocultivo de setas en casa",
-    "justification": "Tiene sentido para este perfil porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
-    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0154TI9TU/?tag=skaldcraft-21",
-    "image": "/images/cultivo-setas.jpg",
-    "searchTerms": [
-      "autocultivo",
-      "setas",
-      "casa"
-    ]
-  },
-  {
     "id": "basicos-utiles-under15-organizador-protector",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
@@ -2361,6 +2256,36 @@
       "organizador",
       "protector",
       "cables"
+    ]
+  },
+  {
+    "id": "basicos-utiles-15-35-organizador-antideslizante",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B0DYJG6CYY",
+    "product_name": "Organizador de reposabrazos con portavasos",
+    "profiles": [
+      "Básicos útiles"
+    ],
+    "justification": "Es un acierto para este perfil porque mejora momentos reales de organizador y antideslizante, como opcion equilibrada de precio y sin complicaciones innecesarias.",
+    "why_it_works": "El valor esta en la constancia: encaja en contextos reales de este perfil, ahorra friccion y conserva presencia despues del efecto inicial.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
+    "image": "/images/reposabrazos.jpg",
+    "profileTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "organizador",
+      "antideslizante",
+      "reposabrazos"
     ]
   },
   {
@@ -2413,6 +2338,40 @@
     ]
   },
   {
+    "id": "basicos-utiles-35-70-mesa-auxiliar",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "35-70",
+    "asin": "B09D7MPQTR",
+    "product_name": "Mesa auxiliar con enchufes y USB",
+    "justification": "La mesa auxiliar VASAGLE combina superficie, almacenaje y puntos de carga en un formato estrecho que encaja bien junto al sofá o la cama. Permite tener a mano lo habitual (móvil, bebida, mando, libro) mientras cargas varios dispositivos sin depender de enchufes lejanos. La bolsa lateral y el estante inferior añaden espacio útil sin recargar visualmente.",
+    "why_it_works": "Práctico regalo que resuelve varios pequeños inconvenientes de golpe: cables que no llegan, cosas desperdigadas, falta de sitio cerca del sofá o la mesilla. No es un cambio llamativo, pero sí de los que se integran en la rutina y se agradecen todos los días, especialmente en espacios donde cada centímetro cuenta.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09D7MPQTR/?tag=skaldcraft-21",
+    "image": "/images/mesa-auxiliar.jpg",
+    "profileTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "mesa",
+      "auxiliar",
+      "sofá",
+      "enchufes",
+      "usb",
+      "almacenaje",
+      "vasagle"
+    ],
+    "profiles": [
+      "Básicos útiles"
+    ]
+  },
+  {
     "id": "basicos-utiles-35-70-monitor-calidad",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
@@ -2430,6 +2389,47 @@
       "monitor",
       "calidad",
       "aire"
+    ]
+  },
+  {
+    "id": "for-someone-who-has-everything-under15-convierte-caos",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "🪄",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0GRVMNN5P",
+    "product_name": "Organizador plegable de armario para camisetas",
+    "justification": "Convierte el caos en orden sin pensar: doblas funciona bien para quien lo tiene todo para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+    "why_it_works": "Convierte el caos en orden sin pensar: doblas ataca un problema concreto de quien lo tiene todo: ordena la tarea, reduce friccion y deja un resultado visible desde el primer uso. No pide curva de aprendizaje larga y se integra rapido en la rutina.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GRVMNN5P/?tag=skaldcraft-21",
+    "image": "/images/organizador-armario.jpg",
+    "searchTerms": [
+      "convierte",
+      "caos",
+      "orden",
+      "pensar"
+    ]
+  },
+  {
+    "id": "for-someone-who-has-everything-15-35-kit-autocultivo",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "🪄",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0154TI9TU",
+    "product_name": "Kit de autocultivo de setas en casa",
+    "justification": "Tiene sentido para este perfil porque combina practicidad y buena experiencia de uso; no depende de la novedad y aporta valor real, como opcion equilibrada de precio.",
+    "why_it_works": "Se integra rapido en la rutina de este perfil: se usa sin curva de aprendizaje larga y mantiene utilidad con el paso de las semanas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0154TI9TU/?tag=skaldcraft-21",
+    "image": "/images/cultivo-setas.jpg",
+    "searchTerms": [
+      "autocultivo",
+      "setas",
+      "casa"
     ]
   }
 ]

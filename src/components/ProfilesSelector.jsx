@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
-import { getProfileIdFromGiftId, featuredAccessProfiles, profileSegmentById, hiddenProfiles } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileSegmentById, hiddenProfiles, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
 
 const segmentLabels = {
   all: 'Todos',
@@ -43,36 +42,6 @@ export function ProfileTabs({ selectedTier, onSelectTier }) {
   );
 }
 
-export function QuickPickLink() {
-  const navigate = useNavigate();
-
-  return (
-    <button
-      type="button"
-      onClick={() => navigate('/perfil/basicos_utiles')}
-      className="quick-pick-button nw-filter-card"
-      style={{ borderColor: '#1B4332', backgroundColor: '#1B4332', color: '#fff' }}
-    >
-      <span className="nw-filter-card__label" style={{ color: '#fff' }}>Voy con prisa</span>
-    </button>
-  );
-}
-
-export function ToughPickLink() {
-  const navigate = useNavigate();
-
-  return (
-    <button
-      type="button"
-      onClick={() => navigate('/perfil/quien_lo_tiene_todo')}
-      className="tough-pick-button nw-filter-card"
-      style={{ borderColor: '#7B2D26', backgroundColor: '#7B2D26', color: '#fff' }}
-    >
-      <span className="nw-filter-card__label" style={{ color: '#fff' }}>¿Ya tiene de todo?</span>
-    </button>
-  );
-}
-
 export function ProfilesSelector({
   selectedTier,
   onSelectTier,
@@ -89,7 +58,7 @@ export function ProfilesSelector({
 
     giftsData.forEach((gift) => {
       const profileId = getProfileIdFromGiftId(gift.id);
-      if (!profileId || featuredAccessProfiles.includes(profileId) || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
+      if (!profileId || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId] || gift.tier;
       if (!segment) return;
       profiles.push({
@@ -101,7 +70,7 @@ export function ProfilesSelector({
     });
 
     Object.keys(styleGuide.profiles || {}).forEach((profileId) => {
-      if (featuredAccessProfiles.includes(profileId) || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
+      if (hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
       const segment = profileSegmentById[profileId];
       if (!segment) return;
       profiles.push({
@@ -110,6 +79,12 @@ export function ProfilesSelector({
         segment,
       });
       seen.add(profileId);
+    });
+
+    profiles.sort((a, b) => {
+      const orderA = PROFILE_DISPLAY_ORDER.indexOf(a.id);
+      const orderB = PROFILE_DISPLAY_ORDER.indexOf(b.id);
+      return (orderA === -1 ? 999 : orderA) - (orderB === -1 ? 999 : orderB);
     });
 
     return profiles;
@@ -149,13 +124,6 @@ export function ProfilesSelector({
           </button>
         ))}
       </div>
-      )}
-
-      {!hideTabs && (
-        <div className="flex justify-center gap-2 mt-3 mb-1 flex-wrap">
-          {styleGuide.profiles?.basicos_utiles && <QuickPickLink />}
-          {styleGuide.profiles?.quien_lo_tiene_todo && <ToughPickLink />}
-        </div>
       )}
 
       <div className="pt-2 sm:pt-3">

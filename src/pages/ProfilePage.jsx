@@ -36,7 +36,7 @@ const PRICE_COPY = {
 function ProfilePage() {
   const { profileId: slug } = useParams();
   const profileSlugMap = {
-    'regalos-autocuidado': 'cuidarse',
+    'regalos-autocuidado': 'vidaconsciente',
     'sin-ocasion-especial': 'sin_ocasion_especial',
     'detalle': 'sin_ocasion_especial',
     'solo_porque_si': 'sin_ocasion_especial',
@@ -46,7 +46,7 @@ function ProfilePage() {
     'manitas': 'papa',
     'para-manitas': 'papa',
     'para-lectores': 'creativos',
-    'para-ecologistas': 'ecologistas',
+    'para-ecologistas': 'vidaconsciente',
     'amantes-de-los-animales': 'mascotas',
     'basicos-utiles': 'basicos_utiles',
   };
@@ -324,27 +324,41 @@ function ProfilePage() {
               </section>
             )}
 
-            {['cuidarse', 'deportistas', 'ecologistas'].includes(profileId) && (
+            {['vidaconsciente', 'deportistas'].includes(profileId) && (
               <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
                 <h2 className="text-[15px] font-black text-foreground mb-3">También puede interesarte</h2>
                 <div className="space-y-3">
-                  {profileId !== 'deportistas' && (
-                    <Link to={`/perfil/${getProfileSlug('deportistas')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                      <p className="text-[14px] font-bold text-foreground">Si buscas regalos para deportistas</p>
-                      <p className="text-[12px] text-muted-foreground font-medium">Equipamiento y accesorios para quienes entrenan a diario.</p>
-                    </Link>
+                  {profileId === 'vidaconsciente' && (
+                    <>
+                      <Link to="/perfil/mama" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para mamá</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Los regalos de bienestar son de los más buscados para madres.</p>
+                      </Link>
+                      <Link to="/perfil/mejor_amigo" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para tu mejor amigo/a</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">El autocuidado es un regalo muy habitual entre amigas.</p>
+                      </Link>
+                      <Link to="/perfil/sin-ocasion-especial" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                        <p className="text-[14px] font-bold text-foreground">Si buscas un detalle sin más</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Muchos productos de bienestar son perfectos como detalle sin ocasión.</p>
+                      </Link>
+                    </>
                   )}
-                  {profileId !== 'ecologistas' && (
-                    <Link to={`/perfil/${getProfileSlug('ecologistas')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                      <p className="text-[14px] font-bold text-foreground">Si buscas regalos para ecologistas</p>
-                      <p className="text-[12px] text-muted-foreground font-medium">Productos sostenibles y respetuosos con el medio ambiente.</p>
-                    </Link>
-                  )}
-                  {profileId !== 'cuidarse' && (
-                    <Link to={`/perfil/${getProfileSlug('cuidarse')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                      <p className="text-[14px] font-bold text-foreground">Si buscas regalos de bienestar y autocuidado</p>
-                      <p className="text-[12px] text-muted-foreground font-medium">Wellness, cuidado personal y pequeños lujos cotidianos.</p>
-                    </Link>
+                  {profileId === 'deportistas' && (
+                    <>
+                      <Link to={`/perfil/${getProfileSlug('vidaconsciente')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos de bienestar y autocuidado</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Wellness, cuidado personal y pequeños lujos cotidianos.</p>
+                      </Link>
+                      <Link to="/perfil/papa" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para papá</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Ideas prácticas, herramientas y caprichos de calidad.</p>
+                      </Link>
+                      <Link to="/perfil/viajeros" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para gente viajera</p>
+                        <p className="text-[12px] text-muted-foreground font-medium">Accesorios para viajar mejor y más organizado.</p>
+                      </Link>
+                    </>
                   )}
                 </div>
               </section>
