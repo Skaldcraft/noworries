@@ -46,6 +46,8 @@ function ProfilePage() {
     'manitas': 'papa',
     'para-manitas': 'papa',
     'para-lectores': 'creativos',
+    'para-ecologistas': 'ecologistas',
+    'amantes-de-los-animales': 'mascotas',
     'basicos-utiles': 'basicos_utiles',
   };
   const profileId = profileSlugMap[slug] || slug;

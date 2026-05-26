@@ -291,6 +291,7 @@ const profileSlugOverrides = {
   ecologistas: 'para-ecologistas',
   sin_ocasion_especial: 'sin-ocasion-especial',
   nueva_etapa: 'nueva-etapa',
+  mascotas: 'amantes-de-los-animales',
 };
 
 export const getProfileSlug = (profileId) => profileSlugOverrides[profileId] || profileId;
