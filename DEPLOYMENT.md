@@ -1,0 +1,146 @@
+# Deployment Guide — NoWorries (Hostinger Node.js)
+
+## Prerequisites
+
+- Node.js 20+ and npm 10+ (local machine)
+- Git access to the `main` branch
+- Hostinger hPanel access
+- SSH access to the Hostinger server (optional but recommended)
+- PostgreSQL database already created in Hostinger
+
+---
+
+## 1. Environment Setup (first deployment only)
+
+In Hostinger hPanel → **Node.js** → **Environment Variables**, add:
+
+| Variable | Description |
+|---|---|
+| `PGHOST` | Hostinger DB host (e.g., `localhost` or the DB server IP) |
+| `PGPORT` | PostgreSQL port (default: `5432`) |
+| `PGDATABASE` | Database name |
+| `PGUSER` | Database user |
+| `PGPASSWORD` | Database password |
+| `AMAZON_ACCESS_KEY` | Amazon PA API access key (**optional** — omit to disable Amazon product lookup) |
+| `AMAZON_SECRET_KEY` | Amazon PA API secret key (**optional**) |
+| `AMAZON_PARTNER_TAG` | Amazon associate tag (**optional**) |
+| `PORT` | Server port (default: `3000`) |
+
+> **Security**: Never commit `.env` to the repository. Use Hostinger's environment variable panel instead.
+
+---
+
+## 2. Database Migration (first deployment only)
+
+Run each migration file in order against the production database:
+
+```bash
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260406_create_gifts_table.sql
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260406_create_keywords_synonyms.sql
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260406_create_search_field.sql
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260406_create_search_functions.sql
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260406_populate_data.sql
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260407_create_search_logs.sql
+```
+
+Run the verify script to confirm all tables and indexes are present:
+
+```bash
+psql -U $PGUSER -h $PGHOST -d $PGDATABASE -f migrations/20260406_verify_setup.sql
+```
+
+---
+
+## 3. Build
+
+On your local machine:
+
+```bash
+npm ci
+npm run build
+```
+
+Output: `dist/` folder (static assets ready to serve).
+
+---
+
+## 4. Deploy to Hostinger
+
+### Option A — Git pull (recommended for updates)
+
+SSH into the server and pull the latest code:
+
+```bash
+cd ~/domains/es.noworries.gift/public_html
+git pull origin main
+npm ci --omit=dev
+npm run build
+```
+
+### Option B — Manual upload
+
+1. Upload the entire project directory (excluding `node_modules/`) to `~/domains/es.noworries.gift/public_html/`
+2. SSH in and run `npm ci --omit=dev && npm run build`
+
+---
+
+## 5. Start / Restart the Server
+
+In **Hostinger hPanel → Node.js**:
+1. Set startup file: `server/static-server.js`
+2. Click **Restart** (or **Start** on first deployment)
+
+The server listens on the port assigned by Hostinger (passed via `PORT` env var).
+
+---
+
+## 6. Validation Checks
+
+After deployment, verify these URLs return the expected responses:
+
+| URL | Expected |
+|---|---|
+| `https://es.noworries.gift/` | 200 — React SPA homepage |
+| `https://es.noworries.gift/ping` | 200 — text `pong` |
+| `https://es.noworries.gift/api/health` | 200 — `{"status":"healthy"}` |
+| `https://es.noworries.gift/api/gifts/search?q=papa` | 200 — JSON with gifts array |
+| `https://es.noworries.gift/perfil/para-papa` | 200 — React SPA (profile page) |
+| `https://es.noworries.gift/perfil/cuidarse` | 301 → `/perfil/vidaconsciente` |
+
+---
+
+## 7. Troubleshooting
+
+### Site returns HTTP 429 with empty body
+
+Hostinger's nginx returns 429 when the Node.js process is not running.
+- Check hPanel → Node.js → confirm the app is running.
+- If it crashed: check the app logs in hPanel for error messages.
+- Common causes: missing env vars (check startup logs for `[startup] WARNING`), database connection failure.
+
+### Server starts but search returns 503
+
+The `dbHealthy` flag is false (database error detected).
+- Check PostgreSQL is running and accessible from the server.
+- Check DB credentials in environment variables.
+- The server recovers automatically after 5 seconds; retry the request.
+
+### 404 on page refresh (deep links)
+
+All non-asset URLs are served as `index.html` by the SPA fallback. If 404s occur, verify `server/static-server.js` is running (not a static file server).
+
+---
+
+## 8. Rollback
+
+To roll back to the previous deployment:
+
+```bash
+cd ~/domains/es.noworries.gift/public_html
+git log --oneline -5          # Find the last good commit hash
+git reset --hard <commit-hash>
+npm ci --omit=dev
+npm run build
+```
+
+Then restart the app in hPanel.

@@ -26,6 +26,21 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// ACT-001 — Startup environment validation
+// Warns early about insecure or missing DB credentials before accepting traffic.
+// Amazon API keys are intentionally optional (server degrades to 503 if absent).
+{
+  const DB_REQUIRED = ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD'];
+  const missing = DB_REQUIRED.filter((v) => !process.env[v]);
+  if (missing.length > 0) {
+    console.warn('[startup] WARNING: DB environment variables not set, using insecure defaults:', missing.join(', '));
+    console.warn('[startup] Set these in your .env file or Hostinger environment variables for production.');
+  }
+  if (process.env.PGPASSWORD === 'postgres') {
+    console.warn('[startup] WARNING: PGPASSWORD is set to the default value \'postgres\' — change it in production.');
+  }
+}
+
 const app = express();
 const PORT = process.env.PORT || DEPLOYMENT_CONFIG.PORT || 3000;
 const DIST = join(__dirname, '..', 'dist');
@@ -45,12 +60,17 @@ const dbPool = new Pool({
   password: process.env.PGPASSWORD || 'postgres',
 });
 
-// Prevent idle connection errors from crashing the process.
-// pg.Pool emits 'error' on the EventEmitter when a client connection drops
-// unexpectedly (network hiccup, server-side timeout). Without this listener,
-// Node.js treats it as an unhandled 'error' event and terminates the process.
+// ACT-004 — Graceful database error handling.
+// pg.Pool emits 'error' on idle client errors (network hiccup, server-side timeout).
+// Without a listener, Node.js treats it as an unhandled 'error' event and
+// terminates the process — causing the 429 crash-restart loop on Hostinger.
+let dbHealthy = true;
 dbPool.on('error', (err) => {
-  console.error('[db-pool] Unexpected client error:', err.message);
+  console.error('[db-pool] Idle client error (pool stays alive):', err.message);
+  dbHealthy = false;
+  // Mark healthy again after a short delay so the next query attempt can proceed.
+  // pg.Pool creates a fresh client automatically on the next acquire().
+  setTimeout(() => { dbHealthy = true; }, 5000);
 });
 
 function toPositiveInt(value, fallback) {
@@ -161,12 +181,23 @@ app.use((req, res, next) => {
 // 0. Health check
 app.get('/ping', (req, res) => res.send('pong'));
 
+// Health check — reports database reachability without exposing internals.
+app.get('/api/health', (req, res) => {
+  if (!dbHealthy) {
+    return res.status(503).json({ status: 'unhealthy', reason: 'database unavailable' });
+  }
+  res.json({ status: 'healthy' });
+});
+
 // 1. Amazon PA API proxy — activado cuando AMAZON_ACCESS_KEY y AMAZON_SECRET_KEY
 //    están en las variables de entorno; devuelve 503 si no están configuradas.
 app.post('/api/products', amazonRateLimit, handleProductsRequest);
 
 // 1.1 Full-text search endpoint for gifts table.
 app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
+  if (!dbHealthy) {
+    return res.status(503).json({ error: 'Database temporarily unavailable. Please try again shortly.' });
+  }
   const startedAt = Date.now();
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   const tier = typeof req.query.tier === 'string' ? req.query.tier.trim() : '';
@@ -514,6 +545,9 @@ app.post('/api/search/log', searchRateLimit, async (req, res) => {
 });
 
 app.get('/api/gifts/suggest', searchRateLimit, async (req, res) => {
+  if (!dbHealthy) {
+    return res.status(503).json({ error: 'Database temporarily unavailable. Please try again shortly.' });
+  }
   const q = typeof req.query.q === 'string' ? req.query.q.trim() : '';
   const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SUGGEST_LIMIT), MAX_SUGGEST_LIMIT);
 
