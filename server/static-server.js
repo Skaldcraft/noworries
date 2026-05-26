@@ -801,3 +801,15 @@ app.get('*', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
+// Global safety net: prevent any unhandled error or rejected promise from
+// crashing the Node.js process. On Hostinger there is no process manager
+// (no PM2, no systemd) so a crash means the site goes down until manually
+// restarted from hPanel. These handlers log the problem and keep the server alive.
+process.on('uncaughtException', (err) => {
+  console.error('[FATAL] Uncaught exception — server kept alive:', err.message, err.stack);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('[FATAL] Unhandled promise rejection — server kept alive:', reason);
+});
