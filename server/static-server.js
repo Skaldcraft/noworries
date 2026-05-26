@@ -54,10 +54,13 @@ const MAX_SUGGEST_LIMIT = 20;
 
 const dbPool = new Pool({
   host: process.env.PGHOST || '127.0.0.1',
-  port: Number(process.env.PGPORT || 5433),
+  port: Number(process.env.PGPORT || 5432),
   database: process.env.PGDATABASE || 'appdb',
   user: process.env.PGUSER || 'postgres',
   password: process.env.PGPASSWORD || 'postgres',
+  connectionTimeoutMillis: 5000,
+  max: 10,
+  idleTimeoutMillis: 30000,
 });
 
 // ACT-004 — Graceful database error handling.
@@ -132,18 +135,25 @@ app.use((req, res, next) => {
   next();
 });
 
-// Rate limiter for public search/suggest/log endpoints (60 req/min per IP)
-const searchRateLimit = rateLimit({
-  windowMs: 60 * 1000,
-  max: 60,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: 'Too many requests. Please wait a moment.' },
-  skip: (req) => {
-    const host = (req.headers.host || '').split(':')[0];
-    return host === 'localhost' || host === '127.0.0.1';
-  },
-});
+// Rate limiters for public endpoints (per-route, per-IP).
+// Each route gets its own counter so one busy endpoint doesn't starve another.
+function createRateLimit(max, windowSec) {
+  return rateLimit({
+    windowMs: windowSec * 1000,
+    max,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { error: 'Too many requests. Please wait a moment.' },
+    skip: (req) => {
+      const host = (req.headers.host || '').split(':')[0];
+      return host === 'localhost' || host === '127.0.0.1';
+    },
+    keyGenerator: (req) => getAnonymizedIp(req) || req.ip,
+  });
+}
+const searchRateLimit   = createRateLimit(300, 60);   // 300 req/min
+const suggestRateLimit  = createRateLimit(120, 60);   // 120 req/min
+const searchLogRateLimit = createRateLimit(120, 60);  // 120 req/min
 
 // HTTPS and www normalization (without apex domain redirect)
 app.use((req, res, next) => {
@@ -491,7 +501,7 @@ app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
   }
 });
 
-app.post('/api/search/log', searchRateLimit, async (req, res) => {
+app.post('/api/search/log', searchLogRateLimit, async (req, res) => {
   try {
     const {
       query_text,
@@ -544,7 +554,7 @@ app.post('/api/search/log', searchRateLimit, async (req, res) => {
   }
 });
 
-app.get('/api/gifts/suggest', searchRateLimit, async (req, res) => {
+app.get('/api/gifts/suggest', suggestRateLimit, async (req, res) => {
   if (!dbHealthy) {
     return res.status(503).json({ error: 'Database temporarily unavailable. Please try again shortly.' });
   }

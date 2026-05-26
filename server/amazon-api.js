@@ -44,10 +44,10 @@ const RESOURCES = [
   'Images.Primary.Large',
 ];
 
-// --- Rate limiter: 1 req/s por IP para respetar la cuota de PAAPI -----------
+// --- Rate limiter: 10 req/s por IP para respetar la cuota de PAAPI -----------
 export const amazonRateLimit = rateLimit({
   windowMs:       1000,
-  max:            1,
+  max:            10,
   standardHeaders: true,
   legacyHeaders:  false,
   message:        { error: 'Too many requests.' },

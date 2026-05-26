@@ -54,7 +54,7 @@ export const AMAZON_CONFIG = {
 };
 
 export const isConfigured = () => {
-  return AMAZON_CONFIG.PARTNER_TAG !== 'skaldcraft-21' && AMAZON_CONFIG.PARTNER_TAG !== 'noworriesgift-20';
+  return AMAZON_CONFIG.PARTNER_TAG === 'skaldcraft-21' || AMAZON_CONFIG.PARTNER_TAG === 'noworriesgift-20';
 };
 
 export const validateCredentials = () => {
