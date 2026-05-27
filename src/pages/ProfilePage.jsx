@@ -48,6 +48,7 @@ function ProfilePage() {
     'para-lectores': 'creativos',
     'para-ecologistas': 'vidaconsciente',
     'amantes-de-los-animales': 'mascotas',
+    'gente-casera': 'basicos_utiles',
     'basicos-utiles': 'basicos_utiles',
   };
   const profileId = profileSlugMap[slug] || slug;

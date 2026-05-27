@@ -51,7 +51,7 @@ export const profileDisplayLabels = {
   mejor_amigo: 'Para tu mejor amigo/a',
   companeros: 'Para compañero/a',
   deportistas: '🏃‍♀️',
-  vidaconsciente: 'vida consciente',
+  vidaconsciente: 'Vida consciente',
   viajeros: 'Para gente viajera',
   mascotas: '🐾',
   gente_tecnologica: '🖥️',
@@ -118,11 +118,39 @@ export const profileMetaDescriptions = {
   basicos_utiles: 'Ideas de regalo prácticas y seguras para cuando no hay tiempo. Auriculares, baterías y organizadores que siempre vienen bien.',
 };
 
-// Emojis por perfil — derivados automáticamente de gifts.json (fuente única).
-// Cada regalo en gifts.json lleva el campo `emoji` de su perfil;
-// al añadir un regalo nuevo con nuevo prefijo de id, el emoji llega solo.
+// Mapa explícito de emojis canónicos por perfil.
+// Es la fuente de verdad — no cambia al reordenar o añadir regalos en gifts.json.
+export const PROFILE_EMOJI_MAP = {
+  pareja: '💕',
+  mama: '👩',
+  papa: '👨',
+  mejor_amigo: '👯‍♂️',
+  abuelos: '👴👵',
+  bebes: '👨‍🍼👩‍🍼',
+  ninos: '👦👧',
+  adolescentes: '🧑‍🦱🧑‍🦰',
+  companeros: '👨‍💼👩‍💼',
+  mascotas: '🐾',
+  para_videojugadores: '🎮',
+  gente_tecnologica: '🖥️',
+  deportistas: '🏃‍♀️',
+  vidaconsciente: '🧖',
+  viajeros: '🚂',
+  cocinillas: '👨‍🍳',
+  creativos: '🎨',
+  amigo_invisible: '🕵️‍♂️',
+  nuevo_hogar: '🏡',
+  nueva_etapa: '🌟',
+  sin_ocasion_especial: '🎁',
+  quien_lo_tiene_todo: '🪄',
+  basicos_utiles: '🧲',
+};
+
+// Emojis por perfil — usa PROFILE_EMOJI_MAP como fuente única.
+// La auto-derivación desde gifts.json se mantiene como respaldo
+// por si algún perfil nuevo en gifts.json aún no tiene entrada en PROFILE_EMOJI_MAP.
 export const profileEmojis = (() => {
-  const map = {};
+  const map = { ...PROFILE_EMOJI_MAP };
   for (const gift of baseGifts) {
     const baseId = Object.keys(idToProfileMap).find((prefix) => gift.id.startsWith(prefix));
     const profileId = baseId ? idToProfileMap[baseId] : null;

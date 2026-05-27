@@ -16,11 +16,6 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
   const hasError = !loading && productData?.hasApiError;
   const isLive = !loading && productData && !productData.isMock && !productData.hasApiError;
   const profileId = getProfileIdFromGiftId(gift.id);
-  const isNewParents = profileId === 'bebes';
-  const isGrandparents = profileId === 'abuelos';
-  const isCoworkers = profileId === 'companeros';
-  const isTeens = profileId === 'adolescentes';
-  const isKids = profileId === 'ninos';
   const displayEmoji = (profileId && profileEmojis[profileId]) || gift.emoji || '🎁';
 
   const displayTitle = (gift.product_name || productData?.title || '').replace(/ \(ASIN: .*\)/g, '');
@@ -48,47 +43,13 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
       {!compact && (
         <div className="flex flex-col items-center justify-center mb-3 mt-1">
           <div className="w-12 h-12 flex items-center justify-center bg-muted/5 rounded-full mb-2 group-hover/card:scale-110 transition-transform duration-500">
-            {isKids ? (
-              <span
-                className="text-[34px] leading-none filter drop-shadow-sm flex flex-row items-center justify-center gap-0 whitespace-nowrap"
-                role="img"
-                aria-label={gift.recipient}
-              >
-                <span style={{marginRight: '1px'}}>👦</span><span>👧</span>
-              </span>
-            ) : isNewParents || isTeens ? (
-              <span
-                className={`leading-none filter drop-shadow-sm flex flex-row items-center justify-center gap-0 whitespace-nowrap ${isTeens ? 'text-[34px]' : 'text-[32px]'}`}
-                role="img"
-                aria-label={gift.recipient}
-              >
-                {displayEmoji}
-              </span>
-            ) : isGrandparents ? (
-              <span
-                className="text-[32px] leading-none filter drop-shadow-sm flex flex-row items-center justify-center gap-0 whitespace-nowrap"
-                role="img"
-                aria-label={gift.recipient}
-              >
-                <span style={{marginRight: '1px'}}>👴</span><span>👵</span>
-              </span>
-            ) : isCoworkers ? (
-              <span
-                className="text-[32px] leading-none filter drop-shadow-sm flex flex-row items-center justify-center gap-0 whitespace-nowrap"
-                role="img"
-                aria-label={gift.recipient}
-              >
-                <span style={{marginRight: '1px'}}>👨‍💼</span><span>👩‍💼</span>
-              </span>
-            ) : (
-              <span
-                className="text-[40px] leading-none filter drop-shadow-sm"
-                role="img"
-                aria-label={gift.recipient}
-              >
-                {displayEmoji}
-              </span>
-            )}
+            <span
+              className="text-[36px] leading-none filter drop-shadow-sm"
+              role="img"
+              aria-label={gift.recipient}
+            >
+              {displayEmoji}
+            </span>
           </div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
             {gift.recipient}

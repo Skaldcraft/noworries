@@ -45,7 +45,9 @@ function FilterBar({ onFilterChange, activeFilters }) {
     nuevo_trabajo: 'occasion',
     amigo_invisible: 'occasion',
     sin_ocasion_especial: 'occasion',
-    nueva_etapa: 'occasion'
+    nueva_etapa: 'occasion',
+    quien_lo_tiene_todo: 'personality',
+    basicos_utiles: 'occasion'
   };
 
   const standardProfileOrder = useMemo(
