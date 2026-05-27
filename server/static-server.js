@@ -113,6 +113,10 @@ function getAnonymizedIp(req) {
 
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '16kb' }));
+app.use((req, res, next) => {
+  res.set('X-Noworries-App', 'static-server');
+  next();
+});
 
 // Security headers
 app.use((req, res, next) => {
@@ -152,6 +156,14 @@ function createRateLimit(max, windowSec) {
       return host === 'localhost' || host === '127.0.0.1';
     },
     keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
+    handler: (req, res) => {
+      res.set('X-Noworries-RateLimit', 'express-rate-limit');
+      res.status(429).json({
+        error: 'Too many requests. Please wait a moment.',
+        source: 'app-rate-limit',
+        path: req.path,
+      });
+    },
   });
 }
 const searchRateLimit   = createRateLimit(900, 60);   // 15 req/s average

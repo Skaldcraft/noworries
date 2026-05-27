@@ -51,6 +51,14 @@ export const amazonRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders:  false,
   message:        { error: 'Too many requests.' },
+  handler:        (req, res) => {
+    res.set('X-Noworries-RateLimit', 'express-rate-limit');
+    res.status(429).json({
+      error: 'Too many requests.',
+      source: 'app-rate-limit',
+      path: req.path,
+    });
+  },
 });
 
 // --- AWS Signature V4 helpers -----------------------------------------------
