@@ -13,7 +13,7 @@ const isEN = hostname.startsWith('en.') || hostname.includes('.com') || hostname
 const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
 const forceUS = urlParams.get('lang') === 'en';
 const forceES = urlParams.get('lang') === 'es';
-const manualProductMode = import.meta.env.VITE_MANUAL_PRODUCT_MODE !== 'false';
+const manualProductMode = true;
 
 const finalLang = (forceES || isES) ? 'es' : (forceUS || isEN ? 'en' : 'es');
 const marketCode = finalLang === 'en' ? 'us' : 'es';
