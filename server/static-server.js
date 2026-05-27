@@ -9,7 +9,7 @@
  */
 
 import express from 'express';
-import rateLimit from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { Pool } from 'pg';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -86,9 +86,12 @@ function toNonNegativeInt(value, fallback) {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
 }
 
+function getClientIp(req) {
+  return req.ip || req.socket?.remoteAddress || '';
+}
+
 function getAnonymizedIp(req) {
-  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  const rawIp = forwarded || req.ip || '';
+  const rawIp = getClientIp(req);
 
   if (!rawIp) return null;
 
@@ -148,12 +151,12 @@ function createRateLimit(max, windowSec) {
       const host = (req.headers.host || '').split(':')[0];
       return host === 'localhost' || host === '127.0.0.1';
     },
-    keyGenerator: (req) => getAnonymizedIp(req) || req.ip,
+    keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
   });
 }
-const searchRateLimit   = createRateLimit(300, 60);   // 300 req/min
-const suggestRateLimit  = createRateLimit(120, 60);   // 120 req/min
-const searchLogRateLimit = createRateLimit(120, 60);  // 120 req/min
+const searchRateLimit   = createRateLimit(900, 60);   // 15 req/s average
+const suggestRateLimit  = createRateLimit(900, 60);   // 15 req/s average
+const searchLogRateLimit = createRateLimit(300, 60);  // 5 req/s average
 
 // HTTPS and www normalization (without apex domain redirect)
 app.use((req, res, next) => {
