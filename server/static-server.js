@@ -231,12 +231,21 @@ app.use((req, res, next) => {
 // 0. Health check
 app.get('/ping', (req, res) => res.send('pong'));
 
-// Health check — reports database reachability without exposing internals.
+// Liveness check — should stay green while the process is serving requests,
+// even if a downstream dependency is temporarily degraded.
 app.get('/api/health', (req, res) => {
+  res.json({
+    status: dbHealthy ? 'healthy' : 'degraded',
+    database: dbHealthy ? 'up' : 'down',
+  });
+});
+
+// Readiness check — reflects whether database-backed endpoints can serve normally.
+app.get('/api/ready', (req, res) => {
   if (!dbHealthy) {
-    return res.status(503).json({ status: 'unhealthy', reason: 'database unavailable' });
+    return res.status(503).json({ status: 'unready', reason: 'database unavailable' });
   }
-  res.json({ status: 'healthy' });
+  res.json({ status: 'ready' });
 });
 
 app.get('/sitemap.xml', (req, res) => {
