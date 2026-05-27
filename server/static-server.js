@@ -13,7 +13,7 @@ import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { DEPLOYMENT_CONFIG } from '../app-config.js';
+import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit } from './amazon-api.js';
 import {
   expandQueryTokens,
@@ -46,6 +46,10 @@ const PORT = process.env.PORT || DEPLOYMENT_CONFIG.PORT || 3000;
 const DIST = join(__dirname, '..', 'dist');
 const SUBPATH = DEPLOYMENT_CONFIG.BASE_PATH;
 const STATIC_FILE_RE = /\.(?:js|mjs|css|map|png|jpg|jpeg|gif|webp|svg|ico|json|txt|xml|woff2?|ttf|eot)$/i;
+const CANONICAL_HOST = new URL(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN).hostname;
+const ES_HOST_REDIRECTS = new Set(
+  (SITE_VARIANTS.es?.hosts || []).filter((host) => host !== CANONICAL_HOST && host !== 'localhost' && host !== '127.0.0.1')
+);
 
 const MAX_SEARCH_LIMIT = 100;
 const DEFAULT_SEARCH_LIMIT = 24;
@@ -170,7 +174,7 @@ const searchRateLimit   = createRateLimit(900, 60);   // 15 req/s average
 const suggestRateLimit  = createRateLimit(900, 60);   // 15 req/s average
 const searchLogRateLimit = createRateLimit(300, 60);  // 5 req/s average
 
-// HTTPS and www normalization (without apex domain redirect)
+// HTTPS and host normalization.
 app.use((req, res, next) => {
   const rawHost = (req.headers.host || '').split(':')[0].toLowerCase();
   const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
@@ -178,9 +182,10 @@ app.use((req, res, next) => {
   const isLocal = rawHost === 'localhost' || rawHost === '127.0.0.1';
   const hostNoWww = rawHost.startsWith('www.') ? rawHost.slice(4) : rawHost;
   const originalUrl = req.originalUrl || '/';
+  const targetHost = ES_HOST_REDIRECTS.has(hostNoWww) ? CANONICAL_HOST : hostNoWww;
 
-  if (!isLocal && (!isHttps || hostNoWww !== rawHost)) {
-    return res.redirect(301, `https://${hostNoWww}${originalUrl}`);
+  if (!isLocal && (!isHttps || targetHost !== rawHost)) {
+    return res.redirect(301, `https://${targetHost}${originalUrl}`);
   }
 
   return next();

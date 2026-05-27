@@ -1,22 +1,23 @@
 // src/config.js
 // Configuracion de la API de Publicidad de Productos de Amazon (PAAPI)
 
-// Detección de dominio / subdominio para internacionalización
+import { DEFAULT_SITE_VARIANT, SITE_VARIANTS, resolveSiteVariant } from '../app-config.js';
+
 const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
+const viteEnv = typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {};
 
-// Lógica de subdominio: es.* para español, en.* para inglés. 
-// Si no hay subdominio, detectamos por TLD o parámetro.
-const isES = hostname.startsWith('es.') || hostname.includes('.es');
-const isEN = hostname.startsWith('en.') || hostname.includes('.com') || hostname === 'localhost' && !hostname.startsWith('es.'); 
-
-// Para desarrollo local o si no detecta subdominio, podemos forzarlo por parámetro ?lang=en o ?lang=es
 const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
-const forceUS = urlParams.get('lang') === 'en';
-const forceES = urlParams.get('lang') === 'es';
+const forcedSiteVariant = urlParams.get('lang') === 'en'
+  ? 'en'
+  : urlParams.get('lang') === 'es'
+    ? 'es'
+    : null;
 const manualProductMode = true;
 
-const finalLang = (forceES || isES) ? 'es' : (forceUS || isEN ? 'en' : 'es');
-const marketCode = finalLang === 'en' ? 'us' : 'es';
+const siteVariant = forcedSiteVariant || resolveSiteVariant(hostname);
+const siteConfig = SITE_VARIANTS[siteVariant] || SITE_VARIANTS[DEFAULT_SITE_VARIANT];
+const finalLang = siteConfig.language;
+const marketCode = siteConfig.market;
 
 const MARKET_CONFIG = {
   es: {
@@ -47,10 +48,11 @@ export const AMAZON_CONFIG = {
   MANUAL_PRODUCT_MODE: manualProductMode,
   DEBUG_MODE: false,
   DEBUG_VERBOSE: false,
-  API_ENDPOINT: import.meta.env.VITE_API_URL || '/api/products',
-  
+  API_ENDPOINT: viteEnv.VITE_API_URL || '/api/products',
+
   // Idioma actual detectado
   LANGUAGE: finalLang,
+  SITE_VARIANT: siteVariant,
 };
 
 export const isConfigured = () => {

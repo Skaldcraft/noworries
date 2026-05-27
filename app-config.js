@@ -7,11 +7,40 @@
 
 export const DEPLOYMENT_CONFIG = {
   BASE_PATH: '/',
-  
-  // Production domains for SEO (Canonical and Alternates)
-  CANONICAL_DOMAIN: 'https://es.noworries.gift',
+
+  // Stable production host for the current Spanish launch.
+  CANONICAL_DOMAIN: 'https://noworries.gift',
   ALTERNATE_DOMAINS: {
-    es: 'https://es.noworries.gift',
-    en: 'https://en.noworries.gift'
+    es: 'https://noworries.gift',
+    en: 'https://en.noworries.gift',
   },
 };
+
+export const SITE_VARIANTS = {
+  es: {
+    language: 'es',
+    market: 'es',
+    canonicalDomain: 'https://noworries.gift',
+    hosts: ['noworries.gift', 'www.noworries.gift', 'es.noworries.gift'],
+  },
+  en: {
+    language: 'en',
+    market: 'us',
+    canonicalDomain: 'https://en.noworries.gift',
+    hosts: ['en.noworries.gift'],
+  },
+};
+
+export const DEFAULT_SITE_VARIANT = 'es';
+
+export function resolveSiteVariant(hostname = '') {
+  const normalizedHost = String(hostname || '').toLowerCase();
+
+  for (const [variant, config] of Object.entries(SITE_VARIANTS)) {
+    if (config.hosts.includes(normalizedHost)) {
+      return variant;
+    }
+  }
+
+  return DEFAULT_SITE_VARIANT;
+}

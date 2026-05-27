@@ -71,7 +71,7 @@ Output: `dist/` folder (static assets ready to serve).
 SSH into the server and pull the latest code:
 
 ```bash
-cd ~/domains/es.noworries.gift/public_html
+cd ~/domains/noworries.gift/public_html
 git pull origin main
 npm ci --omit=dev
 npm run build
@@ -79,7 +79,7 @@ npm run build
 
 ### Option B — Manual upload
 
-1. Upload the entire project directory (excluding `node_modules/`) to `~/domains/es.noworries.gift/public_html/`
+1. Upload the entire project directory (excluding `node_modules/`) to `~/domains/noworries.gift/public_html/`
 2. SSH in and run `npm ci --omit=dev && npm run build`
 
 ---
@@ -100,12 +100,14 @@ After deployment, verify these URLs return the expected responses:
 
 | URL | Expected |
 |---|---|
-| `https://es.noworries.gift/` | 200 — React SPA homepage |
-| `https://es.noworries.gift/ping` | 200 — text `pong` |
-| `https://es.noworries.gift/api/health` | 200 — `{"status":"healthy"}` |
-| `https://es.noworries.gift/api/gifts/search?q=papa` | 200 — JSON with gifts array |
-| `https://es.noworries.gift/perfil/para-papa` | 200 — React SPA (profile page) |
-| `https://es.noworries.gift/perfil/cuidarse` | 301 → `/perfil/vidaconsciente` |
+| `https://noworries.gift/` | 200 — React SPA homepage |
+| `https://noworries.gift/ping` | 200 — text `pong` |
+| `https://noworries.gift/api/health` | 200 — `{"status":"healthy"}` |
+| `https://noworries.gift/api/gifts/search?q=papa` | 200 — JSON with gifts array |
+| `https://noworries.gift/perfil/para-papa` | 200 — React SPA (profile page) |
+| `https://noworries.gift/perfil/cuidarse` | 301 → `/perfil/vidaconsciente` |
+
+`en.noworries.gift` remains a future host and should not be exposed publicly until its DNS, SSL, content, and smoke checks are ready.
 
 ---
 
@@ -136,7 +138,7 @@ All non-asset URLs are served as `index.html` by the SPA fallback. If 404s occur
 To roll back to the previous deployment:
 
 ```bash
-cd ~/domains/es.noworries.gift/public_html
+cd ~/domains/noworries.gift/public_html
 git log --oneline -5          # Find the last good commit hash
 git reset --hard <commit-hash>
 npm ci --omit=dev
