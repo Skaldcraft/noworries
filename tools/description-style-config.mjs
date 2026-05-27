@@ -80,10 +80,10 @@ export const PRACTICAL_PATTERNS = [
 ];
 
 export const SPECIFICITY_PATTERNS = [
-  /\b\d+(?:[.,]\d+)?\s?(?:cm|mm|ml|l|g|kg|m|piezas|horas|dias|mAh|w|pulgadas?)\b/i,
-  /\b(?:acero|madera|algodon|silicona|ceramica|soja|cristal|hierro|piel|cuero|metal)\b/i,
-  /\b(?:hecho a mano|hipoalergenic|sin niquel|vegana|impermeable|plegable|portatil|tactil|wifi|bluetooth|rfid|recargable)\b/i,
-  /\b(?:escritorio|estanteria|salon|dormitorio|oficina|maleta|coche|jardin|casa|viaje|spa|hotel)\b/i,
+  /\b\d+(?:[.,]\d+)?\s?(?:cm|mm|ml|l|g|kg|m|piezas|horas|dias|mAh|w|pulgadas?|grados?)\b/i,
+  /\b(?:acero|madera|algodon|silicona|ceramica|soja|cristal|hierro|piel|cuero|metal|nogal|franela|sherpa|viscoelastica)\b/i,
+  /\b(?:hecho a mano|hipoalergenic|sin niquel|vegana|impermeable|plegable|portatil|tactil|wifi|bluetooth|rfid|recargable|ergonomic[ao])\b/i,
+  /\b(?:escritorio|estanteria|salon|dormitorio|oficina|maleta|coche|jardin|casa|viaje|spa|hotel|bolso|mesilla|armario|cajon|carrito|pared|parque|bano|joyero|muneca|cuello|espalda|lumbares)\b/i,
   /\b(?:aniversario|cumpleanos|madre|padre|ascenso|despedida|nuevo hogar|amigo invisible)\b/i,
   /\b(?:reserva|se reserva|se elige fecha|se lleva|se cuelga|se enciende|se coloca|se guarda|se pliega|se carga)\b/i,
 ];
@@ -362,7 +362,9 @@ export function shouldWarnGenericCopy(justification, whyItWorks) {
 }
 
 export function shouldWarnMissingSpecificity(justification, whyItWorks) {
-  return !hasSpecificitySignal(justification) && !hasSpecificitySignal(whyItWorks);
+  return !hasSpecificitySignal(justification)
+    && !hasSpecificitySignal(whyItWorks)
+    && !(hasHallazgoSignal(justification) && hasPracticalSignal(whyItWorks));
 }
 
 export function shouldWarnFieldSimilarity(justification, whyItWorks) {

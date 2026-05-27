@@ -25,6 +25,7 @@ import {
   profileFAQ,
   profileEmojis,
 } from '@/lib/profiles';
+import { buildProductPath } from '@/lib/seo-routes';
 
 const PRICE_COPY = {
   under15: 'Hasta 15€',
@@ -108,6 +109,7 @@ function ProfilePage() {
   const pageTitle = isQuickPick ? 'Voy con prisa' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
   const pageSubtitle = isQuickPick ? 'Ideas seguras que siempre funcionan' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
+  const getGiftDetailPath = (gift) => buildProductPath(gift?.asin) || `/perfil/${getProfileSlug(profileId)}?id=${gift?.id}`;
   const profileDescription = profileMetaDescriptions[profileId] || profileInfo.public_description;
   const profileCollectionSchema = {
     '@context': 'https://schema.org',
@@ -122,7 +124,7 @@ function ProfilePage() {
         '@type': 'ListItem',
         position: index + 1,
         name: gift.product_name,
-        url: gift.id ? `${canonicalUrl}?id=${gift.id}` : canonicalUrl,
+        url: `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${getGiftDetailPath(gift)}`,
       })),
     },
   };
@@ -234,7 +236,7 @@ function ProfilePage() {
                       />
                     </div>
                   )}
-                  <h2 className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight">{currentGift.product_name}</h2>
+                  <Link to={getGiftDetailPath(currentGift)} className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight hover:text-primary transition-colors block">{currentGift.product_name}</Link>
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] mb-4 text-center sm:text-left inline-block px-0 py-0 rounded-none" style={{ color: '#1B1B1B', backgroundColor: 'transparent' }}>
                     Presupuesto: {getPriceLabel(currentGift.price_range)} · {PRICE_COPY[currentGift.price_range] || currentGift.price_range}
                   </p>
@@ -249,6 +251,12 @@ function ProfilePage() {
                     )}
                   </div>
                   <div className="flex flex-col sm:flex-row gap-4">
+                    <Link
+                      to={getGiftDetailPath(currentGift)}
+                      className="flex-1 flex items-center justify-center gap-2 bg-[#1B4332] hover:bg-[#163527] text-white py-1 px-5 rounded-full transition-all shadow-md text-[1rem]"
+                    >
+                      <span style={{ fontWeight: 700 }}>Ver ficha</span>
+                    </Link>
                     <motion.a
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
@@ -301,12 +309,12 @@ function ProfilePage() {
                         <span className="text-[10px] font-black uppercase tracking-wider opacity-90">·</span>
                         <span className="text-[10px] font-black uppercase tracking-wider">{item.priceCopy}</span>
                       </div>
-                      <h3 className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight">{item.product_name}</h3>
+                      <Link to={getGiftDetailPath(item)} onClick={() => window.scrollTo(0, 0)} className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight hover:text-primary transition-colors">{item.product_name}</Link>
                       <p className="text-[13px] sm:text-[14px] text-muted-foreground italic mb-5 line-clamp-3 font-medium opacity-80 leading-[1.7]">&ldquo;{item.justification}&rdquo;</p>
                       <div className="flex items-center justify-between mt-auto pt-5 border-t border-border/50">
                         <span className="text-[15px] sm:text-[16px] font-black" style={{ color: item.priceColor }}>{item.priceCopy}</span>
-                        <Link to={`/perfil/${profileId}?id=${item.id}`} onClick={() => window.scrollTo(0, 0)} className="text-[14px] font-bold flex items-center gap-1 hover:gap-2 transition-all" style={{ color: '#008000' }}>
-                          Ver más <ExternalLink size={14} />
+                        <Link to={getGiftDetailPath(item)} onClick={() => window.scrollTo(0, 0)} className="text-[14px] font-bold flex items-center gap-1 hover:gap-2 transition-all" style={{ color: '#008000' }}>
+                          Ver ficha <ExternalLink size={14} />
                         </Link>
                       </div>
                     </div>

@@ -8,6 +8,7 @@ import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '@/utils/getImageUrl';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel, getProfileGiftCollections, profileDisplayLabels, profileFAQ, profileSEOTitles, profileEmojis } from '@/lib/profiles';
+import { buildProductPath } from '@/lib/seo-routes';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const PRICE_COPY = {
@@ -167,7 +168,7 @@ function EditorialPage() {
                       />
                     </div>
                   )}
-                  <h2 className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight">{currentGift.product_name}</h2>
+                  <Link to={buildProductPath(currentGift.asin) || canonicalUrl} className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight hover:text-primary transition-colors block">{currentGift.product_name}</Link>
                   <p className="text-[12px] font-bold uppercase tracking-[0.14em] mb-4 text-center sm:text-left inline-block px-0 py-0 rounded-none" style={{ color: '#1B1B1B', backgroundColor: 'transparent' }}>
                     Presupuesto: {getPriceLabel(currentGift.price_range)} · {PRICE_COPY[currentGift.price_range] || currentGift.price_range}
                   </p>
@@ -181,15 +182,23 @@ function EditorialPage() {
                       <p className="text-[13px] sm:text-[14px] text-muted-foreground/80 leading-[1.7] italic mt-3">{currentGift.note}</p>
                     )}
                   </div>
-                  <a
-                    href={currentGift.affiliate_url_format}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="flex items-center justify-center gap-2 bg-[#FF9900] hover:bg-[#FF8C00] text-white py-2 px-5 rounded-full transition-all shadow-md shadow-orange-500/10 text-[1rem] max-w-xs mx-auto sm:mx-0"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <span style={{ fontWeight: 600, letterSpacing: '-0.01em', fontFamily: 'Montserrat, Arial, sans-serif', textDecoration: 'none', textTransform: 'none' }}>Ver en Amazon</span>
-                  </a>
+                  <div className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto sm:mx-0">
+                    <Link
+                      to={buildProductPath(currentGift.asin) || canonicalUrl}
+                      className="flex items-center justify-center gap-2 bg-[#1B4332] hover:bg-[#163527] text-white py-2 px-5 rounded-full transition-all shadow-md text-[1rem]"
+                    >
+                      <span style={{ fontWeight: 700 }}>Ver ficha</span>
+                    </Link>
+                    <a
+                      href={currentGift.affiliate_url_format}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      className="flex items-center justify-center gap-2 bg-[#FF9900] hover:bg-[#FF8C00] text-white py-2 px-5 rounded-full transition-all shadow-md shadow-orange-500/10 text-[1rem]"
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <span style={{ fontWeight: 600, letterSpacing: '-0.01em', fontFamily: 'Montserrat, Arial, sans-serif', textDecoration: 'none', textTransform: 'none' }}>Ver en Amazon</span>
+                    </a>
+                  </div>
                 </div>
               </section>
             )}
@@ -222,19 +231,17 @@ function EditorialPage() {
                         <span className="text-[10px] font-black uppercase tracking-wider opacity-90">·</span>
                         <span className="text-[10px] font-black uppercase tracking-wider">{item.priceCopy}</span>
                       </div>
-                      <h3 className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight">{item.product_name}</h3>
+                      <Link to={buildProductPath(item.asin) || canonicalUrl} className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight hover:text-primary transition-colors">{item.product_name}</Link>
                       <p className="text-[13px] sm:text-[14px] text-muted-foreground italic mb-5 line-clamp-3 font-medium opacity-80 leading-[1.7]">&ldquo;{item.justification}&rdquo;</p>
                       <div className="flex items-center justify-between mt-auto pt-5 border-t border-border/50">
                         <span className="text-[15px] sm:text-[16px] font-black" style={{ color: item.priceColor }}>{item.priceCopy}</span>
-                        <a
-                          href={item.affiliate_url_format}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
+                        <Link
+                          to={buildProductPath(item.asin) || canonicalUrl}
                           className="text-[14px] font-bold flex items-center gap-1 hover:gap-2 transition-all"
                           style={{ color: '#008000' }}
                         >
-                          Ver en Amazon <ExternalLink size={14} />
-                        </a>
+                          Ver ficha <ExternalLink size={14} />
+                        </Link>
                       </div>
                     </div>
                   ))}

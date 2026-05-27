@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { getProfileIdFromGiftId } from '@/lib/profiles';
 import { getImageUrl } from '@/utils/getImageUrl';
+import { buildProductPath } from '@/lib/seo-routes';
 
 export default function ThemedGiftCard({ gift }) {
   const navigate = useNavigate();
@@ -13,12 +14,15 @@ export default function ThemedGiftCard({ gift }) {
       sessionStorage.setItem('homeShouldRestoreScroll', '1');
     }
 
-    if (profileId) {
-      navigate(`/perfil/${profileId}?id=${gift.id}`);
+    const productPath = buildProductPath(gift.asin);
+    if (productPath) {
+      navigate(productPath);
       return;
     }
 
-    navigate(`/producto/${gift.asin}`);
+    if (profileId) {
+      navigate(`/perfil/${profileId}?id=${gift.id}`);
+    }
   };
 
   return (

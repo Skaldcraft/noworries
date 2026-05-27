@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { getMarketGifts } from '@/data/market-gifts';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel } from '@/lib/profiles';
 import { getImageUrl } from '@/utils/getImageUrl';
+import { buildProductPath } from '@/lib/seo-routes';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const PRICE_COPY = {
@@ -98,19 +99,19 @@ function NuevaEtapaPage() {
                         <span className="text-[10px] font-black uppercase tracking-wider opacity-90">·</span>
                         <span className="text-[10px] font-black uppercase tracking-wider">{PRICE_COPY[gift.price_range] || gift.price_range}</span>
                       </div>
-                      <h3 className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight">{gift.product_name}</h3>
+                      <Link to={buildProductPath(gift.asin) || canonicalUrl} className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight hover:text-primary transition-colors">
+                        {gift.product_name}
+                      </Link>
                       <p className="text-[13px] sm:text-[14px] text-muted-foreground italic mb-5 line-clamp-3 font-medium opacity-80 leading-[1.7]">&ldquo;{gift.justification}&rdquo;</p>
                       <div className="flex items-center justify-between mt-auto pt-5 border-t border-border/50">
                         <span className="text-[15px] sm:text-[16px] font-black" style={{ color: getPriceColor(gift.price_range) }}>{PRICE_COPY[gift.price_range] || gift.price_range}</span>
-                        <a
-                          href={gift.affiliate_url_format}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
+                        <Link
+                          to={buildProductPath(gift.asin) || canonicalUrl}
                           className="text-[14px] font-bold flex items-center gap-1 hover:gap-2 transition-all"
                           style={{ color: '#008000' }}
                         >
-                          Ver en Amazon <ExternalLink size={14} />
-                        </a>
+                          Ver ficha <ExternalLink size={14} />
+                        </Link>
                       </div>
                     </div>
                   ))}

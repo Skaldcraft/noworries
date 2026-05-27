@@ -11,10 +11,12 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit } from './amazon-api.js';
+import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
 import {
   expandQueryTokens,
   inferRelatedProfiles,
@@ -55,6 +57,7 @@ const MAX_SEARCH_LIMIT = 100;
 const DEFAULT_SEARCH_LIMIT = 24;
 const DEFAULT_SUGGEST_LIMIT = 8;
 const MAX_SUGGEST_LIMIT = 20;
+const GIFTS_SOURCE = join(__dirname, '..', 'src', 'data', 'gifts.json');
 
 const dbPool = new Pool({
   host: process.env.PGHOST || '127.0.0.1',
@@ -112,6 +115,23 @@ function getAnonymizedIp(req) {
   }
 
   return rawIp;
+}
+
+function loadSitemapGifts() {
+  try {
+    return JSON.parse(fs.readFileSync(GIFTS_SOURCE, 'utf8'));
+  } catch (error) {
+    console.error('[sitemap] Failed to read gifts.json:', error.message);
+    return [];
+  }
+}
+
+function buildSitemapXml() {
+  const urls = getAllSeoPaths(loadSitemapGifts())
+    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, path)}</loc>\n  </url>`)
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
 
@@ -217,6 +237,12 @@ app.get('/api/health', (req, res) => {
     return res.status(503).json({ status: 'unhealthy', reason: 'database unavailable' });
   }
   res.json({ status: 'healthy' });
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.set('Cache-Control', 'public, max-age=900');
+  res.send(buildSitemapXml());
 });
 
 // 1. Amazon PA API proxy — activado cuando AMAZON_ACCESS_KEY y AMAZON_SECRET_KEY

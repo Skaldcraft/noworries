@@ -1,28 +1,34 @@
 /* eslint-disable no-unused-vars */
+import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { ArrowLeft, Calendar, ShieldCheck, Truck, Quote } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import historyData from '@/data/history.json';
+import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
+import { getPriceLabel, getProfileIdFromGiftId, getProfileSlug } from '@/lib/profiles';
 
 
 function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
+    const giftsData = useMemo(() => getMarketGifts(), []);
 
-    const product = historyData.find(item => item.asin === asin);
-    const profile = product ? styleGuide.profiles[product.profileId] : null;
+    const product = useMemo(() => giftsData.find((item) => item.asin === asin), [asin, giftsData]);
+    const profileId = product ? getProfileIdFromGiftId(product.id) : null;
+    const profile = profileId ? styleGuide.profiles[profileId] : null;
+    const productDescription = product ? `${product.justification} ${product.why_it_works}`.trim() : '';
+    const profilePath = profileId ? `/perfil/${getProfileSlug(profileId)}` : '/';
     const productSchema = product ? {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: product.title,
+        name: product.product_name,
         sku: product.asin,
-        description: product.ai_description,
+        description: productDescription,
         url: canonicalUrl,
         image: product.image ? getImageUrl(product.image) : undefined,
         category: profile?.title,
@@ -41,12 +47,12 @@ function ProductDetailPage() {
                 '@type': 'ListItem',
                 position: 2,
                 name: profile.title,
-                item: `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${product.profileId}`,
+                item: `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${profilePath}`,
             }] : []),
             {
                 '@type': 'ListItem',
                 position: profile ? 3 : 2,
-                name: product.title,
+                name: product.product_name,
                 item: canonicalUrl,
             },
         ],
@@ -72,11 +78,11 @@ function ProductDetailPage() {
     return (
         <>
             <Helmet>
-                <title>{product.title} | noworries.gift</title>
-                <meta name="description" content={product.ai_description} />
+                <title>{product.product_name} | noworries.gift</title>
+                <meta name="description" content={productDescription} />
                 <link rel="canonical" href={canonicalUrl} />
-                <meta property="og:title" content={`${product.title} | Recomendación`} />
-                <meta property="og:description" content={product.ai_description} />
+                <meta property="og:title" content={`${product.product_name} | Recomendación`} />
+                <meta property="og:description" content={productDescription} />
                 <meta property="og:url" content={canonicalUrl} />
                 {product.image && <meta property="og:image" content={getImageUrl(product.image)} />}
                 <meta name="twitter:card" content="summary_large_image" />
@@ -91,7 +97,7 @@ function ProductDetailPage() {
                     <div className="max-w-[1100px] mx-auto">
                         {profile && (
                             <Link
-                                to={`/perfil/${product.profileId}`}
+                                to={profilePath}
                                 className="inline-flex items-center gap-2 text-[14px] text-[#78716C] hover:text-[#1C1917] mb-12 transition-colors uppercase tracking-widest font-bold"
                             >
                                 <ArrowLeft size={16} /> Volver a {profile.title}
@@ -103,7 +109,7 @@ function ProductDetailPage() {
                             <div className="bg-white rounded-3xl shadow-xl p-12 flex items-center justify-center aspect-square border border-[#E7E5E4] sticky top-[100px]">
                                 <img
                                     src={getImageUrl(product.image)}
-                                    alt={product.title}
+                                    alt={product.product_name}
                                     className="max-h-full max-w-full object-contain"
                                 />
                             </div>
@@ -115,19 +121,19 @@ function ProductDetailPage() {
                                         <span className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
                                             Selección Curada
                                         </span>
-                                        <span className="flex items-center gap-1.5 text-[12px] text-[#A8A29E] font-medium">
-                                            <Calendar size={14} /> {new Date(product.date).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+                                        <span className="flex items-center gap-1.5 text-[12px] text-[#A8A29E] font-medium uppercase tracking-widest">
+                                            <Calendar size={14} /> {getPriceLabel(product.price_range)}
                                         </span>
                                     </div>
 
                                     <h1 className="text-[36px] font-black text-[#1C1917] leading-tight tracking-tight">
-                                        {product.title}
+                                        {product.product_name}
                                     </h1>
 
-                                    <div className="flex items-end gap-3 text-[36px] font-black text-[#15803D]">
-                                        {product.price}
+                                    <div className="flex items-end gap-3 text-[28px] font-black text-[#15803D]">
+                                        {getPriceLabel(product.price_range)}
                                         <span className="text-[14px] text-[#A8A29E] font-semibold mb-2 uppercase italic tracking-widest">
-                                            Precio en Amazon
+                                            Rango de presupuesto
                                         </span>
                                     </div>
                                 </div>
@@ -139,9 +145,18 @@ function ProductDetailPage() {
                                             Análisis NoWorries
                                         </h3>
                                         <p className="text-[20px] text-amber-900 italic leading-relaxed font-serif">
-                                            {product.ai_description}
+                                            {product.justification}
                                         </p>
                                     </div>
+                                </div>
+
+                                <div className="bg-white rounded-3xl p-10 border border-[#E7E5E4] shadow-sm">
+                                    <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
+                                        Por qué funciona
+                                    </h3>
+                                    <p className="text-[16px] text-[#57534E] leading-loose font-medium">
+                                        {product.why_it_works}
+                                    </p>
                                 </div>
 
                                 <div className="space-y-8 py-4">
@@ -165,7 +180,7 @@ function ProductDetailPage() {
                                     </div>
 
                                     <a
-                                        href={product.affiliate_url}
+                                        href={product.affiliate_url_format}
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
                                         className="flex items-center justify-center gap-3 w-full bg-[#1C1917] hover:bg-[#F59E0B] text-white py-5 rounded-2xl text-[18px] transition-all duration-300 shadow-xl hover:-translate-y-1 transform active:scale-95 group"

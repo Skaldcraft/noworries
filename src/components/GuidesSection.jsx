@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const guides = [
   {
@@ -34,19 +34,17 @@ const GuidesSection = ({ excludeUrl }) => {
       </div>
       <div className="guided-section__grid">
         {visibleGuides.map((guide) => (
-          <a
+          <Link
             key={guide.url}
-            href={guide.url}
+            to={guide.url}
             className={`guide-card${guide.highlight ? ' guide-card--highlight' : ''}`}
-            target="_blank"
-            rel="noopener noreferrer"
           >
             <div className="guide-card__meta"><span className="guide-card__tag">{guide.tag}</span></div>
             <div className="guide-card__emoji">{guide.emoji}</div>
             <h3 className="guide-card__title">{guide.title}</h3>
             <p className="guide-card__desc">{guide.desc}</p>
             <span className="guide-card__cta">Ver la guía →</span>
-          </a>
+          </Link>
         ))}
       </div>
     </div>

@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../utils/getImageUrl';
 import { getProfileIdFromGiftId, profileEmojis } from '@/lib/profiles';
+import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 
 function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -152,10 +153,19 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
             if (gift.is_external && gift.url) {
               window.open(gift.url, '_blank', 'noopener,noreferrer');
             } else {
-              const profileId = getProfileIdFromGiftId(gift.id);
               sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
               sessionStorage.setItem('homeShouldRestoreScroll', '1');
-              navigate(`/perfil/${profileId}?id=${gift.id}`);
+              const productPath = buildProductPath(gift.asin);
+              const profilePath = buildProfilePathFromGiftId(gift.id);
+
+              if (productPath) {
+                navigate(productPath);
+                return;
+              }
+
+              if (profilePath) {
+                navigate(`${profilePath}?id=${gift.id}`);
+              }
             }
           }}
           aria-label={`Por qué elegirlo: ${displayTitle}`}
