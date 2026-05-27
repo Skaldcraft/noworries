@@ -118,7 +118,7 @@ async function callAmazonAPI(target, payload) {
 
 // --- CICLO DE GENERACIÓN ---
 async function runGenerationCycle() {
-    console.log('🚀 Iniciando ciclo de generación de OneClickFix...');
+    console.log('🚀 Iniciando ciclo de generación de NoWorries...');
 
     if (!process.env.AI_KEY || !AMAZON_CONFIG.ACCESS_KEY || !AMAZON_CONFIG.SECRET_KEY) {
         console.error('❌ Error: Credenciales faltantes en .env (AI_KEY o AMAZON_KEYS)');

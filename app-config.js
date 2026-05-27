@@ -1,6 +1,6 @@
 // app-config.js
 /**
- * Unified deployment configuration for OneClickFix.
+ * Unified deployment configuration for NoWorries.
  * This file is the single source of truth for the base path and other deployment-specific settings.
  * It is used by Vite, the React App, and the Node.js static servers.
  */

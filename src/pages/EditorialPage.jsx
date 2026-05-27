@@ -8,6 +8,7 @@ import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '@/utils/getImageUrl';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel, getProfileGiftCollections, profileDisplayLabels, profileFAQ, profileSEOTitles, profileEmojis } from '@/lib/profiles';
+import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const PRICE_COPY = {
   under15: 'Hasta 15€',
@@ -80,6 +81,7 @@ function EditorialPage() {
   const meta = editorialMeta[editorialSlug];
   const displayLabel = profileDisplayLabels[profileId];
   const faqItems = profileFAQ[profileId] || [];
+  const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/editorial/${editorialSlug}`;
 
   if (!profileInfo || !meta) {
     return (
@@ -101,9 +103,12 @@ function EditorialPage() {
   return (
     <>
       <Helmet>
-        <title>{meta.title} | OneClickFix</title>
+        <title>{meta.title} | noworries.gift</title>
+        <meta name="description" content={meta.seoDescription} />
+        <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.seoDescription} />
+        <meta property="og:url" content={canonicalUrl} />
       </Helmet>
 
       <div className="min-h-screen bg-background flex flex-col">

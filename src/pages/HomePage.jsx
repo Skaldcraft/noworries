@@ -17,6 +17,7 @@ import { useGiftFilters } from '@/hooks/useGiftFilters';
 import { AMAZON_CONFIG, BUDGET_RANGE_MAP } from '@/config';
 import { getMarketGifts } from '@/data/market-gifts';
 import { getSortedUniqueGifts } from '@/lib/profiles';
+import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const HOME_STATE_KEY = 'nw_home_state';
 
@@ -42,6 +43,7 @@ function readStoredHomeState() {
 }
 
 function HomePage() {
+  const canonicalUrl = DEPLOYMENT_CONFIG.CANONICAL_DOMAIN;
   // --- Scroll persistence: guarda scroll al salir y lo restaura al volver ---
   // Guarda scroll al salir de la home
   useEffect(() => {
@@ -105,6 +107,24 @@ function HomePage() {
   const didMountRef = useRef(false);
   const { toast } = useToast();
   const { t } = useTranslation();
+  const homeTitle = t('seo.home_title');
+  const homeDescription = t('seo.home_description');
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'NoWorries',
+    alternateName: 'noworries.gift',
+    url: canonicalUrl,
+    inLanguage: 'es',
+    description: homeDescription,
+  };
+  const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'NoWorries',
+    url: canonicalUrl,
+    description: homeDescription,
+  };
 
   const {
     tier,
@@ -530,8 +550,15 @@ function HomePage() {
   return (
     <>
       <Helmet>
-        <title>{t('seo.home_title')}</title>
-        <meta name="description" content={t('seo.home_description')} />
+        <title>{homeTitle}</title>
+        <meta name="description" content={homeDescription} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={homeTitle} />
+        <meta property="og:description" content={homeDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col relative pb-16" style={{ backgroundColor: 'var(--nw-bg)' }}>

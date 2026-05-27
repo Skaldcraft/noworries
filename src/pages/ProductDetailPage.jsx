@@ -8,13 +8,49 @@ import Footer from '@/components/Footer';
 import historyData from '@/data/history.json';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
+import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 
 function ProductDetailPage() {
     const { asin } = useParams();
+    const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
 
     const product = historyData.find(item => item.asin === asin);
     const profile = product ? styleGuide.profiles[product.profileId] : null;
+    const productSchema = product ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.title,
+        sku: product.asin,
+        description: product.ai_description,
+        url: canonicalUrl,
+        image: product.image ? getImageUrl(product.image) : undefined,
+        category: profile?.title,
+    } : null;
+    const breadcrumbSchema = product ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            {
+                '@type': 'ListItem',
+                position: 1,
+                name: 'Inicio',
+                item: DEPLOYMENT_CONFIG.CANONICAL_DOMAIN,
+            },
+            ...(profile ? [{
+                '@type': 'ListItem',
+                position: 2,
+                name: profile.title,
+                item: `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${product.profileId}`,
+            }] : []),
+            {
+                '@type': 'ListItem',
+                position: profile ? 3 : 2,
+                name: product.title,
+                item: canonicalUrl,
+            },
+        ],
+    } : null;
 
     if (!product) {
         return (
@@ -36,12 +72,16 @@ function ProductDetailPage() {
     return (
         <>
             <Helmet>
-                <title>{product.title} | OneClickFix</title>
+                <title>{product.title} | noworries.gift</title>
                 <meta name="description" content={product.ai_description} />
+                <link rel="canonical" href={canonicalUrl} />
                 <meta property="og:title" content={`${product.title} | Recomendación`} />
                 <meta property="og:description" content={product.ai_description} />
+                <meta property="og:url" content={canonicalUrl} />
                 {product.image && <meta property="og:image" content={getImageUrl(product.image)} />}
                 <meta name="twitter:card" content="summary_large_image" />
+                <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+                <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
             </Helmet>
 
             <div className="min-h-screen bg-[#F5F5F4] flex flex-col overflow-x-hidden">
@@ -96,7 +136,7 @@ function ProductDetailPage() {
                                     <Quote className="absolute top-6 left-6 text-amber-200" size={56} />
                                     <div className="relative z-10">
                                         <h3 className="text-[13px] font-black text-amber-900 uppercase tracking-[0.2em] mb-4">
-                                            Análisis Exclusive OneClick
+                                            Análisis NoWorries
                                         </h3>
                                         <p className="text-[20px] text-amber-900 italic leading-relaxed font-serif">
                                             {product.ai_description}

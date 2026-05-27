@@ -13,7 +13,7 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-  Header set X-Powered-By "OneClickFix"
+  Header set X-Powered-By "NoWorries"
 
   # Cache control: CDN caches for 7 days, browser re-validates
   Header set Cache-Control "public, s-maxage=604800, max-age=0"

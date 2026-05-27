@@ -107,6 +107,37 @@ function ProfilePage() {
   const isToughPick = profileId === 'quien_lo_tiene_todo';
   const pageTitle = isQuickPick ? 'Voy con prisa' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
   const pageSubtitle = isQuickPick ? 'Ideas seguras que siempre funcionan' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
+  const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
+  const profileDescription = profileMetaDescriptions[profileId] || profileInfo.public_description;
+  const profileCollectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${profileSEOTitles[profileId] || profileInfo.title} | noworries.gift`,
+    url: canonicalUrl,
+    description: profileDescription,
+    inLanguage: 'es',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: [currentGift, ...historyProducts.slice(0, 5)].filter(Boolean).map((gift, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: gift.product_name,
+        url: gift.id ? `${canonicalUrl}?id=${gift.id}` : canonicalUrl,
+      })),
+    },
+  };
+  const profileFaqSchema = faqItems.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  } : null;
 
   const handleShare = async () => {
     try {
@@ -138,11 +169,14 @@ function ProfilePage() {
   return (
     <>
       <Helmet>
-        <title>{profileSEOTitles[profileId] || profileInfo.title} | OneClickFix</title>
-        <link rel="canonical" href={`${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`} />
-        <meta name="description" content={profileMetaDescriptions[profileId] || profileInfo.public_description} />
+        <title>{profileSEOTitles[profileId] || profileInfo.title} | noworries.gift</title>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="description" content={profileDescription} />
         <meta property="og:title" content={`${profileSEOTitles[profileId] || profileInfo.title} | Ideas de Regalo`} />
-        <meta property="og:description" content={profileMetaDescriptions[profileId] || profileInfo.public_description} />
+        <meta property="og:description" content={profileDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(profileCollectionSchema)}</script>
+        {profileFaqSchema && <script type="application/ld+json">{JSON.stringify(profileFaqSchema)}</script>}
       </Helmet>
 
       <div className="min-h-screen bg-background flex flex-col">

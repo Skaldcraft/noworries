@@ -1,5 +1,5 @@
 /**
- * Lightweight telemetry and logging for OneClickFix.
+ * Lightweight telemetry and logging for NoWorries.
  * Centralizes error reporting and performance tracking for production.
  */
 

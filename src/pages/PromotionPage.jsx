@@ -24,13 +24,18 @@ const pills = [
 
 function PromotionPage() {
     const shouldReduceMotion = useReducedMotion();
+    const canonicalUrl = 'https://noworries.gift/regalos-sin-estres';
 
     return (
         <div className="min-h-screen bg-[#f9f9f9] px-0 py-0 text-[#444] font-['Lato'] selection:bg-primary selection:text-white overflow-x-hidden md:px-3 md:py-3 lg:px-6 lg:py-6 xl:px-8 xl:py-8">
             <div className="min-h-screen bg-white md:rounded-[1.5rem] md:shadow-[0_18px_42px_-34px_rgba(28,25,23,0.1)] lg:rounded-[2.5rem] lg:shadow-[0_24px_64px_-40px_rgba(28,25,23,0.14)]">
                 <Helmet>
-                    <title>Regalos Sin Estrés | OneClickFix</title>
+                    <title>Regalos Sin Estrés | noworries.gift</title>
                     <meta name="description" content="Déjate de búsquedas agobiantes. Selección curada de regalos perfectos por perfiles y presupuestos." />
+                    <link rel="canonical" href={canonicalUrl} />
+                    <meta property="og:title" content="Regalos Sin Estrés | noworries.gift" />
+                    <meta property="og:description" content="Déjate de búsquedas agobiantes. Selección curada de regalos perfectos por perfiles y presupuestos." />
+                    <meta property="og:url" content={canonicalUrl} />
                 </Helmet>
 
                 <header className="container mx-auto px-6 pt-7 pb-1.5 sm:pt-8 sm:pb-2 md:pt-9 md:pb-3 flex justify-center">

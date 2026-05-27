@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { getMarketGifts } from '@/data/market-gifts';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel } from '@/lib/profiles';
 import { getImageUrl } from '@/utils/getImageUrl';
+import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const PRICE_COPY = {
   under15: 'Hasta 15€',
@@ -17,6 +18,7 @@ const PRICE_COPY = {
 
 function NuevaEtapaPage() {
   const giftsData = useMemo(() => getMarketGifts(), []);
+  const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/ocasion/nueva-etapa`;
 
   const combinedGifts = useMemo(() => {
     return giftsData.filter((gift) => getProfileIdFromGiftId(gift.id) === 'nueva_etapa');
@@ -25,9 +27,12 @@ function NuevaEtapaPage() {
   return (
     <>
       <Helmet>
-        <title>Regalos para una nueva etapa: despedidas y nuevos comienzos | OneClickFix</title>
+        <title>Regalos para una nueva etapa: despedidas y nuevos comienzos | noworries.gift</title>
+        <meta name="description" content="Encuentra regalos para despedidas, nuevos trabajos y nuevos comienzos con una selección útil y con intención." />
+        <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content="Regalos para una nueva etapa: despedidas y nuevos comienzos" />
         <meta property="og:description" content="Encuentra el regalo perfecto para celebrar un nuevo trabajo, un ascenso o una despedida. Ideas seleccionadas para momentos de transición." />
+        <meta property="og:url" content={canonicalUrl} />
       </Helmet>
 
       <div className="min-h-screen bg-background flex flex-col">
