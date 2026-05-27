@@ -1,19 +1,21 @@
 import fs from 'fs';
 import path from 'path';
+import {
+  hasAsciiSpanishWords,
+  DIRECT_RANGE_RE,
+  normalizeText,
+  startsWithTitleStem,
+  shouldWarnGiftWordOveruse,
+  shouldWarnFieldSimilarity,
+  shouldWarnGenericCopy,
+  shouldWarnMissingSpecificity,
+  shouldWarnWeakJustification,
+  shouldWarnWeakWhy,
+} from './description-style-config.mjs';
 
 const files = process.argv.slice(2).length
   ? process.argv.slice(2)
   : ['src/data/gifts.json', 'src/data/secondary-gifts-es.json'];
-
-const rangeRe = /\b(under15|15-35|35-70|70-150)\b/i;
-
-function norm(s) {
-  return String(s || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim();
-}
 
 function countExactOccurrences(haystack, needle) {
   if (!needle) return 0;
@@ -39,9 +41,9 @@ for (const file of files) {
     const just = item.justification || '';
     const why = item.why_it_works || '';
 
-    const p = norm(product);
-    const j = norm(just);
-    const w = norm(why);
+    const p = normalizeText(product);
+    const j = normalizeText(just);
+    const w = normalizeText(why);
 
     if (!just.trim()) errors.push({ id, rule: 'justification_required' });
     if (!why.trim()) errors.push({ id, rule: 'why_it_works_required' });
@@ -50,7 +52,11 @@ for (const file of files) {
       errors.push({ id, rule: 'no_title_opening' });
     }
 
-    if (rangeRe.test(just) || rangeRe.test(why)) {
+    if (startsWithTitleStem(just, product) || startsWithTitleStem(why, product)) {
+      warnings.push({ id, rule: 'title_stem_opening' });
+    }
+
+    if (DIRECT_RANGE_RE.test(just) || DIRECT_RANGE_RE.test(why)) {
       errors.push({ id, rule: 'no_direct_price_range_literal' });
     }
 
@@ -63,6 +69,34 @@ for (const file of files) {
     const len = product.length;
     if (len > 65) {
       warnings.push({ id, rule: 'product_title_too_long', length: len });
+    }
+
+    if (shouldWarnGenericCopy(just, why)) {
+      warnings.push({ id, rule: 'generic_conversion_copy' });
+    }
+
+    if (shouldWarnMissingSpecificity(just, why)) {
+      warnings.push({ id, rule: 'missing_specific_anchor' });
+    }
+
+    if (shouldWarnFieldSimilarity(just, why)) {
+      warnings.push({ id, rule: 'justification_why_too_similar' });
+    }
+
+    if (shouldWarnWeakJustification(just)) {
+      warnings.push({ id, rule: 'justification_needs_hallazgo' });
+    }
+
+    if (shouldWarnWeakWhy(why)) {
+      warnings.push({ id, rule: 'why_it_works_needs_practicality' });
+    }
+
+    if (hasAsciiSpanishWords(just) || hasAsciiSpanishWords(why)) {
+      warnings.push({ id, rule: 'spanish_diacritics_missing' });
+    }
+
+    if (shouldWarnGiftWordOveruse(just, why)) {
+      warnings.push({ id, rule: 'gift_word_overuse' });
     }
   }
 
