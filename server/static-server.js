@@ -9,7 +9,7 @@
  */
 
 import express from 'express';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -155,7 +155,7 @@ function createRateLimit(max, windowSec) {
       const host = (req.headers.host || '').split(':')[0];
       return host === 'localhost' || host === '127.0.0.1';
     },
-    keyGenerator: (req) => ipKeyGenerator(getClientIp(req)),
+    keyGenerator: (req) => getClientIp(req) || 'unknown',
     handler: (req, res) => {
       res.set('X-Noworries-RateLimit', 'express-rate-limit');
       res.status(429).json({
