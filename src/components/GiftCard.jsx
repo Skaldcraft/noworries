@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../utils/getImageUrl';
 import { getProfileIdFromGiftId, profileEmojis } from '@/lib/profiles';
 import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
+import EmojiText from '@/components/EmojiText';
 
 function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -44,13 +45,11 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
       {!compact && (
         <div className="flex flex-col items-center justify-center mb-3 mt-1">
           <div className="w-12 h-12 flex items-center justify-center bg-muted/5 rounded-full mb-2 group-hover/card:scale-110 transition-transform duration-500">
-            <span
+            <EmojiText
+              value={displayEmoji}
               className="text-[36px] leading-none filter drop-shadow-sm"
-              role="img"
-              aria-label={gift.recipient}
-            >
-              {displayEmoji}
-            </span>
+              ariaLabel={gift.recipient}
+            />
           </div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
             {gift.recipient}

@@ -1554,12 +1554,38 @@ h1 + p,
   background: #fff;
 }
 
+.themed-gift-card__image-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.themed-gift-card__image-action:hover .themed-gift-card__image,
+.themed-gift-card__image-action:focus-visible .themed-gift-card__image {
+  opacity: 0.96;
+  transform: translateY(-1px);
+}
+
+.themed-gift-card__image-action:focus-visible {
+  outline: 2px solid #1B4332;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
 .themed-gift-card__image {
   display: block;
   width: auto;
   max-width: 92%;
   max-height: 180px;
   object-fit: contain;
+  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .themed-gift-card__placeholder {

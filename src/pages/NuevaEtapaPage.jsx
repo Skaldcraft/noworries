@@ -8,6 +8,7 @@ import { getMarketGifts } from '@/data/market-gifts';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel } from '@/lib/profiles';
 import { getImageUrl } from '@/utils/getImageUrl';
 import { buildProductPath } from '@/lib/seo-routes';
+import { getOccasionSeoBrief } from '@/lib/content-seo-briefs';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const PRICE_COPY = {
@@ -20,6 +21,7 @@ const PRICE_COPY = {
 function NuevaEtapaPage() {
   const giftsData = useMemo(() => getMarketGifts(), []);
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/ocasion/nueva-etapa`;
+  const seoBrief = getOccasionSeoBrief('nueva-etapa');
 
   const combinedGifts = useMemo(() => {
     return giftsData.filter((gift) => getProfileIdFromGiftId(gift.id) === 'nueva_etapa');
@@ -30,6 +32,7 @@ function NuevaEtapaPage() {
       <Helmet>
         <title>Regalos para una nueva etapa: despedidas y nuevos comienzos | noworries.gift</title>
         <meta name="description" content="Encuentra regalos para despedidas, nuevos trabajos y nuevos comienzos con una selección útil y con intención." />
+        {seoBrief?.primaryKeyword && <meta name="keywords" content={[seoBrief.primaryKeyword, seoBrief.secondaryIntent, seoBrief.targetEntity].filter(Boolean).join(', ')} />}
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content="Regalos para una nueva etapa: despedidas y nuevos comienzos" />
         <meta property="og:description" content="Encuentra el regalo perfecto para celebrar un nuevo trabajo, un ascenso o una despedida. Ideas seleccionadas para momentos de transición." />
@@ -51,6 +54,24 @@ function NuevaEtapaPage() {
               <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed max-w-[600px] font-medium">
                 Tanto si alguien se despide como si empieza algo nuevo, estos regalos le recordarán que el cambio también es motivo de celebración.
               </p>
+              {seoBrief && (
+                <div className="mt-5 space-y-4 max-w-[760px]">
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    <span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+                      Keyword principal: {seoBrief.primaryKeyword}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+                      Intención: {seoBrief.secondaryIntent}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+                      Entidad: {seoBrief.targetEntity}
+                    </span>
+                  </div>
+                  <p className="text-[14px] sm:text-[15px] text-foreground leading-relaxed font-medium">
+                    {seoBrief.answerFirstIntro}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -70,6 +91,25 @@ function NuevaEtapaPage() {
                 <span className="inline-flex items-center gap-1 text-[13px] font-bold text-primary mt-2 group-hover:gap-2 transition-all">Ver editorial <ChevronRight size={14} /></span>
               </Link>
             </section>
+
+            {seoBrief && (
+              <section className="space-y-6">
+                <div>
+                  <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-2 opacity-70">
+                    Cómo resolver esta búsqueda
+                  </h2>
+                  <p className="text-[11px] text-muted-foreground/60 font-medium">Subtítulos claros para orientar la intención antes de entrar en producto</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {seoBrief.quotableSections.map((section) => (
+                    <article key={section.title} className="bg-card rounded-2xl border border-border p-5 shadow-sm">
+                      <h3 className="text-[15px] font-black text-foreground mb-3 leading-tight">{section.title}</h3>
+                      <p className="text-[13px] text-muted-foreground leading-relaxed font-medium">{section.body}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {combinedGifts.length > 0 && (
               <section>
@@ -114,6 +154,19 @@ function NuevaEtapaPage() {
                         </Link>
                       </div>
                     </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {seoBrief?.relatedLinks?.length > 0 && (
+              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
+                <h2 className="text-[15px] font-black text-foreground mb-3">Rutas relacionadas</h2>
+                <div className="space-y-3">
+                  {seoBrief.relatedLinks.map((item) => (
+                    <Link key={item.to} to={item.to} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
+                      <p className="text-[14px] font-bold text-foreground">{item.label}</p>
+                    </Link>
                   ))}
                 </div>
               </section>

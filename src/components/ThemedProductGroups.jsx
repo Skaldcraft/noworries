@@ -1,7 +1,5 @@
 import { estrella_products } from '@/data/estrella-products';
 import { useMemo } from 'react';
-
-
 import ThemedGiftCard from '@/components/ThemedGiftCard';
 import EstrellaCard from '@/components/EstrellaCard';
 import { themePages } from '@/data/theme-pages';
@@ -32,7 +30,7 @@ export default function ThemedProductGroups({ eventTag, gifts }) {
             return (
               <>
                 <hr className="estrella-divider" />
-                <p className="estrella-label">¿Quieres ir un paso más allá?</p>
+                <p className="estrella-label">Si en esta parte del Mundial quieres ir un paso más allá</p>
                 <div className="worldcup-guide__product-grid">
                   {stars.slice(0, 2).map((star) => (
                     <EstrellaCard key={star.id} product={star} />

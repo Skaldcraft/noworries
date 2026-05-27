@@ -12,7 +12,7 @@
 import { BADGE_VALUES } from '@/data/estrella-products';
 
 export default function EstrellaCard({ product }) {
-  const { name, description, amazon_url, image_url, badge } = product;
+  const { name, description, amazon_url, image_url, why_here, best_for, not_ideal_for } = product;
 
   return (
     <article className="themed-gift-card estrella-card">
@@ -26,7 +26,13 @@ export default function EstrellaCard({ product }) {
       {/* Imagen */}
       <div className="themed-gift-card__image-wrap">
         {image_url && image_url !== 'placeholder' ? (
-          <a href={amazon_url} target="_blank" rel="noopener noreferrer">
+          <a
+            href={amazon_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="themed-gift-card__image-action"
+            aria-label={`Abrir producto en Amazon: ${name}`}
+          >
             <img
               src={image_url}
               alt={name}
@@ -51,6 +57,18 @@ export default function EstrellaCard({ product }) {
 
       <p className="estrella-card__description">{description}</p>
 
+      {why_here && (
+        <p className="estrella-card__description"><strong>Por qué aquí tiene sentido:</strong> {why_here}</p>
+      )}
+
+      {best_for && (
+        <p className="estrella-card__description"><strong>Compensa sobre todo si:</strong> {best_for}</p>
+      )}
+
+      {not_ideal_for && (
+        <p className="estrella-card__description"><strong>No tanto si:</strong> {not_ideal_for}</p>
+      )}
+
       {/* CTA → Amazon */}
       <a
         href={amazon_url}
@@ -59,7 +77,7 @@ export default function EstrellaCard({ product }) {
         className="themed-gift-card__button estrella-card__cta"
         aria-label={`Ver en Amazon: ${name}`}
       >
-        Ver en Amazon
+        Ver propuesta en Amazon
       </a>
     </article>
   );

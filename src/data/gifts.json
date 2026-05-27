@@ -1855,12 +1855,6 @@
     "profileTags": [
       "viajeros"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "viajar"
-    ],
     "searchTerms": [
       "mochila",
       "viaje",
@@ -1869,6 +1863,43 @@
       "cabina",
       "equipaje",
       "mochilon"
+    ]
+  },
+  {
+    "id": "for-creative-persons-70-150-camara-digital-4k",
+    "recipient": "PARA CREATIVOS",
+    "emoji": "🎨",
+    "tier": "personality",
+    "price_range": "70-150",
+    "asin": "B0GKFK9DP1",
+    "product_name": "Cámara digital 4K compacta LOUM de 64 MP con doble cámara",
+    "justification": "Para alguien creativo, una cámara así tiene muy buena entrada porque no se queda en la idea vaga de hacer fotos: invita a salir, grabar, probar encuadres y llevarse recuerdos con algo más de intención que el móvil de siempre. Además, el dato de más de 40 valoraciones globales y todas de 5 estrellas refuerza bastante la sensación de hallazgo fiable para principiantes, adolescentes o perfiles que quieren empezar a crear contenido sin complicarse demasiado.",
+    "why_it_works": "Graba en 4K, dispara hasta 64 MP y suma justo las ayudas que hacen que apetezca usarla de verdad: autofocus, estabilización digital, zoom 16X, doble lente, dos baterías y tarjeta de 32 GB para empezar desde el minuto uno. En el contexto del Mundial también encaja muy bien porque sirve para captar viaje, grada, ciudad y momentos compartidos con una cámara ligera y fácil de llevar, así que no solo resuelve el evento: deja un recuerdo que luego sí merece la pena revisar.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GKFK9DP1/?tag=skaldcraft-21",
+    "image": "/images/camara-digital.jpg",
+    "profileTags": [
+      "creativos"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar",
+      "recuerdos"
+    ],
+    "searchTerms": [
+      "camara",
+      "digital",
+      "4k",
+      "64mp",
+      "compacta",
+      "zoom 16x",
+      "vlog",
+      "recuerdos",
+      "principiantes",
+      "creativos"
     ]
   },
   {

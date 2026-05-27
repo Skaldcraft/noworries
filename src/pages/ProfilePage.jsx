@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, Share2, Check, Tag, ExternalLink, ChevronRight } from 'lucide-react';
 
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
+import EmojiText from '@/components/EmojiText';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getMarketGifts } from '@/data/market-gifts';
@@ -191,7 +192,11 @@ function ProfilePage() {
             </Link>
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left">
               <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-muted/5 rounded-full shrink-0 shadow-inner border border-border/50">
-                <span className="text-[40px] sm:text-[48px] leading-none shrink-0 filter drop-shadow-md">{profileEmojis[profileId] || currentGift?.emoji || '🎁'}</span>
+                <EmojiText
+                  value={profileEmojis[profileId] || currentGift?.emoji || '🎁'}
+                  className="text-[40px] sm:text-[48px] leading-none shrink-0 filter drop-shadow-md"
+                  ariaLabel={pageTitle}
+                />
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1 justify-center sm:justify-start">
@@ -250,25 +255,14 @@ function ProfilePage() {
                       <p className="text-[13px] sm:text-[14px] text-muted-foreground/80 leading-[1.7] italic mt-3">{currentGift.note}</p>
                     )}
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-4">
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col sm:flex-row gap-4">
                     <Link
                       to={getGiftDetailPath(currentGift)}
                       className="flex-1 flex items-center justify-center gap-2 bg-[#1B4332] hover:bg-[#163527] text-white py-1 px-5 rounded-full transition-all shadow-md text-[1rem]"
                     >
                       <span style={{ fontWeight: 700 }}>Ver ficha</span>
                     </Link>
-                    <motion.a
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      href={currentGift.affiliate_url_format}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="flex-1 flex items-center justify-center gap-2 bg-[#FF9900] hover:bg-[#FF8C00] text-white py-1 px-5 rounded-full transition-all shadow-md shadow-orange-500/10 text-[1rem]"
-                      style={{ textDecoration: 'none' }}
-                    >
-                      <AmazonMarkIcon size={20} className="shrink-0 text-white" />
-                      <span style={{ fontWeight: 600, letterSpacing: '-0.01em', fontFamily: 'Montserrat, Arial, sans-serif', textDecoration: 'none', textTransform: 'none' }}>Ver en Amazon</span>
-                    </motion.a>
                     <motion.button
                       whileTap={{ scale: 0.98 }}
                       onClick={handleShare}
@@ -276,6 +270,10 @@ function ProfilePage() {
                     >
                       {copied ? (<><Check size={20} /> <span style={{ fontWeight: 800 }}>¡Copiado!</span></>) : (<><Share2 size={20} /> <span style={{ fontWeight: 800 }}>Compartir</span></>)}
                     </motion.button>
+                    </div>
+                    <p className="text-[12px] text-muted-foreground/75 font-medium leading-relaxed text-center sm:text-left">
+                      La compra en Amazon se abre dentro de la ficha, después del análisis y de las recomendaciones relacionadas.
+                    </p>
                   </div>
                 </motion.div>
               </motion.section>

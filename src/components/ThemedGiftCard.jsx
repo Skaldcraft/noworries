@@ -1,12 +1,10 @@
 import { useNavigate } from 'react-router-dom';
-import { getProfileIdFromGiftId } from '@/lib/profiles';
 import { getImageUrl } from '@/utils/getImageUrl';
-import { buildProductPath } from '@/lib/seo-routes';
+import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 
 export default function ThemedGiftCard({ gift }) {
   const navigate = useNavigate();
   const displayTitle = (gift.product_name || '').replace(/ \(ASIN: .*\)/g, '');
-  const profileId = getProfileIdFromGiftId(gift.id);
 
   const handleClick = () => {
     if (typeof window !== 'undefined') {
@@ -20,8 +18,9 @@ export default function ThemedGiftCard({ gift }) {
       return;
     }
 
-    if (profileId) {
-      navigate(`/perfil/${profileId}?id=${gift.id}`);
+    const profilePath = buildProfilePathFromGiftId(gift.id);
+    if (profilePath) {
+      navigate(`${profilePath}?id=${gift.id}`);
     }
   };
 
@@ -29,17 +28,24 @@ export default function ThemedGiftCard({ gift }) {
     <article className="themed-gift-card">
       <div className="themed-gift-card__image-wrap">
         {gift.image ? (
-          <img
-            src={getImageUrl(gift.image)}
-            alt={displayTitle}
-            className="themed-gift-card__image"
-            loading="lazy"
-            onError={(event) => {
-              if (!event.currentTarget.src.includes('/images/placeholder.jpg')) {
-                event.currentTarget.src = getImageUrl('/images/placeholder.jpg');
-              }
-            }}
-          />
+          <button
+            type="button"
+            onClick={handleClick}
+            className="themed-gift-card__image-action"
+            aria-label={`Abrir detalle de ${displayTitle}`}
+          >
+            <img
+              src={getImageUrl(gift.image)}
+              alt={displayTitle}
+              className="themed-gift-card__image"
+              loading="lazy"
+              onError={(event) => {
+                if (!event.currentTarget.src.includes('/images/placeholder.jpg')) {
+                  event.currentTarget.src = getImageUrl('/images/placeholder.jpg');
+                }
+              }}
+            />
+          </button>
         ) : (
           <div className="themed-gift-card__placeholder">Sin imagen</div>
         )}
