@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { motion } from 'framer-motion';
-import { ArrowLeft, Clock, Share2, Check, Tag, ExternalLink, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Clock, Share2, Check, ExternalLink } from 'lucide-react';
 
-import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import EmojiText from '@/components/EmojiText';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -18,7 +16,6 @@ import {
   getProfileGiftCollections,
   getProfileIdFromGiftId,
   getProfileSlug,
-  profileSegmentById,
   profileDisplayLabels,
   relatedProfilesMap,
   profileSEOTitles,
@@ -102,12 +99,12 @@ function ProfilePage() {
   const profileSlugMap = {
     'regalos-autocuidado': 'vidaconsciente',
     'sin-ocasion-especial': 'sin_ocasion_especial',
-    'detalle': 'sin_ocasion_especial',
-    'solo_porque_si': 'sin_ocasion_especial',
+    detalle: 'sin_ocasion_especial',
+    solo_porque_si: 'sin_ocasion_especial',
     'nueva-etapa': 'nueva_etapa',
-    'despedida': 'nueva_etapa',
+    despedida: 'nueva_etapa',
     'nuevo-trabajo': 'nueva_etapa',
-    'manitas': 'papa',
+    manitas: 'papa',
     'para-manitas': 'papa',
     'para-lectores': 'creativos',
     'para-ecologistas': 'vidaconsciente',
@@ -166,22 +163,22 @@ function ProfilePage() {
   const relatedProfiles = useMemo(() => {
     const ids = relatedProfilesMap[profileId];
     if (!ids) return [];
+
     return ids
       .map((id) => ({
         id,
         title: id === 'basicos_utiles' ? 'Voy con prisa' : (profileDisplayLabels[id] || styleGuide.profiles[id]?.title || id),
       }))
-      .filter((p) => styleGuide.profiles[p.id]);
+      .filter((profile) => styleGuide.profiles[profile.id]);
   }, [profileId]);
 
-  const faqItems = useMemo(() => {
-    return profileFAQ[profileId] || [];
-  }, [profileId]);
+  const faqItems = useMemo(() => profileFAQ[profileId] || [], [profileId]);
 
   const isQuickPick = profileId === 'basicos_utiles';
   const isToughPick = profileId === 'quien_lo_tiene_todo';
   const pageTitle = isQuickPick ? 'Voy con prisa' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
   const pageSubtitle = isQuickPick ? 'Ideas seguras que siempre funcionan' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
+  const profileAudience = getProfileAudienceText(profileInfo?.title || pageTitle);
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
   const getGiftDetailPath = (gift) => buildProductPath(gift?.asin) || `/perfil/${getProfileSlug(profileId)}?id=${gift?.id}`;
   const profileDescription = profileMetaDescriptions[profileId] || profileInfo.public_description;
@@ -227,12 +224,12 @@ function ProfilePage() {
 
   if (!profileInfo) {
     return (
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="min-h-screen bg-[#F5F5F4] flex flex-col">
         <Header />
         <main className="flex-grow flex items-center justify-center p-6 text-center">
           <div>
-            <h2 className="text-2xl font-bold text-foreground mb-4">{profileId ? 'Perfil no configurado o en construcción' : 'Perfil no encontrado'}</h2>
-            <Link to="/" className="text-primary hover:underline flex items-center justify-center gap-2 font-bold transition-all">
+            <h2 className="text-2xl font-bold text-[#1C1917] mb-4">{profileId ? 'Perfil no configurado o en construcción' : 'Perfil no encontrado'}</h2>
+            <Link to="/" className="text-[#7C2D12] hover:underline flex items-center justify-center gap-2 font-bold transition-all">
               <ArrowLeft size={18} /> Volver al Inicio
             </Link>
           </div>
@@ -255,133 +252,173 @@ function ProfilePage() {
         {profileFaqSchema && <script type="application/ld+json">{JSON.stringify(profileFaqSchema)}</script>}
       </Helmet>
 
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="min-h-screen bg-[#F5F5F4] flex flex-col overflow-x-hidden">
         <Header />
 
-        <div className="bg-card border-b border-border py-5 sm:py-6">
-          <div className="max-w-[860px] mx-auto px-6 animate-in slide-in-from-bottom duration-700">
-            <Link to="/" className="inline-flex items-center gap-2 text-[13px] text-muted-foreground hover:text-foreground mb-4 transition-colors group">
-              <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> Volver a la selección
-            </Link>
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 text-center sm:text-left">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center bg-muted/5 rounded-full shrink-0 shadow-inner border border-border/50">
-                <EmojiText
-                  value={profileEmojis[profileId] || currentGift?.emoji || '🎁'}
-                  className="text-[40px] sm:text-[48px] leading-none shrink-0 filter drop-shadow-md"
-                  ariaLabel={pageTitle}
-                />
-              </div>
-              <div>
-                <div className="flex items-center gap-2 mb-1 justify-center sm:justify-start">
-                  <h1 className="text-[22px] sm:text-[28px] font-black text-foreground leading-tight uppercase tracking-tight">{pageTitle}</h1>
-                  <span className="text-[9px] font-bold text-[#1B4332] bg-[#1B4332]/10 px-2 py-0.5 rounded-full uppercase tracking-wider">Selección cuidada</span>
-                </div>
-                {pageSubtitle && (
-                  <p className="text-[12px] sm:text-[13px] font-semibold text-muted-foreground/60 uppercase tracking-[0.18em] mb-2">{pageSubtitle}</p>
-                )}
-                <div className="h-1.5 w-16 bg-primary mb-3 rounded-full mx-auto sm:mx-0" />
-                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed max-w-[600px] font-medium">{profileInfo.public_description}</p>
-                {profileInfo.support_text && (
-                  <p className="text-[13px] sm:text-[14px] text-muted-foreground/75 leading-relaxed max-w-[600px] font-normal mt-2">{profileInfo.support_text}</p>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
+        <main className="flex-grow py-12 px-6">
+          <div className="max-w-[1100px] mx-auto space-y-10">
+            <section className="rounded-[32px] border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
+              <div className="bg-[linear-gradient(135deg,#fffdf7_0%,#ffffff_55%,#f7f4ea_100%)] px-8 py-8 sm:px-10 sm:py-10 lg:px-12">
+                <Link to="/" className="inline-flex items-center gap-2 text-[13px] text-[#78716C] hover:text-[#1C1917] mb-6 transition-colors uppercase tracking-widest font-bold">
+                  <ArrowLeft size={14} /> Volver a la selección
+                </Link>
 
-        <main className="flex-grow py-8 sm:py-10 px-4 sm:px-6">
-          <div className="max-w-[920px] mx-auto space-y-10 sm:space-y-12">
-            {currentGift && (
-              <motion.section initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 100, damping: 20 }}>
-                <p className="text-[11px] font-black text-muted-foreground/70 uppercase tracking-[0.26em] mb-3 flex items-center justify-center sm:justify-start gap-2">
-                  <Tag size={12} /> Recomendación actual
-                </p>
-                <motion.div layout whileHover={{ y: -4 }} className="bg-card rounded-2xl border border-border shadow-soft overflow-hidden p-4 sm:p-5 md:p-6 transition-all hover:shadow-xl group/card relative">
-                  {currentGift.image && (
-                    <div className="mb-5 flex justify-center bg-muted/5 rounded-xl p-4 border border-border/50 shadow-inner group-hover/card:bg-muted/10 transition-colors duration-500 overflow-hidden">
-                      <motion.img
-                        layoutId={`gift-image-${currentGift.id}`}
-                        src={getImageUrl(currentGift.image)}
-                        alt={currentGift.product_name}
-                        className="max-h-[220px] sm:max-h-[240px] w-full object-contain"
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                        onError={(e) => {
-                          if (!e.target.src.includes('placeholder')) {
-                            e.target.src = '/images/placeholder.jpg';
-                          }
-                        }}
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-wrap items-center gap-2 mb-4">
-                    {currentGiftBadges.map((badge) => (
-                      <span
-                        key={badge}
-                        className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest"
-                      >
-                        {badge}
-                      </span>
-                    ))}
+                <div className="grid grid-cols-1 lg:grid-cols-[auto,1fr] gap-6 lg:gap-8 items-start">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[28px] border border-[#E7E5E4] bg-[#FAFAF9] shadow-inner flex items-center justify-center shrink-0">
+                    <EmojiText
+                      value={profileEmojis[profileId] || currentGift?.emoji || '🎁'}
+                      className="text-[50px] sm:text-[58px] leading-none shrink-0"
+                      ariaLabel={pageTitle}
+                    />
                   </div>
-                  <Link to={getGiftDetailPath(currentGift)} className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight hover:text-primary transition-colors block">{currentGift.product_name}</Link>
-                  <div className="mb-5 text-center sm:text-left">
-                    <div className="text-[24px] sm:text-[26px] font-black" style={{ color: currentGiftPriceColor }}>
-                      {getPriceLabel(currentGift.price_range)}
+
+                  <div className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                          Perfil editorial
+                        </span>
+                        {pageSubtitle && (
+                          <span className="text-[11px] font-black text-[#78716C] uppercase tracking-[0.18em]">
+                            {pageSubtitle}
+                          </span>
+                        )}
+                      </div>
+
+                      <h1 className="text-[34px] sm:text-[42px] font-black text-[#1C1917] leading-tight tracking-tight uppercase">
+                        {pageTitle}
+                      </h1>
                     </div>
-                    <div className="text-[13px] text-muted-foreground font-semibold tracking-wide mt-1">
-                      {currentGiftPriceHint}
-                    </div>
-                  </div>
-                  <blockquote className="border-l-4 border-primary pl-4 mb-6 py-2 bg-primary/5 rounded-r-xl">
-                    <p className="text-[14px] sm:text-[16px] italic text-foreground font-medium leading-[1.7]">&ldquo;{currentGift.justification}&rdquo;</p>
-                  </blockquote>
-                  <div className="bg-muted/5 rounded-xl p-4 sm:p-5 mb-6 border border-border/50">
-                    <p className="text-[11px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-2">Por qué funciona</p>
-                    <p className="text-[14px] sm:text-[15px] text-muted-foreground leading-[1.7] font-medium">{currentGift.why_it_works}</p>
-                    {currentGift.note && (
-                      <p className="text-[13px] sm:text-[14px] text-muted-foreground/80 leading-[1.7] italic mt-3">{currentGift.note}</p>
+
+                    <p className="text-[16px] text-[#57534E] leading-loose max-w-[760px] font-medium">
+                      {profileInfo.public_description}
+                    </p>
+
+                    {profileInfo.support_text && (
+                      <p className="text-[15px] text-[#78716C] leading-loose max-w-[760px]">
+                        {profileInfo.support_text}
+                      </p>
                     )}
-                  </div>
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col sm:flex-row gap-4">
-                    <Link
-                      to={getGiftDetailPath(currentGift)}
-                      className="flex-1 flex items-center justify-center gap-2 bg-[#1B4332] hover:bg-[#163527] text-white py-1 px-5 rounded-full transition-all shadow-md text-[1rem]"
-                    >
-                      <span style={{ fontWeight: 700 }}>Ver ficha</span>
-                    </Link>
-                    <motion.button
-                      whileTap={{ scale: 0.98 }}
-                      onClick={handleShare}
-                      className={`flex-1 flex items-center justify-center gap-2 font-bold py-1 px-5 rounded-full border transition-all text-[1rem] ${copied ? 'bg-white border-green-400 text-green-600' : 'bg-white text-muted-foreground border-[#C8E63A] hover:border-[#A8C420]'}`}
-                    >
-                      {copied ? (<><Check size={20} /> <span style={{ fontWeight: 800 }}>¡Copiado!</span></>) : (<><Share2 size={20} /> <span style={{ fontWeight: 800 }}>Compartir</span></>)}
-                    </motion.button>
+
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      <span className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-[#78716C]">
+                        Recomendación principal + alternativas curadas
+                      </span>
+                      {relatedProfiles.length > 0 && (
+                        <span className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-[#78716C]">
+                          {relatedProfiles.length} perfiles relacionados
+                        </span>
+                      )}
                     </div>
-                    <p className="text-[12px] text-muted-foreground/75 font-medium leading-relaxed text-center sm:text-left">
-                      La compra en Amazon se abre dentro de la ficha, después del análisis y de las recomendaciones relacionadas.
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {currentGift && (
+              <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:items-start">
+                <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 flex items-center justify-center aspect-square border border-[#E7E5E4]">
+                  {currentGift.image && (
+                    <img
+                      src={getImageUrl(currentGift.image)}
+                      alt={currentGift.product_name}
+                      className="max-h-full max-w-full object-contain"
+                      onError={(e) => {
+                        if (!e.target.src.includes('placeholder')) {
+                          e.target.src = '/images/placeholder.jpg';
+                        }
+                      }}
+                    />
+                  )}
+                </div>
+
+                <div className="space-y-8">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="bg-[#E7F7E7] text-[#166534] text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                        Selección principal
+                      </span>
+                      {currentGiftBadges.map((badge) => (
+                        <span
+                          key={badge}
+                          className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest"
+                        >
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+
+                    <Link to={getGiftDetailPath(currentGift)} className="block text-[32px] sm:text-[38px] font-black text-[#1C1917] leading-tight tracking-tight hover:text-[#44403C] transition-colors">
+                      {currentGift.product_name}
+                    </Link>
+
+                    <div className="flex flex-col gap-1.5">
+                      <div className="text-[28px] font-black" style={{ color: currentGiftPriceColor }}>
+                        {getPriceLabel(currentGift.price_range)}
+                      </div>
+                      <div className="text-[14px] text-[#A8A29E] font-semibold tracking-wide">
+                        {currentGiftPriceHint}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-amber-50 rounded-3xl p-8 sm:p-10 border border-amber-100 relative shadow-inner">
+                    <div className="relative z-10">
+                      <h2 className="text-[13px] font-black text-amber-900 uppercase tracking-[0.2em] mb-4">
+                        Por qué la hemos puesto arriba
+                      </h2>
+                      <p className="text-[19px] text-amber-900 italic leading-relaxed font-serif">
+                        {currentGift.justification}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
+                    <h2 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
+                      Por qué funciona
+                    </h2>
+                    <p className="text-[15px] text-[#57534E] leading-loose font-medium">
+                      {currentGift.why_it_works}
                     </p>
                   </div>
-                </motion.div>
-              </motion.section>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Link
+                      to={getGiftDetailPath(currentGift)}
+                      className="flex items-center justify-center gap-2 bg-[#1C1917] hover:bg-[#F59E0B] text-white py-4 px-5 rounded-2xl transition-all shadow-lg text-[16px] font-bold"
+                    >
+                      Ver ficha completa
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className={`flex items-center justify-center gap-2 py-4 px-5 rounded-2xl border transition-all text-[16px] font-bold ${copied ? 'bg-white border-green-400 text-green-600' : 'bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#D6D3D1] hover:text-[#1C1917]'}`}
+                    >
+                      {copied ? (<><Check size={18} /> ¡Copiado!</>) : (<><Share2 size={18} /> Compartir perfil</>)}
+                    </button>
+                  </div>
+
+                  <p className="text-[13px] text-[#78716C] leading-relaxed font-medium">
+                    Esta página sirve para orientarte y comparar. La salida a Amazon solo aparece dentro de cada ficha, después del análisis del producto.
+                  </p>
+                </div>
+              </section>
             )}
 
             {relatedProfiles.length > 0 && (
-              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
-                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-2 opacity-70">
+              <section className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E7E5E4] shadow-sm">
+                <h2 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-3">
                   También puede interesarte
                 </h2>
-                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed font-medium mb-4">
-                  Si este perfil no encaja del todo, aquí tienes otros caminos cercanos para seguir explorando sin volver al inicio.
+                <p className="text-[15px] text-[#57534E] leading-loose font-medium mb-5 max-w-[760px]">
+                  Si {profileAudience ? `este universo para ${profileAudience}` : 'este perfil'} no encaja del todo, estos caminos cercanos te ayudan a seguir explorando sin volver al inicio.
                 </p>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-3">
                   {relatedProfiles.map((profile) => (
                     <Link
                       key={profile.id}
                       to={`/perfil/${getProfileSlug(profile.id)}`}
-                      className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8E63A] hover:bg-[#F7FBEA] hover:text-[#1B4332]"
-                      style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
+                      className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCD34D] hover:bg-[#FFF7ED] hover:text-[#9A3412]"
                     >
                       {profile.title}
                     </Link>
@@ -391,23 +428,26 @@ function ProfilePage() {
             )}
 
             {curatedAlternatives.length > 0 && (
-              <section>
-                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] flex items-center gap-2 mb-1 opacity-70">
-                  <Clock size={16} /> Otras ideas en esta línea
-                </h2>
-                <p className="text-[11px] text-muted-foreground/60 mb-6 font-medium">
-                  Selección breve para comparar sin convertir esta página en un archivo de catálogo.
-                  {remainingIdeasCount > 0 ? ` ${remainingIdeasCount} ideas más siguen accesibles desde búsqueda y navegación interna.` : ''}
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                  {curatedAlternatives.map((item, index) => (
-                    <div key={item.id} className={`bg-card rounded-2xl border border-border overflow-hidden flex flex-col p-5 shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1 animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
+              <section className="space-y-5">
+                <div>
+                  <h2 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.25em] flex items-center gap-2 mb-2">
+                    <Clock size={16} /> Otras ideas en esta línea
+                  </h2>
+                  <p className="text-[14px] text-[#78716C] leading-relaxed font-medium max-w-[760px]">
+                    Selección breve para comparar sin convertir esta página en un archivo de catálogo.
+                    {remainingIdeasCount > 0 ? ` ${remainingIdeasCount} ideas más siguen accesibles desde búsqueda y navegación interna.` : ''}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {curatedAlternatives.map((item) => (
+                    <article key={item.id} className="bg-white rounded-3xl border border-[#E7E5E4] overflow-hidden flex flex-col p-5 shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg">
                       {item.image && (
-                        <div className="h-[170px] mb-5 flex items-center justify-center bg-muted/5 rounded-xl border border-border/50">
+                        <div className="h-[180px] mb-5 flex items-center justify-center bg-[#FAFAF9] rounded-2xl border border-[#E7E5E4] p-4">
                           <img
                             src={getImageUrl(item.image)}
                             alt={item.product_name}
-                            className="max-h-[135px] w-full object-contain transition-transform duration-700 hover:scale-110"
+                            className="max-h-[140px] w-full object-contain"
                             onError={(e) => {
                               if (!e.target.src.includes('placeholder')) {
                                 e.target.src = '/images/placeholder.jpg';
@@ -416,38 +456,46 @@ function ProfilePage() {
                           />
                         </div>
                       )}
+
                       <div className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1" style={{ color: item.priceColor, backgroundColor: `${item.priceColor}14` }}>
                         <span className="text-[10px] font-black uppercase tracking-wider">{item.priceLabel}</span>
                         <span className="text-[10px] font-black uppercase tracking-wider opacity-90">·</span>
                         <span className="text-[10px] font-black uppercase tracking-wider">{item.priceCopy}</span>
                       </div>
-                      <Link to={getGiftDetailPath(item)} onClick={() => window.scrollTo(0, 0)} className="text-[17px] font-black text-foreground mb-2.5 line-clamp-2 leading-[1.18] tracking-tight hover:text-primary transition-colors">{item.product_name}</Link>
-                      <p className="text-[13px] sm:text-[14px] text-muted-foreground italic mb-5 line-clamp-3 font-medium opacity-80 leading-[1.7]">&ldquo;{item.justification}&rdquo;</p>
-                      <div className="flex items-center justify-between mt-auto pt-5 border-t border-border/50">
-                        <span className="text-[15px] sm:text-[16px] font-black" style={{ color: item.priceColor }}>{item.priceCopy}</span>
-                        <Link to={getGiftDetailPath(item)} onClick={() => window.scrollTo(0, 0)} className="text-[14px] font-bold flex items-center gap-1 hover:gap-2 transition-all" style={{ color: '#008000' }}>
+
+                      <Link to={getGiftDetailPath(item)} className="block text-[18px] font-black text-[#1C1917] mb-3 leading-[1.2] tracking-tight hover:text-[#44403C] transition-colors">
+                        {item.product_name}
+                      </Link>
+
+                      <p className="text-[14px] text-[#57534E] italic mb-5 line-clamp-4 font-medium leading-[1.7]">
+                        &ldquo;{item.justification}&rdquo;
+                      </p>
+
+                      <div className="flex items-center justify-between mt-auto pt-4 border-t border-[#E7E5E4]">
+                        <span className="text-[15px] font-black" style={{ color: item.priceColor }}>{item.priceCopy}</span>
+                        <Link to={getGiftDetailPath(item)} className="text-[14px] font-bold flex items-center gap-1 text-[#7C2D12] hover:gap-2 transition-all">
                           Ver ficha <ExternalLink size={14} />
                         </Link>
                       </div>
-                    </div>
+                    </article>
                   ))}
                 </div>
               </section>
             )}
 
             {faqItems.length > 0 && (
-              <section>
-                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-4 opacity-70">
+              <section className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E7E5E4] shadow-sm">
+                <h2 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.25em] mb-5">
                   Preguntas frecuentes
                 </h2>
                 <div className="space-y-3">
                   {faqItems.map((faq, idx) => (
-                    <details key={idx} className="bg-card rounded-xl border border-border/50 overflow-hidden group">
-                      <summary className="cursor-pointer px-4 py-3.5 text-[14px] font-bold text-foreground hover:bg-muted/5 transition-colors list-none flex items-center justify-between">
+                    <details key={idx} className="rounded-2xl border border-[#E7E5E4] bg-[#FAFAF9] overflow-hidden group">
+                      <summary className="cursor-pointer px-5 py-4 text-[15px] font-bold text-[#1C1917] hover:bg-white transition-colors list-none flex items-center justify-between">
                         {faq.q}
                       </summary>
-                      <div className="px-4 pb-4 pt-1">
-                        <p className="text-[13px] text-muted-foreground leading-relaxed font-medium">{faq.a}</p>
+                      <div className="px-5 pb-5 pt-1">
+                        <p className="text-[14px] text-[#57534E] leading-loose font-medium">{faq.a}</p>
                       </div>
                     </details>
                   ))}

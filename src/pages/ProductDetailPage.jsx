@@ -232,6 +232,60 @@ function getRelatedProfilesForProduct(product, primaryProfileId) {
         .slice(0, 2);
 }
 
+function getProfileFitSummary(product, profile) {
+    const audience = getProfileAudienceText(profile?.title) || 'quien quieres regalar';
+    const archetype = detectArchetype(String(product?.product_name || ''));
+    const primaryContext = Array.isArray(product?.classification?.use_contexts)
+        ? String(product.classification.use_contexts[0] || '').trim().toLowerCase()
+        : '';
+    const giftType = String(product?.classification?.gift_type || '').trim().toLowerCase();
+    const practicalityLevel = String(product?.classification?.practicality_level || '').trim().toLowerCase();
+    const riskLevel = String(product?.classification?.risk_level || '').trim().toLowerCase();
+    const editorialSlot = String(product?.derived?.editorial_slot || '').trim().toLowerCase();
+
+    const contextLabel = USE_CONTEXT_LABELS[primaryContext]?.toLowerCase() || '';
+    const isPractical = practicalityLevel === 'alto' || giftType === 'practico' || giftType === 'accesorio';
+    const isLowRisk = riskLevel === 'bajo' || editorialSlot === 'apuesta_segura';
+
+    if (archetype === 'experience') {
+        return `Muy buena opción para ${audience} cuando el regalo pide más plan compartido que objeto acumulado.`;
+    }
+
+    if (archetype === 'wellness') {
+        return `Se agradece especialmente con ${audience} cuando buscas cuidado visible, alivio diario y poca complicación.`;
+    }
+
+    if (archetype === 'decor') {
+        return `Gana fuerza con ${audience} si quieres un regalo con presencia en casa y recorrido más allá del momento de abrirlo.`;
+    }
+
+    if (archetype === 'tech') {
+        return isLowRisk
+            ? `Una recomendación fácil de defender para ${audience} cuando buscas utilidad clara y mejora visible.`
+            : `Brilla más con ${audience} si quieres una mejora tangible que se note desde los primeros usos.`;
+    }
+
+    if (archetype === 'practical') {
+        return isPractical
+            ? `Una recomendación fácil de defender para ${audience} cuando lo importante es acertar sin complicarlo.`
+            : `Tiene más sentido con ${audience} cuando buscas resolver algo concreto con un regalo que entre bien a la primera.`;
+    }
+
+    if (giftType === 'comida') {
+        return `Muy buena salida con ${audience} cuando el gesto importa más que la duración y quieres quedar bien sin forzar demasiado.`;
+    }
+
+    if (contextLabel) {
+        return `Tiene más sentido con ${audience} cuando buscas una idea que funcione bien ${contextLabel} y no pida demasiada explicación.`;
+    }
+
+    if (isLowRisk) {
+        return `Una recomendación fácil de defender para ${audience} cuando quieres acertar con naturalidad.`;
+    }
+
+    return `Aquí funciona mejor con ${audience} cuando buscas una idea convincente, fácil de regalar y fácil de agradecer.`;
+}
+
 function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
@@ -257,6 +311,10 @@ function ProductDetailPage() {
         [product, profileId]
     );
     const profileAudience = profile ? getProfileAudienceText(profile.title) : '';
+    const profileFitSummary = useMemo(
+        () => (product && profile ? getProfileFitSummary(product, profile) : ''),
+        [product, profile]
+    );
     const productSchema = product ? {
         '@context': 'https://schema.org',
         '@type': 'Product',
@@ -341,16 +399,26 @@ function ProductDetailPage() {
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:items-start">
                             {/* Product Image Section */}
-                            <div className="bg-white rounded-3xl shadow-xl p-12 flex items-center justify-center aspect-square border border-[#E7E5E4] sticky top-[100px]">
-                                <img
-                                    src={getImageUrl(product.image)}
-                                    alt={product.product_name}
-                                    className="max-h-full max-w-full object-contain"
-                                />
+                            <div className="order-2 lg:order-1 lg:sticky lg:top-[100px]">
+                                <a
+                                    href={product.affiliate_url_format}
+                                    target="_blank"
+                                    rel="noopener noreferrer sponsored"
+                                    className="block bg-white rounded-3xl shadow-xl p-12 border border-[#E7E5E4] transition-transform duration-200 hover:-translate-y-1 hover:shadow-2xl"
+                                    style={{ textDecoration: 'none' }}
+                                >
+                                    <div className="flex items-center justify-center aspect-square">
+                                        <img
+                                            src={getImageUrl(product.image)}
+                                            alt={product.product_name}
+                                            className="max-h-full max-w-full object-contain"
+                                        />
+                                    </div>
+                                </a>
                             </div>
 
                             {/* Product Info Section */}
-                            <div className="space-y-10">
+                            <div className="order-1 lg:order-2 space-y-10">
                                 <div className="space-y-4">
                                     <div className="flex flex-wrap items-center gap-3">
                                         {productBadges.map((badge) => (
@@ -500,10 +568,10 @@ function ProductDetailPage() {
                                 {profile && (
                                     <div className="pt-8 border-t border-[#E7E5E4]">
                                         <h4 className="text-[13px] font-bold text-[#78716C] uppercase tracking-widest mb-4 italic">
-                                            ¿Por qué encaja con {profileAudience || profile.title.toLowerCase()}?
+                                            Cuándo tiene más sentido
                                         </h4>
                                         <p className="text-[14px] text-[#57534E] leading-loose">
-                                            Basado en el perfil estratégico de {profileAudience || profile.title.toLowerCase()}, este producto prioriza {profile.keywords.slice(0, 3).join(', ')} para asegurar un acierto rotundo, evitando lo genérico y buscando la excelencia en lo cotidiano.
+                                            {profileFitSummary}
                                         </p>
 
                                         {relatedProfiles.length > 0 && (
