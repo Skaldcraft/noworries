@@ -1621,12 +1621,6 @@
     "derived": {
       "editorial_slot": "sorpresa"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "entre-partidos"
-    ],
     "searchTerms": [
       "maquina burbujas",
       "bubble maker",
@@ -2259,6 +2253,61 @@
       "podcasting",
       "gaming",
       "grabacion vocal"
+    ]
+  },
+  {
+    "id": "for-gamers-35-70-fc26-ps5",
+    "recipient": "PARA VIDEOJUGADORES",
+    "emoji": "🎮",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0FGKM6HP8",
+    "product_name": "EA SPORTS FC 26 Standard Edition PS5",
+    "profiles": [
+      "Para videojugadores"
+    ],
+    "justification": "Aquí el encaje se entiende solo: si alguien juega en consola y además vive el fútbol con ganas, pocas ideas resultan más directas que el FC 26. Tiene muy buena entrada porque no obliga a traducir el regalo: es partido, pique, plantilla, modos online y esa conversación constante sobre equipos, tácticas y amistosos en casa.",
+    "why_it_works": "Reúne clubes, selecciones, estadios y modos de juego suficientes para que no se quede en una partida puntual, y además funciona muy bien tanto en solitario como con amigos en casa o online. Justo por eso entra solo en previas, ratos entre partidos o noches de sofá, con bastante más sentido que otros regalos más ambiguos cuando la idea es seguir en clave fútbol incluso con el mando en la mano.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FGKM6HP8/?tag=skaldcraft-21",
+      "image": "/images/sports-videojuego.jpg",
+    "classification": {
+      "primary_profile": "para_videojugadores",
+      "secondary_profiles": [
+        "adolescentes"
+      ],
+      "gift_type": "hobby",
+      "use_contexts": [
+        "juego",
+        "casa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Acierto muy claro cuando se quiere mantener el plan futbolero también entre partidos y con margen real de uso repetido."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos",
+      "aficionado-experto"
+    ],
+    "searchTerms": [
+      "ea sports fc 26",
+      "fc 26 ps5",
+      "videojuego futbol",
+      "playstation 5 futbol",
+      "fifa ps5",
+      "cross play",
+      "ultimate team"
     ]
   },
   {
@@ -4165,6 +4214,57 @@
     ]
   },
   {
+    "id": "just-because-15-35-japan-box",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B09VQ1G31R",
+    "product_name": "Caja sorpresa de dulces y snacks japoneses",
+    "justification": "Tiene muy buena entrada cuando quieres regalar algo diferente sin ponerte intensamente personal, porque convierte un detalle sencillo en una pequeña experiencia de descubrimiento. Funciona especialmente bien si el plan es abrir la caja, curiosear sabores raros y comentar qué gusta más o menos, así que encaja mejor que otros regalos correctos pero planos cuando hay sofá, partido y gente alrededor.",
+    "why_it_works": "La gracia está en la variedad: mezcla chuches, chocolates, caramelos, snacks, ramen y bebidas japonesas en una sola caja, así que da bastante juego para probar, compartir y sacar conversación sin montar nada más. Como entra fácil en una tarde en casa y deja ese punto de sorpresa de ir abriendo productos distintos, suele sentirse más especial que un detalle pequeño convencional.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09VQ1G31R/?tag=skaldcraft-21",
+      "image": "/images/japan-box.webp",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "secondary_profiles": [
+        "mejor_amigo"
+      ],
+      "gift_type": "comida",
+      "use_contexts": [
+        "casa",
+        "compartir"
+      ],
+      "effort_level": "facil",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle con efecto sorpresa real para abrir, probar y comentar en grupo sin necesidad de conocer gustos muy concretos."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "japan box",
+      "dulces japoneses",
+      "snacks japoneses",
+      "chuches japonesas",
+      "ramen japones",
+      "caja sorpresa japonesa",
+      "regalo exotico"
+    ]
+  },
+  {
     "id": "for-invisible-friend-under15-esponja-scrub",
     "recipient": "PARA AMIGO INVISIBLE",
     "emoji": "🕵️‍♂️",
@@ -4279,12 +4379,6 @@
     },
     "profileTags": [
       "gente_tecnologica"
-    ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "ver-en-casa"
     ],
     "searchTerms": [
       "organizador",
