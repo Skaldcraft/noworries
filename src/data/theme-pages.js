@@ -8,7 +8,7 @@ export const themePages = {
         title: 'Para ver el Mundial en casa',
         useCaseTags: ['ver-en-casa', 'ambiente'],
         profileTags: ['gente_tecnologica', 'basicos_utiles'],
-        limit: 6,
+        limit: 9,
       },
       {
         id: 'productos-viaje',
@@ -16,7 +16,7 @@ export const themePages = {
         title: 'Para viajar al Mundial',
         useCaseTags: ['viajar'],
         profileTags: ['viajeros', 'basicos_utiles'],
-        limit: 6,
+        limit: 9,
       },
       {
         id: 'productos-compartir',
@@ -24,7 +24,7 @@ export const themePages = {
         title: 'Para los ratos entre partidos',
         useCaseTags: ['entre-partidos', 'aficionado-experto'],
         profileTags: ['mejor_amigo', 'sin_ocasion_especial'],
-        limit: 6,
+        limit: 9,
       },
       {
         id: 'productos-animar',

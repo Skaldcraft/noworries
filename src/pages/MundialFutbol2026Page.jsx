@@ -210,7 +210,7 @@ export default function MundialFutbol2026Page() {
             <article className="worldcup-guide__card">
               <h3>El mayor torneo de la historia</h3>
               <p>
-                La Copa Mundial de Fútbol 2026 será un evento histórico: 48 selecciones disputando 104 partidos en tres países anfitriones —México, Estados Unidos y Canadá—. Más partidos significa también más oportunidades de reunión y disfrute, tanto en casa como si tienes la suerte de viajar a alguna sede.
+                La Copa Mundial de Fútbol 2026 será un evento histórico: 48 selecciones que disputarán 104 partidos en tres países anfitriones —México, Estados Unidos y Canadá—. Más partidos significa también más oportunidades de reunión y disfrute, tanto en casa como si tienes la suerte de viajar a alguna sede.
               </p>
             </article>
 

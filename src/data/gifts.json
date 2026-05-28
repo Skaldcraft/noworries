@@ -78,6 +78,16 @@
     "derived": {
       "editorial_slot": "valor_percibido"
     },
+    "profileTags": [
+      "pareja"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "recuerdos",
+      "animacion"
+    ],
     "searchTerms": [
       "pareja",
       "aniversario",
@@ -620,6 +630,12 @@
     "derived": {
       "editorial_slot": "practico"
     },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
     "searchTerms": [
       "papa",
       "padre",
@@ -1086,6 +1102,15 @@
     "derived": {
       "editorial_slot": "practico"
     },
+    "profileTags": [
+      "mejor_amigo"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
     "searchTerms": [
       "tablas",
       "bambu",
@@ -1557,6 +1582,12 @@
     "derived": {
       "editorial_slot": "sorpresa"
     },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
     "searchTerms": [
       "maquina burbujas",
       "bubble maker",
@@ -2171,6 +2202,13 @@
     "derived": {
       "editorial_slot": "valor_percibido"
     },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "animacion",
+      "recuerdos"
+    ],
     "searchTerms": [
       "microfono dinamico",
       "tonor td510",
@@ -2267,6 +2305,12 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "animacion"
+    ],
     "searchTerms": [
       "barra",
       "monitor",
@@ -2314,9 +2358,11 @@
     "profileTags": [
       "gente_tecnologica"
     ],
-    "eventTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
     "useCaseTags": [
-      "ver-en-casa",
+      "animacion",
       "recuerdos"
     ],
     "searchTerms": [
@@ -2518,6 +2564,15 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
+    ],
     "searchTerms": [
       "bastones",
       "senderismo",
@@ -2694,6 +2749,15 @@
     "derived": {
       "editorial_slot": "sorpresa"
     },
+    "profileTags": [
+      "mejor_amigo"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
     "searchTerms": [
       "bolos",
       "finlandeses",
@@ -2834,9 +2898,7 @@
       "vidaconsciente"
     ],
     "eventTags": [],
-    "useCaseTags": [
-      "viajar"
-    ],
+    "useCaseTags": [],
     "searchTerms": [
       "filtro",
       "infusor",
@@ -3172,7 +3234,9 @@
     "profileTags": [
       "viajeros"
     ],
-    "eventTags": [],
+    "eventTags": [
+      "mundial-2026"
+    ],
     "useCaseTags": [
       "viajar"
     ],
@@ -3216,6 +3280,12 @@
     },
     "profileTags": [
       "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
     ],
     "searchTerms": [
       "mochila",
@@ -3269,8 +3339,7 @@
       "mundial-2026"
     ],
     "useCaseTags": [
-      "viajar",
-      "recuerdos"
+      "viajar"
     ],
     "searchTerms": [
       "camara",
@@ -3322,6 +3391,57 @@
       "microplane",
       "master",
       "series"
+    ]
+  },
+  {
+    "id": "for-cooks-15-35-palomitera-taurus",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B00N9PX4C4",
+    "product_name": "Palomitera Taurus Pop'N'Corn sin aceite",
+    "justification": "Tiene muy buena entrada cuando alguien disfruta montando plan en casa porque convierte algo tan simple como hacer palomitas en un ritual de partido, peli o sofá con gente. Además, al funcionar con aire caliente y sin aceite, se siente ligera, fácil y bastante más apañada que una compra impulsiva cualquiera.",
+    "why_it_works": "Prepara palomitas en apenas 2 o 3 minutos con un solo botón, sin sartenes ni complicaciones, así que no da pereza sacarla incluso cuando el plan surge sobre la marcha. Como ocupa poco, se limpia fácil y deja ese ambiente inmediato de cine en casa, termina saliendo más de lo que parece en reuniones, previas o noches tranquilas.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00N9PX4C4/?tag=skaldcraft-21",
+      "image": "/images/palomitera.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "secondary_profiles": [
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "casa",
+        "compartir"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Funciona especialmente bien cuando el regalo busca activar plan en casa y no solo añadir otro utensilio de cocina más."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "palomitera",
+      "palomitas",
+      "popcorn",
+      "taurus",
+      "cine en casa",
+      "snack",
+      "partido"
     ]
   },
   {
@@ -3398,6 +3518,12 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
     "searchTerms": [
       "gafas perezosas",
       "prisma 90 grados",
@@ -3596,6 +3722,15 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
+    "profileTags": [
+      "sin_ocasion_especial"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
     "searchTerms": [
       "caja",
       "chocolates",
