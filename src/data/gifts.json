@@ -630,12 +630,6 @@
     "derived": {
       "editorial_slot": "practico"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "ver-en-casa"
-    ],
     "searchTerms": [
       "papa",
       "padre",
@@ -928,6 +922,57 @@
     ]
   },
   {
+    "id": "for-best-friend-under15-fundas-cerveza",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B0D8L7CRVK",
+    "product_name": "Pack de 12 fundas de neopreno para latas con frases cerveceras",
+    "justification": "Tiene ese punto de detalle fácil y con gracia que entra muy bien con un mejor amigo o amiga cuando el plan real pasa por ver un partido, montar una previa o juntarse sin demasiada ceremonia. No pretende impresionar por lujo, sino por tono: es de esos regalos que se entienden al momento y ya te colocan en situación de sofá, latas frías y comentarios de partido.",
+    "why_it_works": "Vienen 12 fundas distintas, se ponen y quitan en segundos y ayudan a mantener la bebida fría mientras cada uno identifica la suya sin líos, así que funcionan especialmente bien cuando hay gente en casa. Además, al ser de neopreno, plegables y reutilizables, no se quedan en la broma de un día: reaparecen en barbacoas, piscinas, playas o cualquier quedada donde haya bebida en lata.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D8L7CRVK/?tag=skaldcraft-21",
+      "image": "/images/fundas-cerveza.webp",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "secondary_profiles": [
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "quedada",
+        "casa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle ligero y muy contextual para amistades con plan de partido, latas frías y reuniones informales en casa o fuera."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "fundas cerveza",
+      "neopreno latas",
+      "beer sleeves",
+      "beer can cooler",
+      "previa",
+      "partido en casa",
+      "regalo divertido cerveza"
+    ]
+  },
+  {
     "id": "for-best-friend-15-35-throw-throw",
     "recipient": "PARA TU MEJOR AMIGO/A",
     "emoji": "👯‍♂️",
@@ -1104,12 +1149,6 @@
     },
     "profileTags": [
       "mejor_amigo"
-    ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "entre-partidos"
     ],
     "searchTerms": [
       "tablas",
@@ -2567,6 +2606,48 @@
     "profileTags": [
       "viajeros"
     ],
+    "searchTerms": [
+      "bastones",
+      "senderismo",
+      "plegables",
+      "anykuu"
+    ]
+  },
+  {
+    "id": "for-fitness-70-150-camara-deportiva",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "70-150",
+    "asin": "B0GQPVJ3CX",
+    "product_name": "Cámara de acción WiFi 4K portátil",
+    "justification": "Tiene mucho sentido para alguien deportista cuando el plan no es solo moverse, sino guardar bien lo vivido: rutas, bici, escapadas, pesca o días intensos fuera de casa. No se siente como una cámara más, sino como una opción compacta y bastante fácil de imaginar en aventura real, justo cuando apetece grabar sin cargar con algo aparatoso.",
+    "why_it_works": "Graba en 4K con estabilización, aguanta hasta 6 horas con su batería de 3000 mAh y suma lente giratoria, pantalla táctil y conexión WiFi para revisar o mover vídeos sin complicarse demasiado. Como cabe bien en mochila o bolsillo y está pensada para senderismo, ciclismo o viajes activos, no se queda en capricho técnico: entra de verdad en escapadas, deporte y recuerdos de ruta.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GQPVJ3CX/?tag=skaldcraft-21",
+      "image": "/images/camara-deportiva.webp",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "aventura",
+        "viajar"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Encaja muy bien cuando deporte y viaje se cruzan y apetece registrar mejor la experiencia sin cargar con una cámara grande."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "eventTags": [
       "mundial-2026"
     ],
@@ -2574,10 +2655,13 @@
       "viajar"
     ],
     "searchTerms": [
-      "bastones",
+      "camara deportiva",
+      "camara accion 4k",
+      "wifi",
+      "vlog viaje",
+      "ciclismo",
       "senderismo",
-      "plegables",
-      "anykuu"
+      "grabacion aventura"
     ]
   },
   {
@@ -2997,6 +3081,57 @@
       "funda refrescante",
       "arc chill",
       "homca"
+    ]
+  },
+  {
+    "id": "for-selfcare-35-70-respaldo-lectura",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0FP9QP62D",
+    "product_name": "Cojín para sofá y cama",
+    "justification": "Tiene mucho sentido con alguien que cuida su descanso y su cuerpo porque no promete lujo decorativo, sino comodidad real para leer, ver la tele o parar un rato sin pelearse con la postura. Es de esos regalos que se entienden rápido en cuanto imaginas cama, sofá y ese momento de querer relajarte sin andar recolocando cojines cada dos minutos.",
+    "why_it_works": "Su forma envolvente actúa como respaldo estable para espalda y cuello, así que ayuda a mantener una postura más cómoda durante lecturas largas, series o partidos enteros sin hundirse ni moverse tanto como un cojín normal. Justo por eso no se queda en un accesorio bonito: entra fácil en la rutina de casa y mejora de verdad esos ratos de descanso en los que suele aparecer la tensión cervical.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FP9QP62D/?tag=skaldcraft-21",
+      "image": "/images/respaldo-cama-sofa.webp",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "abuelos"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "descanso",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Muy buen regalo cuando lo importante es mejorar descanso y postura en casa con un cambio claro y cotidiano."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "ver-en-casa"
+    ],
+    "searchTerms": [
+      "cojin lectura",
+      "respaldo cama",
+      "respaldo sofa",
+      "soporte espalda",
+      "soporte cervical",
+      "ver la tv",
+      "leer en cama"
     ]
   },
   {
@@ -3445,6 +3580,57 @@
     ]
   },
   {
+    "id": "for-cooks-35-70-raclette-grill",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B08CHGF5MD",
+    "product_name": "Raclette o grill de mesa compacto",
+    "justification": "Tiene muy buena entrada cuando alguien disfruta montando comidas informales en casa porque no se queda en un utensilio más: propone plan, mesa compartida y bastante más conversación alrededor de la comida. Justo por eso funciona mejor que otros regalos de cocina más neutros cuando lo que apetece es juntar gente y alargar una tarde o una noche de partido.",
+    "why_it_works": "La piedra natural reparte bien el calor, el termostato permite ajustar la intensidad y las 8 sartenes hacen fácil que varias personas cocinen y gratinen a la vez sin complicarse demasiado. Como está pensada para 8 comensales y se limpia relativamente fácil, no se usa solo una vez por novedad: reaparece en cenas, picoteos largos y reuniones en casa donde la comida forma parte del plan.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B08CHGF5MD/?tag=skaldcraft-21",
+      "image": "/images/raclette-grill.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "secondary_profiles": [
+        "mejor_amigo"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "cocina",
+        "compartir"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Muy buen regalo cuando lo importante es activar plan de mesa compartida y no solo regalar otro accesorio de cocina correcto."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
+    "searchTerms": [
+      "raclette",
+      "grill mesa",
+      "parrilla electrica",
+      "queso fundido",
+      "cena compartida",
+      "picoteo",
+      "partido en casa"
+    ]
+  },
+  {
     "id": "for-creative-persons-under15-bloc-papel",
     "recipient": "PARA CREATIVOS",
     "emoji": "🎨",
@@ -3518,12 +3704,6 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "ver-en-casa"
-    ],
     "searchTerms": [
       "gafas perezosas",
       "prisma 90 grados",
