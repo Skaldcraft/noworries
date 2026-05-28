@@ -1,5 +1,3 @@
-import baseGifts from '../data/gifts.json';
-
 export const idToProfileMap = {
   'for-couple': 'pareja',
   'for-mom': 'mama',
@@ -147,24 +145,12 @@ export const PROFILE_EMOJI_MAP = {
 };
 
 // Emojis por perfil — usa PROFILE_EMOJI_MAP como fuente única.
-// La auto-derivación desde gifts.json se mantiene como respaldo
-// por si algún perfil nuevo en gifts.json aún no tiene entrada en PROFILE_EMOJI_MAP.
-export const profileEmojis = (() => {
-  const map = { ...PROFILE_EMOJI_MAP };
-  for (const gift of baseGifts) {
-    const baseId = Object.keys(idToProfileMap).find((prefix) => gift.id.startsWith(prefix));
-    const profileId = baseId ? idToProfileMap[baseId] : null;
-    if (profileId && !map[profileId] && gift.emoji) {
-      map[profileId] = gift.emoji;
-    }
-  }
-  return map;
-})();
+export const profileEmojis = { ...PROFILE_EMOJI_MAP };
 
 /**
  * Devuelve el emoji canónico del perfil para un giftId dado.
- * El emoji se obtiene de profileEmojis, que a su vez se deriva de gifts.json.
- * Al añadir un regalo nuevo, basta con poner el campo `emoji` correcto en gifts.json.
+ * El emoji se obtiene de PROFILE_EMOJI_MAP.
+ * Si aparece un perfil nuevo, añade aquí su emoji canónico.
  */
 export function getProfileEmoji(giftId) {
   const profileId = getProfileIdFromGiftId(giftId);

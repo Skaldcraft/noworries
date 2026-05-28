@@ -1,4 +1,4 @@
-import baseGifts from '@/data/gifts.json';
+import baseGifts from '@/data/gifts.json' with { type: 'json' };
 import { AMAZON_CONFIG } from '@/config';
 import { enrichGiftCopy } from '@/lib/giftCopy';
 import { enrichGiftClassification } from '@/lib/giftClassification';
