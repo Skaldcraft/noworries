@@ -1,4 +1,4 @@
-import baseGifts from '@/data/gifts.json';
+import baseGifts from '../data/gifts.json' with { type: 'json' };
 
 export const idToProfileMap = {
   'for-couple': 'pareja',

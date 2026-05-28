@@ -1,4 +1,4 @@
-import { getProfileIdFromGiftId, getProfileSlug } from '@/lib/profiles';
+import { getProfileIdFromGiftId, getProfileSlug } from './profiles.js';
 
 export const STATIC_SEO_PATHS = [
   '/',
