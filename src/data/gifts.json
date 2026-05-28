@@ -397,6 +397,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DRG9L1L9/?tag=skaldcraft-21",
     "image": "/images/colgante-personalizado.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "detalle",
+        "celebracion"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Joya con carga personal y lectura emocional clara cuando se quiere un regalo más íntimo que utilitario."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -419,6 +437,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GN9947VP/?tag=skaldcraft-21",
     "image": "/images/kit-de-spa.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "descanso",
+        "autocuidado"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Funciona mejor como invitación visible a parar y cuidarse, con un punto de mimo fácil de disfrutar en casa."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -482,6 +518,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BZHKD7M6/?tag=skaldcraft-21",
     "image": "/images/manta-sherpa.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "casa",
+        "descanso"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo muy fácil de usar y agradecer porque convierte sofá o cama en plan cómodo desde el primer día."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -749,6 +803,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CGXRFF6M/?tag=skaldcraft-21",
     "image": "/images/laser-lineas.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "practico",
+      "use_contexts": [
+        "bricolaje",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Herramienta muy defendible para papás manitas porque aporta precisión real y evita chapuzas en tareas de casa."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "laser",
       "lineas",
@@ -770,6 +842,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0973Z7YDS/?tag=skaldcraft-21",
     "image": "/images/bellroy-hide-&-seek.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "trabajo"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Accesorio premium para padres de estilo sobrio que usan cartera a diario y valoran acabados duraderos."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "papa",
       "padre",
@@ -835,6 +925,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0B5Y9RLVW/?tag=skaldcraft-21",
     "image": "/images/throw-juego.jpg",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "quedada",
+        "casa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Juego directo y muy fácil de sacar para amistades con humor y gusto por planes espontáneos."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "profileTags": [
       "mejor_amigo"
     ],
@@ -867,6 +975,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07X8CVLRP/?tag=skaldcraft-21",
     "image": "/images/guatafac.jpg",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "quedada",
+        "fiesta"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Juego con más chispa y caos social, pensado para amistades que disfrutan del pique y la risa rápida."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "profileTags": [
       "mejor_amigo"
     ],
@@ -900,6 +1026,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FL793JTL/?tag=skaldcraft-21",
     "image": "/images/karaoke-amiga.jpg",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "fiesta",
+        "casa"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Plan ruidoso y compartible para amistades que montan reuniones en casa y disfrutan siendo anfitrionas."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "karaoke",
       "cantar",
@@ -924,6 +1068,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D7HPG1M2/?tag=skaldcraft-21",
     "image": "/images/tabla-cortar.jpg",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "cocina"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo útil con guiño personal para amistades que cocinan, reciben gente y valoran objetos bonitos de uso real."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "tablas",
       "bambu",
@@ -944,6 +1106,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09296GQ55/?tag=skaldcraft-21",
     "image": "/images/cluebox.jpg",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "quedada",
+        "reto"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo con personalidad para amistades curiosas a las que les gusta resolver algo juntas y comentarlo después."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "mejor_amigo"
     ],
@@ -975,6 +1155,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FLK3K9HJ/?tag=skaldcraft-21",
     "image": "/images/calentador-manos.jpg",
+    "classification": {
+      "primary_profile": "abuelos",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "invierno",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Ayuda cómoda y directa para mayores que agradecen soluciones sencillas contra el frío en casa o paseo."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "calentador manos",
       "calor",
@@ -1000,6 +1198,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BX98DM61/?tag=skaldcraft-21",
     "image": "/images/lampara-cuello.jpg",
+    "classification": {
+      "primary_profile": "abuelos",
+      "gift_type": "practico",
+      "use_contexts": [
+        "lectura",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo muy funcional para mayores que leen, cosen o necesitan luz puntual sin depender de una lámpara fija."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "abuela",
       "abuelo",
@@ -1025,6 +1241,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "/images/almohadilla-terapeutica.jpg",
+    "classification": {
+      "primary_profile": "abuelos",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "descanso",
+        "bienestar"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Solución de alivio en casa para molestias reales de cuello y espalda, con uso fácil y recurrente."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "cojin masaje",
       "shiatsu",
@@ -1047,6 +1281,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07Z5M6GP9/?tag=skaldcraft-21",
     "image": "/images/escapada-deliciosa.jpg",
+    "classification": {
+      "primary_profile": "abuelos",
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "escapada",
+        "celebracion"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Escalón más ambicioso para abuelos que disfrutan de un plan tranquilo compartido y fácil de reservar."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "searchTerms": [
       "abuela",
       "abuelo",
@@ -1072,6 +1324,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FPXKK5N5/?tag=skaldcraft-21",
     "image": "/images/muselinas-bebe.jpg",
+    "classification": {
+      "primary_profile": "bebes",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "paseo"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Uno de esos básicos que entran sin esfuerzo porque resuelven mucho desde el primer día y siempre vienen bien de más."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "muselinas",
       "algodon",
@@ -1094,6 +1364,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0F3D2D96L/?tag=skaldcraft-21",
     "image": "/images/body-mama-bebe.jpg",
+    "classification": {
+      "primary_profile": "bebes",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "recuerdos",
+        "celebracion"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Funciona mejor como detalle emocional y vistoso para una etapa muy concreta que como compra puramente funcional."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "bebes"
     ],
@@ -1123,6 +1411,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B002YT8DQ8/?tag=skaldcraft-21",
     "image": "/images/sophie-jirafa.jpg",
+    "classification": {
+      "primary_profile": "bebes",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "calma",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Clásico muy fácil de defender porque se reconoce rápido, tiene uso real y rara vez desentona en este perfil."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "bebe",
       "recien nacido",
@@ -1148,6 +1454,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BQ77KZJ8/?tag=skaldcraft-21",
     "image": "/images/audio-bebe.jpg",
+    "classification": {
+      "primary_profile": "bebes",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "noche",
+        "casa"
+      ],
+      "effort_level": "potente",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Sube de nivel cuando se quiere regalar tranquilidad real a los nuevos padres, no solo un detalle mono."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "vigilabebes",
       "audio"
@@ -1167,6 +1491,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DMR1LB4F/?tag=skaldcraft-21",
     "image": "/images/gimnasio-bebe.jpg",
+    "classification": {
+      "primary_profile": "bebes",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "juego",
+        "desarrollo"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Tiene ese punto de regalo más vistoso y agradecido cuando se busca algo que acompañe muchos ratos de descubrimiento."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "gimnasio bebe",
       "actividades",
@@ -1192,6 +1534,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B08BMW9VKK/?tag=skaldcraft-21",
     "image": "/images/maquina-burbujas.jpg",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "cumpleanos",
+        "aire_libre"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy buena opción para levantar rápido una fiesta o una tarde en grupo sin pedir aprendizaje ni montaje complejo."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "maquina burbujas",
       "bubble maker",
@@ -1218,6 +1578,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D6FGGR79/?tag=skaldcraft-21",
     "image": "/images/piezas-escalada.jpg",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "movimiento",
+        "juego"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja mejor cuando se quiere regalar actividad física y reto, con una personalidad más marcada que otros juguetes de uso inmediato."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "juguete",
       "infantil",
@@ -1247,6 +1625,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B00NVDP3ZU/?tag=skaldcraft-21",
     "image": "/images/lego-classic.jpg",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "casa",
+        "creacion"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Apuesta clarísima por recorrido y reuso: casi siempre gusta, casi siempre vuelve a salir y envejece muy bien en casa."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "juguete",
       "infantil",
@@ -1277,6 +1673,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CT8FP9JH/?tag=skaldcraft-21",
     "image": "/images/tirolesa.jpg",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "aire_libre",
+        "aventura"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Se siente como regalo grande y memorable para casas con espacio y niños que disfrutan repitiendo plan fuera."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "juguete",
       "infantil",
@@ -1305,6 +1719,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FM3CJNV2/?tag=skaldcraft-21",
     "image": "/images/zapatillas-ruedas.jpg",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "parque",
+        "movimiento"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Combina uso real con efecto wow, así que entra bien cuando se quiere un regalo visible y muy recordable."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "juguete",
       "infantil",
@@ -1331,6 +1763,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FQ47MWNV/?tag=skaldcraft-21",
     "image": "/images/porteria-jardin.jpg",
+    "classification": {
+      "primary_profile": "ninos",
+      "secondary_profiles": [
+        "deportistas"
+      ],
+      "gift_type": "hobby",
+      "use_contexts": [
+        "jardin",
+        "deporte"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Es la pieza premium clara para niños futboleros con espacio, porque cambia de verdad lo que se puede hacer en casa."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "profileTags": [
       "ninos"
     ],
@@ -1366,6 +1819,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FSD7M3CC/?tag=skaldcraft-21",
     "image": "/images/tripode-movil.jpg",
+    "classification": {
+      "primary_profile": "adolescentes",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "creacion",
+        "movil"
+      ],
+      "effort_level": "facil",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo con personalidad muy clara para quien ya graba, sube cosas o juega con formato vídeo sin querer equipo grande."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "adolescentes",
       "gente_tecnologica"
@@ -1399,6 +1873,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D81C92T7/?tag=skaldcraft-21",
     "image": "/images/preguntas-futbol.jpg",
+    "classification": {
+      "primary_profile": "adolescentes",
+      "secondary_profiles": [
+        "deportistas"
+      ],
+      "gift_type": "hobby",
+      "use_contexts": [
+        "amigos",
+        "entretenimiento"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy fácil de colocar cuando el fútbol ya forma parte del grupo y apetece algo social, rápido y competitivo."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "profileTags": [],
     "eventTags": [
       "mundial-2026"
@@ -1421,6 +1916,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C3HCD34R/?tag=skaldcraft-21",
     "image": "/images/auriculares-soundcore.jpg",
+    "classification": {
+      "primary_profile": "adolescentes",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "uso_diario",
+        "movil"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Es de esos regalos muy sólidos porque encajan en música, estudio, trayectos y ratos de desconexión casi desde el primer día."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "profileTags": [
       "gente_tecnologica"
     ],
@@ -1457,6 +1973,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "/images/minibloc.jpg",
+    "classification": {
+      "primary_profile": "companeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "trabajo",
+        "escritorio"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle de oficina con utilidad clara y cero fricción para regalar en entorno laboral."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "temporizador visual",
       "productividad",
@@ -1479,6 +2013,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FSSFL4DM/?tag=skaldcraft-21",
     "image": "/images/set-plantas.jpg",
+    "classification": {
+      "primary_profile": "companeros",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "escritorio",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo amable y fácil de encajar cuando se busca algo profesional pero con un punto más humano y visible."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "juego",
       "plantas",
@@ -1504,6 +2056,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D3V6WJR3/?tag=skaldcraft-21",
     "image": "/images/cepillo-mascotas.jpg",
+    "classification": {
+      "primary_profile": "mascotas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cuidado",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle pequeño pero muy agradecido para quien convive con pelo, cepillado y mantenimiento casi a diario."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "cepillo",
       "vapor",
@@ -1524,6 +2094,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D6FYSNX2/?tag=skaldcraft-21",
     "image": "/images/cama-perro.jpg",
+    "classification": {
+      "primary_profile": "mascotas",
+      "secondary_profiles": [
+        "mejor_amigo"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "descanso",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Sube de nivel como regalo porque mejora algo que perro y dueño notan enseguida en descanso y mantenimiento."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "profileTags": [
       "mejor_amigo"
     ],
@@ -1553,6 +2144,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CCVBQRFX/?tag=skaldcraft-21",
     "image": "/images/gaming-microfono.jpg",
+    "classification": {
+      "primary_profile": "para_videojugadores",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "setup",
+        "juego"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Tiene buena lectura premium-media para gaming porque mejora voz, presencia y margen de crecimiento del setup."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "microfono dinamico",
       "tonor td510",
@@ -1583,6 +2195,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C89WNZCQ/?tag=skaldcraft-21",
     "image": "/images/teclado-plegable.jpg",
+    "classification": {
+      "primary_profile": "gente_tecnologica",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "movilidad",
+        "trabajo"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Accesorio muy útil para quien mezcla móvil, tablet y trabajo ligero fuera del escritorio habitual."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "teclado",
       "plegable",
@@ -1607,6 +2240,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0B5D6L3K1/?tag=skaldcraft-21",
     "image": "/images/barra-luz.jpg",
+    "classification": {
+      "primary_profile": "gente_tecnologica",
+      "secondary_profiles": [
+        "para_videojugadores"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "setup",
+        "escritorio"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Mejora rápida y visible para setup de trabajo o juego sin ocupar sitio ni complicar nada."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "barra",
       "monitor",
@@ -1630,6 +2284,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BX94BJFR/?tag=skaldcraft-21",
     "image": "/images/camara-web.jpg",
+    "classification": {
+      "primary_profile": "gente_tecnologica",
+      "secondary_profiles": [
+        "para_videojugadores"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "videollamada",
+        "setup"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Encaja como upgrade muy claro cuando se quiere mejorar imagen en trabajo, estudio o directos."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "profileTags": [
       "gente_tecnologica"
     ],
@@ -1659,6 +2334,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07TFGZ33M/?tag=skaldcraft-21",
     "image": "/images/altavoz-system-urban.jpg",
+    "classification": {
+      "primary_profile": "gente_tecnologica",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "musica",
+        "ambiente"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Aporta ese punto social y de disfrute diario que suele entrar muy bien en perfiles tech sin ser un gadget de nicho."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "gente_tecnologica"
     ],
@@ -1690,6 +2383,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CL6ZMTCG/?tag=skaldcraft-21",
     "image": "/images/barra-sonido.jpg",
+    "classification": {
+      "primary_profile": "gente_tecnologica",
+      "secondary_profiles": [
+        "para_videojugadores"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "tv",
+        "casa"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Premium claro para quien consume mucho contenido en casa y notará enseguida la mejora de audio."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "profileTags": [],
     "eventTags": [
       "mundial-2026"
@@ -1722,6 +2436,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07C4HBKPN/?tag=skaldcraft-21",
     "image": "/images/gorra-hombre.jpg",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "aire_libre",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle funcional para deporte y aire libre cuando interesa protegerse del sol sin cargar mochila."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "profileTags": [
       "deportistas"
     ],
@@ -1756,6 +2491,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DPFQVN3X/?tag=skaldcraft-21",
     "image": "/images/bastones-senderismo.jpg",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "senderismo",
+        "escapada"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo fácil de defender para senderistas porque mejora una afición concreta y se usa de verdad en ruta."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "bastones",
       "senderismo",
@@ -1777,6 +2533,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0181UY1U0/?tag=skaldcraft-21",
     "image": "/images/almohadilla-terapeutica.jpg",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "vidaconsciente"
+      ],
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "recuperacion",
+        "descanso"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Opción clara para deportistas que valoran aliviar sobrecargas y recuperarse mejor en casa."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "almohadilla",
       "terapeutica"
@@ -1796,6 +2573,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D5C1ZFY3/?tag=skaldcraft-21",
     "image": "/images/camiseta-mundial.jpg",
+    "classification": {
+      "primary_profile": "deportistas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "animacion",
+        "recuerdo"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo emocional para aficionados muy futboleros cuando importa más la identificación y el recuerdo que la técnica."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "deportistas"
     ],
@@ -1830,6 +2625,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FM71X5LC/?tag=skaldcraft-21",
     "image": "/images/smartwatch.jpg",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "entreno",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo bastante redondo para quien quiere medir actividad sin irse a wearables mucho más caros."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "reloj",
       "inteligente",
@@ -1851,6 +2667,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GPQCXPJ7/?tag=skaldcraft-21",
     "image": "/images/bolos-finlandeses.jpg",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "mejor_amigo"
+      ],
+      "gift_type": "hobby",
+      "use_contexts": [
+        "aire_libre",
+        "quedada"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "medio",
+      "editorial_note": "Plan activo y social para gente que disfruta moverse y picarse al aire libre sin tomárselo demasiado en serio."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "bolos",
       "finlandeses",
@@ -2108,6 +2945,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0G7GVJ8TD/?tag=skaldcraft-21",
     "image": "/images/portadocumentos.jpg",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "seguridad",
+        "viajar"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy fácil de defender cuando se busca un regalo de viaje útil desde el primer control o trayecto con aglomeraciones."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "profileTags": [
       "viajeros"
     ],
@@ -2141,6 +2996,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DQ8JRWWM/?tag=skaldcraft-21",
     "image": "/images/botella-plegable.jpg",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "ruta",
+        "viajar"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Tiene efecto hallazgo y se recuerda fácil por lo bien que resuelve agua y espacio en salidas o vuelos."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "profileTags": [
       "viajeros"
     ],
@@ -2175,6 +3048,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://amzn.to/4fFO9EJ",
     "image": "/images/candados-tsa.jpg",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "seguridad",
+        "equipaje"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Pequeño, claro y realmente útil para cualquiera que viaje con cierta frecuencia y quiera ir más tranquilo."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "profileTags": [
       "viajeros"
     ],
@@ -2208,6 +3099,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C23CTDTV/?tag=skaldcraft-21",
     "image": "/images/organizador-maleta.jpg",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "equipaje",
+        "viajar"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo comodín muy sólido para quien viaja a menudo y nota enseguida el valor del orden en maleta."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "profileTags": [
       "viajeros"
     ],
@@ -2236,6 +3145,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DBLWY1SG/?tag=skaldcraft-21",
     "image": "/images/lavadora-viaje.jpg",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "autonomia",
+        "viajar"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Tiene personalidad propia porque resuelve un problema de viaje muy concreto que no todo el mundo anticipa."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "viajeros"
     ],
@@ -2263,6 +3190,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FGXXL2V2/?tag=skaldcraft-21",
     "image": "/images/osprey-fairview.jpg",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "mochila",
+        "viajar"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Es la opción premium clara para gente viajera porque cambia de verdad comodidad, organización y durabilidad en ruta."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "profileTags": [
       "viajeros"
     ],
@@ -2290,6 +3235,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GKFK9DP1/?tag=skaldcraft-21",
     "image": "/images/camara-digital.jpg",
+    "classification": {
+      "primary_profile": "creativos",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "recuerdos",
+        "salida"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Escalón premium para perfiles creativos que quieren capturar mejor sus ideas, viajes o contenido."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "profileTags": [
       "creativos"
     ],
@@ -2327,6 +3293,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B00151WA06/?tag=skaldcraft-21",
     "image": "/images/rallador.jpg",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Herramienta pequeña pero muy seria para quien cocina a menudo y nota enseguida la diferencia en utensilios."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "rallador",
       "microplane",
@@ -2348,6 +3332,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B08MWLHFN6/?tag=skaldcraft-21",
     "image": "/images/papel-acuarela.jpg",
+    "classification": {
+      "primary_profile": "creativos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "creacion",
+        "detalle"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Base muy fácil de acertar para quien dibuja o pinta y siempre agradece material bueno a mano."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "bloc",
       "papel",
@@ -2369,6 +3371,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CT3WB8WW/?tag=skaldcraft-21",
     "image": "/images/gafas-perezosas.jpg",
+    "classification": {
+      "primary_profile": "creativos",
+      "secondary_profiles": [
+        "abuelos"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "lectura",
+        "descanso"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Objeto curioso pero muy utilizable para lectores intensivos que valoran comodidad física en ratos largos."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "gafas perezosas",
       "prisma 90 grados",
@@ -2394,6 +3417,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B00OAOOUC6/?tag=skaldcraft-21",
     "image": "/images/juego-pinceles.jpg",
+    "classification": {
+      "primary_profile": "creativos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "creacion",
+        "calma"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo con personalidad para quien disfruta más del proceso creativo pausado que de lo instantáneo."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "caligrafia",
       "china",
@@ -2414,6 +3455,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FP4PWJQW/?tag=skaldcraft-21",
     "image": "/images/sujetalibros.jpg",
+    "classification": {
+      "primary_profile": "creativos",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "casa",
+        "lectura"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Pieza de estantería útil y con presencia para perfiles que cuidan mucho su espacio creativo o lector."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "sujeta",
       "libros",
@@ -2435,6 +3494,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FQHY8LBR/?tag=skaldcraft-21",
     "image": "/images/atril.jpg",
+    "classification": {
+      "primary_profile": "creativos",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "lectura",
+        "escritorio"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Soporte muy práctico para leer, dibujar o consultar sin castigar postura ni llenar la mesa."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "atril",
       "rotacion",
@@ -2456,6 +3533,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0G69384QL/?tag=skaldcraft-21",
     "image": "/images/velas-aromaticas.jpg",
+    "classification": {
+      "primary_profile": "nuevo_hogar",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "casa",
+        "ambiente"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle fácil y muy presentable para ayudar a que una casa nueva empiece a sentirse más propia."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "velas",
       "aromaticas",
@@ -2477,6 +3572,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B08LP1F4V9/?tag=skaldcraft-21",
     "image": "/images/chocolate.jpg",
+    "classification": {
+      "primary_profile": "nueva_etapa",
+      "gift_type": "comida",
+      "use_contexts": [
+        "despedida",
+        "compartir"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy natural para cerrar etapa con un detalle compartible, bonito y fácil de encajar en oficina o encuentro."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "caja",
       "chocolates",
@@ -2498,6 +3611,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DP3JFY1Q/?tag=skaldcraft-21",
     "image": "/images/minibloc.jpg",
+    "classification": {
+      "primary_profile": "nueva_etapa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "trabajo",
+        "escritorio"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja mejor como regalo práctico y con intención para un arranque profesional o académico."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "mini",
       "bloc",
@@ -2519,6 +3650,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0056ST0XO/?tag=skaldcraft-21",
     "image": "/images/taza-magica.jpg",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "oficina"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle muy sencillo con pequeño efecto sorpresa y uso real desde el primer café o té."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "taza",
       "magica",
@@ -2540,6 +3689,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
     "image": "/images/set-te.jpg",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "calma",
+        "casa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja bien cuando se busca un detalle amable y algo más cuidado que lo puramente funcional."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "hierbas",
       "organicas"
@@ -2559,6 +3726,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
     "image": "/images/vela-aromatica.jpg",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Apuesta sencilla para acertar sin conocer demasiado gustos concretos y dejar sensación de mimo."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "vela aromatica",
       "tarro",
@@ -2581,6 +3766,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BFVFYJWF/?tag=skaldcraft-21",
     "image": "/images/germinador.jpg",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "cocina",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo curioso y agradecido para salir de lo típico sin caer en algo difícil de usar o explicar."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "germinador",
       "microgreens",
@@ -2610,6 +3813,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07MSJDB8M/?tag=skaldcraft-21",
     "image": "/images/humidificador-ultrasonico.jpg",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "descanso",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Tiene más presencia que un detalle pequeño y mejora bastante la sensación de rincón cuidado en casa."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "humidificador",
       "ultrasonico",
@@ -2631,6 +3852,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CMPXSH34/?tag=skaldcraft-21",
     "image": "/images/scrub-mommy.jpg",
+    "classification": {
+      "primary_profile": "amigo_invisible",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy buena jugada para intercambio: hace gracia, cabe en presupuesto y además se usa de verdad."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "esponja",
       "scrub",
@@ -2652,6 +3891,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FT8FC81K/?tag=skaldcraft-21",
     "image": "/images/calcetines-potmodernos.jpg",
+    "classification": {
+      "primary_profile": "amigo_invisible",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja mejor como detalle con gracia y algo de identidad, sin perder la facilidad de acierto del intercambio."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "calcetines",
       "artisticos",
@@ -2673,6 +3930,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09PG6JYPW/?tag=skaldcraft-21",
     "image": "/images/organizador-cables.jpg",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Solución pequeña y fácil de acertar para ordenar cables y mejorar visualmente un rincón en segundos."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "profileTags": [
       "gente_tecnologica"
     ],
@@ -2705,6 +3983,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
     "image": "/images/reposabrazos.jpg",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "descanso"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Organizador doméstico que mejora enseguida la rutina de sofá y salón con un uso muy visible."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "profileTags": [],
     "eventTags": [
       "mundial-2026"
@@ -2732,6 +4028,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0BZVPDLX2/?tag=skaldcraft-21",
     "image": "/images/quitapelusas.jpg",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Básico utilísimo para poner al día ropa y textiles sin complicarse ni gastar demasiado."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "quitapelusas",
       "electrico",
@@ -2752,6 +4066,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DFYN7K8H/?tag=skaldcraft-21",
     "image": "/images/comprobador-enchufes.jpg",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "revision"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Herramienta discreta pero muy útil para quien agradece tener soluciones claras a problemas domésticos concretos."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "profileTags": [
       "basicos_utiles",
       "viajeros"
@@ -2781,6 +4116,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09D7MPQTR/?tag=skaldcraft-21",
     "image": "/images/mesa-auxiliar.jpg",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Opción muy completa para resolver varias incomodidades domésticas a la vez en espacios pequeños."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "profileTags": [],
     "eventTags": [
       "mundial-2026"
@@ -2815,6 +4168,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DBVDWB6G/?tag=skaldcraft-21",
     "image": "/images/calidad-aire.jpg",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "casa",
+        "bienestar"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Objeto útil con punto diferencial para quien disfruta mejorando confort doméstico con señales claras y medibles."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "monitor",
       "calidad",
@@ -2835,6 +4206,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GRVMNN5P/?tag=skaldcraft-21",
     "image": "/images/organizador-armario.jpg",
+    "classification": {
+      "primary_profile": "quien_lo_tiene_todo",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "armario",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Funciona bien para este perfil porque no intenta impresionar: resuelve una molestia real que casi nadie se compra por su cuenta."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "convierte",
       "caos",
@@ -2856,6 +4245,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0154TI9TU/?tag=skaldcraft-21",
     "image": "/images/cultivo-setas.jpg",
+    "classification": {
+      "primary_profile": "quien_lo_tiene_todo",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "cocina",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Aquí la gracia está en despertar curiosidad con algo que todavía puede sorprender a quien ya lo ha visto casi todo."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "autocultivo",
       "setas",
