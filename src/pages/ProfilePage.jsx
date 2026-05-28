@@ -160,6 +160,9 @@ function ProfilePage() {
     }));
   }, [currentGift, displaced, primary]);
 
+  const curatedAlternatives = useMemo(() => historyProducts.slice(0, 3), [historyProducts]);
+  const remainingIdeasCount = Math.max(0, historyProducts.length - curatedAlternatives.length);
+
   const relatedProfiles = useMemo(() => {
     const ids = relatedProfilesMap[profileId];
     if (!ids) return [];
@@ -364,14 +367,40 @@ function ProfilePage() {
               </motion.section>
             )}
 
-            {historyProducts.length > 0 && (
+            {relatedProfiles.length > 0 && (
+              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
+                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-2 opacity-70">
+                  También puede interesarte
+                </h2>
+                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed font-medium mb-4">
+                  Si este perfil no encaja del todo, aquí tienes otros caminos cercanos para seguir explorando sin volver al inicio.
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {relatedProfiles.map((profile) => (
+                    <Link
+                      key={profile.id}
+                      to={`/perfil/${getProfileSlug(profile.id)}`}
+                      className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8E63A] hover:bg-[#F7FBEA] hover:text-[#1B4332]"
+                      style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
+                    >
+                      {profile.title}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {curatedAlternatives.length > 0 && (
               <section>
                 <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] flex items-center gap-2 mb-1 opacity-70">
-                  <Clock size={16} /> Más regalos para este perfil
+                  <Clock size={16} /> Otras ideas en esta línea
                 </h2>
-                <p className="text-[11px] text-muted-foreground/60 mb-6 font-medium">Pocas ideas, bien elegidas</p>
+                <p className="text-[11px] text-muted-foreground/60 mb-6 font-medium">
+                  Selección breve para comparar sin convertir esta página en un archivo de catálogo.
+                  {remainingIdeasCount > 0 ? ` ${remainingIdeasCount} ideas más siguen accesibles desde búsqueda y navegación interna.` : ''}
+                </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                  {historyProducts.map((item, index) => (
+                  {curatedAlternatives.map((item, index) => (
                     <div key={item.id} className={`bg-card rounded-2xl border border-border overflow-hidden flex flex-col p-5 shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1 animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
                       {item.image && (
                         <div className="h-[170px] mb-5 flex items-center justify-center bg-muted/5 rounded-xl border border-border/50">
@@ -402,90 +431,6 @@ function ProfilePage() {
                       </div>
                     </div>
                   ))}
-                </div>
-              </section>
-            )}
-
-            {styleGuide.profiles?.basicos_utiles && (
-              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
-                <h2 className="text-[15px] font-black text-foreground mb-2">Si quieres algo fácil de acertar</h2>
-                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed font-medium mb-3">
-                  {styleGuide.profiles.basicos_utiles.public_description}
-                </p>
-                <Link to={`/perfil/${getProfileSlug('basicos_utiles')}`} className="inline-flex items-center gap-1.5 text-[14px] font-bold transition-all hover:gap-2" style={{ color: '#008000' }}>
-                  Ver ideas seguras <ChevronRight size={14} />
-                </Link>
-              </section>
-            )}
-
-            {styleGuide.profiles?.quien_lo_tiene_todo && (
-              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6" style={{ borderColor: 'rgba(123, 45, 38, 0.2)' }}>
-                <h2 className="text-[15px] font-black text-foreground mb-2">El clásico «tiene de todo»</h2>
-                <p className="text-[13px] sm:text-[14px] text-muted-foreground leading-relaxed font-medium mb-3">
-                  {styleGuide.profiles.quien_lo_tiene_todo.public_description}
-                </p>
-                <Link to={`/perfil/${getProfileSlug('quien_lo_tiene_todo')}`} className="inline-flex items-center gap-1.5 text-[14px] font-bold transition-all hover:gap-2" style={{ color: '#7B2D26' }}>
-                  Ver ideas originales <ChevronRight size={14} />
-                </Link>
-              </section>
-            )}
-
-            {relatedProfiles.length > 0 && (
-              <section>
-                <h2 className="text-[13px] font-black text-muted-foreground uppercase tracking-[0.25em] mb-4 opacity-70">
-                  También te puede interesar
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {relatedProfiles.map((profile) => (
-                    <Link
-                      key={profile.id}
-                      to={`/perfil/${getProfileSlug(profile.id)}`}
-                      className="px-4 py-2 rounded-full border border-[#C8E63A] bg-[#f7f7f2] text-[12px] font-medium hover:bg-[#c8e63a] transition-colors"
-                      style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
-                    >
-                      {profile.title}
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {['vidaconsciente', 'deportistas'].includes(profileId) && (
-              <section className="bg-muted/5 rounded-2xl border border-border/50 p-5 sm:p-6">
-                <h2 className="text-[15px] font-black text-foreground mb-3">También puede interesarte</h2>
-                <div className="space-y-3">
-                  {profileId === 'vidaconsciente' && (
-                    <>
-                      <Link to="/perfil/mama" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para mamá</p>
-                        <p className="text-[12px] text-muted-foreground font-medium">Los regalos de bienestar son de los más buscados para madres.</p>
-                      </Link>
-                      <Link to="/perfil/mejor_amigo" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para tu mejor amigo/a</p>
-                        <p className="text-[12px] text-muted-foreground font-medium">El autocuidado es un regalo muy habitual entre amigas.</p>
-                      </Link>
-                      <Link to="/perfil/sin-ocasion-especial" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                        <p className="text-[14px] font-bold text-foreground">Si buscas un detalle sin más</p>
-                        <p className="text-[12px] text-muted-foreground font-medium">Muchos productos de bienestar son perfectos como detalle sin ocasión.</p>
-                      </Link>
-                    </>
-                  )}
-                  {profileId === 'deportistas' && (
-                    <>
-                      <Link to={`/perfil/${getProfileSlug('vidaconsciente')}`} className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos de bienestar y autocuidado</p>
-                        <p className="text-[12px] text-muted-foreground font-medium">Wellness, cuidado personal y pequeños lujos cotidianos.</p>
-                      </Link>
-                      <Link to="/perfil/papa" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para papá</p>
-                        <p className="text-[12px] text-muted-foreground font-medium">Ideas prácticas, herramientas y caprichos de calidad.</p>
-                      </Link>
-                      <Link to="/perfil/viajeros" className="block p-3 rounded-xl bg-card border border-border hover:shadow-md transition-all">
-                        <p className="text-[14px] font-bold text-foreground">Si buscas regalos para gente viajera</p>
-                        <p className="text-[12px] text-muted-foreground font-medium">Accesorios para viajar mejor y más organizado.</p>
-                      </Link>
-                    </>
-                  )}
                 </div>
               </section>
             )}
