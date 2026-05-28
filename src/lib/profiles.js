@@ -486,24 +486,81 @@ export const getPriceLabel = (range) => PRICE_LABELS[normalizePriceRange(range)]
 
 export const getPriceColor = (range) => PRICE_COLORS[normalizePriceRange(range)] || '#008000';
 
-export const getProfileGiftCollections = (gifts, profileId) => {
-  const profileGifts = gifts.filter((gift) => getProfileIdFromGiftId(gift.id) === profileId);
+const LEGACY_PROFILE_PRIMARY_LIMIT = 4;
+const MODERN_PROFILE_PRIMARY_LIMIT = 6;
+
+function decorateProfileGift(gift, index) {
+  const normalizedPriceRange = normalizePriceRange(gift.price_range);
+
+  return {
+    ...gift,
+    __sourceIndex: index,
+    __priceRank: getPriceRank(normalizedPriceRange),
+  };
+}
+
+function sortProfileEntries(a, b) {
+  const visibilityA = Number(a?.derived?.visibility_score || 0);
+  const visibilityB = Number(b?.derived?.visibility_score || 0);
+  if (visibilityB !== visibilityA) return visibilityB - visibilityA;
+
+  const fitA = Number(a?.derived?.fit_score || 0);
+  const fitB = Number(b?.derived?.fit_score || 0);
+  if (fitB !== fitA) return fitB - fitA;
+
+  const priceDiff = a.__priceRank - b.__priceRank;
+  if (priceDiff !== 0) return priceDiff;
+
+  return a.__sourceIndex - b.__sourceIndex;
+}
+
+function getSelectionScore(gift, selected) {
+  const visibility = Number(gift?.derived?.visibility_score || 0);
+  const fit = Number(gift?.derived?.fit_score || 0);
+  const confidence = Number(gift?.derived?.confidence_score || 0);
+  const slot = gift?.derived?.editorial_slot || null;
+  const cluster = gift?.derived?.overlap_cluster || null;
+  const priceRank = Number(gift?.__priceRank ?? 0);
+
+  const sameSlotCount = selected.filter((item) => item?.derived?.editorial_slot === slot).length;
+  const sameClusterCount = selected.filter((item) => item?.derived?.overlap_cluster === cluster).length;
+  const samePriceCount = selected.filter((item) => item?.__priceRank === priceRank).length;
+
+  let score = visibility + (fit * 0.12) + (confidence * 1.5);
+
+  if (sameSlotCount === 0) score += 0.8;
+  else score -= sameSlotCount * 1.6;
+
+  if (sameClusterCount === 0) score += 1.1;
+  else score -= sameClusterCount * 4;
+
+  if (samePriceCount === 0) score += 0.25;
+  else score -= samePriceCount * 0.35;
+
+  return score;
+}
+
+function pickNextProfileGift(candidates, selected) {
+  const rankedCandidates = [...candidates].sort((a, b) => {
+    const scoreDiff = getSelectionScore(b, selected) - getSelectionScore(a, selected);
+    if (scoreDiff !== 0) return scoreDiff;
+    return sortProfileEntries(a, b);
+  });
+
+  return rankedCandidates[0] || null;
+}
+
+function getLegacyProfileGiftCollections(profileGifts) {
   const latestByPrice = new Map();
   const displaced = [];
 
-  profileGifts.forEach((gift, index) => {
-    const normalizedPriceRange = normalizePriceRange(gift.price_range);
-    const key = normalizedPriceRange;
-    const entry = {
-      ...gift,
-      __sourceIndex: index,
-      __priceRank: getPriceRank(normalizedPriceRange),
-    };
+  profileGifts.forEach((gift) => {
+    const key = normalizePriceRange(gift.price_range);
 
     if (latestByPrice.has(key)) {
-      displaced.push(entry);
+      displaced.push(gift);
     } else {
-      latestByPrice.set(key, entry);
+      latestByPrice.set(key, gift);
     }
   });
 
@@ -514,6 +571,55 @@ export const getProfileGiftCollections = (gifts, profileId) => {
   });
 
   displaced.sort((a, b) => a.__priceRank - b.__priceRank || a.__sourceIndex - b.__sourceIndex);
+
+  return { primary, displaced };
+}
+
+export const getProfileGiftCollections = (gifts, profileId) => {
+  const profileGifts = gifts
+    .filter((gift) => getProfileIdFromGiftId(gift.id) === profileId)
+    .map((gift, index) => decorateProfileGift(gift, index));
+
+  if (profileGifts.length <= 1) {
+    return { primary: profileGifts, displaced: [] };
+  }
+
+  const hasEditorialSignals = profileGifts.some((gift) => gift?.derived?.editorial_slot || gift?.classification?.gift_type);
+  if (!hasEditorialSignals) {
+    return getLegacyProfileGiftCollections(profileGifts);
+  }
+
+  const maxPrimary = profileGifts.length <= MODERN_PROFILE_PRIMARY_LIMIT
+    ? profileGifts.length
+    : MODERN_PROFILE_PRIMARY_LIMIT;
+
+  const sortedCandidates = [...profileGifts].sort(sortProfileEntries);
+  const selected = [];
+  const remaining = [...sortedCandidates];
+
+  while (selected.length < maxPrimary && remaining.length > 0) {
+    const nextGift = pickNextProfileGift(remaining, selected);
+    if (!nextGift) break;
+
+    selected.push(nextGift);
+
+    const nextIndex = remaining.findIndex((gift) => gift.id === nextGift.id);
+    if (nextIndex >= 0) remaining.splice(nextIndex, 1);
+  }
+
+  const primary = [...selected].sort(sortProfileEntries);
+  const selectedIds = new Set(primary.map((gift) => gift.id));
+  const displaced = profileGifts
+    .filter((gift) => !selectedIds.has(gift.id))
+    .sort(sortProfileEntries);
+
+  if (primary.length === 0) {
+    return getLegacyProfileGiftCollections(profileGifts);
+  }
+
+  if (profileGifts.length > MODERN_PROFILE_PRIMARY_LIMIT && primary.length < LEGACY_PROFILE_PRIMARY_LIMIT) {
+    return getLegacyProfileGiftCollections(profileGifts);
+  }
 
   return { primary, displaced };
 };

@@ -16,6 +16,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07Z5LF3G3/?tag=skaldcraft-21",
     "image": "/images/smartbox-masaje.jpg",
+    "classification": {
+      "primary_profile": "pareja",
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "aniversario",
+        "escapada"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "bajo",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Plan compartido para parejas que valoran vivir algo juntos antes que sumar otro objeto."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "pareja",
       "aniversario",
@@ -42,6 +60,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DFH5RC76/?tag=skaldcraft-21",
     "image": "/images/marco-digital.jpg",
+    "classification": {
+      "primary_profile": "pareja",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "aniversario",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Recuerdo compartido con uso diario y valor claro frente a marcos más corrientes."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "pareja",
       "aniversario",
@@ -70,6 +106,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DRT9TYF2/?tag=skaldcraft-21",
     "image": "/images/pareja-hierro.jpg",
+    "classification": {
+      "primary_profile": "pareja",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "aniversario",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "bajo",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Pieza con personalidad para parejas a las que les encaja un gesto visible y poco obvio."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "pareja",
       "aniversario",
@@ -97,6 +151,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09J251D4T/?tag=skaldcraft-21",
     "image": "/images/tres-dias-encanto.jpg",
+    "classification": {
+      "primary_profile": "pareja",
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "aniversario",
+        "escapada"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Opción más ambiciosa para cuando el objetivo es regalar plan, descanso y recuerdo duradero."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "searchTerms": [
       "pareja",
       "aniversario",
@@ -121,6 +193,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GSGKV1HC/?tag=skaldcraft-21",
     "image": "/images/corazon-ganchillo.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "detalle",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "bajo",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle pequeño con carga emocional y un tono mucho más personal que funcional."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -144,6 +234,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B075NMP4S1/?tag=skaldcraft-21",
     "image": "/images/balsamos-labiales.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "detalle",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo de rutina fácil de acertar cuando prima la utilidad por encima del efecto wow."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -167,6 +275,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/9549734609/?tag=skaldcraft-21",
     "image": "/images/juego-joyas.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cumpleanos",
+        "celebracion"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Pieza vistosa con sensación de regalo serio sin saltar todavía a ticket premium."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -190,6 +316,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CQCWM69R/?tag=skaldcraft-21",
     "image": "/images/vela-aromatica-joya.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "detalle",
+        "autocuidado"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle con ritual de uso y pequeño giro sorpresa para que no se perciba como una vela más."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -213,6 +357,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0C58VNLDY/?tag=skaldcraft-21",
     "image": "/images/portavelas-madera.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "detalle",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Recuerdo visible y sencillo de encajar cuando se quiere un detalle cálido sin complicaciones."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -278,6 +440,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B079G6B9S6/?tag=skaldcraft-21",
     "image": "/images/pulsera-viceroy.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cumpleanos",
+        "celebracion"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Marca reconocible y estilo amable para un regalo fácil de defender dentro del perfil."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -326,6 +506,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B081BB6B9Y/?tag=skaldcraft-21",
     "image": "/images/foto-cristal.jpg",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "cumpleanos",
+        "familia"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "bajo",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Regalo emocional de gama alta para cuando se busca impacto y recuerdo duradero."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "searchTerms": [
       "mama",
       "madre",
@@ -350,6 +548,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FGJWK9L6/?tag=skaldcraft-21",
     "image": "/images/termo-cafe.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "trabajo"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Objeto cotidiano que aporta valor desde el primer día y apenas genera fricción de compra."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "searchTerms": [
       "papa",
       "padre",
@@ -374,6 +590,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B08ZM2KC49/?tag=skaldcraft-21",
     "image": "/images/multiherramienta-acampar.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "bricolaje",
+        "escapada"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo con chispa para perfiles de papá más manitas, campistas o de ir preparado."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "multiherramienta 16 en 1",
       "hacha supervivencia",
@@ -396,6 +630,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CHDX1X2B/?tag=skaldcraft-21",
     "image": "/images/kit-barba.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "uso_diario",
+        "detalle"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo de cuidado personal que aporta un ángulo menos trillado dentro del perfil de papá."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "papa",
       "padre",
@@ -419,6 +671,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0D44YJBTG/?tag=skaldcraft-21",
     "image": "/images/linterna-frontal-led.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "bricolaje",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Apuesta clara para papás prácticos porque resuelve una necesidad real y fácil de imaginar."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "searchTerms": [
       "linterna",
       "frontal",
@@ -439,6 +709,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CBBP8BQX/?tag=skaldcraft-21",
     "image": "/images/mini-compresor.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "practico",
+      "use_contexts": [
+        "coche",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Herramienta con valor percibido fuerte porque evita un problema muy concreto y fácil de entender."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "compresor aire",
       "portatil",
@@ -506,6 +794,24 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07DVK4MFQ/?tag=skaldcraft-21",
     "image": "/images/conduccion-extrema.jpg",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "celebracion",
+        "escapada"
+      ],
+      "effort_level": "potente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "bajo",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Escalón más ambicioso para papás que valoran vivir algo memorable en vez de recibir otro objeto."
+    },
+    "derived": {
+      "editorial_slot": "premium"
+    },
     "searchTerms": [
       "papa",
       "padre",
@@ -1565,6 +1871,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FFBCD4YN/?tag=skaldcraft-21",
     "image": "/images/hielo-facial.jpg",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "mama"
+      ],
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "detalle",
+        "autocuidado"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle asequible con gesto de cuidado personal claro y sensación de pequeño hallazgo útil."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
     "searchTerms": [
       "cuenco facial",
       "hielo facial",
@@ -1590,6 +1917,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B09GVWNR5N/?tag=skaldcraft-21",
     "image": "/images/germinador-ceramico.jpg",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "nuevo_hogar"
+      ],
+      "gift_type": "hobby",
+      "use_contexts": [
+        "casa",
+        "rutina"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo con personalidad para quien disfruta de hábitos sostenibles visibles y repetibles en casa."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
     "searchTerms": [
       "germinador",
       "semillas",
@@ -1617,6 +1965,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DJH35HTB/?tag=skaldcraft-21",
     "image": "/images/botella-termica.jpg",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "viaje"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Apuesta práctica y reutilizable para alguien que cuida hábitos diarios sin complicarse."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
     "profileTags": [
       "viajeros",
       "vidaconsciente"
@@ -1649,6 +2018,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0F8J374CL/?tag=skaldcraft-21",
     "image": "/images/masajeador-ojos.jpg",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "descanso",
+        "autocuidado"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo que se siente más redondo cuando hay fatiga visual o rutinas de descanso que se quieren cuidar mejor."
+    },
+    "derived": {
+      "editorial_slot": "valor_percibido"
+    },
     "searchTerms": [
       "masajeador",
       "ojos",
@@ -1669,6 +2059,27 @@
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CSFDSW4P/?tag=skaldcraft-21",
     "image": "/images/almohada-cervical.jpg",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "deportistas"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "descanso",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Pieza muy funcional para perfiles que vinculan bienestar con dormir mejor y cuidar el cuerpo cada noche."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
     "profileTags": [
       "deportistas"
     ],
