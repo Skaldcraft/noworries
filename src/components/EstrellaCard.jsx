@@ -10,6 +10,7 @@
  */
 
 import { BADGE_VALUES } from '@/data/estrella-products';
+import { getImageUrl } from '@/utils/getImageUrl';
 
 export default function EstrellaCard({ product }) {
   const { name, description, amazon_url, image_url, why_here, best_for, not_ideal_for } = product;
@@ -34,13 +35,13 @@ export default function EstrellaCard({ product }) {
             aria-label={`Abrir producto en Amazon: ${name}`}
           >
             <img
-              src={image_url}
+              src={getImageUrl(image_url)}
               alt={name}
               className="themed-gift-card__image"
               loading="lazy"
               onError={(e) => {
                 if (!e.currentTarget.src.includes('/images/placeholder.jpg')) {
-                  e.currentTarget.src = '/images/placeholder.jpg';
+                  e.currentTarget.src = getImageUrl('/images/placeholder.jpg');
                 }
               }}
             />

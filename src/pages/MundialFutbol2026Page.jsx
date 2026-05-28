@@ -12,7 +12,7 @@ import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 export default function MundialFutbol2026Page() {
   const gifts = useMemo(() => getMarketGifts(), []);
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/mundial-futbol-2026`;
-  const socialImage = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/images/tv-mundial-620x400.jpg`;
+  const socialImage = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/images/tv-mundial-620x400.webp`;
 
   const faqItems = [
     {

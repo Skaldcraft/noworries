@@ -42,7 +42,7 @@ export const estrella_products = [
     best_for: 'Compensa si ya se ve deporte, cine o videojuegos en grupo con frecuencia y el salón realmente puede aprovechar un salto fuerte de tamaño y experiencia.',
     not_ideal_for: 'No tanto si solo buscas un detalle puntual de ocasión o si después del torneo no va a tener un uso claro y repetido.',
     amazon_url: 'https://amzn.to/4eXo57R',
-    image_url: '/images/tv-mundial-620x400.jpg',
+    image_url: '/images/tv-mundial-620x400.webp',
     section: 'casa',
   },
   {
@@ -55,7 +55,7 @@ export const estrella_products = [
     best_for: 'Compensa si quieres una solución flexible para ver partidos, películas y otros eventos en diferentes habitaciones o incluso en escapadas y reuniones.',
     not_ideal_for: 'No tanto si ya tienes una televisión grande que cubre bien esa función o si necesitas una solución fija y definitiva para el salón.',
     amazon_url: 'https://amzn.to/4dYJnAY',
-    image_url: '/images/proyector-altavoces-620x400.jpg',
+    image_url: '/images/proyector-altavoces-620x400.webp',
     section: 'casa',
   },
   {
@@ -68,7 +68,7 @@ export const estrella_products = [
     best_for: 'Compensa si el destinatario suele organizar cenas, previas, celebraciones o reuniones en casa y disfruta siendo quien pone el ambiente.',
     not_ideal_for: 'No tanto si lo que buscas es algo discreto, individual o puramente centrado en ver el partido sin plan posterior.',
     amazon_url: 'https://amzn.to/4wIF5oC',
-    image_url: '/images/karaoke-mundial-620x400.jpg',
+    image_url: '/images/karaoke-mundial-620x400.webp',
     section: 'casa',
   },
   {
@@ -81,7 +81,7 @@ export const estrella_products = [
     best_for: 'Compensa si hay niños, adolescentes o grupos que van a pasar bastante tiempo juntos y el objetivo es que el Mundial se note también entre encuentros.',
     not_ideal_for: 'No tanto si el espacio es muy justo o si la reunión gira solo alrededor de ver el partido y nada más.',
     amazon_url: 'https://amzn.to/43nKx2N',
-    image_url: '/images/futbolin-620x400.jpg',
+    image_url: '/images/futbolin-620x400.webp',
     section: 'compartir',
   },
   {
@@ -94,7 +94,7 @@ export const estrella_products = [
     best_for: 'Compensa si el viaje combina vuelos, cambios de alojamiento, varios días fuera y equipaje que tiene que rendir más sin depender siempre de una maleta grande.',
     not_ideal_for: 'No tanto si la escapada va a ser muy corta, si ya se tiene una mochila de viaje muy bien resuelta o si se prefiere viajar siempre con maleta rígida.',
     amazon_url: 'https://amzn.to/43xyzDT',
-    image_url: '/images/mochila-compresion.jpg',
+    image_url: '/images/mochila-compresion.webp',
     section: 'viaje',
   },
   {
@@ -107,7 +107,7 @@ export const estrella_products = [
     best_for: 'Compensa si el destinatario es adolescente, principiante o alguien que quiere empezar a grabar y fotografiar viajes, ambiente y momentos compartidos sin saltar a una cámara más exigente.',
     not_ideal_for: 'No tanto si ya domina fotografía a un nivel alto o si busca una cámara pensada para quien tiene requisitos muy exigentes de calidad de imagen.',
     amazon_url: 'https://amzn.to/4wSEj8z',
-    image_url: '/images/lenofocus.jpg',
+    image_url: '/images/lenofocus.webp',
     section: 'viaje',
   },
 ];
