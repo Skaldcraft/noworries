@@ -34,8 +34,15 @@ for (const file of files) {
 
   const errors = [];
   const warnings = [];
+  let skipped = 0;
 
   for (const item of items) {
+    const stagingStatus = String(item?.staging?.status || '').trim();
+    if (stagingStatus && stagingStatus !== 'ready_to_promote') {
+      skipped += 1;
+      continue;
+    }
+
     const id = item.id || '(sin-id)';
     const product = item.product_name || '';
     const just = item.justification || '';
@@ -105,6 +112,9 @@ for (const file of files) {
 
   console.log(`\n${file}`);
   console.log(`items: ${items.length}`);
+  if (skipped > 0) {
+    console.log(`skipped_staging_items: ${skipped}`);
+  }
   console.log(`errors: ${errors.length}`);
   console.log(`warnings: ${warnings.length}`);
 

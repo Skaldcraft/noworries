@@ -147,11 +147,16 @@ function uniq(values) {
 
 function getCompletenessIssues(gift) {
   const issues = [];
+  const stagingStatus = String(gift?.staging?.status || '').trim();
   const asin = String(gift?.asin || '').trim();
   const image = String(gift?.image || '').trim();
   const justification = String(gift?.justification || '').trim();
   const why = String(gift?.why_it_works || '').trim();
   const affiliateUrl = String(gift?.affiliate_url_format || '').trim();
+
+  if (stagingStatus && stagingStatus !== 'ready_to_promote') {
+    issues.push(`staging_status_${stagingStatus}`);
+  }
 
   if (!asin || asin.toUpperCase() === 'ASIN') {
     issues.push('asin_vacio_o_placeholder');

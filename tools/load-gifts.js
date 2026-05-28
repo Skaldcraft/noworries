@@ -79,10 +79,9 @@ async function runMigrations() {
     await client.query(searchFieldSql);
     console.log('✅ Índices de búsqueda creados');
 
-    // 5. Load gifts from JSON
+    // 5. Load only the publishable catalog.
     const giftsJson = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'gifts.json'), 'utf8'));
-    const secondaryJson = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'data', 'secondary-gifts-es.json'), 'utf8'));
-    const giftsToLoad = [...giftsJson, ...secondaryJson].map((gift) => enrichGiftCopy(gift));
+    const giftsToLoad = giftsJson.map((gift) => enrichGiftCopy(gift));
 
     for (const gift of giftsToLoad) {
       await client.query(`

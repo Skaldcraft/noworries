@@ -22,6 +22,11 @@ for (const file of targets) {
   let touched = 0;
 
   for (const item of data) {
+    const stagingStatus = String(item?.staging?.status || '').trim();
+    if (stagingStatus && stagingStatus !== 'ready_to_promote') {
+      continue;
+    }
+
     const p = normalizeText(item.product_name);
     const j = normalizeText(item.justification);
     const w = normalizeText(item.why_it_works);

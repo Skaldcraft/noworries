@@ -8,6 +8,12 @@ const imageDir = 'public/images';
 let errors = 0;
 let warnings = 0;
 
+function isDraftSecondary(file, item) {
+  const isSecondary = file.endsWith('secondary-gifts-es.json');
+  const stagingStatus = String(item?.staging?.status || '').trim();
+  return isSecondary && stagingStatus && stagingStatus !== 'ready_to_promote';
+}
+
 function logSection(title) {
   console.log(`\n== ${title} ==`);
 }
@@ -34,6 +40,10 @@ function checkImagePaths() {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 
     for (const item of data) {
+      if (isDraftSecondary(file, item)) {
+        continue;
+      }
+
       const id = item.id || '(no-id)';
       const image = String(item.image || '').trim();
       if (!image) {
