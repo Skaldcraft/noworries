@@ -2271,7 +2271,7 @@
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0FGKM6HP8/?tag=skaldcraft-21",
-      "image": "/images/sports-videojuego.jpg",
+      "image": "/images/sports-videojuego.webp",
     "classification": {
       "primary_profile": "para_videojugadores",
       "secondary_profiles": [
@@ -3954,12 +3954,6 @@
     "profileTags": [
       "sin_ocasion_especial"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
-    "useCaseTags": [
-      "entre-partidos"
-    ],
     "searchTerms": [
       "caja",
       "chocolates",
@@ -4262,6 +4256,57 @@
       "ramen japones",
       "caja sorpresa japonesa",
       "regalo exotico"
+    ]
+  },
+  {
+    "id": "just-because-15-35-caja-degustacion-frutos-secos",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B0B2RVYP4R",
+    "product_name": "Caja degustación de frutos secos y grageados variados",
+    "justification": "Tiene buena entrada cuando quieres llevar algo compartible y con sensación de abundancia sin caer en el típico detalle anodino. Aquí funciona mejor que una caja de bombones más clásica porque mezcla frutos secos, chocolates y picoteo dulce en formato muy de abrir, servir y dejar que cada uno vaya probando a su ritmo.",
+    "why_it_works": "La variedad es justo lo que le da recorrido: almendras, maíz, nueces, cacahuetes, anacardos, pistachos y distintos grageados permiten picar, comentar y repetir sin que todo sepa a lo mismo. Como viene lista para abrir y repartir en casa, encaja muy bien en sobremesas, previas o ratos entre partidos donde apetece tener algo más generoso que un snack cualquiera.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0B2RVYP4R/?tag=skaldcraft-21",
+      "image": "/images/caja-degustacion.webp",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "secondary_profiles": [
+        "mejor_amigo"
+      ],
+      "gift_type": "comida",
+      "use_contexts": [
+        "compartir",
+        "casa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy buen detalle para llevar algo abundante, compartible y bastante más animado que el clásico surtido de compromiso."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "entre-partidos"
+    ],
+    "searchTerms": [
+      "caja degustacion",
+      "frutos secos",
+      "grageados",
+      "snack variado",
+      "picoteo",
+      "cocktail frutos secos",
+      "detalle compartible"
     ]
   },
   {
