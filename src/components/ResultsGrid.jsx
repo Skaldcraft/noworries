@@ -117,8 +117,7 @@ function ResultsGridInner({
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
       // Resolve aggregate profiles (e.g. nueva_etapa = despedida + nuevo_trabajo)
       const resolvedProfiles = profileGroupMap[profileId] || [profileId];
-      const giftProfileTags = Array.isArray(gift.profileTags) ? gift.profileTags : [];
-      const profileMatch = profileId === 'all' || !profileId || resolvedProfiles.includes(normalizedProfileId) || giftProfileTags.some((tag) => resolvedProfiles.includes(tag));
+      const profileMatch = profileId === 'all' || !profileId || resolvedProfiles.includes(normalizedProfileId);
 
       return tierMatch && budgetMatch && profileMatch;
     });

@@ -35,6 +35,55 @@ const PRICE_COPY = {
   '70-150': '70€-150€',
 };
 
+const GIFT_TYPE_LABELS = {
+  accesorio: 'Accesorio útil',
+  autocuidado: 'Autocuidado',
+  comida: 'Regalo gastronómico',
+  decorativo: 'Decoración para casa',
+  experiencia: 'Regalo experiencia',
+  gadget: 'Gadget útil',
+  hobby: 'Para hobby',
+  practico: 'Regalo práctico',
+};
+
+const USE_CONTEXT_LABELS = {
+  ambiente: 'Para crear ambiente',
+  bienestar: 'Para bienestar diario',
+  casa: 'Para casa',
+  compartir: 'Para compartir',
+  confort: 'Para más confort',
+  descanso: 'Para descansar mejor',
+  detalle: 'Detalle fácil de encajar',
+  escritorio: 'Para escritorio',
+  lectura: 'Para ratos de lectura',
+  movilidad: 'Para llevar encima',
+  setup: 'Para mejorar el setup',
+  trabajo: 'Para trabajo diario',
+  uso_diario: 'Uso diario',
+};
+
+function getPriceRangeHint(range) {
+  const normalized = String(range || '').trim().toLowerCase();
+  if (normalized === 'under15' || normalized === 'under-15') return 'Menos de 15 €';
+  return normalized ? `${normalized} €` : '';
+}
+
+function getProductBadges(gift, profileInfo) {
+  if (!gift) return [];
+
+  const profileLabel = profileInfo?.title ? `Regalo para ${String(profileInfo.title).toLowerCase()}` : '';
+  const giftType = String(gift?.classification?.gift_type || '').trim().toLowerCase();
+  const useContext = Array.isArray(gift?.classification?.use_contexts)
+    ? String(gift.classification.use_contexts[0] || '').trim().toLowerCase()
+    : '';
+
+  return [
+    profileLabel,
+    GIFT_TYPE_LABELS[giftType] || '',
+    USE_CONTEXT_LABELS[useContext] || '',
+  ].filter(Boolean).slice(0, 3);
+}
+
 function ProfilePage() {
   const { profileId: slug } = useParams();
   const profileSlugMap = {
@@ -78,6 +127,14 @@ function ProfilePage() {
 
     return primary[0] || profileGifts[profileGifts.length - 1] || null;
   }, [primary, profileGifts, selectedId]);
+
+  const currentGiftBadges = useMemo(
+    () => getProductBadges(currentGift, profileInfo),
+    [currentGift, profileInfo],
+  );
+
+  const currentGiftPriceColor = currentGift ? getPriceColor(currentGift.price_range) : '#1B4332';
+  const currentGiftPriceHint = currentGift ? getPriceRangeHint(currentGift.price_range) : '';
 
   const historyProducts = useMemo(() => {
     const combined = [...primary, ...displaced].filter((gift) => gift.id !== currentGift?.id);
@@ -241,10 +298,25 @@ function ProfilePage() {
                       />
                     </div>
                   )}
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    {currentGiftBadges.map((badge) => (
+                      <span
+                        key={badge}
+                        className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest"
+                      >
+                        {badge}
+                      </span>
+                    ))}
+                  </div>
                   <Link to={getGiftDetailPath(currentGift)} className="text-[21px] sm:text-[26px] font-black text-foreground mb-2 leading-[1.1] text-center sm:text-left tracking-tight hover:text-primary transition-colors block">{currentGift.product_name}</Link>
-                  <p className="text-[12px] font-bold uppercase tracking-[0.14em] mb-4 text-center sm:text-left inline-block px-0 py-0 rounded-none" style={{ color: '#1B1B1B', backgroundColor: 'transparent' }}>
-                    Presupuesto: {getPriceLabel(currentGift.price_range)} · {PRICE_COPY[currentGift.price_range] || currentGift.price_range}
-                  </p>
+                  <div className="mb-5 text-center sm:text-left">
+                    <div className="text-[24px] sm:text-[26px] font-black" style={{ color: currentGiftPriceColor }}>
+                      {getPriceLabel(currentGift.price_range)}
+                    </div>
+                    <div className="text-[13px] text-muted-foreground font-semibold tracking-wide mt-1">
+                      {currentGiftPriceHint}
+                    </div>
+                  </div>
                   <blockquote className="border-l-4 border-primary pl-4 mb-6 py-2 bg-primary/5 rounded-r-xl">
                     <p className="text-[14px] sm:text-[16px] italic text-foreground font-medium leading-[1.7]">&ldquo;{currentGift.justification}&rdquo;</p>
                   </blockquote>

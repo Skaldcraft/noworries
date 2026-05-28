@@ -10,13 +10,51 @@ import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
-import { getPriceLabel, getProfileIdFromGiftId, getProfileSlug } from '@/lib/profiles';
+import { getPriceColor, getPriceLabel, getProfileIdFromGiftId, getProfileSlug } from '@/lib/profiles';
 
 const EXPERIENCE_PATTERN = /smartbox|escapada|spa|caja regalo|experiencia|hotel|masaje/i;
 const TECH_PATTERN = /wifi|bluetooth|usb|digital|pantalla|smart|webcam|teclado|auriculares|camara|proyector|monitor/i;
 const DECOR_PATTERN = /escultura|marco|figura|lampara|maceta|cuadro|vela/i;
 const ORGANIZATION_PATTERN = /organizador|maleta|mochila|botella|soporte|cable|set|kit/i;
 const WELLNESS_PATTERN = /masaje|descanso|almohada|manta|aroma|difusor|spa/i;
+
+const GIFT_TYPE_LABELS = {
+    accesorio: 'Accesorio útil',
+    autocuidado: 'Autocuidado',
+    comida: 'Regalo gastronómico',
+    decorativo: 'Decoración para casa',
+    experiencia: 'Regalo experiencia',
+    gadget: 'Gadget útil',
+    hobby: 'Para hobby',
+    practico: 'Regalo práctico',
+};
+
+const USE_CONTEXT_LABELS = {
+    ambiente: 'Para crear ambiente',
+    animacion: 'Para animar',
+    bienestar: 'Para bienestar diario',
+    casa: 'Para casa',
+    compartir: 'Para compartir',
+    confort: 'Para más confort',
+    descanso: 'Para descansar mejor',
+    detalle: 'Detalle fácil de encajar',
+    escritorio: 'Para escritorio',
+    lectura: 'Para ratos de lectura',
+    movilidad: 'Para llevar encima',
+    setup: 'Para mejorar el setup',
+    trabajo: 'Para trabajo diario',
+    uso_diario: 'Uso diario',
+    videollamada: 'Para videollamadas',
+};
+
+const EDITORIAL_SLOT_LABELS = {
+    apuesta_segura: 'Fácil de acertar',
+    con_personalidad: 'Con personalidad',
+    practico: 'Muy útil',
+    premium: 'Sensación premium',
+    sorpresa: 'Efecto sorpresa',
+    valor_percibido: 'Alta percepción de regalo',
+};
 
 function toSentenceCase(text = '') {
     const value = String(text || '').trim();
@@ -120,6 +158,34 @@ function getEditorialData(product, profile) {
     };
 }
 
+function getProductBadges(product, profile) {
+    if (!product) return [];
+
+    const profileLabel = profile?.title
+        ? `Regalo para ${String(profile.title).toLowerCase()}`
+        : '';
+    const giftType = String(product?.classification?.gift_type || '').trim().toLowerCase();
+    const useContext = Array.isArray(product?.classification?.use_contexts)
+        ? String(product.classification.use_contexts[0] || '').trim().toLowerCase()
+        : '';
+    const editorialSlot = String(product?.derived?.editorial_slot || '').trim().toLowerCase();
+
+    return [
+        profileLabel,
+        GIFT_TYPE_LABELS[giftType] || '',
+        USE_CONTEXT_LABELS[useContext] || '',
+        EDITORIAL_SLOT_LABELS[editorialSlot] || '',
+    ].filter(Boolean).slice(0, 3);
+}
+
+function getPriceRangeHint(range) {
+    const normalized = String(range || '').trim().toLowerCase();
+
+    if (normalized === 'under-15' || normalized === 'under15') return 'Menos de 15 €';
+
+    return normalized ? `${normalized} €` : '';
+}
+
 function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
@@ -134,6 +200,12 @@ function ProductDetailPage() {
         () => (product ? getEditorialData(product, profile) : null),
         [product, profile]
     );
+    const productBadges = useMemo(
+        () => getProductBadges(product, profile),
+        [product, profile]
+    );
+    const priceColor = product ? getPriceColor(product.price_range) : '#15803D';
+    const priceRangeHint = product ? getPriceRangeHint(product.price_range) : '';
     const productSchema = product ? {
         '@context': 'https://schema.org',
         '@type': 'Product',
@@ -228,25 +300,29 @@ function ProductDetailPage() {
 
                             {/* Product Info Section */}
                             <div className="space-y-10">
-                                <div className="space-y-6">
-                                    <div className="flex items-center gap-4">
-                                        <span className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest">
-                                            Selección Curada
-                                        </span>
-                                        <span className="flex items-center gap-1.5 text-[12px] text-[#A8A29E] font-medium uppercase tracking-widest">
-                                            <Calendar size={14} /> {getPriceLabel(product.price_range)}
-                                        </span>
+                                <div className="space-y-4">
+                                    <div className="flex flex-wrap items-center gap-3">
+                                        {productBadges.map((badge) => (
+                                            <span
+                                                key={badge}
+                                                className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest"
+                                            >
+                                                {badge}
+                                            </span>
+                                        ))}
                                     </div>
 
                                     <h1 className="text-[36px] font-black text-[#1C1917] leading-tight tracking-tight">
                                         {product.product_name}
                                     </h1>
 
-                                    <div className="flex items-end gap-3 text-[28px] font-black text-[#15803D]">
-                                        {getPriceLabel(product.price_range)}
-                                        <span className="text-[14px] text-[#A8A29E] font-semibold mb-2 uppercase italic tracking-widest">
-                                            Rango de presupuesto
-                                        </span>
+                                    <div className="flex flex-col gap-1.5">
+                                        <div className="text-[28px] font-black" style={{ color: priceColor }}>
+                                            {getPriceLabel(product.price_range)}
+                                        </div>
+                                        <div className="text-[14px] text-[#A8A29E] font-semibold tracking-wide">
+                                            {priceRangeHint}
+                                        </div>
                                     </div>
                                 </div>
 
@@ -301,16 +377,7 @@ function ProductDetailPage() {
                                                 </p>
                                             </div>
 
-                                            <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
-                                                <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                    Cuándo no encaja tanto
-                                                </h3>
-                                                <p className="text-[15px] text-[#57534E] leading-loose font-medium">
-                                                    {editorialData.limits}
-                                                </p>
-                                            </div>
-
-                                            <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
+                                            <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm md:col-span-2">
                                                 <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
                                                     Señales objetivas
                                                 </h3>
