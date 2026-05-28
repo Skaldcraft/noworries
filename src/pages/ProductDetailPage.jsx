@@ -10,7 +10,7 @@ import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
-import { getPriceColor, getPriceLabel, getProfileIdFromGiftId, getProfileSlug } from '@/lib/profiles';
+import { getPriceColor, getPriceLabel, getProfileIdFromGiftId, getProfileSlug, hiddenProfiles } from '@/lib/profiles';
 
 const EXPERIENCE_PATTERN = /smartbox|escapada|spa|caja regalo|experiencia|hotel|masaje/i;
 const TECH_PATTERN = /wifi|bluetooth|usb|digital|pantalla|smart|webcam|teclado|auriculares|camara|proyector|monitor/i;
@@ -62,6 +62,23 @@ function toSentenceCase(text = '') {
     return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+function getProfileAudienceText(profileTitle = '') {
+    const value = String(profileTitle || '').trim();
+
+    if (!value) return '';
+
+    return value
+        .replace(/^regalos?\s+para\s+/i, '')
+        .replace(/^para\s+/i, '')
+        .trim()
+        .toLowerCase();
+}
+
+function getReadableProfileTitle(profileTitle = '') {
+    const audience = getProfileAudienceText(profileTitle);
+    return audience ? toSentenceCase(audience) : '';
+}
+
 function getPrimaryTerms(product) {
     const terms = Array.isArray(product?.searchTerms)
         ? product.searchTerms
@@ -86,6 +103,7 @@ function detectArchetype(productName = '') {
 function getEditorialData(product, profile) {
     const productName = String(product?.product_name || '').trim();
     const profileTitle = profile?.title || toSentenceCase(String(product?.recipient || '').toLowerCase());
+    const profileAudience = getProfileAudienceText(profileTitle) || String(profileTitle).toLowerCase();
     const profileKeywords = Array.isArray(profile?.keywords) ? profile.keywords.slice(0, 3) : [];
     const searchTerms = getPrimaryTerms(product);
     const highlightedTerms = searchTerms.slice(0, 4);
@@ -102,12 +120,12 @@ function getEditorialData(product, profile) {
     };
 
     const fitMap = {
-        experience: `Encaja sobre todo para ${profileTitle.toLowerCase()} que valoran tiempo compartido, planes fáciles de activar y regalos que se recuerdan más por lo vivido que por lo acumulado.`,
-        tech: `Encaja mejor para ${profileTitle.toLowerCase()} que agradecen mejoras tangibles en su setup, su escritorio o su rutina digital, especialmente si usan el producto de forma constante.`,
-        decor: `Encaja especialmente para ${profileTitle.toLowerCase()} que disfrutan teniendo detalles visibles en casa y prefieren regalos con presencia continua en vez de consumo rápido.`,
-        practical: `Encaja muy bien para ${profileTitle.toLowerCase()} que priorizan comodidad, orden o facilidad diaria y suelen valorar más el uso repetido que el gesto teatral.`,
-        wellness: `Encaja mejor para ${profileTitle.toLowerCase()} que necesitan una excusa legítima para bajar ritmo, cuidarse y convertir el regalo en un pequeño ritual útil.`,
-        general: `Encaja para ${profileTitle.toLowerCase()} cuando la prioridad es acertar con una recomendación que se use, se vea y siga teniendo sentido semanas después.`,
+        experience: `Encaja sobre todo para ${profileAudience} que valoran tiempo compartido, planes fáciles de activar y regalos que se recuerdan más por lo vivido que por lo acumulado.`,
+        tech: `Encaja mejor para ${profileAudience} que agradecen mejoras tangibles en su setup, su escritorio o su rutina digital, especialmente si usan el producto de forma constante.`,
+        decor: `Encaja especialmente para ${profileAudience} que disfrutan teniendo detalles visibles en casa y prefieren regalos con presencia continua en vez de consumo rápido.`,
+        practical: `Encaja muy bien para ${profileAudience} que priorizan comodidad, orden o facilidad diaria y suelen valorar más el uso repetido que el gesto teatral.`,
+        wellness: `Encaja mejor para ${profileAudience} que necesitan una excusa legítima para bajar ritmo, cuidarse y convertir el regalo en un pequeño ritual útil.`,
+        general: `Encaja para ${profileAudience} cuando la prioridad es acertar con una recomendación que se use, se vea y siga teniendo sentido semanas después.`,
     };
 
     const contextMap = {
@@ -141,7 +159,7 @@ function getEditorialData(product, profile) {
         `Se mueve en un presupuesto ${priceLabel}, útil para filtrar expectativas desde el principio.`,
         profileKeywords.length
             ? `Conecta con claves del perfil como ${profileKeywords.join(', ')}.`
-            : `Parte de una recomendación editorial enfocada a ${profileTitle.toLowerCase()}.`,
+            : `Parte de una recomendación editorial enfocada a ${profileAudience}.`,
         highlightedTerms.length
             ? `También encaja con búsquedas e intenciones como ${highlightedTerms.join(', ')}.`
             : `Su encaje no depende de una sola ocasión puntual, sino de un uso reconocible.`,
@@ -161,8 +179,9 @@ function getEditorialData(product, profile) {
 function getProductBadges(product, profile) {
     if (!product) return [];
 
-    const profileLabel = profile?.title
-        ? `Regalo para ${String(profile.title).toLowerCase()}`
+    const profileAudience = getProfileAudienceText(profile?.title);
+    const profileLabel = profileAudience
+        ? `Regalo para ${profileAudience}`
         : '';
     const giftType = String(product?.classification?.gift_type || '').trim().toLowerCase();
     const useContext = Array.isArray(product?.classification?.use_contexts)
@@ -186,6 +205,33 @@ function getPriceRangeHint(range) {
     return normalized ? `${normalized} €` : '';
 }
 
+function getRelatedProfilesForProduct(product, primaryProfileId) {
+    const secondaryProfiles = Array.isArray(product?.classification?.secondary_profiles)
+        ? product.classification.secondary_profiles
+        : [];
+
+    return [...new Set(
+        secondaryProfiles
+            .map((value) => String(value || '').trim())
+            .filter(Boolean)
+    )]
+        .filter((profileId) => profileId !== primaryProfileId)
+        .filter((profileId) => !hiddenProfiles.includes(profileId))
+        .map((profileId) => {
+            const profileData = styleGuide.profiles?.[profileId];
+
+            if (!profileData?.title) return null;
+
+            return {
+                id: profileId,
+                title: getReadableProfileTitle(profileData.title) || profileData.title,
+                path: `/perfil/${getProfileSlug(profileId)}`,
+            };
+        })
+        .filter(Boolean)
+        .slice(0, 2);
+}
+
 function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
@@ -206,6 +252,11 @@ function ProductDetailPage() {
     );
     const priceColor = product ? getPriceColor(product.price_range) : '#15803D';
     const priceRangeHint = product ? getPriceRangeHint(product.price_range) : '';
+    const relatedProfiles = useMemo(
+        () => (product ? getRelatedProfilesForProduct(product, profileId) : []),
+        [product, profileId]
+    );
+    const profileAudience = profile ? getProfileAudienceText(profile.title) : '';
     const productSchema = product ? {
         '@context': 'https://schema.org',
         '@type': 'Product',
@@ -449,11 +500,30 @@ function ProductDetailPage() {
                                 {profile && (
                                     <div className="pt-8 border-t border-[#E7E5E4]">
                                         <h4 className="text-[13px] font-bold text-[#78716C] uppercase tracking-widest mb-4 italic">
-                                            ¿Por qué encaja con {profile.title}?
+                                            ¿Por qué encaja con {profileAudience || profile.title.toLowerCase()}?
                                         </h4>
                                         <p className="text-[14px] text-[#57534E] leading-loose">
-                                            Basado en el perfil estratégico de {profile.title}, este producto prioriza {profile.keywords.slice(0, 3).join(', ')} para asegurar un acierto rotundo, evitando lo genérico y buscando la excelencia en lo cotidiano.
+                                            Basado en el perfil estratégico de {profileAudience || profile.title.toLowerCase()}, este producto prioriza {profile.keywords.slice(0, 3).join(', ')} para asegurar un acierto rotundo, evitando lo genérico y buscando la excelencia en lo cotidiano.
                                         </p>
+
+                                        {relatedProfiles.length > 0 && (
+                                            <div className="mt-5 space-y-3">
+                                                <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#A8A29E]">
+                                                    También puede encajar para
+                                                </p>
+                                                <div className="flex flex-wrap gap-2.5">
+                                                    {relatedProfiles.map((relatedProfile) => (
+                                                        <Link
+                                                            key={relatedProfile.id}
+                                                            to={relatedProfile.path}
+                                                            className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCD34D] hover:bg-[#FFF7ED] hover:text-[#9A3412]"
+                                                        >
+                                                            {relatedProfile.title}
+                                                        </Link>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 )}
                             </div>

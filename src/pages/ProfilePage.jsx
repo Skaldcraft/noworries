@@ -68,10 +68,23 @@ function getPriceRangeHint(range) {
   return normalized ? `${normalized} €` : '';
 }
 
+function getProfileAudienceText(profileTitle = '') {
+  const value = String(profileTitle || '').trim();
+
+  if (!value) return '';
+
+  return value
+    .replace(/^regalos?\s+para\s+/i, '')
+    .replace(/^para\s+/i, '')
+    .trim()
+    .toLowerCase();
+}
+
 function getProductBadges(gift, profileInfo) {
   if (!gift) return [];
 
-  const profileLabel = profileInfo?.title ? `Regalo para ${String(profileInfo.title).toLowerCase()}` : '';
+  const profileAudience = getProfileAudienceText(profileInfo?.title);
+  const profileLabel = profileAudience ? `Regalo para ${profileAudience}` : '';
   const giftType = String(gift?.classification?.gift_type || '').trim().toLowerCase();
   const useContext = Array.isArray(gift?.classification?.use_contexts)
     ? String(gift.classification.use_contexts[0] || '').trim().toLowerCase()
