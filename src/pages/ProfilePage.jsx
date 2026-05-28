@@ -375,7 +375,7 @@ function ProfilePage() {
 
                   <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
                     <h2 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                      Por qué funciona
+                      Por qué conviene
                     </h2>
                     <p className="text-[15px] text-[#57534E] leading-loose font-medium">
                       {currentGift.why_it_works}

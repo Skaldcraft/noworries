@@ -248,42 +248,42 @@ function getProfileFitSummary(product, profile) {
     const isLowRisk = riskLevel === 'bajo' || editorialSlot === 'apuesta_segura';
 
     if (archetype === 'experience') {
-        return `Muy buena opción para ${audience} cuando el regalo pide más plan compartido que objeto acumulado.`;
+        return `quieres regalar algo que active un plan compartido y no se quede solo en el momento de abrirlo.`;
     }
 
     if (archetype === 'wellness') {
-        return `Se agradece especialmente con ${audience} cuando buscas cuidado visible, alivio diario y poca complicación.`;
+        return `buscas cuidado visible, alivio diario y una idea fácil de agradecer sin demasiada complicación.`;
     }
 
     if (archetype === 'decor') {
-        return `Gana fuerza con ${audience} si quieres un regalo con presencia en casa y recorrido más allá del momento de abrirlo.`;
+        return `quieres dar forma a un espacio con un detalle que tenga presencia y siga diciendo algo después.`;
     }
 
     if (archetype === 'tech') {
         return isLowRisk
-            ? `Una recomendación fácil de defender para ${audience} cuando buscas utilidad clara y mejora visible.`
-            : `Brilla más con ${audience} si quieres una mejora tangible que se note desde los primeros usos.`;
+            ? `te interesa una mejora clara, útil y fácil de justificar para ${audience}.`
+            : `quieres que el cambio se note desde los primeros usos y tenga utilidad real en la rutina.`;
     }
 
     if (archetype === 'practical') {
         return isPractical
-            ? `Una recomendación fácil de defender para ${audience} cuando lo importante es acertar sin complicarlo.`
-            : `Tiene más sentido con ${audience} cuando buscas resolver algo concreto con un regalo que entre bien a la primera.`;
+            ? `prefieres acertar con algo útil, directo y fácil de incorporar al día a día.`
+            : `la idea es resolver algo concreto con un regalo que entre bien a la primera.`;
     }
 
     if (giftType === 'comida') {
-        return `Muy buena salida con ${audience} cuando el gesto importa más que la duración y quieres quedar bien sin forzar demasiado.`;
+        return `quieres quedar bien con ${audience} sin forzar demasiado y con un gesto que se disfrute enseguida.`;
     }
 
     if (contextLabel) {
-        return `Tiene más sentido con ${audience} cuando buscas una idea que funcione bien ${contextLabel} y no pida demasiada explicación.`;
+        return `buscas una idea que funcione bien ${contextLabel} y no pida demasiada explicación.`;
     }
 
     if (isLowRisk) {
-        return `Una recomendación fácil de defender para ${audience} cuando quieres acertar con naturalidad.`;
+        return `quieres acertar con naturalidad y con algo que resulte fácil de regalar.`;
     }
 
-    return `Aquí funciona mejor con ${audience} cuando buscas una idea convincente, fácil de regalar y fácil de agradecer.`;
+    return `buscas una opción convincente, fácil de regalar y fácil de agradecer.`;
 }
 
 function ProductDetailPage() {
@@ -431,7 +431,7 @@ function ProductDetailPage() {
                                         ))}
                                     </div>
 
-                                    <h1 className="text-[36px] font-black text-[#1C1917] leading-tight tracking-tight">
+                                    <h1 className="text-[30px] sm:text-[34px] font-black text-[#1C1917] leading-tight tracking-tight">
                                         {product.product_name}
                                     </h1>
 
@@ -459,7 +459,7 @@ function ProductDetailPage() {
 
                                 <div className="bg-white rounded-3xl p-10 border border-[#E7E5E4] shadow-sm">
                                     <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                        Por qué funciona
+                                        Por qué conviene
                                     </h3>
                                     <p className="text-[16px] text-[#57534E] leading-loose font-medium">
                                         {product.why_it_works}
@@ -470,7 +470,7 @@ function ProductDetailPage() {
                                     <div className="space-y-6">
                                         <div className="bg-[#FDFCF8] rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
                                             <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                Resumen rápido
+                                                En pocas palabras
                                             </h3>
                                             <p className="text-[16px] text-[#44403C] leading-loose font-medium">
                                                 {editorialData.summary}
@@ -480,7 +480,7 @@ function ProductDetailPage() {
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                             <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
                                                 <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                    Para quién encaja
+                                                    Para quién
                                                 </h3>
                                                 <p className="text-[15px] text-[#57534E] leading-loose font-medium">
                                                     {editorialData.fit}
@@ -568,7 +568,7 @@ function ProductDetailPage() {
                                 {profile && (
                                     <div className="pt-8 border-t border-[#E7E5E4]">
                                         <h4 className="text-[13px] font-bold text-[#78716C] uppercase tracking-widest mb-4 italic">
-                                            Cuándo tiene más sentido
+                                            Ideal si...
                                         </h4>
                                         <p className="text-[14px] text-[#57534E] leading-loose">
                                             {profileFitSummary}
