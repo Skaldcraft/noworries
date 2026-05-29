@@ -1,0 +1,491 @@
+.worldcup-guide {
+  min-height: 100vh;
+  background: var(--nw-bg);
+  color: var(--nw-text-1);
+}
+
+.worldcup-guide__main {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 8px;
+}
+
+.worldcup-guide__hero,
+.worldcup-guide__section {
+  border: 1px solid rgba(26, 42, 8, 0.08);
+  border-radius: 28px;
+  background: var(--nw-bg-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.worldcup-guide__hero {
+  padding: clamp(28px, 5vw, 56px);
+  margin-bottom: 28px;
+  overflow: hidden;
+  position: relative;
+}
+
+.worldcup-guide__hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 999px;
+  background: rgba(200, 230, 58, 0.28);
+  filter: blur(8px);
+  transform: translate(70px, -90px);
+  pointer-events: none;
+}
+
+.worldcup-guide__section {
+  padding: clamp(24px, 4vw, 38px);
+  margin: 22px 0;
+}
+
+.worldcup-guide__main h1,
+.worldcup-guide__main h2,
+.worldcup-guide__main h3 {
+  opacity: 1;
+  transform: none;
+  color: var(--nw-text-1);
+}
+
+.worldcup-guide__main h1 {
+  max-width: 780px;
+  margin: 0 0 20px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.06em;
+}
+
+.worldcup-guide__main h2 {
+  margin: 0 0 14px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.worldcup-guide__main h3 {
+  margin: 14px 0 10px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 1.16rem;
+  line-height: 1.2;
+}
+
+.worldcup-guide__main p,
+.worldcup-guide__main li {
+  font-family: 'Inter', 'Lato', sans-serif;
+  color: var(--nw-text-2);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.worldcup-guide__main p {
+  margin: 0.75rem 0;
+  max-width: 760px;
+}
+
+.worldcup-guide__main strong {
+  color: var(--nw-text-1);
+  font-weight: 800;
+}
+
+.worldcup-guide__main ul {
+  margin: 14px 0 4px;
+  padding-left: 1.2rem;
+}
+
+.worldcup-guide__main li + li {
+  margin-top: 8px;
+}
+
+.worldcup-guide__tagline,
+.worldcup-guide__section-label {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1a7431;
+}
+
+.worldcup-guide__tagline {
+  margin-bottom: 8px;
+}
+
+.worldcup-guide__section-label {
+  margin-bottom: 10px;
+}
+
+.worldcup-guide__anchor-nav,
+.worldcup-guide__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.worldcup-guide__anchor-nav {
+  margin: 24px 0 10px;
+}
+
+.worldcup-guide__anchor-nav a,
+.worldcup-guide__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.worldcup-guide__anchor-nav a {
+  background: #f0f0f0;
+  color: var(--nw-text-2);
+  font-size: 0.84rem;
+  padding: 7px 12px;
+}
+
+.worldcup-guide__anchor-nav a:hover,
+.worldcup-guide__btn:hover {
+  transform: translateY(-1px);
+}
+
+.worldcup-guide__cta-row {
+  margin-top: 18px;
+}
+
+.worldcup-guide__cta-row--center {
+  justify-content: center;
+}
+
+.worldcup-guide__btn {
+  border: 1px solid transparent;
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.worldcup-guide__btn--primary {
+  background: var(--nw-btn-bg);
+  color: var(--nw-btn-text);
+  border-color: var(--nw-btn-border);
+  box-shadow: 0 12px 26px -16px rgba(26, 42, 8, 0.65);
+}
+
+.worldcup-guide__btn--outline {
+  background: #fbfbf7;
+  color: var(--nw-text-1);
+  border-color: rgba(26, 42, 8, 0.2);
+}
+
+.worldcup-guide__grid {
+  display: grid;
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.worldcup-guide__grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.worldcup-guide__grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.worldcup-guide__card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 22px;
+  border: 1px solid rgba(26, 42, 8, 0.1);
+  border-radius: 22px;
+  background: #fbfbf7;
+}
+
+.worldcup-guide__card p {
+  font-size: 0.95rem;
+}
+
+.worldcup-guide__badge {
+  width: max-content;
+  border-radius: 999px;
+  background: rgba(200, 230, 58, 0.38);
+  color: #1a7431;
+  padding: 4px 10px;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.worldcup-guide__product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  row-gap: 30px;
+  align-items: stretch;
+  margin-top: 22px;
+}
+
+.worldcup-guide__event-direct-intro {
+  max-width: 760px;
+  margin: 10px auto 0;
+  text-align: center;
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: var(--nw-text-2);
+}
+
+.worldcup-guide__event-direct-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.event-direct-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 16px;
+  border: 1px solid rgba(26, 42, 8, 0.08);
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbf6 100%);
+  box-shadow: var(--shadow-soft);
+}
+
+.event-direct-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  margin-bottom: 16px;
+  border: 1px dashed rgba(27, 67, 50, 0.24);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(245, 245, 234, 0.96) 100%);
+  overflow: hidden;
+}
+
+.event-direct-card__image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.event-direct-card__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: var(--nw-text-3);
+}
+
+.event-direct-card__placeholder[hidden] {
+  display: none !important;
+}
+
+.event-direct-card__placeholder span {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.event-direct-card__placeholder small {
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.74;
+}
+
+.event-direct-card__title {
+  margin: 0 0 10px;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--nw-text-1);
+}
+
+.event-direct-card__text {
+  margin: 0 0 14px;
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--nw-text-2);
+}
+
+.event-direct-card__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: auto;
+  border-radius: 999px;
+  background: #1B4332;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 800;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.event-direct-card__button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.event-direct-card__button:focus-visible {
+  outline: 2px solid #1B4332;
+  outline-offset: 4px;
+}
+
+@media (max-width: 980px) {
+  .worldcup-guide__event-direct-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.themed-gift-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 18px;
+  border: 1px solid #C8E63A;
+  border-radius: 24px;
+  background: var(--nw-bg-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.themed-gift-card__image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid rgba(26, 42, 8, 0.08);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.themed-gift-card__image-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.themed-gift-card__image-action:hover .themed-gift-card__image,
+.themed-gift-card__image-action:focus-visible .themed-gift-card__image {
+  opacity: 0.96;
+  transform: translateY(-1px);
+}
+
+.themed-gift-card__image-action:focus-visible {
+  outline: 2px solid #1B4332;
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.themed-gift-card__image {
+  display: block;
+  width: auto;
+  max-width: 92%;
+  max-height: 180px;
+  object-fit: contain;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.themed-gift-card__placeholder {
+  color: var(--nw-text-3);
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.themed-gift-card__title {
+  min-height: 2.8em;
+  margin: 0 0 18px !important;
+  text-align: center;
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+  font-size: 1.05rem !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--nw-text-1) !important;
+}
+
+.themed-gift-card__snippet {
+  margin: 0 0 12px;
+  text-align: center;
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--nw-text-2);
+  opacity: 0.8;
+}
+
+.themed-gift-card__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 34px;
+  margin-top: auto;
+  border: 0;
+  border-radius: 999px;
+  background: #1B4332;
+  color: #fff;
+  font-family: 'Inter', 'Lato', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.themed-gift-card__button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .worldcup-guide__main {
+    width: min(100% - 24px, 960px);
+    padding-top: 20px;
+  }
+
+  .worldcup-guide__grid--2,
+  .worldcup-guide__grid--3,
+  .worldcup-guide__product-grid,
+  .worldcup-guide__event-direct-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .worldcup-guide__btn {
+    width: 100%;
+  }
+}

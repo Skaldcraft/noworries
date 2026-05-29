@@ -847,7 +847,18 @@ app.get('/api/gifts', async (req, res) => {
 });
 
 // 2. Serve static assets for the app
-app.use(SUBPATH, express.static(DIST, { index: false }));
+// Hashed assets (Vite fingerprint) → long-lived cache. index.html → no cache (handled below).
+app.use(SUBPATH, express.static(DIST, {
+  index: false,
+  maxAge: 0,
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) return;
+    // Vite produces hashed filenames — safe to cache aggressively
+    if (/[.-][a-f0-9]{6,}\./.test(filePath) || filePath.match(/\.(js|css|png|jpg|webp|svg|ico|woff2?)$/)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+  },
+}));
 
 // 3. SPA Fallback for the app (root and all routes)
 app.get('*', (req, res) => {

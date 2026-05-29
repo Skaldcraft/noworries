@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import ThemedPageTemplate from '@/components/ThemedPageTemplate';
+import './MundialFutbol2026Page.css';
 import { getMarketGifts } from '@/data/market-gifts';
 import { mundialFutbol2026Guide } from '@/data/themed-guides';
 

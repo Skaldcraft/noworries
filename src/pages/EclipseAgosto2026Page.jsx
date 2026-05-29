@@ -1,7 +1,5 @@
 /* eslint-disable no-unused-vars, no-undef */
 
-import '@/index.css';
-
 export default function EclipseAgosto2026Page() {
   return (
     <div style={{width:'100%', minHeight:'100vh', background:'var(--cream)', margin:0, padding:0, overflowX:'hidden'}}>

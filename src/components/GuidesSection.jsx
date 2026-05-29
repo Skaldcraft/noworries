@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import './GuidesSection.css';
 import { guideCards } from '@/data/themed-guides';
 
 const GuidesSection = ({ excludeUrl }) => {
