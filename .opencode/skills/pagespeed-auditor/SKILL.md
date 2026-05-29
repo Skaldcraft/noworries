@@ -257,6 +257,43 @@ Transmission is complete; reasoning belongs to the builder.
 
 ---
 
+## Step 7 — WordPress / CMS Layer (optional — only if user indicates it's WordPress)
+
+If the user mentions the site is WordPress (or the URL contains `/wp-` patterns), append
+this section after the standard output. Do NOT interpret scores or prioritize — just
+map each failing audit to the most common WordPress plugin or hosting-panel fix.
+
+Format:
+
+```
+---
+## WordPress actions
+Based on the audits above, here are the typical WordPress solutions.
+Confirm with the user before applying any plugin or config change.
+
+| Audit | WordPress solution |
+|---|---|
+| Render-blocking resources | **Plugin: WP Rocket** (or LiteSpeed Cache / W3 Total Cache) → enable "Combine & Minify CSS/JS" + "Delay JS" |
+| Google Fonts render-blocking | **Plugin: OMGF** (Download & host Google Fonts locally) or **Perfmatters** → "Delay Google Fonts" |
+| Unused CSS/JS | **Plugin: Asset CleanUp** (disable assets per page) or **WP Rocket** → "Remove Unused CSS" (paid) |
+| Large images / no dimensions | **Plugin: ShortPixel** or **Smush** → enable automatic compression + add missing width/height. Also regenerate thumbnails. |
+| Image delivery (srcset) | WordPress generates srcset automatically. Ensure your theme uses `the_post_thumbnail()` or `wp_get_attachment_image()` instead of raw `<img>` tags. Check **ShortPixel** → "Serve Next-Gen Images". |
+| Cache policy / browser cache | **LiteSpeed Cache** → "Browser Cache" tab, or **WP Rocket** → "Cache" + "File Optimization". Also check Hostinger hPanel → "Cache" settings. |
+| Compression (Brotli / Gzip) | **Hostinger** → usually enabled by default. Verify via hPanel → "Performance" → "Enable Brotli". If not, **LiteSpeed Cache** → "Enable Compression". |
+| Preconnect hints | Add manually via theme `header.php` or **Insert Headers and Footers** plugin. Or use **Perfmatters** / **WP Rocket** → "Preload" section. |
+| TTFB (server response) | **Hostinger**: enable **LiteSpeed Cache** → "Page Optimization" + "Object Cache". Consider **Cloudflare** CDN (free tier) proxied through Hostinger nameservers. |
+| Unused JavaScript | **WP Rocket** → "Delay JavaScript Execution" or **Flying Scripts** plugin. For specific pages, use **Asset CleanUp** to unload per page. |
+| Third-party scripts (Cookiebot, analytics) | **WP Rocket** → "Delay JavaScript Execution" catches most. For Cookiebot, use `data-blockingmode="manual"` or **Complianz** plugin integrates better with caching. |
+| Minify HTML | **WP Rocket** or **LiteSpeed Cache** → "Minify HTML" toggle |
+| Database optimization | **WP Rocket** → "Database" tab (cleanup posts, revisions, transients). Also consider **WP-Optimize**. |
+| Lazy loading off-screen images | **WP Rocket** or **LiteSpeed Cache** → enable "LazyLoad" for images (already active in WordPress 5.7+ via `loading="lazy"` attribute) |
+```
+
+If a failing audit is not in this table, note that a generic WordPress performance plugin
+(WP Rocket, LiteSpeed Cache, or Perfmatters) likely covers it.
+
+---
+
 ## Error Handling
 
 | Situation | Response |
