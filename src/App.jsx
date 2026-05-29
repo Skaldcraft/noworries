@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
+import CampaignSchema from './components/CampaignSchema';
 
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -21,6 +22,7 @@ function App() {
 
   return (
     <Router basename={basename}>
+      <CampaignSchema />
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-[40vh]" />}>
         <Routes>

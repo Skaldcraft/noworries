@@ -65,10 +65,15 @@ module.exports = {
 					from: { height: 'var(--radix-accordion-content-height)' },
 					to: { height: 0 },
 				},
+				'urgent-pulse': {
+					'0%, 100%': { opacity: '1', boxShadow: '0 0 0 0 rgba(200, 230, 58, 0.4)' },
+					'50%': { opacity: '0.85', boxShadow: '0 0 0 8px rgba(200, 230, 58, 0)' },
+				},
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
+				'urgent-pulse': 'urgent-pulse 1.5s ease-in-out infinite',
 			},
 		},
 	},

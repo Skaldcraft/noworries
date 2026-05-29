@@ -17,6 +17,7 @@ import { dirname, join } from 'path';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
+import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
   expandQueryTokens,
   inferRelatedProfiles,
@@ -860,7 +861,15 @@ app.get('*', (req, res) => {
 
   // Avoid stale HTML shell pointing to outdated hashed bundles.
   res.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
-  res.sendFile(join(DIST, 'index.html'));
+
+  let html = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
+  const campaign = getActiveCampaign(new Date());
+  if (campaign) {
+    const text = campaign.text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+    const content = `${text} [${campaign.path}]`;
+    html = html.replace('</head>', `<meta name="noworries:campaign" content="${content.replace(/"/g, '&quot;')}"></head>`);
+  }
+  res.send(html);
 });
 
 app.listen(PORT, () => {

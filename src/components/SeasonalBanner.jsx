@@ -1,65 +1,49 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
-const BANNER_SCHEDULE = [
-  // ENERO
-  { month: 0,  from: 1,  to: 3,  text: "👑 Última oportunidad Reyes: solo si usas envío urgente",                                   path: "/perfil/ninos" },
-  { month: 0,  from: 4,  to: 15, text: "❄️ Rebajas y Básicos: el momento de renovar lo que usas a diario",                          path: "/perfil/basicos_utiles" },
-  { month: 0,  from: 16, to: 24, text: "🏃‍♂️ Un empujón al eterno propósito de ponerse en forma",                                     path: "/perfil/deportistas" },
-  { month: 0,  from: 25, to: 31, text: "💖 San Valentín a la vista: regala sin las prisas de última hora",                          path: "/perfil/pareja" },
+import { BANNER_SCHEDULE } from '../data/banner-schedule.js';
 
-  // FEBRERO
-  { month: 1,  from: 1,  to: 9,  text: "💘 San Valentín: elige ahora para asegurar que llegue a tiempo",                            path: "/perfil/pareja" },
-  { month: 1,  from: 10, to: 13, text: "💘 Última llamada San Valentín: solo envíos garantizados o te la juegas",                   path: "/perfil/pareja" },
-  { month: 1,  from: 14, to: 28, text: "🎁 Día del Padre: este año anticípate y acierta de verdad",                                path: "/perfil/papa" },
+const DISMISS_COOKIE = 'nw_banner_dismissed';
+const DISMISS_TTL_SEC = 86400;
+const SNOOZE_COOKIE = 'nw_banner_snoozed';
+const SNOOZE_TTL_SEC = 7200;
 
-  // MARZO
-  { month: 2,  from: 1,  to: 14, text: "👔 Día del Padre (19 mar): asegura el detalle con tiempo logístico",                        path: "/perfil/papa" },
-  { month: 2,  from: 15, to: 18, text: "👔 Última llamada Día del Padre: compras de última hora (revisa plazos)",                  path: "/perfil/papa" },
-  { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: detalles sorpresa para celebrar el buen tiempo",                        path: "/perfil/sin-ocasion-especial" },
+function getCookie(name) {
+  for (const row of document.cookie.split('; ')) {
+    if (row.startsWith(name + '=')) return row.slice(name.length + 1);
+  }
+  return null;
+}
 
-  // ABRIL
-  { month: 3,  from: 15, to: 30, text: "🌷 Abril con ganas de cuidar: ideas bonitas para sorprender sin esperar al último momento",   path: "/perfil/sin-ocasion-especial" },
+function isDismissedCookie() {
+  return getCookie(DISMISS_COOKIE) === '1' || getCookie(SNOOZE_COOKIE) === '1';
+}
 
-  // MAYO
-  { month: 4,  from: 1,  to: 20, text: "🛍️ Época de eventos: pequeños detalles para celebrar lo cotidiano",                          path: "/perfil/sin-ocasion-especial" },
-  { month: 4,  from: 21, to: 31, text: "📸 Que las fotos no se queden en el móvil: dales vida y orden",                             path: "/perfil/basicos_utiles" },
+function setDismissCookie() {
+  document.cookie = `${DISMISS_COOKIE}=1; max-age=${DISMISS_TTL_SEC}; path=/; SameSite=Lax`;
+}
 
-  // JUNIO
-  { month: 5,  from: 1,  to: 20, text: "🎓 Fin de curso: detalles para profes y compis con margen de tiempo",                       path: "/perfil/companeros" },
-  { month: 5,  from: 21, to: 30, text: "🏖️ Verano a la vista: prepara tus escapadas sin agobios",                                   path: "/perfil/viajeros" },
+function setSnoozeCookie() {
+  document.cookie = `${SNOOZE_COOKIE}=1; max-age=${SNOOZE_TTL_SEC}; path=/; SameSite=Lax`;
+}
 
-  // JULIO
-  { month: 6,  from: 1,  to: 20, text: "☀️ Verano: viajes, piscina y excusas para un pequeño regalo",                               path: "/perfil/viajeros" },
-  { month: 6,  from: 21, to: 31, text: "😎 Verano tranquilo: libros, juegos y planes para desconectar",                             path: "/perfil/creativos" },
+const URGENT_PATTERNS = /última llamada|última oportunidad|solo si usas|o no llegarán|te la juegas/i;
 
-  // AGOSTO
-  { month: 7,  from: 1,  to: 15, text: "🌊 Agosto: pequeños caprichos para playa, montaña o sofá",                                  path: "/perfil/basicos_utiles" },
-  { month: 7,  from: 16, to: 31, text: "🗂️ Vuelta suave: adelántate al caos de septiembre y anticípate",                            path: "/perfil/basicos_utiles" },
-
-  // SEPTIEMBRE
-  { month: 8,  from: 1,  to: 15, text: "🎒 Vuelta al cole: todo a punto sin los bloqueos logísticos de última hora",                path: "/perfil/ninos" },
-  { month: 8,  from: 16, to: 30, text: "💼 Nuevo curso y oficina: empieza con buen pie con los compañeros",                         path: "/perfil/companeros" },
-
-  // OCTUBRE
-  { month: 9,  from: 1,  to: 20, text: "🎃 Octubre todavía deja hueco para planes tranquilos y pequeños caprichos",                   path: "/perfil/basicos_utiles" },
-  { month: 9,  from: 21, to: 31, text: "🕯️ Todo listo para el frío: detalles para una casa más acogedora",                          path: "/perfil/nuevo_hogar" },
-
-  // NOVIEMBRE
-  { month: 10, from: 1,  to: 14, text: "🍂 Noviembre empieza suave: regalos útiles para cuidar a los tuyos",                         path: "/perfil/sin-ocasion-especial" },
-  { month: 10, from: 15, to: 30, text: "🎄 Navidad se acerca: adelántate para vivir diciembre con menos estrés",                     path: "/perfil/amigo_invisible" },
-
-  // DICIEMBRE
-  { month: 11, from: 1,  to: 15, text: "🎄 Navidad: pide ahora, en tu sofá, y ahorra el estrés de los retrasos por mensajería",     path: "/perfil/amigo_invisible" },
-  { month: 11, from: 16, to: 23, text: "🎅 ¡Última llamada Navidad!: busca entregas exprés o no llegarán a tiempo",                 path: "/perfil/amigo_invisible" },
-  { month: 11, from: 24, to: 31, text: "👑 Reyes Magos: encarga hoy tus regalos y evita las compras impulsivas",                    path: "/perfil/ninos" },
-];
+function daysRemaining(endDate) {
+  const now = new Date();
+  const diff = endDate.getTime() - now.getTime();
+  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+}
 
 function createDate(year, month, day) {
   // 12:00 local avoids DST edge cases around midnight.
   return new Date(year, month, day, 12, 0, 0, 0);
+}
+
+function createEndDate(year, month, day) {
+  return new Date(year, month, day, 23, 59, 59, 999);
 }
 
 function addDays(date, days) {
@@ -132,7 +116,10 @@ function getCampaignBanner(campaign, date) {
 
 function selectCampaign(campaigns, date) {
   const campaign = campaigns.find(({ start, end }) => isBetween(date, start, end));
-  return campaign ? getCampaignBanner(campaign, date) : null;
+  if (!campaign) return null;
+  const banner = { ...getCampaignBanner(campaign, date) };
+  if (campaign.end) banner.endDate = campaign.end;
+  return banner;
 }
 
 function getOctoberBridgeWindow(year) {
@@ -298,7 +285,7 @@ function selectDynamicBanner(date) {
   return selectCampaign(getDynamicCampaigns(date.getFullYear()), date);
 }
 
-function selectBanner(date) {
+export function selectBanner(date) {
   const dynamicBanner = selectDynamicBanner(date);
   if (dynamicBanner) return dynamicBanner;
 
@@ -308,27 +295,83 @@ function selectBanner(date) {
     e => e.month === month && day >= e.from && day <= e.to
   );
   if (candidates.length === 0) return null;
-  if (candidates.length === 1) return candidates[0];
-  // Rotación determinista: mismo resultado todo el día, distinto cada día del periodo
-  return candidates[(day - 1) % candidates.length];
+  const entry = candidates.length === 1
+    ? candidates[0]
+    : candidates[(day - 1) % candidates.length];
+  return {
+    ...entry,
+    endDate: createEndDate(date.getFullYear(), entry.month, entry.to),
+  };
+}
+
+const EMOJI_RE = /^(\p{Emoji}+)\s*/u;
+
+export function extractIcon(text) {
+  const match = text.match(EMOJI_RE);
+  return match ? { icon: match[1], rest: text.slice(match[0].length) } : { icon: null, rest: text };
+}
+
+function deriveCampaignSlug(text, path) {
+  const cleaned = text.replace(/^[^\w]+\s*/, '').split(/[:]+/)[0].trim().toLowerCase().replace(/\s+/g, '-').slice(0, 40);
+  return cleaned || path.replace(/\/perfil\//, '') || 'unknown';
+}
+
+function trackBannerClick(campaignSlug, path) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'banner_click', {
+      campaign: campaignSlug,
+      path: path,
+      timestamp: new Date().toISOString(),
+    });
+  }
 }
 
 function SeasonalBanner() {
   const [isDismissed, setIsDismissed] = useState(false);
-  const [banner, setBanner] = useState({ text: '', path: '' });
+  const [banner, setBanner] = useState({ text: '', path: '', campaign: '', icon: null, endDate: null, isUrgent: false });
+  const [remaining, setRemaining] = useState(null);
+
+  const tick = useCallback(() => {
+    if (!banner.endDate) return;
+    setRemaining(daysRemaining(banner.endDate));
+  }, [banner.endDate]);
 
   useEffect(() => {
-    if (sessionStorage.getItem('seasonalBannerDismissed') === 'true') {
+    if (isDismissedCookie()) {
       setIsDismissed(true);
       return;
     }
     const now = new Date();
     const selected = selectBanner(now);
-    if (selected) setBanner({ text: selected.text, path: selected.path });
+    if (selected) {
+      const { icon, rest } = extractIcon(selected.text);
+      const isUrgent = URGENT_PATTERNS.test(selected.text);
+      const end = selected.endDate || null;
+      setBanner({
+        text: rest || selected.text,
+        path: selected.path,
+        campaign: deriveCampaignSlug(selected.text, selected.path),
+        icon,
+        endDate: end,
+        isUrgent,
+      });
+      if (end) setRemaining(daysRemaining(end));
+    }
   }, []);
 
+  useEffect(() => {
+    if (!banner.endDate) return;
+    const id = setInterval(tick, 60 * 1000);
+    return () => clearInterval(id);
+  }, [banner.endDate, tick]);
+
   const handleDismiss = () => {
-    sessionStorage.setItem('seasonalBannerDismissed', 'true');
+    setDismissCookie();
+    setIsDismissed(true);
+  };
+
+  const handleSnooze = () => {
+    setSnoozeCookie();
     setIsDismissed(true);
   };
 
@@ -336,20 +379,46 @@ function SeasonalBanner() {
 
   return (
     <div
-      className="sticky top-0 z-40 py-3 px-0 shadow-sm transition-colors"
+      data-banner-component="seasonal-banner"
+      data-banner-campaign={banner.campaign}
+      data-banner-path={banner.path}
+      data-banner-visible={String(!!banner.text)}
+      data-banner-urgent={String(banner.isUrgent)}
+      role="status" aria-live="polite"
+      className={`sticky top-0 z-40 py-3 px-0 shadow-sm transition-colors ${banner.isUrgent ? 'animate-urgent-pulse' : ''}`}
       style={{ background: "rgba(200, 230, 58, 0.92)" }}
     >
       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">
         <Link
           to={banner.path}
+          data-banner-cta="link"
+          onClick={() => trackBannerClick(banner.campaign, banner.path)}
           className="flex-grow flex items-center justify-center gap-2 text-[14px] sm:text-[15px] font-semibold leading-[1.4] text-[#1A2A08] transition-all py-1 px-4 -mx-4 rounded-full border border-[#1A2A08]/0 hover:border-[#1A2A08]/30 hover:bg-[#1A2A08]/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#C8E63A]"
         >
+          {banner.icon && (
+            <span className="text-lg sm:text-xl shrink-0" aria-hidden="true">{banner.icon}</span>
+          )}
           <span className="line-clamp-1 sm:line-clamp-none text-center">{banner.text}</span>
+          {remaining !== null && remaining <= 3 && (
+            <span className="shrink-0 flex items-center gap-1 text-[13px] font-bold text-[#1A2A08] bg-black/10 rounded-full px-2.5 py-0.5">
+              <Clock size={13} />
+              {remaining === 0 ? '¡Hoy!' : `${remaining}d`}
+            </span>
+          )}
           <ArrowRight size={15} className="shrink-0 text-[#1A2A08]/40 group-hover:text-[#1A2A08] transition-all -translate-x-1 group-hover:translate-x-0.5" />
         </Link>
         <button
+          onClick={handleSnooze}
+          data-banner-action="snooze"
+          className="ml-2 shrink-0 text-[13px] font-medium text-[#1A2A08]/60 hover:text-[#1A2A08] underline underline-offset-2 decoration-[#1A2A08]/30 hover:decoration-[#1A2A08]/60 transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30 rounded-sm"
+          aria-label="Recordarme más tarde"
+        >
+          Recordarme
+        </button>
+        <button
           onClick={handleDismiss}
-          className="ml-4 flex items-center justify-center w-9 h-9 min-w-[44px] min-h-[44px] rounded-full border border-[#1A2A08]/40 bg-transparent hover:bg-[#1A2A08]/10 transition-colors opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
+          data-banner-action="dismiss"
+          className="ml-2 flex items-center justify-center w-9 h-9 min-w-[44px] min-h-[44px] rounded-full border border-[#1A2A08]/40 bg-transparent hover:bg-[#1A2A08]/10 transition-colors opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
           aria-label="Cerrar banner estacional"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A2A08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
