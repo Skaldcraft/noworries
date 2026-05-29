@@ -5,6 +5,7 @@
 	"private": true,
 	"scripts": {
 		"start": "node server/static-server.js",
+		"prestart": "vite build && node tools/postbuild-copy-static.mjs",
 		"dev": "vite --host --port 3000",
 		"prebuild": "node tools/compress-images.mjs",
 		"build": "vite build",
