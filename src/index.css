@@ -416,19 +416,19 @@ body {
 
 .nw-filters-grid-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 5fr 4fr;
   gap: 1.25rem;
 }
 
 .nw-budget-buttons-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.6rem;
 }
 
 .nw-profile-tabs-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.6rem;
 }
 
@@ -443,6 +443,13 @@ body {
   padding-bottom: 0.8rem;
 }
 
+.nw-filters-block--step1 .nw-filter-card {
+  padding: 0.5rem 0.6rem;
+}
+
+.nw-filters-block--step2 .nw-filter-card__label {
+  font-size: 0.85rem;
+}
 
 .nw-filters-block--profiles {
   margin-top: -0.5rem;

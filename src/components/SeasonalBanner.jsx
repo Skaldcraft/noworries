@@ -311,7 +311,7 @@ export function extractIcon(text) {
   return match ? { icon: match[1], rest: text.slice(match[0].length) } : { icon: null, rest: text };
 }
 
-function deriveCampaignSlug(text, path) {
+export function deriveCampaignSlug(text, path) {
   const cleaned = text.replace(/^[^\w]+\s*/, '').split(/[:]+/)[0].trim().toLowerCase().replace(/\s+/g, '-').slice(0, 40);
   return cleaned || path.replace(/\/perfil\//, '') || 'unknown';
 }
