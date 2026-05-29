@@ -28,7 +28,10 @@
   </If>
 </IfModule>
 
-# Compression
+# Compression — Brotli preferred, DEFLATE fallback
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml text/plain application/xml font/woff2
+</IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml font/woff2
 </IfModule>
