@@ -9,6 +9,13 @@ import { getProfileIdFromGiftId, profileEmojis } from '@/lib/profiles';
 import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 import EmojiText from '@/components/EmojiText';
 
+const addSizeSuffix = (path, suffix) => {
+  if (!path) return path;
+  const dot = path.lastIndexOf('.');
+  if (dot === -1) return path;
+  return path.slice(0, dot) + suffix + path.slice(dot);
+};
+
 function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const navigate = useNavigate();
@@ -77,10 +84,23 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
         {gift.image ? (
           <>
             <picture>
-              <source srcSet={getImageUrl(gift.image.replace(/\.(jpg|jpeg|png)$/i, '.webp'))} type="image/webp" />
+              {(() => {
+                const webpPath = gift.image.replace(/\.(jpg|jpeg|png)$/i, '.webp');
+                const smallWebp = addSizeSuffix(webpPath, '-320');
+                const largeWebp = webpPath;
+                return (
+                  <source
+                    srcSet={`${getImageUrl(smallWebp)} 320w, ${getImageUrl(largeWebp)} 480w`}
+                    sizes="(max-width: 480px) 90vw, 252px"
+                    type="image/webp"
+                  />
+                );
+              })()}
               <img
                 src={getImageUrl(gift.image)}
                 alt={displayTitle}
+                width="480"
+                height="480"
                 className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
                 style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
                 loading={eager ? 'eager' : 'lazy'}
