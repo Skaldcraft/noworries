@@ -39,6 +39,8 @@ export default function EstrellaCard({ product }) {
               alt={name}
               className="themed-gift-card__image"
               loading="lazy"
+              width="300"
+              height="300"
               onError={(e) => {
                 if (!e.currentTarget.src.includes('/images/placeholder.jpg')) {
                   e.currentTarget.src = getImageUrl('/images/placeholder.jpg');

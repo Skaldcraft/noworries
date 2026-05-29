@@ -37,6 +37,8 @@ function DirectEventCard({ item }) {
               alt={item.title}
               className="event-direct-card__image"
               loading="lazy"
+              width="300"
+              height="180"
               onError={(event) => {
                 event.currentTarget.style.display = 'none';
                 const fallback = event.currentTarget.nextElementSibling;

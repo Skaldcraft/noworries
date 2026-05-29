@@ -186,6 +186,9 @@ function EditorialPage() {
                         src={getImageUrl(currentGift.image)}
                         alt={currentGift.product_name}
                         className="max-h-[220px] sm:max-h-[240px] w-full object-contain transition-transform duration-700 hover:scale-110"
+                        width="400"
+                        height="240"
+                        loading="lazy"
                         onError={(e) => {
                           if (!e.target.src.includes('placeholder')) {
                             e.target.src = '/images/placeholder.jpg';
@@ -238,6 +241,9 @@ function EditorialPage() {
                             src={getImageUrl(item.image)}
                             alt={item.product_name}
                             className="max-h-[135px] w-full object-contain transition-transform duration-700 hover:scale-110"
+                            width="300"
+                            height="135"
+                            loading="lazy"
                             onError={(e) => {
                               if (!e.target.src.includes('placeholder')) {
                                 e.target.src = '/images/placeholder.jpg';

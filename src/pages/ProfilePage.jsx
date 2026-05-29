@@ -323,6 +323,9 @@ function ProfilePage() {
                       src={getImageUrl(currentGift.image)}
                       alt={currentGift.product_name}
                       className="max-h-full max-w-full object-contain"
+                      width="400"
+                      height="400"
+                      loading="lazy"
                       onError={(e) => {
                         if (!e.target.src.includes('placeholder')) {
                           e.target.src = '/images/placeholder.jpg';
@@ -448,6 +451,9 @@ function ProfilePage() {
                             src={getImageUrl(item.image)}
                             alt={item.product_name}
                             className="max-h-[140px] w-full object-contain"
+                            width="300"
+                            height="300"
+                            loading="lazy"
                             onError={(e) => {
                               if (!e.target.src.includes('placeholder')) {
                                 e.target.src = '/images/placeholder.jpg';

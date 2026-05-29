@@ -1,5 +1,5 @@
 import { useLocation, useNavigationType } from 'react-router-dom';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const scrollStore = new Map();
 
@@ -10,7 +10,7 @@ const ScrollToTop = () => {
     const navType = useNavigationType();
     const previousPathRef = useRef(pathname);
 
-    useLayoutEffect(() => {
+    useEffect(() => {
         const previousPath = previousPathRef.current;
         const shouldRestoreHomeFromRoute = [
             '/perfil/',

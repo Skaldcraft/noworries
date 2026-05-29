@@ -412,6 +412,10 @@ function ProductDetailPage() {
                                             src={getImageUrl(product.image)}
                                             alt={product.product_name}
                                             className="max-h-full max-w-full object-contain"
+                                            width="500"
+                                            height="500"
+                                            loading="eager"
+                                            decoding="async"
                                         />
                                     </div>
                                 </a>

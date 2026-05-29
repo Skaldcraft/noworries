@@ -126,6 +126,9 @@ function NuevaEtapaPage() {
                             src={getImageUrl(gift.image)}
                             alt={gift.product_name}
                             className="max-h-[135px] w-full object-contain transition-transform duration-700 hover:scale-110"
+                            width="300"
+                            height="135"
+                            loading="lazy"
                             onError={(e) => {
                               if (!e.target.src.includes('placeholder')) {
                                 e.target.src = '/images/placeholder.jpg';

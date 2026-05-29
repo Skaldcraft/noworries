@@ -39,6 +39,8 @@ export default function ThemedGiftCard({ gift }) {
               alt={displayTitle}
               className="themed-gift-card__image"
               loading="lazy"
+              width="300"
+              height="300"
               onError={(event) => {
                 if (!event.currentTarget.src.includes('/images/placeholder.jpg')) {
                   event.currentTarget.src = getImageUrl('/images/placeholder.jpg');
