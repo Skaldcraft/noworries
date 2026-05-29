@@ -349,7 +349,7 @@ function SeasonalBanner() {
         </Link>
         <button
           onClick={handleDismiss}
-          className="ml-4 flex items-center justify-center w-7 h-7 rounded-full border border-[#1A2A08]/40 bg-transparent hover:bg-[#1A2A08]/10 transition-colors opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
+          className="ml-4 flex items-center justify-center w-9 h-9 min-w-[44px] min-h-[44px] rounded-full border border-[#1A2A08]/40 bg-transparent hover:bg-[#1A2A08]/10 transition-colors opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
           aria-label="Cerrar banner estacional"
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A2A08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -40,7 +40,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
       whileHover={{ y: -8, scale: 1.01 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
       className="bg-card rounded-2xl shadow-soft hover:shadow-xl transition-shadow duration-500 p-3 sm:p-4 flex flex-col relative overflow-hidden h-full border border-[#C8E63A] group/card"
-      style={{ minHeight: 420, maxWidth: 340 }}
+      style={{ minHeight: 420 }}
     >
       {!compact && (
         <div className="flex flex-col items-center justify-center mb-3 mt-1">
@@ -55,13 +55,11 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
             {gift.recipient}
           </p>
           <div className="flex items-center gap-1 mt-1">
-            <p className="text-[11px] text-primary font-black uppercase tracking-wider bg-primary/10 px-2 py-0.5 rounded-full">
-                            {gift.badge && (
-                <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider bg-blue-100 px-2 py-0.5 rounded-full">
-                  {gift.badge}
-                </span>
-              )}
-            </p>
+            {gift.badge && (
+              <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider bg-blue-100 px-2 py-0.5 rounded-full">
+                {gift.badge}
+              </span>
+            )}
             {isLive && (
               <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse" title="Precio en vivo de Amazon"></span>
             )}

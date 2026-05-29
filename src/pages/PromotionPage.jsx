@@ -27,7 +27,7 @@ function PromotionPage() {
     const canonicalUrl = 'https://noworries.gift/regalos-sin-estres';
 
     return (
-        <div className="min-h-screen bg-[#f9f9f9] px-0 py-0 text-[#444] font-['Lato'] selection:bg-primary selection:text-white overflow-x-hidden md:px-3 md:py-3 lg:px-6 lg:py-6 xl:px-8 xl:py-8">
+        <div className="min-h-screen bg-[#f9f9f9] px-0 py-0 text-[#444] selection:bg-primary selection:text-white overflow-x-hidden md:px-3 md:py-3 lg:px-6 lg:py-6 xl:px-8 xl:py-8">
             <div className="min-h-screen bg-white md:rounded-[1.5rem] md:shadow-[0_18px_42px_-34px_rgba(28,25,23,0.1)] lg:rounded-[2.5rem] lg:shadow-[0_24px_64px_-40px_rgba(28,25,23,0.14)]">
                 <Helmet>
                     <title>Regalos Sin Estrés | noworries.gift</title>
@@ -107,7 +107,7 @@ function PromotionPage() {
                                 initial={{ opacity: 0, scale: 0.8 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ delay: 0.1 * i, duration: 0.5 }}
-                                className="font-['Lato'] font-medium text-[1.08rem] sm:text-[1.16rem] text-[#444] flex items-center gap-1.5 sm:gap-2 justify-center"
+                                className=" font-medium text-[1.08rem] sm:text-[1.16rem] text-[#444] flex items-center gap-1.5 sm:gap-2 justify-center"
                             >
                                 <span className="text-[1.7rem] leading-none">{pill.emoji}</span>
                                 <span>{pill.text}</span>
@@ -183,7 +183,7 @@ function PromotionPage() {
                             transition={{ duration: 0.8 }}
                             className="mt-12 mb-24 mx-auto"
                         >
-                            <p className="font-['Lato'] text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.65] text-center mb-6 max-w-[44rem] mx-auto">
+                            <p className=" text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.65] text-center mb-6 max-w-[44rem] mx-auto">
                                 Un regalo menos del que preocuparte, un momento más para disfrutar
                             </p>
                             <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer" className="block max-w-2xl mx-auto">
@@ -200,7 +200,7 @@ function PromotionPage() {
                                     Tu navegador no soporta video HTML5
                                 </video>
                             </a>
-                            <p className="font-['Lato'] text-[#666] text-[clamp(0.98rem,1.95vw,1.14rem)] leading-[1.68] text-center mt-5 max-w-[40rem] mx-auto font-normal">
+                            <p className=" text-[#666] text-[clamp(0.98rem,1.95vw,1.14rem)] leading-[1.68] text-center mt-5 max-w-[40rem] mx-auto font-normal">
                                 Clica en el vídeo, respira hondo y piensa solo en la persona,<br />no en el caos de opciones.
                             </p>
                         </motion.div>
@@ -236,8 +236,8 @@ function PromotionPage() {
                                 >
                                     <div className="text-5xl mb-6 drop-shadow-lg">{feature.icon}</div>
                                     <h3 className="font-['Playfair Display'] font-bold text-[1.6rem] mb-4 text-[#1C1917]">{feature.title}</h3>
-                                    <p className="font-['Lato'] text-[#1C1917] font-semibold leading-snug mb-3 max-w-[30ch] mx-auto text-base">{feature.lead}</p>
-                                    <p className="font-['Lato'] text-[#666] font-normal leading-relaxed max-w-[33ch] mx-auto text-[1rem]">{feature.desc}</p>
+                                    <p className=" text-[#1C1917] font-semibold leading-snug mb-3 max-w-[30ch] mx-auto text-base">{feature.lead}</p>
+                                    <p className=" text-[#666] font-normal leading-relaxed max-w-[33ch] mx-auto text-[1rem]">{feature.desc}</p>
                                 </motion.div>
                             ))}
                         </div>

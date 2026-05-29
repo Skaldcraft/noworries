@@ -8,7 +8,7 @@ import EmojiText from '@/components/EmojiText';
 import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '@/utils/getImageUrl';
-import { getProfileIdFromGiftId, getPriceColor, getPriceLabel, getProfileGiftCollections, profileDisplayLabels, profileFAQ, profileSEOTitles, profileEmojis } from '@/lib/profiles';
+import { getProfileIdFromGiftId, getPriceColor, getPriceLabel, getProfileGiftCollections, profileFAQ, profileEmojis } from '@/lib/profiles';
 import { buildProductPath } from '@/lib/seo-routes';
 import { getEditorialSeoBrief } from '@/lib/content-seo-briefs';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
@@ -83,7 +83,6 @@ function EditorialPage() {
 
   const meta = editorialMeta[editorialSlug];
   const seoBrief = getEditorialSeoBrief(editorialSlug);
-  const displayLabel = profileDisplayLabels[profileId];
   const faqItems = profileFAQ[profileId] || [];
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/editorial/${editorialSlug}`;
 

@@ -301,7 +301,6 @@ body {
   margin-bottom: 32px;
   opacity: 0;
   transition: opacity 0.55s ease 0.22s;
-/* removed stray closing brace */
 .hero-microcopy.is-visible {
   opacity: 1;
 }
@@ -1158,7 +1157,7 @@ body {
 /* === Guías Curadas / guided-section === */
 .guided-section {
   background-color: var(--sand);
-  padding: 72px 24px;
+  padding: 56px 24px;
   border-top: 1px solid #e5e5e5;
 }
 .guided-section__inner {
@@ -1281,7 +1280,7 @@ body {
 }
 @media (max-width: 600px) {
   .guided-section {
-    padding: 48px 16px;
+    padding: 36px 16px;
   }
   .guided-section__title {
     font-size: 1.5rem;

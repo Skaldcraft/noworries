@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import { ArrowLeft, Calendar, ShieldCheck, Truck, Quote } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Truck, Quote } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';

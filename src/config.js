@@ -55,14 +55,6 @@ export const AMAZON_CONFIG = {
   SITE_VARIANT: siteVariant,
 };
 
-export const isConfigured = () => {
-  return AMAZON_CONFIG.PARTNER_TAG === 'skaldcraft-21' || AMAZON_CONFIG.PARTNER_TAG === 'noworriesgift-20';
-};
-
-export const validateCredentials = () => {
-  return true; // Las credenciales reales (API keys) ahora se gestionan de forma segura en el proxy backend
-};
-
 // Shared budget-to-price-range mapping (used by ResultsGrid, FilterBar, etc.)
 export const BUDGET_RANGE_MAP = {
   low: 'under15',

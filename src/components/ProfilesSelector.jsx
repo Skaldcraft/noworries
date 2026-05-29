@@ -103,8 +103,6 @@ export function ProfilesSelector({
     ? orderedProfiles
     : (profilesBySegment[selectedTier] || []);
   const visibleWithAll = [allProfileOption, ...visibleProfiles];
-  const showAllButton = false;
-
   return (
     <section className="profiles-selector nw-profiles-selector">
       {!hideTabs && (
@@ -131,15 +129,6 @@ export function ProfilesSelector({
           <h3 className="text-[11px] font-medium text-[#b0b0b0] uppercase tracking-[0.16em] text-center" style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}>
             {selectedTier === 'all' ? 'Todos los perfiles' : (segmentLabels[activeSegment] ? `Perfiles de ${segmentLabels[activeSegment].toLowerCase()}` : 'Perfiles destacados')}
           </h3>
-          {showAllButton && (
-            <button
-              type="button"
-              className="profile-chip profile-chip--secondary text-[12px] font-semibold text-[#7f7f75] hover:text-[#5f5f55] transition-colors"
-              onClick={() => setShowAllProfiles(true)}
-            >
-              Ver todos
-            </button>
-          )}
         </div>
 
         <div className="profiles-grid grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">

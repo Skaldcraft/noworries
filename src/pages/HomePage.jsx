@@ -170,7 +170,7 @@ function HomePage() {
         contents: getCacheContents()
       });
     } catch (e) {
-      console.error('[HomePage] Error updating cache info:', e);
+      // ignore
     }
   }, []);
 
@@ -261,7 +261,6 @@ function HomePage() {
 
   useEffect(() => {
     const term = searchQuery.trim();
-    const tierFilter = '';
     const priceRange = BUDGET_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
 
@@ -281,7 +280,6 @@ function HomePage() {
 
       try {
         const params = new URLSearchParams({ q: term, limit: '24', offset: '0' });
-        if (tierFilter) params.set('tier', tierFilter);
         if (priceRangeFilter) params.set('price_range', priceRangeFilter);
 
         const response = await fetch(`/api/gifts/search?${params.toString()}`, {
@@ -317,7 +315,6 @@ function HomePage() {
       } catch (error) {
         if (error.name === 'AbortError') return;
 
-        console.error('[HomePage] Error fetching /api/gifts/search:', error);
         setServerSearchFailed(true);
       } finally {
         if (!controller.signal.aborted) {
@@ -367,7 +364,6 @@ function HomePage() {
         setSearchSuggestions([...new Set(suggestions)]);
       } catch (error) {
         if (error.name === 'AbortError') return;
-        console.error('[HomePage] Error fetching /api/gifts/suggest:', error);
         setSearchSuggestions([]);
       }
     }, 180);
@@ -471,7 +467,6 @@ function HomePage() {
     const term = searchQuery.trim();
     if (!term || isLoadingMoreServerSearch || isServerSearching) return;
 
-    const tierFilter = '';
     const priceRange = BUDGET_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
     const nextOffset = serverSearchGifts.length;
@@ -484,7 +479,6 @@ function HomePage() {
         limit: String(serverSearchMeta.limit || 24),
         offset: String(nextOffset),
       });
-      if (tierFilter) params.set('tier', tierFilter);
       if (priceRangeFilter) params.set('price_range', priceRangeFilter);
 
       const response = await fetch(`/api/gifts/search?${params.toString()}`, {
@@ -523,7 +517,6 @@ function HomePage() {
       });
       setServerSearchFailed(false);
     } catch (error) {
-      console.error('[HomePage] Error loading more /api/gifts/search:', error);
       setServerSearchFailed(true);
     } finally {
       setIsLoadingMoreServerSearch(false);
@@ -561,9 +554,9 @@ function HomePage() {
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col relative pb-16" style={{ backgroundColor: 'var(--nw-bg)' }}>
+      <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--nw-bg)' }}>
         <SeasonalBanner />
-        <div className="max-w-3xl mx-auto mt-6 mb-0 px-2">
+        <div className="max-w-xl mx-auto mt-4 mb-0 px-2">
           <p className="text-[12px] sm:text-[13px] text-[#444] font-normal text-center leading-snug" style={{ marginTop: 0 }}>
             Algunos enlaces van a Amazon y son de afiliado (más info en{' '}
             <Link to="/como-funciona" className="underline underline-offset-2 decoration-1 text-[#333] hover:text-[#111]">
@@ -573,7 +566,7 @@ function HomePage() {
           </p>
         </div>
 
-        <main className="flex-grow pt-4 sm:pt-6 pb-8 sm:pb-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
+        <main className="flex-grow pt-2 sm:pt-3 pb-8 sm:pb-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
           <div className="max-w-[1100px] mx-auto">
             <div className="mx-auto max-w-[720px] mb-8 text-center mt-0 sm:mt-0">
               <h1 className="hero-title is-visible text-[2.2rem] lg:text-[2.5rem] font-bold text-[#111111] leading-[1.13] tracking-[-0.01em] mt-0 mb-1" style={{ fontFamily: "Georgia, 'Times New Roman', Times, serif", marginTop: 0 }}>

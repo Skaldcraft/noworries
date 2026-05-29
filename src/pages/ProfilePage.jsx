@@ -317,7 +317,7 @@ function ProfilePage() {
 
             {currentGift && (
               <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:items-start">
-                <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 flex items-center justify-center aspect-square border border-[#E7E5E4]">
+                <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 flex items-center justify-center min-h-[300px] sm:min-h-[400px] border border-[#E7E5E4]">
                   {currentGift.image && (
                     <img
                       src={getImageUrl(currentGift.image)}

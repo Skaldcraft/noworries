@@ -1,5 +1,5 @@
 import { Search, X } from 'lucide-react';
-import GiftCard, { MemoGiftCard } from '@/components/GiftCard';
+import { MemoGiftCard } from '@/components/GiftCard';
 import { getProfileIdFromGiftId, profileSegmentById, profileGroupMap } from '@/lib/profiles';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';import { BUDGET_RANGE_MAP } from '@/config';import {
   SEARCH_STOP_TERMS,

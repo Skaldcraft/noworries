@@ -2,25 +2,26 @@ import { Link } from 'react-router-dom';
 
 function Footer() {
   return (
-    <footer className="bg-foreground text-muted-foreground py-12 sm:py-16 border-t border-border/10 mt-16">
-      <div className="max-w-[1100px] mx-auto px-6 text-center space-y-4">
-        <p className="text-[13px] leading-relaxed max-w-2xl mx-auto text-[#F4F1E8]/90">
-          <span>Los enlaces van a productos de Amazon y son de afiliado. Si compras a través de ellos,</span>
-          <span className="block mt-1">nos llevamos una pequeña comisión; tú pagas lo mismo de siempre.</span>
+    <footer className="bg-foreground text-muted-foreground py-8 sm:py-10 border-t border-border/10 mt-12">
+      <div className="max-w-[1100px] mx-auto px-6 text-center space-y-3">
+        <p className="text-[13px] leading-relaxed max-w-xl mx-auto text-[#F4F1E8]/90">
+          Los enlaces van a productos de Amazon y son de afiliado. Si compras a través de ellos, nos llevamos una pequeña comisión; tú pagas lo mismo de siempre.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-[#F4F1E8]/85">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[13px] text-[#F4F1E8]/85">
           <Link to="/aviso-legal" className="text-[#F4F1E8] hover:text-[#C8E63A] transition-colors">
             Aviso legal
           </Link>
+          <span className="text-[#F4F1E8]/30">·</span>
           <Link to="/politica-privacidad" className="text-[#F4F1E8] hover:text-[#C8E63A] transition-colors">
             Política de privacidad
           </Link>
+          <span className="text-[#F4F1E8]/30">·</span>
           <Link to="/politica-cookies" className="text-[#F4F1E8] hover:text-[#C8E63A] transition-colors">
             Política de cookies
           </Link>
         </div>
-        <div className="pt-3 border-t border-muted/20">
-          <p className="text-[13px] font-black text-[#F4F1E8] uppercase tracking-widest">
+        <div className="pt-2.5 text-center">
+          <p className="text-[12px] font-semibold text-[#F4F1E8]/75 uppercase tracking-widest text-center">
             © 2026 Skaldcraft
           </p>
         </div>
