@@ -63,6 +63,16 @@ If either call fails, report the error clearly and continue with the available d
 
 From each response, extract:
 
+### Run-level Warnings
+- `runWarnings` — top-level warnings array from the API response. These are
+  non-scored informational notes (e.g., "more than 4 preconnect connections found").
+  If empty or absent, note "none".
+
+### Loading Experience (CrUX data)
+- `loadingExperience.overall_category` — overall speed rating (FAST, AVERAGE, SLOW)
+- `loadingExperience.metrics` — key CrUX metrics with percentiles and distributions
+  (FCP, LCP, CLS, TTFB, INP). Extract each metric's `percentile` and `distributions`.
+
 ### Scores (0–100)
 - Performance
 - Accessibility
@@ -78,7 +88,7 @@ From each response, extract:
 - TTFB (Time to First Byte) — value + rating (if present)
 - Speed Index — value + rating
 
-### Audits (failing or needing improvement only — score < 1.0)
+### Audits — Failing (score < 1.0, or scoreDisplayMode is "metricSavings"/"numeric"/"binary" with score < 1.0)
 For each audit, extract:
 - `id`
 - `title`
@@ -95,6 +105,21 @@ Group audits by Lighthouse category:
 - Accessibility
 - Best Practices
 - SEO
+
+### Diagnostics — Informational & Warnings (scoreDisplayMode is "informative" or "notApplicable")
+These are non-scored diagnostics from the API that may contain useful hints.
+For each diagnostic audit, extract:
+- `id`
+- `title`
+- `description`
+- `scoreDisplayMode`
+- `displayValue` (if present)
+- `details` — pass through relevant diagnostic data (entities, transfer sizes, etc.)
+- `metricSavings` (if present)
+- `warnings` (if present)
+
+Do NOT group diagnostics by category. Instead, list them in a flat Diagnostics section.
+Include all diagnostics from both strategies in the structured block.
 
 ---
 
@@ -128,6 +153,10 @@ Performance (N):  [comma-separated audit titles]
 Accessibility (N): [comma-separated audit titles]
 Best Practices (N): [comma-separated audit titles]
 SEO (N):          [comma-separated audit titles]
+
+### Diagnostics (informational — non-scored)
+[N] total: [comma-separated diagnostic titles]
+[List runWarnings if present]
 
 ---
 Full structured data follows below. Say "apply fixes" to begin.
@@ -177,6 +206,32 @@ Warnings: [if any]
 
 ### FAILING AUDITS — DESKTOP
 [same structure — include even if duplicate of mobile, since scores may differ]
+
+### DIAGNOSTICS — ALL STRATEGIES
+[Flat list of all diagnostic audits found across both strategies.]
+
+--- DIAGNOSTIC: [id] ---
+Title: [title]
+DisplayMode: [scoreDisplayMode]
+Display: [displayValue] (if present)
+Description: [description]
+Details:
+[relevant diagnostic data, e.g. entity names, transfer sizes, preconnect hints]
+Warnings: [if any]
+
+[repeat for each diagnostic]
+
+### RUN WARNINGS
+[Copy of `runWarnings` array from the API response. If empty, note "None".]
+
+### LOADING EXPERIENCE (CrUX)
+Mobile overall category: [FAST/AVERAGE/SLOW]
+Metrics:
+  [metric name]: p75=[percentile] | distribution=[good/ni/poor %s]
+
+Desktop overall category: [FAST/AVERAGE/SLOW]
+Metrics:
+  [metric name]: p75=[percentile] | distribution=[good/ni/poor %s]
 
 ### ENVIRONMENT
 [lighthouse version, fetch time, user agent if available from the response]
