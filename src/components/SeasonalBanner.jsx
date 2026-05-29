@@ -13,11 +13,11 @@ const BANNER_SCHEDULE = [
   // FEBRERO
   { month: 1,  from: 1,  to: 9,  text: "💘 San Valentín: elige ahora para asegurar que llegue a tiempo",                            path: "/perfil/pareja" },
   { month: 1,  from: 10, to: 13, text: "💘 Última llamada San Valentín: solo envíos garantizados o te la juegas",                   path: "/perfil/pareja" },
-  { month: 1,  from: 14, to: 28, text: "🎁 Día del Padre: este año anticípate y acierta de verdad",                                 path: "/perfil/papa" },
+  { month: 1,  from: 14, to: 28, text: "🎁 Día del Padre: este año anticípate y acierta de verdad",                                path: "/perfil/papa" },
 
   // MARZO
   { month: 2,  from: 1,  to: 14, text: "👔 Día del Padre (19 mar): asegura el detalle con tiempo logístico",                        path: "/perfil/papa" },
-  { month: 2,  from: 15, to: 18, text: "👔 Última llamada Día del Padre: compras de última hora (revisa plazos)",                   path: "/perfil/papa" },
+  { month: 2,  from: 15, to: 18, text: "👔 Última llamada Día del Padre: compras de última hora (revisa plazos)",                  path: "/perfil/papa" },
   { month: 2,  from: 19, to: 31, text: "🌷 Ya es primavera: detalles sorpresa para celebrar el buen tiempo",                        path: "/perfil/sin-ocasion-especial" },
 
   // ABRIL

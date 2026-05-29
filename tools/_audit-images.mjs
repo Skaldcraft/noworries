@@ -17,6 +17,5 @@ function checkFile(file) {
 }
 
 checkFile('public/eclipse-agosto-2026/index.html');
-checkFile('public/dia-del-padre/index.html');
 checkFile('src/data/gifts.json');
 checkFile('src/data/secondary-gifts-es.json');

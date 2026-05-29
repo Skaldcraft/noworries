@@ -1,123 +1,227 @@
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import GuidesSection from '@/components/GuidesSection';
 import ThemedProductGroups from '@/components/ThemedProductGroups';
+import EstrellaCard from '@/components/EstrellaCard';
+import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
-/**
- * Reusable template for themed landing pages.
- * Props:
- *  - pageTitle: string – title for <title> and H1.
- *  - metaDescription: string – meta description.
- *  - heroTagline: string – small tagline above the H1.
- *  - heroSubtitle: string (optional) – paragraph under the H1.
- *  - anchorLinks: [{ href, label }]
- *  - ctaButtons: [{ href, text, className? }]
- *  - profileCards: [{ title, description, ctaText?, productsAnchor }]
- *  - productEventTag: string – tag passed to ThemedProductGroups.
- *  - children: ReactNode – additional editorial content.
- *  - closingCta: [{ href, text, primary? }]
- */
-export default function ThemedPageTemplate({
-  pageTitle,
-  metaDescription,
-  heroTagline,
-  heroSubtitle,
-  anchorLinks = [],
-  ctaButtons = [],
-  profileCards = [],
-  productEventTag,
-  children,
-  closingCta = [],
-}) {
+function HtmlBlock({ as: Tag = 'p', className, html }) {
+  if (!html) return null;
+
+  return <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
+function getButtonClassName(variant = 'primary') {
+  return `worldcup-guide__btn ${variant === 'outline' ? 'worldcup-guide__btn--outline' : 'worldcup-guide__btn--primary'}`;
+}
+
+function SectionCards({ cards = [] }) {
+  if (!cards.length) return null;
+
+  return (
+    <div className="worldcup-guide__grid worldcup-guide__grid--2">
+      {cards.map((card) => (
+        <article className="worldcup-guide__card" key={card.title}>
+          <h3>{card.title}</h3>
+          <HtmlBlock html={card.html} />
+          <HtmlBlock html={card.detailHtml} />
+          {card.href && (
+            <div className="worldcup-guide__cta-row">
+              <a href={card.href} className="worldcup-guide__btn worldcup-guide__btn--outline">
+                {card.ctaText || 'Ver regalos'}
+              </a>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function EditorialSection({ section }) {
+  return (
+    <section id={section.id} className="worldcup-guide__section">
+      <div className="worldcup-guide__section-label">{section.label}</div>
+      <h2>{section.title}</h2>
+      <HtmlBlock
+        className="worldcup-guide__section-intro"
+        html={section.introHtml}
+      />
+      <SectionCards cards={section.cards} />
+      {section.paragraphsHtml?.map((paragraph, index) => (
+        <HtmlBlock key={`${section.id}-paragraph-${index}`} html={paragraph} />
+      ))}
+      {section.listItemsHtml?.length ? (
+        <ul>
+          {section.listItemsHtml.map((item, index) => (
+            <HtmlBlock key={`${section.id}-item-${index}`} as="li" html={item} />
+          ))}
+        </ul>
+      ) : null}
+      {section.ctaButtons?.length ? (
+        <div className="worldcup-guide__cta-row">
+          {section.ctaButtons.map((button) => (
+            <a key={button.href} href={button.href} className={getButtonClassName(button.variant)}>
+              {button.text}
+            </a>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export default function ThemedPageTemplate({ guide, gifts = [] }) {
+  const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/${guide.slug}`;
+  const socialImage = guide.seo?.socialImagePath
+    ? `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${guide.seo.socialImagePath}`
+    : undefined;
+  const collectionSchema = guide.collectionSchema
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        ...guide.collectionSchema,
+        url: canonicalUrl,
+        image: socialImage,
+      }
+    : null;
+  const faqSchema = guide.faqSection?.items?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.faqSection.items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      }
+    : null;
+
   return (
     <div className="worldcup-guide">
       <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={metaDescription} />
-        <link rel="canonical" href="https://noworries.gift" />
+        <title>{guide.seo.title}</title>
+        <meta name="description" content={guide.seo.description} />
+        {guide.seo.keywords ? <meta name="keywords" content={guide.seo.keywords} /> : null}
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={guide.seo.ogTitle || guide.seo.title} />
+        <meta property="og:description" content={guide.seo.ogDescription || guide.seo.description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="article" />
+        {socialImage ? <meta property="og:image" content={socialImage} /> : null}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={guide.seo.twitterTitle || guide.seo.ogTitle || guide.seo.title} />
+        <meta name="twitter:description" content={guide.seo.twitterDescription || guide.seo.ogDescription || guide.seo.description} />
+        {socialImage ? <meta name="twitter:image" content={socialImage} /> : null}
+        {collectionSchema ? <script type="application/ld+json">{JSON.stringify(collectionSchema)}</script> : null}
+        {faqSchema ? <script type="application/ld+json">{JSON.stringify(faqSchema)}</script> : null}
       </Helmet>
-      <Header />
+
       <main className="worldcup-guide__main">
-        {/* HERO */}
+        <header style={{ padding: '1.8rem 0 1rem', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem' }}>
+            <span style={{ fontSize: '1.32rem', color: 'var(--ink2)', fontFamily: "'Playfair Display', serif", fontWeight: 700, letterSpacing: '0.01em', textTransform: 'lowercase' }}>vuelve a ⮕</span>
+            <Link
+              to="/"
+              style={{ textDecoration: 'none', color: 'inherit', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', letterSpacing: '-0.05em', display: 'inline-block' }}
+            >
+              noworries.gift 🎁
+            </Link>
+          </div>
+        </header>
+
         <section id="hero" className="worldcup-guide__hero">
-          <div className="worldcup-guide__tagline">{heroTagline}</div>
-          <h1>{pageTitle}</h1>
-          {heroSubtitle && <p>{heroSubtitle}</p>}
+          <div className="worldcup-guide__tagline">{guide.hero.tagline}</div>
+          <h1>{guide.hero.title}</h1>
+          <HtmlBlock html={guide.hero.introHtml} />
+          {guide.hero.overviewCards?.length ? (
+            <div className="worldcup-guide__grid worldcup-guide__grid--2" style={{ marginTop: '1.75rem', textAlign: 'left' }}>
+              {guide.hero.overviewCards.map((card) => (
+                <article className="worldcup-guide__card" key={card.title}>
+                  <h2 style={{ fontSize: '1.1rem' }}>{card.title}</h2>
+                  <HtmlBlock html={card.html} />
+                </article>
+              ))}
+            </div>
+          ) : null}
           <nav className="worldcup-guide__anchor-nav" aria-label="Secciones de la guía">
-            {anchorLinks.map((link) => (
+            {guide.hero.anchorLinks.map((link) => (
               <a key={link.href} href={link.href}>{link.label}</a>
             ))}
           </nav>
           <div className="worldcup-guide__cta-row worldcup-guide__cta-row--center">
-            {ctaButtons.map((btn) => (
-              <a
-                key={btn.href}
-                href={btn.href}
-                className={btn.className || 'worldcup-guide__btn worldcup-guide__btn--primary'}
-              >
-                {btn.text}
+            {guide.hero.ctaButtons.map((button) => (
+              <a key={button.href} href={button.href} className={getButtonClassName(button.variant)}>
+                {button.text}
               </a>
             ))}
           </div>
         </section>
-        {/* PERFILES */}
-        <section id="perfiles" className="worldcup-guide__section">
-          <div className="worldcup-guide__section-label">Perfiles de aficionado</div>
-          <h2>¿Cómo vives el Mundial?</h2>
-          <div className="worldcup-guide__grid worldcup-guide__grid--2">
-            {profileCards.map((card) => (
-              <article className="worldcup-guide__card" key={card.title}>
-                <h3>{card.title}</h3>
-                <p>{card.description}</p>
-                <div className="worldcup-guide__cta-row">
-                  <a
-                    href={card.productsAnchor}
-                    className="worldcup-guide__btn worldcup-guide__btn--outline"
-                  >
-                    {card.ctaText || 'Ver regalos'}
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+
+        <section id={guide.profilesSection.id} className="worldcup-guide__section">
+          <div className="worldcup-guide__section-label">{guide.profilesSection.label}</div>
+          <h2>{guide.profilesSection.title}</h2>
+          <HtmlBlock
+            className="worldcup-guide__section-intro"
+            html={guide.profilesSection.introHtml}
+          />
+          <SectionCards cards={guide.profilesSection.cards} />
         </section>
-        {/* PRODUCT GROUPS */}
-        <ThemedProductGroups eventTag={productEventTag} />
-        {/* EDITORIAL CONTENT */}
-        {children}
-        {/* CLOSING SECTION */}
-        <section id="momentos-juntos" className="worldcup-guide__section">
-          <div className="worldcup-guide__section-label">Momentos compartidos</div>
-          <h2>El Mundial como excusa para reunirse</h2>
-          <p>
-            Los mejores productos no son los más caros, sino los que hacen que cada partido sea más
-            cómodo, más emocionante o más memorable.
-          </p>
-          <ul>
-            <li><strong>altavoz bluetooth</strong> potente para sentir los cantos de la afición en casa</li>
-            <li><strong>juego de mesa</strong> divertido para alargar las risas después del pitido final</li>
-            <li>
-              <strong>organizador de maleta</strong> o <strong>botella plegable</strong> para tus aventuras
-            </li>
-          </ul>
-          <p>
-            El Mundial dura poco más de un mes. Los recuerdos duran toda la vida.<br />
-            <strong>Elige los accesorios que harán que cada partido cuente.</strong>
-          </p>
-          <div className="worldcup-guide__cta-row">
-            {closingCta.map((cta) => (
-              <a
-                key={cta.href}
-                href={cta.href}
-                className={`worldcup-guide__btn ${cta.primary ? 'worldcup-guide__btn--primary' : 'worldcup-guide__btn--outline'}`}
-              >
-                {cta.text}
-              </a>
-            ))}
-          </div>
-        </section>
+
+        <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} />
+
+        {guide.specialSection ? (
+          <section id={guide.specialSection.id} className="worldcup-guide__section">
+            <div className="worldcup-guide__section-label">{guide.specialSection.label}</div>
+            <h2>{guide.specialSection.title}</h2>
+            <HtmlBlock
+              className="worldcup-guide__section-intro"
+              html={guide.specialSection.introHtml}
+            />
+            {guide.specialSection.infoCards?.length ? (
+              <div className="worldcup-guide__grid worldcup-guide__grid--2" style={{ marginBottom: '1.5rem' }}>
+                {guide.specialSection.infoCards.map((card) => (
+                  <article className="worldcup-guide__card" key={card.title}>
+                    <h3>{card.title}</h3>
+                    <HtmlBlock html={card.html} />
+                  </article>
+                ))}
+              </div>
+            ) : null}
+            {guide.specialSection.products?.length ? (
+              <div className="worldcup-guide__product-grid" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+                {guide.specialSection.products.map((product) => (
+                  <EstrellaCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
+        {guide.editorialSections?.map((section) => (
+          <EditorialSection key={section.id} section={section} />
+        ))}
+
+        {guide.faqSection?.items?.length ? (
+          <section id={guide.faqSection.id} className="worldcup-guide__section">
+            <div className="worldcup-guide__section-label">{guide.faqSection.label}</div>
+            <h2>{guide.faqSection.title}</h2>
+            <div className="worldcup-guide__grid worldcup-guide__grid--2">
+              {guide.faqSection.items.map((item) => (
+                <article key={item.q} className="worldcup-guide__card">
+                  <h3>{item.q}</h3>
+                  <p>{item.a}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
       </main>
+
       <GuidesSection />
       <Footer />
     </div>

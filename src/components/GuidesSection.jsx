@@ -1,29 +1,11 @@
 import { Link, useLocation } from 'react-router-dom';
-
-const guides = [
-  {
-    url: '/mundial-futbol-2026',
-    tag: 'EVENTO · 11 JUN 2026',
-    emoji: '⚽',
-    title: 'Mundial de Fútbol 2026',
-    desc: 'Guía para vivir la Copa del Mundo desde casa o viajando: accesorios, ideas y productos para aficionados.',
-    highlight: false
-  },
-  {
-    url: '/eclipse-agosto-2026',
-    tag: 'EVENTO · 12 AGO 2026',
-    emoji: '🌑',
-    title: 'Eclipse solar sobre España',
-    desc: 'La primera totalidad visible desde la Península desde 1912. ¿Con quién quieres vivirlo?',
-    highlight: true
-  }
-];
+import { guideCards } from '@/data/themed-guides';
 
 const GuidesSection = ({ excludeUrl }) => {
   const { pathname } = useLocation();
   const pathToExclude = excludeUrl || pathname;
   const normalizePath = (path) => path.replace(/\/$/, '');
-  const visibleGuides = guides.filter((guide) => normalizePath(guide.url) !== normalizePath(pathToExclude));
+  const visibleGuides = guideCards.filter((guide) => normalizePath(guide.url) !== normalizePath(pathToExclude));
 
   return (
   <section className="guided-section">

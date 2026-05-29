@@ -3,7 +3,6 @@
 
   # Static pages: serve index.html from their directories
   RewriteRule ^eclipse-agosto-2026/?$ /eclipse-agosto-2026/index.html [L]
-  RewriteRule ^dia-del-padre/?$ /dia-del-padre/index.html [L]
 
   # SPA fallback: serve index.html for all non-file routes
   RewriteBase /preview-noworries-2026/
