@@ -193,7 +193,8 @@ function getDynamicCampaigns(year) {
       end: holyWednesday,
       getBanner: () => ({
         text: '🐣 Pascua (' + easterSunday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara ese detalle que ilusiona antes de que llegue la prisa',
-        path: '/perfil/ninos'
+        path: '/perfil/ninos',
+        query: 'pascua primavera niños familia'
       })
     },
     {
@@ -203,11 +204,13 @@ function getDynamicCampaigns(year) {
         const transitionBanners = [
           {
             text: '🌿 Abril invita a moverse: prepara una escapada de fin de semana y desconecta de verdad',
-            path: '/perfil/deportistas'
+            path: '/perfil/deportistas',
+            query: 'escapada fin de semana deporte aire libre'
           },
           {
             text: '🏃‍♀️ Más luz, más energía: regálate aire libre con ideas para deporte y planes activos',
-            path: '/perfil/deportistas'
+            path: '/perfil/deportistas',
+            query: 'deporte aire libre primavera actividad'
           }
         ];
 
@@ -219,7 +222,8 @@ function getDynamicCampaigns(year) {
       end: april22,
       banner: {
         text: '✈️ Puente de mayo a la vista: prepara una escapada y crea recuerdos que sí se quedan',
-        path: '/perfil/viajeros'
+        path: '/perfil/viajeros',
+        query: 'escapada viaje puente mayo'
       }
     },
     {
@@ -227,7 +231,8 @@ function getDynamicCampaigns(year) {
       end: mothersDay,
       banner: {
         text: '🌸 Día de la Madre se acerca: adelántate y elige hoy un detalle que le emocione de verdad',
-        path: '/perfil/mama'
+        path: '/perfil/mama',
+        query: 'regalo para madre mamá'
       }
     },
     augustBridgeWindow && {
@@ -235,7 +240,8 @@ function getDynamicCampaigns(year) {
       end: augustBridgeWindow.end,
       banner: {
         text: '🧳 Agosto se presta a escaparse: ideas útiles para moverte con más comodidad y menos carga',
-        path: '/perfil/viajeros'
+        path: '/perfil/viajeros',
+        query: 'viajes verano escapada viajero'
       }
     },
     octoberBridgeWindow && {
@@ -243,7 +249,8 @@ function getDynamicCampaigns(year) {
       end: octoberBridgeWindow.end,
       banner: {
         text: '🎒 Octubre invita a salir: ideas pensadas para moverte con más comodidad y disfrutar del camino',
-        path: '/perfil/viajeros'
+        path: '/perfil/viajeros',
+        query: 'viajes escapada octubre viajero'
       }
     },
     novemberLongWeekendWindow && {
@@ -251,7 +258,8 @@ function getDynamicCampaigns(year) {
       end: novemberLongWeekendWindow.end,
       banner: {
         text: '🍂 A veces un cambio de aire basta: detalles prácticos para viajar más cómodo y disfrutar mejor',
-        path: '/perfil/viajeros'
+        path: '/perfil/viajeros',
+        query: 'viajes viajero escapada otoño'
       }
     },
     {
@@ -259,7 +267,8 @@ function getDynamicCampaigns(year) {
       end: addDays(blackFriday, -1),
       getBanner: () => ({
         text: '🖤 Black Friday (' + blackFriday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara tu lista con calma y compra con cabeza',
-        path: '/perfil/gente_tecnologica'
+        path: '/perfil/gente_tecnologica',
+        query: 'tecnología ofertas gadgets'
       })
     },
     {
@@ -267,7 +276,8 @@ function getDynamicCampaigns(year) {
       end: cyberMonday,
       banner: {
         text: '🛍️ Días de ofertas: aprovecha para adelantar regalos y ahorrar preocupaciones de diciembre',
-        path: '/perfil/basicos_utiles'
+        path: '/perfil/basicos_utiles',
+        query: 'ofertas regalos prácticos esenciales'
       }
     },
     decemberBridgeWindow && {
@@ -275,7 +285,8 @@ function getDynamicCampaigns(year) {
       end: decemberBridgeWindow.end,
       banner: {
         text: '🧳 Diciembre arranca con ganas de salir: elige algo útil para ir más ligero y disfrutar más',
-        path: '/perfil/viajeros'
+        path: '/perfil/viajeros',
+        query: 'viajes viajero escapada diciembre'
       }
     }
   ].filter(Boolean);
@@ -328,7 +339,7 @@ function trackBannerClick(campaignSlug, path) {
 
 function SeasonalBanner() {
   const [isDismissed, setIsDismissed] = useState(false);
-  const [banner, setBanner] = useState({ text: '', path: '', campaign: '', icon: null, endDate: null, isUrgent: false });
+  const [banner, setBanner] = useState({ text: '', path: '', query: '', campaign: '', icon: null, endDate: null, isUrgent: false });
   const [remaining, setRemaining] = useState(null);
 
   const tick = useCallback(() => {
@@ -350,7 +361,8 @@ function SeasonalBanner() {
       setBanner({
         text: rest || selected.text,
         path: selected.path,
-        campaign: deriveCampaignSlug(selected.text, selected.path),
+        query: selected.query,
+        campaign: deriveCampaignSlug(selected.text, selected.query || selected.path),
         icon,
         endDate: end,
         isUrgent,
@@ -390,9 +402,9 @@ function SeasonalBanner() {
     >
       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">
         <Link
-          to={banner.path}
+          to={banner.query ? `/?q=${encodeURIComponent(banner.query)}` : banner.path}
           data-banner-cta="link"
-          onClick={() => trackBannerClick(banner.campaign, banner.path)}
+          onClick={() => trackBannerClick(banner.campaign, banner.query || banner.path)}
           className="flex-grow flex items-center justify-center gap-2 text-[14px] sm:text-[15px] font-semibold leading-[1.4] text-[#1A2A08] transition-all py-1 px-4 -mx-4 rounded-full border border-[#1A2A08]/0 hover:border-[#1A2A08]/30 hover:bg-[#1A2A08]/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#C8E63A]"
         >
           {banner.icon && (
