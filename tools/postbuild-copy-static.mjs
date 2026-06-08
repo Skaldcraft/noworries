@@ -23,14 +23,6 @@ if (fs.existsSync(htaccessSource)) {
   console.log('[postbuild] Copied .htaccess to dist:', htaccessTarget);
 }
 
-// Copy _redirects
-const redirectsSource = path.join(root, 'public', '_redirects');
-const redirectsTarget = path.join(targetDir, '_redirects');
-if (fs.existsSync(redirectsSource)) {
-  fs.copyFileSync(redirectsSource, redirectsTarget);
-  console.log('[postbuild] Copied redirects to dist:', redirectsTarget);
-}
-
 // Copy static page directories from public/ to dist/
 const publicDir = path.join(root, 'public');
 const staticDirs = ['eclipse-agosto-2026'];
