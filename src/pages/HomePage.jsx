@@ -142,6 +142,12 @@ function HomePage() {
     searchQuery: searchParams.get('q') || restoredHomeState?.searchQuery || '',
   });
 
+  // Sync URL params to filter state when they change (e.g. banner click)
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (q && q !== searchQuery) setSearchQuery(q);
+  }, [searchParams, searchQuery, setSearchQuery]);
+
   const [debugStats, setDebugStats] = useState({
     totalCalls: 0,
     successes: 0,
