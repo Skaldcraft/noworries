@@ -337,7 +337,7 @@ function trackBannerClick(campaignSlug, path) {
   }
 }
 
-function SeasonalBanner() {
+function SeasonalBanner({ onSearchQueryChange }) {
   const [isDismissed, setIsDismissed] = useState(false);
   const [banner, setBanner] = useState({ text: '', path: '', query: '', campaign: '', icon: null, endDate: null, isUrgent: false });
   const [remaining, setRemaining] = useState(null);
@@ -404,7 +404,10 @@ function SeasonalBanner() {
         <Link
           to={banner.query ? `/?q=${encodeURIComponent(banner.query)}` : banner.path}
           data-banner-cta="link"
-          onClick={() => trackBannerClick(banner.campaign, banner.query || banner.path)}
+          onClick={() => {
+            if (banner.query && onSearchQueryChange) onSearchQueryChange(banner.query);
+            trackBannerClick(banner.campaign, banner.query || banner.path);
+          }}
           className="flex-grow flex items-center justify-center gap-2 text-[14px] sm:text-[15px] font-semibold leading-[1.4] text-[#1A2A08] transition-all py-1 px-4 -mx-4 rounded-full border border-[#1A2A08]/0 hover:border-[#1A2A08]/30 hover:bg-[#1A2A08]/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#C8E63A]"
         >
           {banner.icon && (

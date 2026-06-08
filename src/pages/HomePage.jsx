@@ -555,7 +555,7 @@ function HomePage() {
       </Helmet>
 
       <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--nw-bg)' }}>
-        <SeasonalBanner />
+        <SeasonalBanner onSearchQueryChange={setSearchQuery} />
         <div className="max-w-xl mx-auto mt-4 mb-0 px-2">
           <p className="text-[12px] sm:text-[13px] text-[#444] font-normal text-center leading-snug" style={{ marginTop: 0 }}>
             Algunos enlaces van a Amazon y son de afiliado (más info en{' '}
