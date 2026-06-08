@@ -1,4 +1,3 @@
-
 import { Helmet } from 'react-helmet';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
@@ -15,23 +14,31 @@ export function ComoFuncionaPage() {
         name: '¿Qué es NoWorries.gift?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'NoWorries.gift es una web para encontrar regalos por perfil y presupuesto sin revisar catálogos infinitos. Selecciona una persona o una ocasión y muestra una lista corta de ideas con contexto útil para decidir rápido.',
+          text: 'Es una web para encontrar ideas de regalo por perfil y presupuesto sin tener que revisar cientos de productos.',
         },
       },
       {
         '@type': 'Question',
-        name: '¿Cómo elige NoWorries los productos?',
+        name: '¿Cómo decide qué mostrar?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'NoWorries prioriza ideas con utilidad real, sentido como regalo y una selección breve que reduzca ruido. El objetivo no es mostrarlo todo, sino ayudar a acertar antes.',
+          text: 'Priorizando ideas que encajen mejor con la persona, la ocasión y el rango de precio que has elegido.',
         },
       },
       {
         '@type': 'Question',
-        name: '¿NoWorries gana dinero con enlaces de afiliado?',
+        name: '¿Se compra dentro de NoWorries?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Sí. Algunos enlaces a Amazon son de afiliado. Si compras desde ellos, NoWorries puede recibir una pequeña comisión sin cambiar el precio para el usuario.',
+          text: 'No. NoWorries te ayuda a descubrir ideas y después te dirige a la tienda donde puedes ver el producto y completar la compra.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Hay enlaces de afiliado?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Sí. Algunos enlaces, especialmente a Amazon, pueden generar una pequeña comisión para NoWorries sin que el precio cambie para ti.',
         },
       },
     ],
@@ -55,16 +62,12 @@ export function ComoFuncionaPage() {
       <main className="nw-page nw-page--como-funciona">
         <header className="nw-page__header">
           <span className="nw-page__eyebrow">Guía rápida ✨</span>
-          <h1>Encontrar regalo no debería ser un marrón</h1>
+          <h1>Cómo funciona NoWorries</h1>
           <p className="nw-page__intro">
-            <strong>NoWorries.gift es una web para encontrar regalos por perfil y presupuesto en dos pasos.</strong>
-            {" "}
-            Está pensada para esos momentos de
-            {" "}
-            <span className="nw-emphasis-underline">“¿y ahora qué regalo?”</span>.
-            {" "}
-            Tú pones el presupuesto y para quién es; nosotros hacemos la parte pesada
-            de buscar, filtrar y quedarnos con unas pocas ideas que tengan sentido.
+            Encontrar un buen regalo no debería llevarte una tarde entera. En NoWorries eliges para quién es y cuánto quieres gastar, y te mostramos unas pocas ideas de regalo bien seleccionadas para ayudarte a decidir más rápido.
+          </p>
+          <p className="nw-page__intro">
+            NoWorries.gift está pensado para esos momentos en los que sabes que quieres quedar bien, pero no quieres perder tiempo navegando entre cientos de productos parecidos.
           </p>
           <div className="nw-page__tags">
             <span className="nw-tag">💸 Menos tiempo perdido</span>
@@ -73,208 +76,102 @@ export function ComoFuncionaPage() {
           </div>
         </header>
 
-      <section className="nw-section">
-        <h2>El típico drama de los regalos 😵‍💫</h2>
-        <p>
-          Encontrar regalo muchas veces es esto: entras en una tienda online,
-          buscas algo tipo “regalo para mamá”, y acabas con 20 pestañas abiertas,
-          mil productos iguales y cero decisión.
-        </p>
-        <p>
-          Pierdes tiempo, te agobias y terminas comprando cualquier cosa a última
-          hora
-          {" "}
-          <span className="nw-emphasis">“para salir del paso”.</span>
-        </p>
-        <p>
-          NoWorries.gift existe justo para evitar ese momento. Es una web pensada
-          para cuando
-          {" "}
-          <span className="nw-emphasis-underline">
-            necesitas quedar bien sin pasarte la tarde buceando en catálogos infinitos
-          </span>.
-        </p>
-      </section>
-
-      <section className="nw-section">
-        <h2>Cómo funciona, paso a paso</h2>
-
-        {/* Paso 1 */}
-        <article className="nw-step-block">
-          <div className="nw-step-block__header">
-            <span className="nw-step-block__badge">Paso 1</span>
-            <h3>Elige cuánto quieres gastar 💸</h3>
-          </div>
+        <section className="nw-section">
+          <h2>Por qué existe NoWorries</h2>
           <p>
-            Primero eliges un rango de precio:
-            {" "}
-            <strong>“Hasta 15 € · Detalle con encanto”</strong>,
-            {" "}
-            <strong>“15–35 € · Quedas muy bien”</strong>,
-            {" "}
-            <strong>“35–70 € · Regalo potente”</strong>
-            {" "}
-            o
-            {" "}
-            <strong>“70–150 € · El que se recuerda”</strong>.
+            Buscar un regalo suele acabar igual: demasiadas opciones, muchas dudas y poco tiempo. Entras en una tienda online, buscas algo genérico y terminas comparando sin criterio, con varias pestañas abiertas y sin tener claro qué elegir.
           </p>
           <p>
-            <span className="nw-emphasis">
-              No hace falta que sea exacto;
-            </span>
-            {" "}
-            es solo para que te enseñemos ideas que encajen con lo que tienes en
-            mente y no pierdas tiempo viendo cosas fuera de rango.
-          </p>
-        </article>
-
-        {/* Paso 2 */}
-        <article className="nw-step-block">
-          <div className="nw-step-block__header">
-            <span className="nw-step-block__badge">Paso 2</span>
-            <h3>Cuenta para quién es 🎯</h3>
-          </div>
-          <p>
-            Después eliges para quién es el regalo.
-          </p>
-          <p>
-            Puedes ir a <strong>“Para quién es”</strong> (mamá, papá, pareja,
-            mejor amigo/a, compañero/a de trabajo, abuelos, niños, “para
-            cualquiera”…), a <strong>“Cómo es”</strong> (“para quien lo
-
-            sostenible, friki de algo, viajero/a…), o a <strong>“Qué ocasión”</strong>
-            {" "}
-            (cumpleaños, aniversario, Día de la Madre o del Padre, Navidad / Reyes,
-            amigo invisible, final de curso, “solo porque sí”…).
-          </p>
-          <p>
-            Solo tienes que pulsar en el chip que mejor describa a esa persona o al
-            momento:
-            {" "}
-            <span className="nw-emphasis-pill">
-              nada de menús raros ni filtros complicados.
-            </span>
-          </p>
-        </article>
-
-        {/* Paso 3 */}
-        <article className="nw-step-block">
-          <div className="nw-step-block__header">
-            <span className="nw-step-block__badge">Paso 3</span>
-            <h3>Te damos pocas ideas, pero buenas 🎁</h3>
-          </div>
-          <p>
-            Con tu presupuesto y tu perfil, te mostramos primero unas cuantas ideas
-            más seguras y luego más opciones por si quieres comparar un poco sin
-            perderte.
-          </p>
-          <p>
-            En cada tarjeta verás:
-          </p>
-          <ul className="nw-list">
-            <li>Un resumen rápido del regalo.</li>
-            <li>
-              Un botón <strong>“Por qué elegirlo”</strong>, donde te
-              contamos en sencillo por qué puede funcionar para ese tipo de
-              persona.
-            </li>
-            <li>
-              Y, si te encaja, un botón <strong>“Ver en Amazon”</strong> para ver
-              más fotos, opiniones y comprarlo si quieres.
-            </li>
-          </ul>
-        </article>
-      </section>
-
-      <section className="nw-section">
-        <h2>Qué hace diferente a NoWorries.gift ✨</h2>
-        <ul className="nw-list">
-          <li>
-            Nos centramos en pocas ideas, no en todo lo que existe.
-            {" "}
-            <span className="nw-emphasis-pill">Menos ruido, más claridad.</span>
-          </li>
-          <li>
-            Priorizamos productos que tengan utilidad real: cosas que se usan de
-            verdad, no solo “queda mono en la foto”.
-          </li>
-          <li>
-            Miramos valoraciones, comentarios y sentido común, no solo el precio.
-          </li>
-          <li>
-            El objetivo no es que te pases la tarde comparando fichas, sino que
-            puedas decir:
-            {" "}
-            <span className="nw-emphasis">“Vale, este. Listo”.</span>
-          </li>
-        </ul>
-        <p>
-          Queremos ser esa web que abres cuando te toca regalar y
-          {" "}
-          <span className="nw-emphasis-underline">
-            no quieres perder media hora navegando sin rumbo.
-          </span>
-        </p>
-      </section>
-
-      <section className="nw-section nw-section--disclaimer">
-        <h2>Sobre los enlaces a Amazon 💬</h2>
-        <p>
-          La mayoría de ideas que ves aquí llevan a productos de Amazon. No porque
-          Amazon sea perfecto, sino porque mucha gente ya tiene cuenta, sabe
-          comprar allí sin complicaciones y suelen entregar rápido (ideal para
-          regalos de última hora).
-        </p>
-        <p>
-          Algunos de esos enlaces son de afiliado. Esto significa que, si haces
-          clic en un enlace y acabas comprando en Amazon, NoWorries.gift puede
-          recibir una pequeña comisión.
-        </p>
-        <p>
-          Tú pagas exactamente lo mismo que si hubieras ido directo a Amazon, sin
-          ningún recargo, y esa pequeña comisión nos ayuda a mantener la web,
-          seguir revisando ideas y mejorar la selección.
-        </p>
-        <p>
-          No elegimos productos “porque den más comisión”.
-          {" "}
-          <span className="nw-emphasis">
-            Elegimos ideas que tengan sentido como regalo y que te ahorren tiempo
-          </span>
-          , aunque eso signifique enseñar menos opciones.
-        </p>
-        <p>
-          Y si lo prefieres, puedes usar NoWorries.gift solo para inspirarte y
-          luego buscar tú el producto por tu cuenta.
-        </p>
-      </section>
-
-        <section className="nw-section nw-section--summary">
-          <h2>En resumen 🧠 + 🎁 = 🙂</h2>
-          <p>
-            Si quieres ir directo al grano: eliges cuánto quieres gastar, para quién
-            es, y te damos unas cuantas ideas
-            {" "}
-            <span className="nw-emphasis">que no dan vergüenza regalar</span>.
-          </p>
-          <p>
-            Si prefieres mirar con calma, puedes explorar por perfiles,
-            características u ocasiones y guardar la página para futuras emergencias
-            regaliles.
-          </p>
-          <p>
-            Y si alguna vez echas de menos un tipo de regalo o perfil concreto, nos
-            encantará saberlo para ir ajustando la web justo a lo que la gente
-            necesita.
+            NoWorries nace para simplificar ese momento. La idea es ayudarte a encontrar opciones con más sentido según la persona y el presupuesto, sin obligarte a revisar un catálogo infinito.
           </p>
         </section>
 
         <section className="nw-section">
-          <h2>Preguntas rápidas</h2>
-          <div className="nw-list">
-            <p><strong>¿Qué es NoWorries.gift?</strong> Una web para encontrar regalos útiles por perfil y presupuesto sin revisar cientos de productos.</p>
-            <p><strong>¿Cómo decide qué mostrar?</strong> Priorizando pocas ideas con utilidad real, contexto claro y sentido como regalo.</p>
-            <p><strong>¿Hay enlaces de afiliado?</strong> Sí, algunos enlaces a Amazon pueden generar una comisión sin cambiar el precio final.</p>
+          <h2>Cómo funciona, paso a paso</h2>
+
+          <article className="nw-step-block">
+            <div className="nw-step-block__header">
+              <span className="nw-step-block__badge">1️⃣</span>
+              <h3>Elige cuánto quieres gastar 💸</h3>
+            </div>
+            <p>
+              Primero seleccionas un rango de precio. No hace falta afinar al céntimo: solo queremos enseñarte opciones que encajen con lo que tienes en mente y evitar que pierdas tiempo viendo regalos fuera de rango.
+            </p>
+            <p>Así la búsqueda empieza ya enfocada y resulta mucho más útil desde el primer momento.</p>
+          </article>
+
+          <article className="nw-step-block">
+            <div className="nw-step-block__header">
+              <span className="nw-step-block__badge">2️⃣</span>
+              <h3>Indica para quién es 🎯</h3>
+            </div>
+            <p>
+              Después eliges para quién es el regalo, cómo es esa persona o qué ocasión quieres cubrir. Puedes explorar por perfiles, estilos o momentos concretos, según lo que te resulte más natural.
+            </p>
+            <p>Esto permite pasar de una búsqueda genérica a una selección bastante más relevante.</p>
+          </article>
+
+          <article className="nw-step-block">
+            <div className="nw-step-block__header">
+              <span className="nw-step-block__badge">3️⃣</span>
+              <h3>Recibe pocas ideas, pero con criterio 🎁</h3>
+            </div>
+            <p>
+              En lugar de enseñarte cientos de productos, priorizamos una selección reducida de ideas que puedan funcionar bien como regalo en ese contexto.
+            </p>
+            <p>
+              El objetivo no es que compares sin parar, sino que encuentres antes una opción con la que te sientas cómodo y seguro.
+            </p>
+          </article>
+        </section>
+
+        <section className="nw-section">
+          <h2>Qué verás en cada recomendación 👀</h2>
+          <p>
+            Cada idea incluye un resumen claro y una breve explicación para que entiendas rápidamente por qué puede encajar. Así puedes decidir de forma más ágil o profundizar solo en los productos que realmente te interesan.
+          </p>
+          <p>
+            Si una opción te convence, puedes ir directamente a la tienda para ver más detalles, comprobar el precio actualizado y completar la compra allí.
+          </p>
+        </section>
+
+        <section className="nw-section">
+          <h2>Qué hace diferente a NoWorries ✨</h2>
+          <ul className="nw-list">
+            <li>Menos cantidad y más criterio.</li>
+            <li>Ideas pensadas para perfiles, ocasiones y presupuestos concretos.</li>
+            <li>Selecciones enfocadas en ahorrar tiempo y reducir la indecisión.</li>
+            <li>Recomendaciones que buscan ser útiles de verdad, no solo llenar una lista.</li>
+          </ul>
+          <p>NoWorries no intenta enseñarte todo lo que existe. Intenta ayudarte a llegar antes a una buena elección.</p>
+        </section>
+
+        <section className="nw-section nw-section--disclaimer">
+          <h2>Sobre los enlaces y la afiliación 💬</h2>
+          <p>
+            Algunas recomendaciones de NoWorries incluyen enlaces de afiliado, principalmente a Amazon. Eso significa que, si compras a través de uno de ellos, la web puede recibir una pequeña comisión sin coste adicional para ti.
+          </p>
+          <p>
+            Esta comisión ayuda a mantener el proyecto, revisar nuevas ideas y seguir mejorando la selección. Aun así, el objetivo no es mostrar más productos, sino mostrar opciones que merezca la pena considerar.
+          </p>
+          <p>Si lo prefieres, también puedes usar NoWorries simplemente para inspirarte y buscar después el producto por tu cuenta.</p>
+        </section>
+
+        <section className="nw-section nw-section--summary">
+          <h2>En resumen 🧠 + 🎁 = 🙂</h2>
+          <p>
+            Tú pones el contexto: para quién es el regalo y cuánto quieres gastar. NoWorries se encarga de reducir el ruido y enseñarte unas pocas ideas con más sentido.
+          </p>
+          <p>Menos tiempo buscando, menos dudas al decidir y más posibilidades de acertar con el regalo.</p>
+        </section>
+
+        <section className="nw-section">
+          <h2>Preguntas frecuentes ❓</h2>
+          <div className="nw-list" style={{listStyle: 'none', paddingLeft: 0}}>
+            <p><strong>¿Qué es NoWorries.gift?</strong> Es una web para encontrar ideas de regalo por perfil y presupuesto sin tener que revisar cientos de productos.</p>
+            <p><strong>¿Cómo decide qué mostrar?</strong> Priorizando ideas que encajen mejor con la persona, la ocasión y el rango de precio que has elegido.</p>
+            <p><strong>¿Se compra dentro de NoWorries?</strong> No. NoWorries te ayuda a descubrir ideas y después te dirige a la tienda donde puedes ver el producto y completar la compra.</p>
+            <p><strong>¿Hay enlaces de afiliado?</strong> Sí. Algunos enlaces, especialmente a Amazon, pueden generar una pequeña comisión para NoWorries sin que el precio cambie para ti.</p>
           </div>
         </section>
       </main>
