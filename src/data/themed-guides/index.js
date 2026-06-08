@@ -7,6 +7,7 @@ const eclipseAgosto2026GuideCard = {
 	title: 'Eclipse solar sobre España',
 	desc: 'La primera totalidad visible desde la Península desde 1912. ¿Con quién quieres vivirlo?',
 	highlight: true,
+	direct: true,
 };
 
 export const guideCards = [

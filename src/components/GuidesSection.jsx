@@ -8,6 +8,9 @@ const GuidesSection = ({ excludeUrl }) => {
   const normalizePath = (path) => path.replace(/\/$/, '');
   const visibleGuides = guideCards.filter((guide) => normalizePath(guide.url) !== normalizePath(pathToExclude));
 
+  const Tag = (guide) => guide.direct ? 'a' : Link;
+  const extraProps = (guide) => guide.direct ? { href: guide.url } : { to: guide.url };
+
   return (
   <section className="guided-section">
     <div className="guided-section__inner">
@@ -16,10 +19,12 @@ const GuidesSection = ({ excludeUrl }) => {
         <h2 className="guided-section__title">Una guía para cada ocasión</h2>
       </div>
       <div className="guided-section__grid">
-        {visibleGuides.map((guide) => (
-          <Link
+        {visibleGuides.map((guide) => {
+          const El = Tag(guide);
+          return (
+          <El
             key={guide.url}
-            to={guide.url}
+            {...extraProps(guide)}
             className={`guide-card${guide.highlight ? ' guide-card--highlight' : ''}`}
           >
             <div className="guide-card__meta"><span className="guide-card__tag">{guide.tag}</span></div>
@@ -27,8 +32,9 @@ const GuidesSection = ({ excludeUrl }) => {
             <h3 className="guide-card__title">{guide.title}</h3>
             <p className="guide-card__desc">{guide.desc}</p>
             <span className="guide-card__cta">Ver la guía →</span>
-          </Link>
-        ))}
+          </El>
+          );
+        })}
       </div>
     </div>
   </section>
