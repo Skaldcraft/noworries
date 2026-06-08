@@ -1,3 +1,7 @@
+# Static pages — serve the standalone HTML directly (not the SPA)
+/eclipse-agosto-2026        /eclipse-agosto-2026/index.html  200
+/eclipse-agosto-2026/*      /eclipse-agosto-2026/index.html  200
+
 # 301 redirects for merged profiles
 /perfil/manitas          /perfil/para-papa        301
 /perfil/para-manitas     /perfil/para-papa        301
