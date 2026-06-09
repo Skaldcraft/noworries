@@ -548,6 +548,13 @@ function HomePage() {
     tier,
   ]);
 
+  const isBannerFilterActive = bannerFilter !== null;
+
+  const bannerFilteredGifts = useMemo(() => {
+    if (!bannerFilter) return [];
+    return filterGiftsForBanner(giftsData, bannerFilter);
+  }, [bannerFilter, giftsData]);
+
   const hasSearchTerm = searchQuery.trim().length > 0 && !isBannerFilterActive;
   const isServerSearchActive = hasSearchTerm && !serverSearchFailed;
   const searchSourceGifts = isBannerFilterActive ? bannerFilteredGifts : (isServerSearchActive ? serverSearchGifts : giftsData);
@@ -555,13 +562,6 @@ function HomePage() {
   const isGridLoading = loading || isFilterTransitioning || (hasSearchTerm && isServerSearching);
   const serverShownCount = isServerSearchActive ? serverSearchGifts.length : 0;
   const serverTotalCount = isServerSearchActive ? serverSearchMeta.total : 0;
-
-  const bannerFilteredGifts = useMemo(() => {
-    if (!bannerFilter) return [];
-    return filterGiftsForBanner(giftsData, bannerFilter);
-  }, [bannerFilter, giftsData]);
-
-  const isBannerFilterActive = bannerFilter !== null;
 
   return (
     <>
