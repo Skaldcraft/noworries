@@ -415,17 +415,17 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
   if (isBannerActive && activeBannerTitle) {
     const shortName = activeBannerTitle.replace(/^[^a-zA-Z0-9áéíóúñü\s]+/, '').split(':')[0].trim();
     return (
-      <div className="py-2 px-4" style={{ background: "rgba(200, 230, 58, 0.92)" }}>
+      <div className="py-2 px-4 rounded-xl" style={{ background: "rgba(200, 230, 58, 0.92)" }}>
         <div className="max-w-[1100px] mx-auto flex items-center justify-between">
           <span className="text-[14px] sm:text-[15px] font-semibold text-[#1A2A08]">
             🎯 {shortName}
           </span>
           <button
             onClick={onBannerDismiss}
-            className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-[#1A2A08]/10 transition-colors"
+            className="flex items-center justify-center w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
             aria-label="Cerrar sugerencias"
           >
-            <X size={16} />
+            <X size={14} />
           </button>
         </div>
       </div>
@@ -442,7 +442,7 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
       data-banner-visible={String(!!banner.text)}
       data-banner-urgent={String(banner.isUrgent)}
       role="status" aria-live="polite"
-      className={`py-3 px-0 shadow-sm transition-colors ${banner.isUrgent ? 'animate-urgent-pulse' : ''}`}
+      className={`py-3 px-4 rounded-xl transition-colors ${banner.isUrgent ? 'animate-urgent-pulse' : ''}`}
       style={{ background: "rgba(200, 230, 58, 0.92)" }}
     >
       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">
@@ -475,22 +475,14 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
           <ArrowRight size={15} className="shrink-0 text-[#1A2A08]/40 group-hover:text-[#1A2A08] transition-all -translate-x-1 group-hover:translate-x-0.5" />
         </Link>
         <button
-          onClick={handleSnooze}
-          data-banner-action="snooze"
-          className="ml-2 shrink-0 text-[13px] font-medium text-[#1A2A08]/60 hover:text-[#1A2A08] underline underline-offset-2 decoration-[#1A2A08]/30 hover:decoration-[#1A2A08]/60 transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30 rounded-sm"
-          aria-label="Recordarme más tarde"
-        >
-          Recordarme
-        </button>
-        <button
           onClick={handleDismiss}
           data-banner-action="dismiss"
-          className="ml-2 flex items-center justify-center w-9 h-9 min-w-[44px] min-h-[44px] rounded-full border border-[#1A2A08]/40 bg-transparent hover:bg-[#1A2A08]/10 transition-colors opacity-70 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
+          className="shrink-0 flex items-center justify-center w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
           aria-label="Cerrar banner estacional"
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A2A08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="5" y1="5" x2="11" y2="11" />
-            <line x1="11" y1="5" x2="5" y2="11" />
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1A2A08" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="4" y1="4" x2="12" y2="12" />
+            <line x1="12" y1="4" x2="4" y2="12" />
           </svg>
         </button>
       </div>

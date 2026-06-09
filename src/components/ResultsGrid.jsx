@@ -357,9 +357,6 @@ function ResultsGridInner({
                   <X size={16} />
                 </button>
               </div>
-              <p className="mt-1 text-sm text-[#666]">
-                {dedupedVisibleGifts.length} sugerencia{dedupedVisibleGifts.length !== 1 ? 's' : ''} seleccionadas para ti
-              </p>
             </div>
           ) : (
             <>

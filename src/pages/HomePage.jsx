@@ -294,6 +294,9 @@ function HomePage() {
           },
         });
 
+        if (response.status === 429) {
+          throw new Error('RATE_LIMITED');
+        }
         if (!response.ok) {
           throw new Error(`Search request failed with status ${response.status}`);
         }
@@ -317,6 +320,10 @@ function HomePage() {
         setServerSearchFailed(false);
       } catch (error) {
         if (error.name === 'AbortError') return;
+        if (error.message === 'RATE_LIMITED') {
+          setServerSearchFailed(true);
+          return;
+        }
 
         setServerSearchFailed(true);
       } finally {
@@ -324,7 +331,7 @@ function HomePage() {
           setIsServerSearching(false);
         }
       }
-    }, 250);
+    }, 400);
 
     return () => {
       controller.abort();
@@ -371,7 +378,7 @@ function HomePage() {
         if (error.name === 'AbortError') return;
         setSearchSuggestions([]);
       }
-    }, 180);
+    }, 300);
 
     return () => {
       controller.abort();

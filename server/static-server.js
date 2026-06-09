@@ -191,9 +191,9 @@ function createRateLimit(max, windowSec) {
     },
   });
 }
-const searchRateLimit   = createRateLimit(900, 60);   // 15 req/s average
-const suggestRateLimit  = createRateLimit(900, 60);   // 15 req/s average
-const searchLogRateLimit = createRateLimit(300, 60);  // 5 req/s average
+const searchRateLimit   = createRateLimit(4500, 60);  // 75 req/s average
+const suggestRateLimit  = createRateLimit(4500, 60);  // 75 req/s average
+const searchLogRateLimit = createRateLimit(1500, 60); // 25 req/s average
 
 // HTTPS and host normalization.
 app.use((req, res, next) => {
@@ -276,12 +276,18 @@ app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
   const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SEARCH_LIMIT), MAX_SEARCH_LIMIT);
   const offset = toNonNegativeInt(req.query.offset, 0);
 
-  const queryTokens = tokenizeQuery(q);
-  const expandedTokens = expandQueryTokens(queryTokens);
-  const strictTokens = queryTokens.filter((token) => token && token.length >= 3);
-  const expandedQuery = expandedTokens.join(' ');
-  const relatedProfiles = inferRelatedProfiles(expandedTokens);
-  const requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
+  let queryTokens, expandedTokens, strictTokens, expandedQuery, relatedProfiles, requiredFeatureTerms;
+  try {
+    queryTokens = tokenizeQuery(q);
+    expandedTokens = expandQueryTokens(queryTokens);
+    strictTokens = queryTokens.filter((token) => token && token.length >= 3);
+    expandedQuery = expandedTokens.join(' ');
+    relatedProfiles = inferRelatedProfiles(expandedTokens);
+    requiredFeatureTerms = inferRequiredFeatureTerms(expandedTokens);
+  } catch (err) {
+    console.error('[gifts-search] Token processing failed:', err);
+    return res.status(500).json({ error: 'Search processing error.' });
+  }
 
   const recipientLike = recipient ? `%${recipient}%` : '';
 
@@ -624,8 +630,14 @@ app.get('/api/gifts/suggest', suggestRateLimit, async (req, res) => {
     return res.status(400).json({ error: 'Query too long.' });
   }
 
-  const normalized = normalizeSpanishText(q);
-  const expandedTokens = expandQueryTokens(tokenizeQuery(q));
+  let normalized, expandedTokens;
+  try {
+    normalized = normalizeSpanishText(q);
+    expandedTokens = expandQueryTokens(tokenizeQuery(q));
+  } catch (err) {
+    console.error('[gifts-suggest] Token processing failed:', err);
+    return res.status(500).json({ error: 'Suggest processing error.' });
+  }
 
   const sql = `
     WITH input AS (
@@ -883,8 +895,13 @@ app.get('*', (req, res) => {
   res.send(html);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+// Express error middleware — catches sync throws AND forwards async rejections
+// so the client always gets a response instead of hanging indefinitely.
+app.use((err, req, res, next) => {
+  console.error('[express-error]', err?.message || err, err?.stack || '');
+  dbHealthy = false;
+  setTimeout(() => { dbHealthy = true; }, 10000);
+  res.status(500).json({ error: 'Internal server error. Please try again shortly.' });
 });
 
 // Global safety net: prevent any unhandled error or rejected promise from
@@ -897,4 +914,8 @@ process.on('uncaughtException', (err) => {
 
 process.on('unhandledRejection', (reason) => {
   console.error('[FATAL] Unhandled promise rejection — server kept alive:', reason);
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
