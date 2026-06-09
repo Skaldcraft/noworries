@@ -191,9 +191,10 @@ function createRateLimit(max, windowSec) {
     },
   });
 }
-const searchRateLimit   = createRateLimit(4500, 60);  // 75 req/s average
-const suggestRateLimit  = createRateLimit(4500, 60);  // 75 req/s average
-const searchLogRateLimit = createRateLimit(1500, 60); // 25 req/s average
+const apiRateLimit      = createRateLimit(60, 60);    // 1 req/s global for /api/
+const searchRateLimit   = createRateLimit(30, 60);    // 1 req per 2 s
+const suggestRateLimit  = createRateLimit(60, 60);    // 1 req/s
+const searchLogRateLimit = createRateLimit(60, 60);   // 1 req/s
 
 // HTTPS and host normalization.
 app.use((req, res, next) => {
@@ -255,9 +256,34 @@ app.get('/sitemap.xml', (req, res) => {
   res.send(buildSitemapXml());
 });
 
+// Global API umbrella limiter — catches all /api/ traffic before per-route limits.
+app.use('/api/', apiRateLimit);
+
 // 1. Amazon PA API proxy — activado cuando AMAZON_ACCESS_KEY y AMAZON_SECRET_KEY
 //    están en las variables de entorno; devuelve 503 si no están configuradas.
 app.post('/api/products', amazonRateLimit, handleProductsRequest);
+
+// ─── In-memory search cache ────────────────────────────────────────
+const searchCache = new Map();
+const SEARCH_CACHE_TTL = 60_000; // 1 minute
+
+function getCachedSearch(key) {
+  const entry = searchCache.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.timestamp > SEARCH_CACHE_TTL) {
+    searchCache.delete(key);
+    return null;
+  }
+  return entry.data;
+}
+
+function setCachedSearch(key, data) {
+  if (searchCache.size > 200) {
+    const oldest = [...searchCache.entries()].sort((a, b) => a[1].timestamp - b[1].timestamp)[0];
+    if (oldest) searchCache.delete(oldest[0]);
+  }
+  searchCache.set(key, { data, timestamp: Date.now() });
+}
 
 // 1.1 Full-text search endpoint for gifts table.
 app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
@@ -273,8 +299,17 @@ app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
   if (q.length > 200) return res.status(400).json({ error: 'Query too long.' });
   if (recipient.length > 100) return res.status(400).json({ error: 'Recipient too long.' });
 
-  const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SEARCH_LIMIT), MAX_SEARCH_LIMIT);
+  // Search cache lookup (skip for offset > 0 to keep pagination fresh)
+  const cacheKey = `search:${q}|${tier}|${priceRange}|${recipient}`;
   const offset = toNonNegativeInt(req.query.offset, 0);
+  if (offset === 0) {
+    const cached = getCachedSearch(cacheKey);
+    if (cached) {
+      return res.json({ ...cached, cached: true });
+    }
+  }
+
+  const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_SEARCH_LIMIT), MAX_SEARCH_LIMIT);
 
   let queryTokens, expandedTokens, strictTokens, expandedQuery, relatedProfiles, requiredFeatureTerms;
   try {
@@ -537,6 +572,21 @@ app.get('/api/gifts/search', searchRateLimit, async (req, res) => {
       );
     } catch (logError) {
       console.error('[gifts-search] Logging failed:', logError.message);
+    }
+
+    if (offset === 0 && q) {
+      const payload = {
+        query: q,
+        expanded_query: expandedQuery || q,
+        filters: {
+          tier: tier || null,
+          price_range: priceRange || null,
+          recipient: recipient || null,
+        },
+        pagination: { limit, offset, total },
+        gifts,
+      };
+      setCachedSearch(cacheKey, payload);
     }
 
     return res.json({

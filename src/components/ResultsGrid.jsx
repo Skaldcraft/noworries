@@ -80,6 +80,7 @@ function ResultsGridInner({
   serverTotalCount = 0,
   onFetchProducts,
   bannerTitle = '',
+  disableServerLogs = false,
 }) {
   const loadMoreRef = useRef(null);
   const logTimerRef = useRef(null);
@@ -88,7 +89,7 @@ function ResultsGridInner({
   // Log client-side searches to the server after the user stops typing (1.5 s debounce).
   // Only fires when server search is NOT active (those are already logged server-side).
   const logClientSearch = useCallback((query, resultCount, tier) => {
-    if (!query.trim() || isServerSearchActive) return;
+    if (!query.trim() || isServerSearchActive || disableServerLogs) return;
     fetch('/api/search/log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

@@ -19,6 +19,10 @@ function Footer() {
           <Link to="/politica-cookies" className="text-[#F4F1E8] hover:text-[#C8E63A] transition-colors">
             Política de cookies
           </Link>
+          <span className="text-[#F4F1E8]/30">·</span>
+          <Link to="/como-funciona" className="text-[#F4F1E8] hover:text-[#C8E63A] transition-colors">
+            Cómo funciona NoWorries
+          </Link>
         </div>
         <div className="pt-2.5 text-center">
           <p className="text-[12px] font-semibold text-[#F4F1E8]/75 uppercase tracking-widest text-center">

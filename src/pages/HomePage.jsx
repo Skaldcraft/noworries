@@ -1,5 +1,5 @@
 import { useEffect, useCallback, useMemo, useLayoutEffect, useState, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import { Activity, ChevronUp, ChevronDown, RefreshCw, Trash2 } from 'lucide-react';
@@ -264,8 +264,6 @@ function HomePage() {
     if (bannerFilter) return undefined;
 
     const term = searchQuery.trim();
-    const priceRange = BUDGET_RANGE_MAP[budget] || budget;
-    const priceRangeFilter = budget === 'all' ? '' : priceRange;
 
     if (!term) {
       setServerSearchGifts([]);
@@ -276,6 +274,13 @@ function HomePage() {
       return undefined;
     }
 
+    if (AMAZON_CONFIG.MANUAL_PRODUCT_MODE) {
+      setServerSearchFailed(true);
+      return undefined;
+    }
+
+    const priceRange = BUDGET_RANGE_MAP[budget] || budget;
+    const priceRangeFilter = budget === 'all' ? '' : priceRange;
     const controller = new AbortController();
 
     const timeoutId = window.setTimeout(async () => {
@@ -345,6 +350,11 @@ function HomePage() {
     const term = searchQuery.trim();
 
     if (!term || term.length < 2) {
+      setSearchSuggestions([]);
+      return undefined;
+    }
+
+    if (AMAZON_CONFIG.MANUAL_PRODUCT_MODE) {
       setSearchSuggestions([]);
       return undefined;
     }
@@ -490,6 +500,7 @@ function HomePage() {
   };
 
   const handleLoadMoreServerSearch = useCallback(async () => {
+    if (AMAZON_CONFIG.MANUAL_PRODUCT_MODE) return;
     const term = searchQuery.trim();
     if (!term || isLoadingMoreServerSearch || isServerSearching) return;
 
@@ -588,16 +599,6 @@ function HomePage() {
       </Helmet>
 
       <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--nw-bg)' }}>
-        <div className="max-w-xl mx-auto mt-4 mb-0 px-2">
-          <p className="text-[12px] sm:text-[13px] text-[#444] font-normal text-center leading-snug" style={{ marginTop: 0 }}>
-            Algunos enlaces van a Amazon y son de afiliado (más info en{' '}
-            <Link to="/como-funciona" className="underline underline-offset-2 decoration-1 text-[#333] hover:text-[#111]">
-              Cómo funciona NoWorries
-            </Link>
-            ).
-          </p>
-        </div>
-
         <main className="flex-grow pt-2 sm:pt-3 pb-8 sm:pb-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
           <div className="max-w-[1100px] mx-auto">
             <div className="mx-auto max-w-[720px] mb-8 text-center mt-0 sm:mt-0">
@@ -678,6 +679,7 @@ function HomePage() {
                   serverTotalCount={serverTotalCount}
                   onFetchProducts={fetchAllProducts}
                   bannerTitle={isBannerFilterActive ? bannerTitle : ''}
+                  disableServerLogs={AMAZON_CONFIG.MANUAL_PRODUCT_MODE}
                 />
               )}
             />

@@ -191,6 +191,9 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
         >
           <span style={{ textAlign: 'center', width: '100%' }}>{gift.is_external ? t('card.view_store') : t('card.view_details')}</span>
         </button>
+        <div className="text-center mt-0.5">
+          <span className="text-[9px] text-muted-foreground/50 uppercase tracking-wider">Afiliado</span>
+        </div>
       </div>
     </motion.div>
   );
