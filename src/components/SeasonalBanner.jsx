@@ -237,7 +237,7 @@ function getDynamicCampaigns(year) {
         text: '✈️ Puente de mayo a la vista: prepara una escapada y crea recuerdos que sí se quedan',
         path: '/perfil/viajeros',
         query: 'escapada viaje puente mayo',
-        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['escapada', 'viaje', 'equipaje'] }
+        filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], useContexts: ['escapada', 'viaje', 'equipaje'] }
       }
     },
     {
@@ -257,7 +257,7 @@ function getDynamicCampaigns(year) {
         text: '🧳 Agosto se presta a escaparse: ideas útiles para moverte con más comodidad y menos carga',
         path: '/perfil/viajeros',
         query: 'viajes verano escapada viajero',
-        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
+        filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     },
     octoberBridgeWindow && {
@@ -267,7 +267,7 @@ function getDynamicCampaigns(year) {
         text: '🎒 Octubre invita a salir: ideas pensadas para moverte con más comodidad y disfrutar del camino',
         path: '/perfil/viajeros',
         query: 'viajes escapada octubre viajero',
-        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
+        filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     },
     novemberLongWeekendWindow && {
@@ -277,7 +277,7 @@ function getDynamicCampaigns(year) {
         text: '🍂 A veces un cambio de aire basta: detalles prácticos para viajar más cómodo y disfrutar mejor',
         path: '/perfil/viajeros',
         query: 'viajes viajero escapada otoño',
-        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
+        filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     },
     {
@@ -307,7 +307,7 @@ function getDynamicCampaigns(year) {
         text: '🧳 Diciembre arranca con ganas de salir: elige algo útil para ir más ligero y disfrutar más',
         path: '/perfil/viajeros',
         query: 'viajes viajero escapada diciembre',
-        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
+        filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     }
   ].filter(Boolean);

@@ -49,7 +49,7 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
   }
 
   const maxResults = bannerFilter.maxResults || 9;
-  const minResults = bannerFilter.minResults || 6;
+  const minResults = bannerFilter.minResults || 4;
   const filterProfiles = normalizeArray(bannerFilter.profiles);
   const filterPrices = normalizeArray(bannerFilter.priceRanges);
   const filterGiftTypes = normalizeArray(bannerFilter.giftTypes);
