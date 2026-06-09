@@ -408,6 +408,7 @@ function HomePage() {
   const handleSelectTier = (value) => {
     setBannerFilter(null);
     setBannerTitle('');
+    setSearchQuery('');
     setTier((current) => (current === value ? 'all' : value));
     setProfileId('all');
   };
@@ -415,12 +416,14 @@ function HomePage() {
   const handleSelectProfile = (value) => {
     setBannerFilter(null);
     setBannerTitle('');
+    setSearchQuery('');
     setProfileId((current) => (current === value ? 'all' : value));
   };
 
   const handleSelectBudget = (value) => {
     setBannerFilter(null);
     setBannerTitle('');
+    setSearchQuery('');
     setBudget((current) => (current === value ? 'all' : value));
   };
 
@@ -578,17 +581,6 @@ function HomePage() {
       </Helmet>
 
       <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--nw-bg)' }}>
-        <SeasonalBanner onSearchQueryChange={(value) => {
-          if (typeof value === 'object' && value !== null && value.filter) {
-            setBannerFilter(value.filter);
-            setBannerTitle(value.text || '');
-            setSearchQuery(value.query || '');
-          } else {
-            setBannerFilter(null);
-            setBannerTitle('');
-            setSearchQuery(value);
-          }
-        }} />
         <div className="max-w-xl mx-auto mt-4 mb-0 px-2">
           <p className="text-[12px] sm:text-[13px] text-[#444] font-normal text-center leading-snug" style={{ marginTop: 0 }}>
             Algunos enlaces van a Amazon y son de afiliado (más info en{' '}
@@ -608,6 +600,29 @@ function HomePage() {
               <p className="hero-subtitle is-visible mt-2 mx-auto max-w-[17rem] px-2 whitespace-normal break-words [text-wrap:balance] min-[360px]:max-w-[20rem] sm:max-w-fit sm:px-0 sm:whitespace-nowrap text-[clamp(0.9rem,3.5vw,1.28rem)] font-semibold text-[#c8e63a] leading-[1.25] mb-2" style={{ fontFamily: "'Palatino Linotype', Palatino, 'Book Antiqua', serif", marginBottom: '-4px' }}>
                 {t('site.tagline')}
               </p>
+            </div>
+
+            <div className="mb-4">
+              <SeasonalBanner
+                onSearchQueryChange={(value) => {
+                  if (typeof value === 'object' && value !== null && value.filter) {
+                    setBannerFilter(value.filter);
+                    setBannerTitle(value.text || '');
+                    setSearchQuery(value.query || '');
+                  } else {
+                    setBannerFilter(null);
+                    setBannerTitle('');
+                    setSearchQuery(value);
+                  }
+                }}
+                isBannerActive={isBannerFilterActive}
+                activeBannerTitle={bannerTitle}
+                onBannerDismiss={() => {
+                  setBannerFilter(null);
+                  setBannerTitle('');
+                  setSearchQuery('');
+                }}
+              />
             </div>
 
             {showDemoBanner && (

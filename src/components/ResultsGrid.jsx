@@ -345,9 +345,18 @@ function ResultsGridInner({
         <div className="animate-in duration-700">
           {bannerTitle ? (
             <div className="text-center mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#1A2A08] leading-tight">
-                Sugerencias para {bannerTitle.replace(/^[^a-zA-Z0-9áéíóúñü\s]+/, '').split(':')[0].trim()}
-              </h2>
+              <div className="flex items-center justify-center gap-3">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#1A2A08] leading-tight">
+                  Sugerencias para {bannerTitle.replace(/^[^a-zA-Z0-9áéíóúñü\s]+/, '').split(':')[0].trim()}
+                </h2>
+                <button
+                  onClick={() => onSearchQueryChange('')}
+                  className="flex items-center justify-center w-8 h-8 rounded-full border border-[#1A2A08]/30 hover:bg-[#1A2A08]/10 transition-colors"
+                  aria-label="Cerrar sugerencias"
+                >
+                  <X size={16} />
+                </button>
+              </div>
               <p className="mt-1 text-sm text-[#666]">
                 {dedupedVisibleGifts.length} sugerencia{dedupedVisibleGifts.length !== 1 ? 's' : ''} seleccionadas para ti
               </p>

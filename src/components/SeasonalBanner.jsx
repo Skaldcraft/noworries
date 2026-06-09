@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight, Clock, X } from 'lucide-react';
 
 import { useState, useEffect, useCallback } from 'react';
 
@@ -358,7 +358,7 @@ function trackBannerClick(campaignSlug, path) {
   }
 }
 
-function SeasonalBanner({ onSearchQueryChange }) {
+function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle, onBannerDismiss }) {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [isDismissed, setIsDismissed] = useState(false);
@@ -411,6 +411,27 @@ function SeasonalBanner({ onSearchQueryChange }) {
     setIsDismissed(true);
   };
 
+  // Mini indicator when banner filter is active
+  if (isBannerActive && activeBannerTitle) {
+    const shortName = activeBannerTitle.replace(/^[^a-zA-Z0-9áéíóúñü\s]+/, '').split(':')[0].trim();
+    return (
+      <div className="py-2 px-4" style={{ background: "rgba(200, 230, 58, 0.92)" }}>
+        <div className="max-w-[1100px] mx-auto flex items-center justify-between">
+          <span className="text-[14px] sm:text-[15px] font-semibold text-[#1A2A08]">
+            🎯 {shortName}
+          </span>
+          <button
+            onClick={onBannerDismiss}
+            className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-[#1A2A08]/10 transition-colors"
+            aria-label="Cerrar sugerencias"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (isDismissed || !banner.text) return null;
 
   return (
@@ -421,7 +442,7 @@ function SeasonalBanner({ onSearchQueryChange }) {
       data-banner-visible={String(!!banner.text)}
       data-banner-urgent={String(banner.isUrgent)}
       role="status" aria-live="polite"
-      className={`sticky top-0 z-40 py-3 px-0 shadow-sm transition-colors ${banner.isUrgent ? 'animate-urgent-pulse' : ''}`}
+      className={`py-3 px-0 shadow-sm transition-colors ${banner.isUrgent ? 'animate-urgent-pulse' : ''}`}
       style={{ background: "rgba(200, 230, 58, 0.92)" }}
     >
       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">

@@ -3,24 +3,24 @@ export const BANNER_SCHEDULE = [
   // ─── ENERO ───────────────────────────────────────────────────────
   // Reyes (6 ene), rebajas, propósitos, San Valentín (14 feb)
   { month: 0,  from: 1,  to: 3,  text: "👑 Reyes Magos (6 ene): última llamada — solo envío urgente garantiza que llegue",       path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { profiles: ['ninos', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
+    filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
   { month: 0,  from: 4,  to: 6,  text: "👑 Reyes Magos: encárgalo ahora con entrega urgente",                                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { profiles: ['ninos', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
+    filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
   { month: 0,  from: 7,  to: 15, text: "💰 Rebajas de enero: renueva lo esencial con los mejores precios del año",                  path: "/perfil/basicos_utiles",  query: "rebajas prácticos esenciales hogar",
-    filter: { profiles: ['basicos_utiles', 'cocinillas'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['uso_diario', 'casa', 'rutina'] } },
+    filter: { profiles: ['basicos_utiles', 'cocinillas', 'nuevo_hogar', 'gente_tecnologica'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['uso_diario', 'casa', 'rutina'] } },
   { month: 0,  from: 16, to: 23, text: "🏃 Enero es empezar: orden, rutina y bienestar para todo el año",                           path: "/perfil/deportistas", query: "deporte bienestar salud rutina",
-    filter: { profiles: ['deportistas', 'vidaconsciente'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['comida', 'decorativo'], useContexts: ['deporte', 'bienestar', 'entreno'] } },
+    filter: { profiles: ['deportistas', 'vidaconsciente', 'sin_ocasion_especial'], priceRanges: ['under15', '15-35', '35-70'], excludeGiftTypes: ['comida', 'decorativo'], useContexts: ['deporte', 'bienestar', 'entreno'] } },
   { month: 0,  from: 24, to: 31, text: "💘 San Valentín (14 feb): adelántate y acierta sin las prisas de última hora",               path: "/perfil/pareja",      query: "san valentin pareja romántico amor",
-    filter: { profiles: ['pareja', 'mejor_amigo'], priceRanges: ['15-35', '35-70'], useContexts: ['aniversario', 'recuerdo', 'recuerdos'] } },
+    filter: { profiles: ['pareja', 'mejor_amigo'], priceRanges: ['15-35', '35-70', '70-150'], useContexts: ['aniversario', 'recuerdo', 'recuerdos'] } },
 
   // ─── FEBRERO ──────────────────────────────────────────────────────
   // San Valentín, Día del Padre (19 mar)
   { month: 1,  from: 1,  to: 9,  text: "💘 San Valentín: sorprende con un regalo pensado sin dejarlo para el final",                path: "/perfil/pareja",      query: "san valentin pareja romántico amor",
-    filter: { profiles: ['pareja', 'mejor_amigo'], priceRanges: ['15-35', '35-70'], useContexts: ['aniversario', 'recuerdo', 'recuerdos'] } },
+    filter: { profiles: ['pareja', 'mejor_amigo'], priceRanges: ['15-35', '35-70', '70-150'], useContexts: ['aniversario', 'recuerdo', 'recuerdos'] } },
   { month: 1,  from: 10, to: 14, text: "💘 San Valentín: última llamada para pedir con envío estándar",                             path: "/perfil/pareja",      query: "san valentin pareja romántico amor",
-    filter: { profiles: ['pareja', 'mejor_amigo'], priceRanges: ['15-35', '35-70'], useContexts: ['aniversario', 'recuerdo', 'recuerdos'] } },
+    filter: { profiles: ['pareja', 'mejor_amigo'], priceRanges: ['15-35', '35-70', '70-150'], useContexts: ['aniversario', 'recuerdo', 'recuerdos'] } },
   { month: 1,  from: 15, to: 20, text: "🌱 La primavera se asoma: planes al aire libre y pequeños caprichos",                       path: "/perfil/sin-ocasion-especial", query: "primavera aire libre planes",
-    filter: { profiles: ['deportistas', 'sin_ocasion_especial', 'viajeros'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'bienestar'] } },
+    filter: { profiles: ['deportistas', 'sin_ocasion_especial', 'viajeros'], priceRanges: ['under15', '15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'bienestar'] } },
   { month: 1,  from: 21, to: 28, text: "👔 Día del Padre (19 mar): este año anticípate y acierta de verdad",                        path: "/perfil/papa",        query: "regalo para padre papá",
     filter: { profiles: ['papa'], priceRanges: ['15-35', '35-70'], useContexts: ['uso_diario', 'deporte', 'entretenimiento'] } },
 
@@ -31,12 +31,12 @@ export const BANNER_SCHEDULE = [
   { month: 2,  from: 15, to: 18, text: "👔 Día del Padre: última llamada para que llegue a tiempo",                                 path: "/perfil/papa",        query: "regalo para padre papá",
     filter: { profiles: ['papa'], priceRanges: ['15-35', '35-70'], useContexts: ['uso_diario', 'deporte', 'entretenimiento'] } },
   { month: 2,  from: 19, to: 31, text: "🌸 Primavera: renueva rutinas, disfruta del buen tiempo y celébralo con los tuyos",          path: "/perfil/deportistas", query: "primavera deporte aire libre",
-    filter: { profiles: ['deportistas', 'sin_ocasion_especial', 'viajeros'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'bienestar'] } },
+    filter: { profiles: ['deportistas', 'sin_ocasion_especial', 'viajeros'], priceRanges: ['under15', '15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'bienestar'] } },
 
   // ─── ABRIL ───────────────────────────────────────────────────────
   // Primavera, puentes de mayo, Día de la Madre (primer domingo de mayo)
   { month: 3,  from: 1,  to: 14, text: "🌷 Primavera: el momento de cuidarse y compartir planes al aire libre",                      path: "/perfil/sin-ocasion-especial", query: "primavera cuidarse bienestar",
-    filter: { profiles: ['deportistas', 'sin_ocasion_especial', 'viajeros'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'bienestar'] } },
+    filter: { profiles: ['deportistas', 'sin_ocasion_especial', 'viajeros'], priceRanges: ['under15', '15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'bienestar'] } },
   { month: 3,  from: 15, to: 21, text: "✈️ Puentes de mayo a la vista: prepara la escapada con tiempo",                             path: "/perfil/viajeros",    query: "viajes escapada viajeros fin de semana",
     filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo', 'comida'], useContexts: ['escapada', 'viaje', 'equipaje'] } },
   { month: 3,  from: 22, to: 30, text: "🌸 Día de la Madre: demuestra que piensas en ella antes de que llegue el último momento",    path: "/perfil/mama",        query: "regalo para madre mamá",
@@ -86,7 +86,7 @@ export const BANNER_SCHEDULE = [
   // ─── OCTUBRE ─────────────────────────────────────────────────────
   // Otoño, Halloween (31 oct), Día de Muertos (2 nov)
   { month: 9,  from: 1,  to: 14, text: "🍂 Otoño: días más cortos, tardes acogedoras y detalles que calientan el hogar",            path: "/perfil/nuevo_hogar", query: "hogar acogedor confort otoño",
-    filter: { profiles: ['nuevo_hogar', 'cocinillas', 'vidaconsciente', 'basicos_utiles'], priceRanges: ['15-35', '35-70'], useContexts: ['casa', 'cocina', 'ambiente'] } },
+    filter: { profiles: ['nuevo_hogar', 'cocinillas', 'vidaconsciente', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['casa', 'cocina', 'ambiente'] } },
   { month: 9,  from: 15, to: 20, text: "🎃 Halloween (31 oct): adelántate para tener los detalles más originales",                  path: "/perfil/creativos",   query: "halloween original divertido",
     filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'] } },
   { month: 9,  from: 21, to: 31, text: "🎃 Halloween y Día de Muertos: celebra con estilo y da un toque único a tus planes",        path: "/perfil/creativos",   query: "halloween original divertido",
@@ -106,7 +106,7 @@ export const BANNER_SCHEDULE = [
   { month: 11, from: 16, to: 23, text: "🎅 Navidad: última llamada para pedir con envío estándar (revisa plazos)",                  path: "/perfil/amigo_invisible", query: "navidad regalos",
     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['detalle', 'celebracion'] } },
   { month: 11, from: 24, to: 31, text: "👑 Reyes Magos (6 ene): encarga hoy sin prisas ni compras impulsivas",                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { profiles: ['ninos', 'bebes'], priceRanges: ['15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
+    filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
 ];
 
 export function getActiveCampaign(date) {
