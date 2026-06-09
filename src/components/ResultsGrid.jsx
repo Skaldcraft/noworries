@@ -78,6 +78,8 @@ function ResultsGridInner({
   onLoadMore,
   serverShownCount = 0,
   serverTotalCount = 0,
+  onFetchProducts,
+  bannerTitle = '',
 }) {
   const loadMoreRef = useRef(null);
   const logTimerRef = useRef(null);
@@ -266,6 +268,12 @@ function ResultsGridInner({
     });
   }, [budget, profileId, searchQuery, tier, visibleGifts]);
 
+  useEffect(() => {
+    if (onFetchProducts && dedupedVisibleGifts.length > 0) {
+      onFetchProducts([...dedupedVisibleGifts, ...similarGifts]);
+    }
+  }, [dedupedVisibleGifts, similarGifts, onFetchProducts]);
+
   const hasAnyGifts = filteredByFilters.length > 0;
   const hasVisibleGifts = dedupedVisibleGifts.length > 0;
   const hasQuery = searchQuery.trim().length > 0;
@@ -335,73 +343,86 @@ function ResultsGridInner({
     <section className="nw-results" aria-busy={isLoading}>
       {!isInitialLoading && (
         <div className="animate-in duration-700">
-          <div className="nw-search hero-search w-full max-w-4xl mx-auto bg-white p-4 rounded-xl shadow-lg flex items-center gap-3">
-            <Search size={24} className="text-gray-500" />
-            <input
-              type="search"
-              list="nw-search-suggestions"
-              autoComplete="off"
-              className="nw-search__input flex-1 bg-white border border-gray-300 rounded-full text-[16px] pl-4 pr-8 focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
-              placeholder="Buscar (manta, juguete, taza…)"
-              value={searchQuery}
-              onChange={(e) => onSearchQueryChange(e.target.value)}
-            />
-            <datalist id="nw-search-suggestions">
-              {autocompleteSuggestions.map((suggestion) => (
-                <option key={suggestion} value={suggestion} />
-              ))}
-            </datalist>
-            {searchQuery && (
-              <button
-                onClick={() => onSearchQueryChange('')}
-                className="text-gray-500 hover:text-gray-700 transition-colors"
-              >
-                <X size={20} />
-              </button>
-            )}
-          </div>
-          {searchQuery.trim().length >= 2 && autocompleteSuggestions.length > 0 && (
-            <div className="w-full max-w-4xl mx-auto mt-2 px-1">
-              <div className="flex flex-wrap justify-center gap-2">
-                {autocompleteSuggestions.map((suggestion) => (
-                  <button
-                    key={`chip-${suggestion}`}
-                    type="button"
-                    className="px-3 py-1 rounded-full border border-[#d9e99b] bg-[#f7fbe8] text-[12px] font-semibold text-[#4f5c27] hover:bg-[#edf5cf] transition-colors"
-                    onClick={() => onSearchQueryChange(suggestion)}
-                  >
-                    {suggestion}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {!searchQuery.trim() && recentSearches.length > 0 && (
-            <div className="w-full max-w-4xl mx-auto mt-2 px-1">
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <span className="text-[12px] font-semibold text-[#6a6a6a]">Búsquedas recientes:</span>
-                {recentSearches.slice(0, 5).map((term) => (
-                  <button
-                    key={`recent-${term}`}
-                    type="button"
-                    className="px-3 py-1 rounded-full border border-[#d8d8d8] bg-white text-[12px] font-semibold text-[#4c4c4c] hover:bg-[#f6f6f6] transition-colors"
-                    onClick={() => onSearchQueryChange(term)}
-                  >
-                    {term}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          {searchQuery && (
-            <>
-              <p className="mt-2 text-center text-sm font-medium text-[#666]">
-                {dedupedVisibleGifts.length} resultado{dedupedVisibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
+          {bannerTitle ? (
+            <div className="text-center mb-6">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#1A2A08] leading-tight">
+                Sugerencias para {bannerTitle.replace(/^[^a-zA-Z0-9áéíóúñü\s]+/, '').split(':')[0].trim()}
+              </h2>
+              <p className="mt-1 text-sm text-[#666]">
+                {dedupedVisibleGifts.length} sugerencia{dedupedVisibleGifts.length !== 1 ? 's' : ''} seleccionadas para ti
               </p>
-              {isServerSearchActive && (
-                <p className="mt-1 text-center text-xs font-medium text-[#7a7a7a]">
-                  {serverStatusText}
-                </p>
+            </div>
+          ) : (
+            <>
+              <div className="nw-search hero-search w-full max-w-4xl mx-auto bg-white p-4 rounded-xl shadow-lg flex items-center gap-3">
+                <Search size={24} className="text-gray-500" />
+                <input
+                  type="search"
+                  list="nw-search-suggestions"
+                  autoComplete="off"
+                  className="nw-search__input flex-1 bg-white border border-gray-300 rounded-full text-[16px] pl-4 pr-8 focus:outline-none focus:ring-2 focus:ring-[#C8E63A] focus:border-[#C8E63A] transition-all shadow-sm"
+                  placeholder="Buscar (manta, juguete, taza…)"
+                  value={searchQuery}
+                  onChange={(e) => onSearchQueryChange(e.target.value)}
+                />
+                <datalist id="nw-search-suggestions">
+                  {autocompleteSuggestions.map((suggestion) => (
+                    <option key={suggestion} value={suggestion} />
+                  ))}
+                </datalist>
+                {searchQuery && (
+                  <button
+                    onClick={() => onSearchQueryChange('')}
+                    className="text-gray-500 hover:text-gray-700 transition-colors"
+                  >
+                    <X size={20} />
+                  </button>
+                )}
+              </div>
+              {searchQuery.trim().length >= 2 && autocompleteSuggestions.length > 0 && (
+                <div className="w-full max-w-4xl mx-auto mt-2 px-1">
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {autocompleteSuggestions.map((suggestion) => (
+                      <button
+                        key={`chip-${suggestion}`}
+                        type="button"
+                        className="px-3 py-1 rounded-full border border-[#d9e99b] bg-[#f7fbe8] text-[12px] font-semibold text-[#4f5c27] hover:bg-[#edf5cf] transition-colors"
+                        onClick={() => onSearchQueryChange(suggestion)}
+                      >
+                        {suggestion}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {!searchQuery.trim() && recentSearches.length > 0 && (
+                <div className="w-full max-w-4xl mx-auto mt-2 px-1">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <span className="text-[12px] font-semibold text-[#6a6a6a]">Búsquedas recientes:</span>
+                    {recentSearches.slice(0, 5).map((term) => (
+                      <button
+                        key={`recent-${term}`}
+                        type="button"
+                        className="px-3 py-1 rounded-full border border-[#d8d8d8] bg-white text-[12px] font-semibold text-[#4c4c4c] hover:bg-[#f6f6f6] transition-colors"
+                        onClick={() => onSearchQueryChange(term)}
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {searchQuery && (
+                <>
+                  <p className="mt-2 text-center text-sm font-medium text-[#666]">
+                    {dedupedVisibleGifts.length} resultado{dedupedVisibleGifts.length !== 1 ? 's' : ''} para &quot;{searchQuery}&quot;
+                  </p>
+                  {isServerSearchActive && (
+                    <p className="mt-1 text-center text-xs font-medium text-[#7a7a7a]">
+                      {serverStatusText}
+                    </p>
+                  )}
+                </>
               )}
             </>
           )}

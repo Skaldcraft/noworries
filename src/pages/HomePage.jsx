@@ -17,6 +17,7 @@ import { useGiftFilters } from '@/hooks/useGiftFilters';
 import { AMAZON_CONFIG, BUDGET_RANGE_MAP } from '@/config';
 import { getMarketGifts } from '@/data/market-gifts';
 import { getSortedUniqueGifts } from '@/lib/profiles';
+import { filterGiftsForBanner } from '@/lib/banner-filter';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const HOME_STATE_KEY = 'nw_home_state';
@@ -104,6 +105,8 @@ function HomePage() {
   const [loadingProducts, setLoadingProducts] = useState([]);
   const [showDemoBanner, setShowDemoBanner] = useState(false);
   const [isFilterTransitioning, setIsFilterTransitioning] = useState(false);
+  const [bannerFilter, setBannerFilter] = useState(null);
+  const [bannerTitle, setBannerTitle] = useState('');
   const didMountRef = useRef(false);
   const { toast } = useToast();
   const { t } = useTranslation();
@@ -205,6 +208,9 @@ function HomePage() {
       const tag = chunk[0].tag;
 
       try {
+        if (i > 0) {
+          await new Promise((resolve) => setTimeout(resolve, 150));
+        }
         const batchData = await fetchProductsBatch(asins, tag);
         calls++;
         for (const { id, asin } of chunk) {
@@ -253,13 +259,10 @@ function HomePage() {
     setLoading(false);
   }, [isManualProductMode, updateCacheInfo]);
 
-  useEffect(() => {
-    if (displayGifts.length > 0) {
-      fetchAllProducts(displayGifts);
-    }
-  }, [displayGifts, fetchAllProducts]);
 
   useEffect(() => {
+    if (bannerFilter) return undefined;
+
     const term = searchQuery.trim();
     const priceRange = BUDGET_RANGE_MAP[budget] || budget;
     const priceRangeFilter = budget === 'all' ? '' : priceRange;
@@ -330,6 +333,8 @@ function HomePage() {
   }, [budget, searchQuery, tier]);
 
   useEffect(() => {
+    if (bannerFilter) return undefined;
+
     const term = searchQuery.trim();
 
     if (!term || term.length < 2) {
@@ -401,15 +406,21 @@ function HomePage() {
   }, [budget, profileId, tier]);
 
   const handleSelectTier = (value) => {
+    setBannerFilter(null);
+    setBannerTitle('');
     setTier((current) => (current === value ? 'all' : value));
     setProfileId('all');
   };
 
   const handleSelectProfile = (value) => {
+    setBannerFilter(null);
+    setBannerTitle('');
     setProfileId((current) => (current === value ? 'all' : value));
   };
 
   const handleSelectBudget = (value) => {
+    setBannerFilter(null);
+    setBannerTitle('');
     setBudget((current) => (current === value ? 'all' : value));
   };
 
@@ -537,13 +548,20 @@ function HomePage() {
     tier,
   ]);
 
-  const hasSearchTerm = searchQuery.trim().length > 0;
+  const hasSearchTerm = searchQuery.trim().length > 0 && !isBannerFilterActive;
   const isServerSearchActive = hasSearchTerm && !serverSearchFailed;
-  const searchSourceGifts = isServerSearchActive ? serverSearchGifts : giftsData;
+  const searchSourceGifts = isBannerFilterActive ? bannerFilteredGifts : (isServerSearchActive ? serverSearchGifts : giftsData);
   const hasMoreServerSearch = isServerSearchActive && serverSearchGifts.length < serverSearchMeta.total;
   const isGridLoading = loading || isFilterTransitioning || (hasSearchTerm && isServerSearching);
   const serverShownCount = isServerSearchActive ? serverSearchGifts.length : 0;
   const serverTotalCount = isServerSearchActive ? serverSearchMeta.total : 0;
+
+  const bannerFilteredGifts = useMemo(() => {
+    if (!bannerFilter) return [];
+    return filterGiftsForBanner(giftsData, bannerFilter);
+  }, [bannerFilter, giftsData]);
+
+  const isBannerFilterActive = bannerFilter !== null;
 
   return (
     <>
@@ -560,7 +578,17 @@ function HomePage() {
       </Helmet>
 
       <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--nw-bg)' }}>
-        <SeasonalBanner onSearchQueryChange={setSearchQuery} />
+        <SeasonalBanner onSearchQueryChange={(value) => {
+          if (typeof value === 'object' && value !== null && value.filter) {
+            setBannerFilter(value.filter);
+            setBannerTitle(value.text || '');
+            setSearchQuery(value.query || '');
+          } else {
+            setBannerFilter(null);
+            setBannerTitle('');
+            setSearchQuery(value);
+          }
+        }} />
         <div className="max-w-xl mx-auto mt-4 mb-0 px-2">
           <p className="text-[12px] sm:text-[13px] text-[#444] font-normal text-center leading-snug" style={{ marginTop: 0 }}>
             Algunos enlaces van a Amazon y son de afiliado (más info en{' '}
@@ -611,8 +639,12 @@ function HomePage() {
                   productDataMap={productDataMap}
                   isLoading={isGridLoading}
                   loadingProducts={loadingProducts}
-                  searchQuery={searchQuery}
-                  onSearchQueryChange={setSearchQuery}
+                  searchQuery={isBannerFilterActive ? '' : searchQuery}
+                  onSearchQueryChange={(value) => {
+                    setBannerFilter(null);
+                    setBannerTitle('');
+                    setSearchQuery(value);
+                  }}
                   budget={budget}
                   tier={tier}
                   profileId={profileId}
@@ -622,6 +654,8 @@ function HomePage() {
                   onLoadMore={handleLoadMoreServerSearch}
                   serverShownCount={serverShownCount}
                   serverTotalCount={serverTotalCount}
+                  onFetchProducts={fetchAllProducts}
+                  bannerTitle={isBannerFilterActive ? bannerTitle : ''}
                 />
               )}
             />

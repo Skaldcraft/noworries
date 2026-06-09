@@ -204,7 +204,8 @@ function getDynamicCampaigns(year) {
       getBanner: () => ({
         text: '🐣 Pascua (' + easterSunday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara ese detalle que ilusiona antes de que llegue la prisa',
         path: '/perfil/ninos',
-        query: 'pascua primavera niños familia'
+        query: 'pascua primavera niños familia',
+        filter: { profiles: ['ninos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['celebracion', 'juego', 'compartir'] }
       })
     },
     {
@@ -215,12 +216,14 @@ function getDynamicCampaigns(year) {
           {
             text: '🌿 Abril invita a moverse: prepara una escapada de fin de semana y desconecta de verdad',
             path: '/perfil/deportistas',
-            query: 'escapada fin de semana deporte aire libre'
+            query: 'escapada fin de semana deporte aire libre',
+            filter: { profiles: ['deportistas', 'viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['aire_libre', 'deporte', 'escapada'] }
           },
           {
             text: '🏃‍♀️ Más luz, más energía: regálate aire libre con ideas para deporte y planes activos',
             path: '/perfil/deportistas',
-            query: 'deporte aire libre primavera actividad'
+            query: 'deporte aire libre primavera actividad',
+            filter: { profiles: ['deportistas', 'viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['aire_libre', 'deporte', 'escapada'] }
           }
         ];
 
@@ -233,7 +236,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '✈️ Puente de mayo a la vista: prepara una escapada y crea recuerdos que sí se quedan',
         path: '/perfil/viajeros',
-        query: 'escapada viaje puente mayo'
+        query: 'escapada viaje puente mayo',
+        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['escapada', 'viaje', 'equipaje'] }
       }
     },
     {
@@ -242,7 +246,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '🌸 Día de la Madre se acerca: adelántate y elige hoy un detalle que le emocione de verdad',
         path: '/perfil/mama',
-        query: 'regalo para madre mamá'
+        query: 'regalo para madre mamá',
+        filter: { profiles: ['mama'], priceRanges: ['15-35', '35-70'], useContexts: ['autocuidado', 'recuerdo', 'detalle'] }
       }
     },
     augustBridgeWindow && {
@@ -251,7 +256,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '🧳 Agosto se presta a escaparse: ideas útiles para moverte con más comodidad y menos carga',
         path: '/perfil/viajeros',
-        query: 'viajes verano escapada viajero'
+        query: 'viajes verano escapada viajero',
+        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     },
     octoberBridgeWindow && {
@@ -260,7 +266,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '🎒 Octubre invita a salir: ideas pensadas para moverte con más comodidad y disfrutar del camino',
         path: '/perfil/viajeros',
-        query: 'viajes escapada octubre viajero'
+        query: 'viajes escapada octubre viajero',
+        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     },
     novemberLongWeekendWindow && {
@@ -269,7 +276,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '🍂 A veces un cambio de aire basta: detalles prácticos para viajar más cómodo y disfrutar mejor',
         path: '/perfil/viajeros',
-        query: 'viajes viajero escapada otoño'
+        query: 'viajes viajero escapada otoño',
+        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     },
     {
@@ -278,7 +286,8 @@ function getDynamicCampaigns(year) {
       getBanner: () => ({
         text: '🖤 Black Friday (' + blackFriday.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + '): prepara tu lista con calma y compra con cabeza',
         path: '/perfil/gente_tecnologica',
-        query: 'tecnología ofertas gadgets'
+        query: 'tecnología ofertas gadgets',
+        filter: { profiles: ['gente_tecnologica', 'para_videojugadores'], priceRanges: ['35-70', '70-150'], useContexts: ['setup', 'entretenimiento', 'movil'] }
       })
     },
     {
@@ -287,7 +296,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '🛍️ Días de ofertas: aprovecha para adelantar regalos y ahorrar preocupaciones de diciembre',
         path: '/perfil/basicos_utiles',
-        query: 'ofertas regalos prácticos esenciales'
+        query: 'ofertas regalos prácticos esenciales',
+        filter: { profiles: ['basicos_utiles', 'gente_tecnologica'], priceRanges: ['15-35', '35-70'], useContexts: ['uso_diario', 'entretenimiento'] }
       }
     },
     decemberBridgeWindow && {
@@ -296,7 +306,8 @@ function getDynamicCampaigns(year) {
       banner: {
         text: '🧳 Diciembre arranca con ganas de salir: elige algo útil para ir más ligero y disfrutar más',
         path: '/perfil/viajeros',
-        query: 'viajes viajero escapada diciembre'
+        query: 'viajes viajero escapada diciembre',
+        filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], useContexts: ['viaje', 'escapada', 'equipaje'] }
       }
     }
   ].filter(Boolean);
@@ -351,7 +362,7 @@ function SeasonalBanner({ onSearchQueryChange }) {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const [isDismissed, setIsDismissed] = useState(false);
-  const [banner, setBanner] = useState({ text: '', path: '', query: '', campaign: '', icon: null, endDate: null, isUrgent: false });
+  const [banner, setBanner] = useState({ text: '', path: '', query: '', filter: null, campaign: '', icon: null, endDate: null, isUrgent: false });
   const [remaining, setRemaining] = useState(null);
 
   const tick = useCallback(() => {
@@ -374,6 +385,7 @@ function SeasonalBanner({ onSearchQueryChange }) {
         text: rest || selected.text,
         path: selected.path,
         query: selected.query,
+        filter: selected.filter || null,
         campaign: deriveCampaignSlug(selected.text, selected.query || selected.path),
         icon,
         endDate: end,
@@ -420,7 +432,9 @@ function SeasonalBanner({ onSearchQueryChange }) {
             if (banner.query) {
               if (isHome) {
                 e.preventDefault();
-                if (onSearchQueryChange) onSearchQueryChange(banner.query);
+                if (onSearchQueryChange) {
+                  onSearchQueryChange(banner.filter ? { query: banner.query, filter: banner.filter, text: banner.text } : banner.query);
+                }
               }
             }
             trackBannerClick(banner.campaign, banner.query || banner.path);
