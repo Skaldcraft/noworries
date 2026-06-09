@@ -30,6 +30,19 @@ export const SEARCH_SYNONYMS_MAP = {
   semilla: ['semillas', 'jardineria'],
   semillas: ['semilla', 'jardineria'],
   germinador: ['semillas', 'jardineria', 'plantas'],
+  // Seasonal and campaign terms
+  pascua: ['ninos', 'juegos', 'juguetes', 'primavera', 'chocolate', 'familia'],
+  primavera: ['escapada', 'deporte', 'aire libre', 'bienestar', 'cuidarse', 'actividad'],
+  reyes: ['ninos', 'juguete', 'juguetes', 'regalos', 'detalles'],
+  magos: ['ninos', 'juguete', 'juguetes', 'regalos', 'detalles'],
+  puente: ['viajes', 'viajero', 'escapada', 'vacaciones'],
+  halloween: ['original', 'divertido', 'decorativo', 'creativos'],
+  verano: ['viajes', 'viajero', 'escapada', 'vacaciones', 'piscina', 'playa', 'outdoor', 'aire libre'],
+  agosto: ['viajes', 'viajero', 'escapada', 'vacaciones', 'piscina', 'playa'],
+  otono: ['hogar', 'casa', 'acogedor', 'confort', 'cuidado personal'],
+  otoño: ['hogar', 'casa', 'acogedor', 'confort', 'cuidado personal'],
+  navidad: ['amigo invisible', 'regalos', 'detalles', 'sorpresa', 'casa', 'hogar'],
+  valentin: ['pareja', 'romantico', 'aniversario', 'amor', 'plan para dos'],
 };
 
 export const SEARCH_STOP_TERMS = new Set([

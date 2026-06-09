@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Clock } from 'lucide-react';
 
 import { useState, useEffect, useCallback } from 'react';
@@ -115,10 +115,20 @@ function getCampaignBanner(campaign, date) {
 }
 
 function selectCampaign(campaigns, date) {
-  const campaign = campaigns.find(({ start, end }) => isBetween(date, start, end));
+  const campaign = campaigns.find(({ start, end }) => {
+    const s = new Date(start);
+    s.setHours(0, 0, 0, 0);
+    const e = new Date(end);
+    e.setHours(23, 59, 59, 999);
+    return isBetween(date, s, e);
+  });
   if (!campaign) return null;
   const banner = { ...getCampaignBanner(campaign, date) };
-  if (campaign.end) banner.endDate = campaign.end;
+  if (campaign.end) {
+    const endWithTime = new Date(campaign.end);
+    endWithTime.setHours(23, 59, 59, 999);
+    banner.endDate = endWithTime;
+  }
   return banner;
 }
 
@@ -338,6 +348,8 @@ function trackBannerClick(campaignSlug, path) {
 }
 
 function SeasonalBanner({ onSearchQueryChange }) {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
   const [isDismissed, setIsDismissed] = useState(false);
   const [banner, setBanner] = useState({ text: '', path: '', query: '', campaign: '', icon: null, endDate: null, isUrgent: false });
   const [remaining, setRemaining] = useState(null);
@@ -402,12 +414,14 @@ function SeasonalBanner({ onSearchQueryChange }) {
     >
       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">
         <Link
-          to={banner.query ? '' : banner.path}
+          to={banner.query ? `/?q=${encodeURIComponent(banner.query)}` : banner.path}
           data-banner-cta="link"
           onClick={(e) => {
             if (banner.query) {
-              e.preventDefault();
-              if (onSearchQueryChange) onSearchQueryChange(banner.query);
+              if (isHome) {
+                e.preventDefault();
+                if (onSearchQueryChange) onSearchQueryChange(banner.query);
+              }
             }
             trackBannerClick(banner.campaign, banner.query || banner.path);
           }}

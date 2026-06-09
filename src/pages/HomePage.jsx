@@ -413,13 +413,18 @@ function HomePage() {
     setBudget((current) => (current === value ? 'all' : value));
   };
 
-  useEffect(() => {
-    const term = searchQuery.trim();
-    if (!term) return;
+  const prevQueryRef = useRef(searchQuery);
 
-    // Ensure query starts in cross-profile mode.
-    if (tier !== 'all') setTier('all');
-    if (profileId !== 'all') setProfileId('all');
+  useEffect(() => {
+    const prev = prevQueryRef.current.trim();
+    const curr = searchQuery.trim();
+    prevQueryRef.current = searchQuery;
+
+    if (curr && curr !== prev) {
+      // Ensure query starts in cross-profile mode.
+      if (tier !== 'all') setTier('all');
+      if (profileId !== 'all') setProfileId('all');
+    }
   }, [profileId, searchQuery, setProfileId, setTier, tier]);
 
   useEffect(() => {
