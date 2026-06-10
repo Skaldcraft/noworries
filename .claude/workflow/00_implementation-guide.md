@@ -36,6 +36,12 @@ These terms carry specific meaning throughout all skill files. Use them consiste
 | **Proceed** | A gatekeeper decision allowing full forward movement. |
 | **Conditional** | A gatekeeper decision allowing limited forward movement under defined controls. |
 | **Abort** | A workflow stop issued when minimum input quality is not met. Distinct from Hold. |
+| **AEO** | Answer Engine Optimization. Structuring content to be surfaced as direct answers in AI-powered search interfaces (Google AI Overviews, Bing Copilot, Perplexity, etc.). |
+| **GEO** | Generative Engine Optimization. Structuring content so it is cited, quoted, or surfaced by large language models in generative responses. |
+| **E-E-A-T** | Experience, Expertise, Authoritativeness, Trustworthiness. Google's core trust framework applied in content quality evaluation. A foundational signal for both traditional and AI-mediated search ranking. |
+| **AI Discoverability** | The combined readiness of a project to be found, cited, and accurately represented by AI-powered search and generative engines. Encompasses AEO, GEO, E-E-A-T, structured data for AI surfaces, and AI bot crawlability. This is a workflow-wide thread — it is assessed in Skill 01, actioned in Skill 02, gated in Skill 03, noted in Skill 04, and executed in Skill 06. |
+| **Dead Code** | Source code, assets, dependencies, or configuration that exists in the project but has no effect on its runtime behavior, build output, or published content. A target of Skill 07 analysis. |
+| **Payload Weight** | The total size of assets, scripts, and data delivered to an end user or build target. Excessive payload weight is a finding category in Skill 07. |
 
 ---
 
@@ -48,7 +54,8 @@ These terms carry specific meaning throughout all skill files. Use them consiste
 | 3 | `03_readiness-gatekeeper.md` | Readiness evaluation and gate decision | Always |
 | 4 | `04_handoff-packager.md` | Transfer package assembly | When handing off |
 | 5 | `05_security-review.md` | Security and vulnerability analysis | When risk is present |
-| 6 | `06_post-delivery-seo-optimizer.md` | SEO and discoverability | When web or documentation output exists |
+| 6 | `06_post-delivery-seo-optimizer.md` | SEO, AEO/GEO, and discoverability execution | When any public-facing content, web property, or developer-facing documentation exists |
+| 7 | `07_code-quality-performance-optimizer.md` | Dead code, payload weight, and runtime performance analysis | When any software, asset pipeline, or content system with a build process exists |
 
 ---
 
@@ -59,11 +66,13 @@ These terms carry specific meaning throughout all skill files. Use them consiste
 ```
 [01 Project Overview]
         |
-   ┌────┴────┐
-   |         |
-[05 Security] [02 Action Planner]   ← run in parallel; both consume Overview artifact
-   |         |
-   └────┬────┘
+   ┌────┴──────────────┐
+   |                   |
+[05 Security]   [07 Quality/Perf]   ← run in parallel with 02; all three consume Overview artifact
+   |                   |
+   └────┬──────────────┘
+        |
+[02 Action Planner]   ← consumes Overview + Security + Quality/Perf artifacts
         |
 [03 Readiness Gatekeeper]
         |
@@ -88,7 +97,14 @@ Use when time is constrained or a quick signal is needed.
 [03 Readiness Gatekeeper]
 ```
 
-Skip skills 04, 05, and 06. Document that full analysis is deferred.
+Skip skills 04, 05, 06, and 07. Document that full analysis is deferred.
+
+**Gate calibration for Fast Review Path:** Skills 05 and 07 are absent by design on this path, which means Gates G4, G6, and G7 cannot be fully evaluated. The Gatekeeper must apply the following rules when running on Fast Path inputs:
+
+- Gates G4, G6, and G7 are evaluated at reduced confidence due to absent specialist inputs. Record the absence as "deliberately deferred — Fast Review Path" for each affected gate.
+- If the only failing or unresolvable gates are G4, G6, and G7, the Gatekeeper must issue **Conditional** rather than Hold, with the deferred skills listed as mandatory conditions to be completed before full Proceed is granted.
+- If any of G1, G2, G3, or G5 fail independently, the normal Hold logic applies regardless of path.
+- Document the Fast Path explicitly in the Evaluation Summary so downstream builders know the full gate set was not evaluated.
 
 ### 4.3 Security-Only Path
 
@@ -169,13 +185,13 @@ An Abort is not a readiness failure. It means the workflow cannot run, not that 
 
 ## 9. Parallelization Rules
 
-Skills 02 (Action Planner) and 05 (Security Review) may run in parallel after Skill 01 (Project Overview) completes.
+Skills 02 (Action Planner), 05 (Security Review), and 07 (Code Quality and Performance Optimizer) may run in parallel after Skill 01 (Project Overview) completes.
 
 Rules:
-- Both skills consume the Project Overview artifact independently.
-- Neither may begin without a complete Project Overview artifact.
-- Results must be merged before Skill 03 (Readiness Gatekeeper) begins.
-- Conflict resolution (Section 7) applies at the merge step.
+- All three skills consume the Project Overview artifact independently.
+- None may begin without a complete Project Overview artifact.
+- Results from Skills 05 and 07 must be merged into Skill 02 (Action Planner) before Skill 03 (Readiness Gatekeeper) begins. Skill 02 is the normalization point — it ingests all parallel findings, deduplicates, and resolves conflicts before producing the consolidated action backlog.
+- Conflict resolution (Section 7) applies at the merge step. Security severity always takes precedence for the same dependency finding.
 
 All other skills must run sequentially as shown in Section 4.
 
@@ -185,14 +201,24 @@ All other skills must run sequentially as shown in Section 4.
 
 Each skill supports multiple operating modes. Use this table to select the right mode based on context.
 
-| Context | Overview Mode | Planner Mode | Security Mode |
-|---|---|---|---|
-| New project, full audit | Deep | Delivery | Comprehensive |
-| Existing project, quick check | Fast | Fast Planning | Risk-Focused |
-| Importing from another platform | Transition | Transition | Risk-Focused |
-| Pre-publication check | Fast | Fast Planning | Comprehensive |
-| Post-incident review | Deep | Delivery | Comprehensive |
-| No security concern flagged | Any | Any | Skip |
+| Context | Overview Mode | Planner Mode | Security Mode | Quality/Perf Mode |
+|---|---|---|---|---|
+| New project, full audit | Deep | Delivery | Comprehensive | Comprehensive |
+| Existing project, quick check | Fast | Fast Planning | Risk-Focused | Surface |
+| Importing from another platform | Transition | Transition | Risk-Focused | Surface |
+| Pre-publication check | Fast | Fast Planning | Comprehensive | Comprehensive |
+| Post-incident review | Deep | Delivery | Comprehensive | Comprehensive |
+| No security concern flagged | Any | Any | Skip | Any |
+| AI-first or LLM-facing project | Deep | Delivery | Risk-Focused | Comprehensive |
+| Content/documentation only (no build process) | Any | Any | Skip | Skip (note explicitly) |
+
+### AI Discoverability as a Workflow-Wide Thread
+
+AEO, GEO, and E-E-A-T are not post-delivery concerns. They are assessed in Skill 01 (as capability gaps and risk findings), actioned in Skill 02 (as planned work), gated in Skill 03 (Gate G6), noted in Skill 04 (in the transfer summary), and executed in depth by Skill 06. Any project with public-facing content, web properties, or developer-facing documentation must carry AI Discoverability signals through the full chain. Do not defer this assessment to Skill 06 alone.
+
+### Code Quality and Performance as a Workflow-Wide Thread
+
+Code quality and performance signals are not isolated to Skill 07. They are surfaced in Skill 01 (Capability Matrix row and Step 5 observations), normalized and actioned in Skill 02 (preserved in the backlog alongside security findings), gated in Skill 03 (Gate G7), and traced in Skill 04 (Source Traceability table). Any project with a build process, asset pipeline, or software source must carry quality and performance signals through the full chain. Do not treat Skill 07 as a standalone audit that begins and ends in isolation.
 
 ---
 
@@ -206,12 +232,13 @@ Antigravity should invoke each skill sequentially using the prompt starters defi
 
 ```
 Step 1: "Run the Project Overview skill in [mode] for this repository."
-Step 2: [In parallel] "Run the Project Action Planner skill using the Project Overview artifact."
-         [In parallel] "Run the Security Review skill in [mode] using the Project Overview artifact."
-Step 3: "Run the Readiness Gatekeeper skill using the Project Overview, Action Planner, and Security Review artifacts."
-Step 4a (Proceed/Conditional): "Run the Handoff Packager skill using all upstream artifacts."
-Step 4b (Hold): "Run the Project Action Planner in re-entry mode using the Gatekeeper Hold report."
-Step 5 (if applicable): "Run the Post-Delivery SEO Optimizer using the Handoff Package artifact."
+Step 2: [In parallel] "Run the Security Review skill in [mode] using the Project Overview artifact."
+         [In parallel] "Run the Code Quality and Performance Optimizer skill in [mode] using the Project Overview artifact."
+Step 3: "Run the Project Action Planner skill using the Project Overview, Security Review, and Quality/Performance artifacts."
+Step 4: "Run the Readiness Gatekeeper skill using the Project Overview, Action Planner, Security Review, and Quality/Performance artifacts."
+Step 5a (Proceed/Conditional): "Run the Handoff Packager skill using all upstream artifacts."
+Step 5b (Hold): "Run the Project Action Planner in re-entry mode using the Gatekeeper Hold report."
+Step 6 (if applicable): "Run the Post-Delivery SEO Optimizer using the Handoff Package artifact."
 ```
 
 ### Context passing
@@ -261,6 +288,8 @@ All artifacts should be dated and versioned. Use semantic versioning (`v1.0`, `v
 Before closing a workflow run, confirm:
 
 - [ ] All required skills for the selected execution path have produced artifacts.
+- [ ] Skills 05 and 07 both completed before Skill 02 was run (parallelization rule confirmed, or Fast Review Path documented as the reason for skipping).
+- [ ] Code Quality and Performance artifact produced (if applicable) and its findings merged into the Action Planner.
 - [ ] Conflicts between skill outputs have been resolved and documented.
 - [ ] The gatekeeper has issued an explicit decision (Proceed, Conditional, or Hold).
 - [ ] If Conditional or Hold: mandatory fixes are documented with owner profiles and acceptance criteria.
@@ -268,3 +297,26 @@ Before closing a workflow run, confirm:
 - [ ] Hold cycle count is within the two-cycle limit.
 - [ ] All assumptions are surfaced, not hidden.
 - [ ] Abort conditions were checked at workflow start.
+
+---
+
+## 15. Canonical Severity Definitions
+
+Use these definitions consistently across all skills. Do not redefine them in individual skill files. Skills may add domain-specific annotations (e.g., exploitability context for security, user-facing impact context for performance) as local notes, but the base definitions below are authoritative.
+
+| Severity | Definition | Default Timeline |
+|---|---|---|
+| **Critical** | Blocks function, exposes active harm, prevents safe handoff, or renders the project unusable for its intended purpose. | Must be resolved before proceeding, publication, or handoff. |
+| **High** | Material risk to operations, quality, security, or continuity. Visible to users or measurable in audits. Requires a plan before handoff. | Fix in Now actions (within current sprint or equivalent). |
+| **Medium** | Meaningful gap or inefficiency that does not immediately block function. Addressable in near-term work. | Fix in Next actions (1–2 sprints). |
+| **Low** | Minor optimization, hardening, or best-practice alignment with minimal direct impact. | Backlog / Later. |
+
+### Confidence Levels
+
+| Level | Definition |
+|---|---|
+| **High** | Directly observed in source, configuration, build output, or artifact review. |
+| **Medium** | Inferred from architectural patterns, design analysis, or static inspection without execution. |
+| **Low** | Assumed based on absence of evidence, common patterns for this project type, or extrapolation. |
+
+Low-confidence findings must include a note on what would confirm or refute them. Do not present Low-confidence findings as confirmed.

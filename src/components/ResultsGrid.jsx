@@ -256,16 +256,22 @@ function ResultsGridInner({
       return deduped;
     }
 
-    const seenProfileAndRange = new Set();
-    return deduped.filter((gift) => {
+    // Landing view: keep the **last** (newest) product per profile+price range,
+    // matching the rule in profiles.js: de entre todos los productos que comparten
+    // perfil y rango, la homepage muestra el que tiene el índice más alto.
+    const latestIdxPerProfileRange = new Map();
+    deduped.forEach((gift, idx) => {
       const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
       const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
       const key = `${profile}::${normalizedRange}`;
-      if (seenProfileAndRange.has(key)) {
-        return false;
-      }
-      seenProfileAndRange.add(key);
-      return true;
+      const prev = latestIdxPerProfileRange.get(key);
+      if (prev === undefined || idx > prev) latestIdxPerProfileRange.set(key, idx);
+    });
+    return deduped.filter((gift, idx) => {
+      const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
+      const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+      const key = `${profile}::${normalizedRange}`;
+      return latestIdxPerProfileRange.get(key) === idx;
     });
   }, [budget, profileId, searchQuery, tier, visibleGifts]);
 

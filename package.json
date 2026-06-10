@@ -3,6 +3,9 @@
 	"type": "module",
 	"version": "0.0.0",
 	"private": true,
+	"description": "NoWorries — encuentra el regalo perfecto sin estrés. Recomendaciones personalizadas por perfil y presupuesto.",
+	"author": "Skaldcraft (https://noworries.gift)",
+	"license": "UNLICENSED",
 	"scripts": {
 		"start": "node server/static-server.js",
 		"prestart": "vite build && node tools/postbuild-copy-static.mjs",
@@ -12,7 +15,9 @@
 		"postbuild": "node tools/postbuild-copy-static.mjs",
 		"preview": "vite preview --host --port 3000",
 		"lint": "eslint . --quiet",
-		"lint:warn": "eslint ."
+		"lint:warn": "eslint .",
+		"test": "vitest run",
+		"test:watch": "vitest"
 	},
 	"dependencies": {
 		"@google/generative-ai": "^0.24.1",
@@ -43,7 +48,7 @@
 		"react-dom": "^18.3.1",
 		"react-helmet": "^6.1.0",
 		"react-i18next": "^16.5.8",
-		"react-router-dom": "^7.1.1",
+		"react-router-dom": "^7.17.0",
 		"tailwind-merge": "^2.6.0",
 		"tailwindcss-animate": "^1.0.7"
 	},
@@ -52,6 +57,8 @@
 		"@babel/parser": "^7.26.3",
 		"@babel/traverse": "^7.26.4",
 		"@babel/types": "^7.26.3",
+		"@testing-library/jest-dom": "^6.9.1",
+		"@testing-library/react": "^16.3.2",
 		"@types/node": "^20.17.10",
 		"@types/react": "^18.3.18",
 		"@types/react-dom": "^18.3.5",
@@ -63,10 +70,12 @@
 		"eslint-plugin-react": "^7.37.3",
 		"eslint-plugin-react-hooks": "^5.1.0",
 		"globals": "^15.14.0",
+		"jsdom": "^29.1.1",
 		"postcss": "^8.4.49",
 		"sharp": "^0.34.5",
 		"tailwindcss": "^3.4.17",
 		"terser": "^5.37.0",
-		"vite": "^7.3.1"
+		"vite": "^7.3.1",
+		"vitest": "^4.1.8"
 	}
 }

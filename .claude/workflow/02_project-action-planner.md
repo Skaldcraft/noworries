@@ -17,7 +17,7 @@ Transform findings from the Project Overview (and optionally, Security Review) i
 ## Dependencies
 
 - **Required input:** Project Overview artifact (full output contract).
-- **Optional input:** Security Review artifact. If present, its findings must be merged using the conflict resolution rules defined in the Implementation Guide (Section 7). Security severity always takes precedence for the same finding.
+- **Optional inputs:** Security Review artifact and Code Quality and Performance Optimizer artifact. If either is present, its findings must be merged using the conflict resolution rules defined in the Implementation Guide (Section 7). Security severity always takes precedence for the same dependency finding. For non-dependency findings where severity conflicts between Quality/Perf and Overview, the higher severity wins.
 - **Feeds into:** Readiness Gatekeeper, Handoff Packager.
 
 ---
@@ -41,6 +41,8 @@ Transform findings from the Project Overview (and optionally, Security Review) i
 - Deduplicate overlapping items. When the same issue appears in both Overview and Security Review, merge into one action and note both sources.
 - Apply conflict resolution: the higher severity rating wins. Record both ratings in the action entry.
 - Convert each finding into an action candidate. Discard candidates that have no clear acceptance criterion — mark them as unknowns instead.
+- **AI Discoverability preservation:** AEO/GEO and E-E-A-T findings from the Project Overview Capability Matrix and Risk Register must not be dropped during normalization. If present, they must appear in the action backlog. Do not defer them silently to Skill 06 — they require planned work, not just later analysis.
+- **Code quality and performance preservation:** Dead code, dependency weight, and runtime performance findings from the Code Quality and Performance Optimizer (Skill 07) must not be dropped during normalization. If present, they must appear in the action backlog. Do not defer them silently — they require planned work, not just later audit.
 
 ### Step 2 — Score and Prioritize
 
@@ -204,7 +206,8 @@ For each action:
 
 ```
 Run the Project Action Planner skill in [Fast Planning / Delivery / Transition / Re-Entry] mode
-using the attached Project Overview artifact [and Security Review artifact if available].
+using the attached Project Overview artifact [and Security Review artifact if available]
+[and Code Quality and Performance artifact if available].
 Return the full output contract in section order.
 Apply conflict resolution where findings overlap.
 ```

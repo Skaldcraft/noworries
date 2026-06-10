@@ -16,7 +16,7 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
-import { handleProductsRequest, amazonRateLimit } from './amazon-api.js';
+import { handleProductsRequest, amazonRateLimit, apiKeyAuth } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
@@ -30,18 +30,19 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// ACT-001 — Startup environment validation
-// Warns early about insecure or missing DB credentials before accepting traffic.
-// Amazon API keys are intentionally optional (server degrades to 503 if absent).
+// ACT-001 — Mandatory environment validation
+// Requires PGPASSWORD with a non-default value. Server will not start without it.
 {
-  const DB_REQUIRED = ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD'];
-  const missing = DB_REQUIRED.filter((v) => !process.env[v]);
+  const required = ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD'];
+  const missing = required.filter((v) => !process.env[v]);
   if (missing.length > 0) {
-    console.warn('[startup] WARNING: DB environment variables not set, using insecure defaults:', missing.join(', '));
-    console.warn('[startup] Set these in your .env file or Hostinger environment variables for production.');
+    console.error(`[startup] FATAL: Missing required DB environment variables: ${missing.join(', ')}`);
+    console.error('[startup] Set these in your .env file or Hostinger environment variables before starting.');
+    process.exit(1);
   }
   if (process.env.PGPASSWORD === 'postgres') {
-    console.warn('[startup] WARNING: PGPASSWORD is set to the default value \'postgres\' — change it in production.');
+    console.error('[startup] FATAL: PGPASSWORD is set to the default value \'postgres\'. Choose a strong password.');
+    process.exit(1);
   }
 }
 
@@ -62,11 +63,11 @@ const MAX_SUGGEST_LIMIT = 20;
 const GIFTS_SOURCE = join(__dirname, '..', 'src', 'data', 'gifts.json');
 
 const dbPool = new Pool({
-  host: process.env.PGHOST || '127.0.0.1',
+  host: process.env.PGHOST,
   port: Number(process.env.PGPORT || 5432),
-  database: process.env.PGDATABASE || 'appdb',
-  user: process.env.PGUSER || 'postgres',
-  password: process.env.PGPASSWORD || 'postgres',
+  database: process.env.PGDATABASE,
+  user: process.env.PGUSER,
+  password: process.env.PGPASSWORD,
   connectionTimeoutMillis: 5000,
   max: 10,
   idleTimeoutMillis: 30000,
@@ -197,6 +198,7 @@ const apiRateLimit      = createRateLimit(60, 60);    // 1 req/s global for /api
 const searchRateLimit   = createRateLimit(30, 60);    // 1 req per 2 s
 const suggestRateLimit  = createRateLimit(60, 60);    // 1 req/s
 const searchLogRateLimit = createRateLimit(60, 60);   // 1 req/s
+const searchInsightsRateLimit = createRateLimit(5, 60);   // 5 req/min for expensive aggregation queries
 
 // HTTPS and host normalization.
 app.use((req, res, next) => {
@@ -263,7 +265,7 @@ app.use('/api/', apiRateLimit);
 
 // 1. Amazon PA API proxy — activado cuando AMAZON_ACCESS_KEY y AMAZON_SECRET_KEY
 //    están en las variables de entorno; devuelve 503 si no están configuradas.
-app.post('/api/products', amazonRateLimit, handleProductsRequest);
+app.post('/api/products', apiKeyAuth, amazonRateLimit, handleProductsRequest);
 
 // ─── In-memory search cache ────────────────────────────────────────
 const searchCache = new Map();
@@ -788,7 +790,7 @@ app.get('/api/gifts/suggest', suggestRateLimit, async (req, res) => {
 });
 
 // 1.1.1 Insights endpoint for search analytics (frequent terms, combinations, no-results)
-app.get('/api/search/insights', async (req, res) => {
+app.get('/api/search/insights', apiKeyAuth, searchInsightsRateLimit, async (req, res) => {
   const days = Math.min(toPositiveInt(req.query.days, 30), 365);
   const top = Math.min(toPositiveInt(req.query.top, 20), 100);
 

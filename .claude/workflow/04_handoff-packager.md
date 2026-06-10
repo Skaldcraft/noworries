@@ -19,7 +19,7 @@ This skill consolidates and prepares. It does not generate new analysis, redesig
 ## Dependencies
 
 - **Required inputs:** Project Overview artifact, Project Action Planner artifact, Readiness Gatekeeper artifact.
-- **Optional inputs:** Security Review artifact.
+- **Optional inputs:** Security Review artifact and Code Quality and Performance artifact.
 - **Trigger condition:** Gatekeeper decision must be Proceed or Conditional. Do not produce a handoff package for a Hold decision. Instead, surface the Hold state and direct the upstream team to the Re-Review Plan.
 
 ---
@@ -54,6 +54,8 @@ When producing a revised package after a Hold:
 
 - Write a narrative (not a bullet list) that explains what is being handed off, why now, and what the receiving team needs to know first.
 - State the gatekeeper decision and what it means for the receiving team in plain language.
+- If AEO/GEO or E-E-A-T gaps were identified in the Project Overview and actioned in the Action Planner, note their presence and direct the receiving builder to the relevant action IDs. Do not summarize the findings — reference them by ID so the full context is retrievable.
+- If code quality or performance findings (Critical or High severity) were identified in Skill 07 and actioned in the Action Planner, note their presence and direct the receiving builder to the relevant action IDs. Do not summarize the findings — reference them by ID so the full context is retrievable.
 
 ### Step 4 — Assemble the Execution Starter Kit
 
@@ -110,6 +112,7 @@ Keep this to 150–250 words. It is the first thing the receiving builder reads.
 | Action Planner | | | |
 | Readiness Gatekeeper | | | |
 | Security Review | | Present / Absent | |
+| Code Quality and Performance | | Present / Absent | |
 
 ---
 

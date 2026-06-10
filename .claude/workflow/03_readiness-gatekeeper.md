@@ -17,7 +17,7 @@ Issue a single, auditable readiness decision — Proceed, Conditional, or Hold �
 ## Dependencies
 
 - **Required inputs:** Project Overview artifact, Project Action Planner artifact.
-- **Optional inputs:** Security Review artifact. If present, its findings must be incorporated into the scoring and gate evaluation. Omitting it when it exists is not permitted.
+- **Optional inputs:** Security Review artifact and Code Quality and Performance artifact. If either is present, its findings must be incorporated into the scoring and gate evaluation. Omitting an available artifact is not permitted.
 - **Re-review input:** Previous Gatekeeper report plus revised artifacts.
 
 If any required input is missing, reduce confidence accordingly and note the gap explicitly. Do not inflate scores to compensate for incomplete inputs.
@@ -88,6 +88,8 @@ Gates are evaluated independently from the numeric score. A gate failure always 
 | **G3: Constraints Documented** | Scope limits, non-goals, and known constraints are explicitly stated. |
 | **G4: Critical Risks Addressed** | Every Critical-severity finding has at least one mitigation path or a documented risk acceptance decision. |
 | **G5: Handoff Actionable** | The transition or handoff plan contains enough information for a receiving builder to take a first action without verbal clarification. |
+| **G6: AI Discoverability Posture Documented** | For any project with public-facing content, web properties, or developer-facing documentation: AEO/GEO and E-E-A-T gaps are either addressed in the action plan or explicitly acknowledged with a documented deferral rationale. Not applicable to fully internal or confidential projects — state this explicitly when skipping. |
+| **G7: Code Quality and Performance Posture Documented** | For any project with a build process, asset pipeline, or software source: dead code, payload weight, and runtime performance findings are either addressed in the action plan or explicitly acknowledged with a documented deferral rationale. Not applicable to fully internal documentation projects with no build process — state this explicitly when skipping. |
 
 ### Partial Gate Conditions
 
@@ -106,8 +108,11 @@ Document every Conditional Pass with the same detail as a Fail.
 ### Step 1 — Intake and Evidence Check
 
 - Verify all required input artifacts are present and contain the expected sections.
-- If an optional artifact (Security Review) exists, confirm it is included.
+- If an optional artifact (Security Review or Code Quality and Performance) exists, confirm it is included.
+- For each optional artifact that is absent, record whether it was (a) not applicable for this project type, (b) deliberately deferred with documented rationale, or (c) omitted without explanation. Case (c) must reduce the confidence of any gate that depends on that artifact.
 - List any missing or incomplete sections before scoring. Do not begin scoring until this list is complete.
+- If the producing builder has indicated this is a Fast Review Path run: record all absent specialist artifacts (Skills 05 and 07) as "deliberately deferred — Fast Review Path." Apply the Fast Path gate rules defined in the Implementation Guide Section 4.2. Do not issue a Hold solely on the basis of gates whose inputs were intentionally skipped on this path.
+- If Skill 07 was applicable (project has a build process, asset pipeline, or software source) but its artifact was not provided and this is not a Fast Review Path run: treat Gate G7 as a provisional Fail. The producing builder must supply a documented deferral rationale before Gate G7 can be converted to a Conditional Pass. An undocumented absence is not a Conditional Pass — it is a Fail.
 
 ### Step 2 — Score Each Category
 
@@ -188,6 +193,8 @@ Return results in this exact section order.
 | G3: Constraints Documented | | |
 | G4: Critical Risks Addressed | | |
 | G5: Handoff Actionable | | |
+| G6: AI Discoverability Posture Documented | Pass / Fail / Conditional Pass / N/A | (note N/A only for fully internal or confidential projects) |
+| G7: Code Quality and Performance Posture Documented | Pass / Fail / Conditional Pass / N/A | (note N/A only for projects with no build process or asset pipeline) |
 
 ---
 
@@ -228,6 +235,7 @@ The highest-impact issues preventing full readiness, stated in priority order. F
 - Evidence limits: what could not be assessed and why.
 - Confidence level for the overall decision (High / Medium / Low).
 - If Security Review was not available: note its absence and the resulting confidence reduction.
+- If Code Quality and Performance artifact was not available: note its absence, whether it was applicable, and the resulting confidence reduction on Gate G7.
 
 ---
 
@@ -255,7 +263,7 @@ The highest-impact issues preventing full readiness, stated in priority order. F
 
 ```
 Run the Readiness Gatekeeper skill on the attached Project Overview and Project Action Planner artifacts
-[and Security Review artifact if present].
+[and Security Review artifact if present] [and Code Quality and Performance artifact if present].
 This is hold cycle [1 / 2 / re-entry review].
 Score all categories with evidence notes, evaluate all hard-stop gates,
 and return a final decision with mandatory fixes and a re-review plan.

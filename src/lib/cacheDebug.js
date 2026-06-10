@@ -26,12 +26,12 @@ export function getCacheContents() {
             });
           }
         } catch (e) {
-          console.error(`[CacheDebug] Error parsing cache key ${key}:`, e);
+          if (import.meta.env.DEV) console.error(`[CacheDebug] Error parsing cache key ${key}:`, e);
         }
       }
     }
   } catch (e) {
-    console.error('[CacheDebug] Error accessing sessionStorage:', e);
+    if (import.meta.env.DEV) console.error('[CacheDebug] Error accessing sessionStorage:', e);
   }
   return contents;
 }
@@ -57,9 +57,9 @@ export function clearCache() {
     keysToRemove.forEach(key => sessionStorage.removeItem(key));
     cacheStats.hits = 0;
     cacheStats.misses = 0;
-    console.log(`[Cache] Cleared ${keysToRemove.length} items.`);
+    if (import.meta.env.DEV) console.log(`[Cache] Cleared ${keysToRemove.length} items.`);
   } catch (err) {
-    console.error('[Cache] Failed while clearing cache:', err);
+    if (import.meta.env.DEV) console.error('[Cache] Failed while clearing cache:', err);
   }
 }
 
@@ -76,17 +76,17 @@ export function getCacheSize() {
       }
     }
   } catch (err) {
-    console.warn('[CacheSize] Failed while getting cache size:', err);
+    if (import.meta.env.DEV) console.warn('[CacheSize] Failed while getting cache size:', err);
   }
   return size; // rough byte size of UTF-16 strings (should multiply by 2 for actual bytes, but this is an approximation)
 }
 
 export function recordCacheHit(asin) {
   cacheStats.hits++;
-  console.log(`[Cache Hit] ${asin} at ${new Date().toISOString()}`);
+  if (import.meta.env.DEV) console.log(`[Cache Hit] ${asin} at ${new Date().toISOString()}`);
 }
 
 export function recordCacheMiss(asin) {
   cacheStats.misses++;
-  console.log(`[Cache Miss] ${asin} at ${new Date().toISOString()}`);
+  if (import.meta.env.DEV) console.log(`[Cache Miss] ${asin} at ${new Date().toISOString()}`);
 }

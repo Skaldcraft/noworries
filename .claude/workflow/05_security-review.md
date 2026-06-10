@@ -95,25 +95,22 @@ The depth of analysis in each domain scales with the operating mode. In Risk-Foc
 
 ## Severity Definitions
 
-Use these consistently. Do not assign severity based on worst-case scenarios. Base severity on actual exploitability and realistic impact.
+Use the canonical severity definitions from the Implementation Guide Section 15. Do not redefine them here.
 
-| Severity | Exploitability | Impact | Default Timeline |
-|---|---|---|---|
-| **Critical** | Exploitable without privilege or authentication | Confidentiality, integrity, or availability loss | Must fix before production or handoff |
-| **High** | Requires some access but poses material risk | Material harm possible | Fix in Now actions (1–2 sprints) |
-| **Medium** | Requires specific conditions | Limited scope | Fix in Next actions |
-| **Low** | Edge case or defense-in-depth | Minimal direct harm | Backlog / Later |
+**Security domain annotation:** Base severity on actual exploitability and realistic impact, not worst-case scenarios. The following exploitability context applies within this skill:
+
+| Severity | Exploitability Context |
+|---|---|
+| **Critical** | Exploitable without privilege or authentication. |
+| **High** | Requires some access but poses material risk. |
+| **Medium** | Requires specific conditions; limited scope. |
+| **Low** | Edge case or defense-in-depth; minimal direct harm. |
 
 ---
 
 ## Confidence Levels
 
-Every finding must carry a confidence level:
-- **High:** Directly observed in source, config, or artifact review.
-- **Medium:** Inferred from architectural patterns or design analysis.
-- **Low:** Assumed based on absence of evidence or common risk patterns.
-
-Low-confidence findings must include a note on what would be needed to confirm or refute them. Do not present Low-confidence findings as confirmed vulnerabilities.
+Use the canonical confidence level definitions from the Implementation Guide Section 15. Do not redefine them here. Low-confidence findings must include a note on what would be needed to confirm or refute them. Do not present Low-confidence findings as confirmed vulnerabilities.
 
 ---
 
@@ -163,7 +160,7 @@ Do not produce generic findings that apply to every project (e.g., "update all d
 
 - Group findings by severity: Critical → High → Medium → Low.
 - Within each group, prioritize by: exploitability, breadth of impact, ease of remediation.
-- Produce the remediation roadmap (Section 6 of the output contract).
+- Produce the suggested prioritization for Action Planner import (Section 5 of the output contract).
 
 ### Step 5 — Gatekeeper and Planner Inputs
 
@@ -220,7 +217,9 @@ Use finding format for Critical and High items.
 
 ---
 
-### 5. Remediation Roadmap
+### 5. Suggested Prioritization for Action Planner Import
+
+This is a sequencing input for the Project Action Planner, not an authoritative execution plan. The Action Planner's consolidated backlog supersedes this once all parallel skill outputs are merged.
 
 | Priority | Finding ID | Objective | Effort | Acceptance Criterion | Dependencies |
 |---|---|---|---|---|---|

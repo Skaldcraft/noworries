@@ -12,7 +12,9 @@ const forcedSiteVariant = urlParams.get('lang') === 'en'
   : urlParams.get('lang') === 'es'
     ? 'es'
     : null;
-const manualProductMode = true;
+const manualProductMode = viteEnv.VITE_MANUAL_PRODUCT_MODE === undefined
+  ? true
+  : viteEnv.VITE_MANUAL_PRODUCT_MODE !== 'false' && viteEnv.VITE_MANUAL_PRODUCT_MODE !== '0';
 
 const siteVariant = forcedSiteVariant || resolveSiteVariant(hostname);
 const siteConfig = SITE_VARIANTS[siteVariant] || SITE_VARIANTS[DEFAULT_SITE_VARIANT];

@@ -60,6 +60,7 @@ Select the mode that matches the workflow context. If unsure, use the table in t
 - List the core capabilities the project implements or is intended to implement.
 - For each capability: describe the input, processing path, and output.
 - Flag capabilities that are missing, unclear, partially implemented, or undocumented.
+- For any project with public-facing content, web properties, or developer-facing documentation: assess AI Discoverability as an explicit capability dimension. Evaluate: structured data coverage, E-E-A-T signals (authorship, credentials, citations, trust indicators), AI bot crawlability (robots.txt rules for GPTBot, ClaudeBot, PerplexityBot, etc.), and content structure for generative engine citation (AEO/GEO readiness). Flag gaps as findings in the Risk Register.
 
 ### Step 4 — Workflow and Runtime Analysis
 
@@ -74,19 +75,13 @@ Select the mode that matches the workflow context. If unsure, use the table in t
 - Evaluate the build, test, release, deployment, and observability posture where applicable.
 - For non-software projects: evaluate maintenance processes, ownership, review cadence, and sustainability.
 - Flag stale dependencies, fragile pipelines, undocumented processes, and single points of failure.
+- Note visible quality and performance signals that will feed the Code Quality and Performance Optimizer (Skill 07): asset inventory size and composition, presence and completeness of build configuration, dependency count and manifest structure, any obvious dead code indicators or build artifacts in source control. Document these even at Low confidence — their absence as observations is itself a signal.
 
 ### Step 6 — Risk and Gap Assessment
 
-Classify each issue using the following scale:
+Use the canonical severity definitions from the Implementation Guide Section 15. Do not redefine them here.
 
-| Severity | Definition |
-|---|---|
-| **Critical** | Blocks function, exposes active harm, or prevents safe handoff. Must be resolved before proceeding. |
-| **High** | Material risk to operations, quality, or continuity. Requires a plan before handoff. |
-| **Medium** | Meaningful gap but does not block immediate progress. Address in near-term. |
-| **Low** | Optimization or hardening. Backlog candidate. |
-
-Separate confirmed findings from assumptions. Mark confidence for each: High, Medium, or Low.
+Separate confirmed findings from assumptions. Mark confidence for each using the confidence levels defined in Implementation Guide Section 15.
 
 ### Step 7 — Recommendations
 
@@ -136,6 +131,8 @@ Return results in this exact section order. In Fast mode, Sections 4, 5, and 8 m
 | Capability | Status | Confidence | Key Dependencies | Notes |
 |---|---|---|---|---|
 | (name) | Implemented / Partial / Missing / Unclear | High / Med / Low | (list) | (observations) |
+| AI Discoverability (AEO/GEO/E-E-A-T) | Implemented / Partial / Missing / Not Applicable | High / Med / Low | Structured data, robots.txt, content authorship signals | Include for all public-facing or developer-facing projects |
+| Code Quality and Performance | Implemented / Partial / Missing / Not Applicable | High / Med / Low | Build config, asset pipeline, dependency manifest | Include for all projects with a build process or asset pipeline; note visible signals even at Low confidence |
 
 ---
 

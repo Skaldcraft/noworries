@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import fs from 'fs';
@@ -47,6 +48,10 @@ function serveEclipseStatic() {
 }
 
 export default defineConfig({
+	test: {
+		globals: true,
+		environment: 'jsdom',
+	},
 	base: '/',
 	plugins: [
 		react(),
@@ -56,7 +61,7 @@ export default defineConfig({
 	server: {
 		cors: true,
 		headers: { 'Cross-Origin-Embedder-Policy': 'credentialless' },
-		allowedHosts: true,
+		allowedHosts: ['localhost', '127.0.0.1', '.noworries.gift'],
 	},
 	resolve: {
 		extensions: ['.jsx', '.js', '.tsx', '.ts', '.json'],

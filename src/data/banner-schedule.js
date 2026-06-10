@@ -56,7 +56,7 @@ export const BANNER_SCHEDULE = [
   // ─── JUNIO ───────────────────────────────────────────────────────
   // Fin de curso, San Juan (23 jun), verano
   { month: 5,  from: 1,  to: 15, text: "🎓 Fin de curso: el detalle perfecto para profesores y compañeros",                         path: "/perfil/companeros",  query: "fin de curso profesores compañeros",
-    filter: { profiles: ['companeros', 'mejor_amigo'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['detalle', 'oficina', 'despedida'] } },
+    filter: { profiles: ['companeros', 'mejor_amigo', 'sin_ocasion_especial'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia', 'comida'], excludeAsins: ['B0D8L7CRVK'], useContexts: ['detalle', 'oficina', 'despedida'] } },
   { month: 5,  from: 16, to: 23, text: "🔥 San Juan (23 jun): prepara la noche más mágica con los tuyos",                           path: "/perfil/creativos",   query: "san juan original sorpresa divertido",
     filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'] } },
   { month: 5,  from: 24, to: 30, text: "🏖️ Verano a la vista: prepara las escapadas sin agobios de última hora",                   path: "/perfil/viajeros",    query: "verano viajes escapadas vacaciones",

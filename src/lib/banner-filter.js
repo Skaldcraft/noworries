@@ -55,9 +55,12 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
   const filterGiftTypes = normalizeArray(bannerFilter.giftTypes);
   const filterExcludeTypes = normalizeArray(bannerFilter.excludeGiftTypes);
   const filterContexts = normalizeArray(bannerFilter.useContexts);
+  const filterExcludeAsins = normalizeArray(bannerFilter.excludeAsins);
 
-  function applyFilters(gifts, profiles, prices, giftTypes, excludeTypes) {
+  function applyFilters(gifts, profiles, prices, giftTypes, excludeTypes, excludeAsins) {
     return gifts.filter(gift => {
+      if (excludeAsins.length > 0 && excludeAsins.includes(normalize(gift.asin))) return false;
+
       const giftProfile = normalize(gift.classification?.primary_profile);
       if (profiles.length > 0 && !profiles.includes(giftProfile)) return false;
 
@@ -125,13 +128,13 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
     return [...expanded];
   }
 
-  let candidates = applyFilters(allGifts, filterProfiles, filterPrices, filterGiftTypes, filterExcludeTypes);
+  let candidates = applyFilters(allGifts, filterProfiles, filterPrices, filterGiftTypes, filterExcludeTypes, filterExcludeAsins);
   let results = scoreAndSort(candidates, filterContexts);
 
   if (results.length < minResults && filterPrices.length > 0) {
     const relaxedPrices = relaxPrices(filterPrices);
     if (relaxedPrices.some(p => !filterPrices.includes(p))) {
-      candidates = applyFilters(allGifts, filterProfiles, relaxedPrices, filterGiftTypes, filterExcludeTypes);
+      candidates = applyFilters(allGifts, filterProfiles, relaxedPrices, filterGiftTypes, filterExcludeTypes, filterExcludeAsins);
       results = scoreAndSort(candidates, filterContexts);
     }
   }
@@ -140,18 +143,18 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
     const relaxedProfiles = relaxProfiles(filterProfiles);
     if (relaxedProfiles.some(p => !filterProfiles.includes(p))) {
       const pricesToUse = filterPrices.length > 0 ? relaxPrices(filterPrices) : [];
-      candidates = applyFilters(allGifts, relaxedProfiles, pricesToUse, filterGiftTypes, filterExcludeTypes);
+      candidates = applyFilters(allGifts, relaxedProfiles, pricesToUse, filterGiftTypes, filterExcludeTypes, filterExcludeAsins);
       results = scoreAndSort(candidates, filterContexts);
     }
   }
 
   if (results.length < minResults) {
-    candidates = applyFilters(allGifts, filterProfiles, [], filterGiftTypes, filterExcludeTypes);
+    candidates = applyFilters(allGifts, filterProfiles, [], filterGiftTypes, filterExcludeTypes, filterExcludeAsins);
     results = scoreAndSort(candidates, filterContexts);
   }
 
   if (results.length < minResults) {
-    candidates = applyFilters(allGifts, [], [], filterGiftTypes, filterExcludeTypes);
+    candidates = applyFilters(allGifts, [], [], filterGiftTypes, filterExcludeTypes, filterExcludeAsins);
     results = scoreAndSort(candidates, filterContexts);
   }
 

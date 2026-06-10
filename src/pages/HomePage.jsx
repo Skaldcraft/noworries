@@ -163,7 +163,8 @@ function HomePageContent({ giftsData }) {
     searchQuery: searchParams.get('q') || restoredHomeState?.searchQuery || '',
   });
 
-  const [debugStats, setDebugStats] = useState({
+  const IS_DEV = import.meta.env.DEV;
+  const [debugStats, setDebugStats] = useState(IS_DEV ? {
     totalCalls: 0,
     successes: 0,
     failures: 0,
@@ -171,16 +172,15 @@ function HomePageContent({ giftsData }) {
     lastAttempt: null,
     lastError: null,
     failedProducts: []
-  });
+  } : null);
   const [isDebugOpen, setIsDebugOpen] = useState(false);
-  const [cacheInfo, setCacheInfo] = useState({ stats: null, size: 0, contents: [] });
+  const [cacheInfo, setCacheInfo] = useState(IS_DEV ? { stats: null, size: 0, contents: [] } : null);
 
   // Sync gifts state if displayGifts changes (e.g., data update)
   useEffect(() => {
     setGifts(displayGifts);
   }, [displayGifts]);
 
-  const IS_DEV = import.meta.env.DEV;
   const isManualProductMode = AMAZON_CONFIG.MANUAL_PRODUCT_MODE === true;
 
   const updateCacheInfo = useCallback(() => {
@@ -256,16 +256,18 @@ function HomePageContent({ giftsData }) {
       setLoadingProducts((prev) => prev.filter((a) => !asins.includes(a)));
     }
 
-    setDebugStats((prev) => ({
-      totalCalls: prev.totalCalls + calls,
-      successes: prev.successes + success,
-      failures: prev.failures + fail,
-      totalTimeMs: prev.totalTimeMs + timeAcc,
-      lastAttempt: new Date().toISOString(),
-      lastError: lastErr || prev.lastError,
-      failedProducts: failedArr,
-    }));
-    updateCacheInfo();
+    if (IS_DEV) {
+      setDebugStats((prev) => ({
+        totalCalls: prev.totalCalls + calls,
+        successes: prev.successes + success,
+        failures: prev.failures + fail,
+        totalTimeMs: prev.totalTimeMs + timeAcc,
+        lastAttempt: new Date().toISOString(),
+        lastError: lastErr || prev.lastError,
+        failedProducts: failedArr,
+      }));
+    }
+    if (IS_DEV) updateCacheInfo();
 
     const dataMap = {};
     for (const { id, data } of results) {

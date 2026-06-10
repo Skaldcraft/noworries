@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Crawl-delay: 10
+
+# AI crawler rules
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Crawl-delay: 10
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /api/
 
 Sitemap: https://noworries.gift/sitemap.xml
