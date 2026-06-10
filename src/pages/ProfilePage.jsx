@@ -149,12 +149,14 @@ function ProfilePage() {
   const historyProducts = useMemo(() => {
     const combined = [...primary, ...displaced].filter((gift) => gift.id !== currentGift?.id);
 
-    return combined.map((gift) => ({
-      ...gift,
-      priceLabel: getPriceLabel(gift.price_range),
-      priceCopy: PRICE_COPY[gift.price_range] || gift.price_range,
-      priceColor: getPriceColor(gift.price_range),
-    }));
+    return combined
+      .map((gift) => ({
+        ...gift,
+        priceLabel: getPriceLabel(gift.price_range),
+        priceCopy: PRICE_COPY[gift.price_range] || gift.price_range,
+        priceColor: getPriceColor(gift.price_range),
+      }))
+      .sort((a, b) => (b.__sourceIndex || 0) - (a.__sourceIndex || 0));
   }, [currentGift, displaced, primary]);
 
   const curatedAlternatives = useMemo(() => historyProducts.slice(0, 3), [historyProducts]);

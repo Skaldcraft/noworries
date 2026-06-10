@@ -4440,6 +4440,45 @@
     ]
   },
   {
+    "id": "for-invisible-friend-under15-calcetines-artisticos",
+    "recipient": "PARA AMIGO INVISIBLE",
+    "emoji": "🕵️‍♂️",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0FT8FC81K",
+    "product_name": "Calcetines artísticos Post Modernos – Pack 2 pares, talla única",
+    "justification": "En amigo invisible suelen funcionar muy bien las cosas con un punto divertido que nadie siente como relleno, y estos calcetines van justo por ahí. El diseño tiene gracia desde el primer vistazo y, al mismo tiempo, sigue siendo una compra fácil de acertar porque todo el mundo acaba usando calcetines de verdad.",
+    "why_it_works": "Los calcetines en un amigo invisible suelen ser el recurso fácil, pero estos no son unos calcetines cualquiera. El diseño posmoderno y llamativo los convierte en tema de conversación nada más abrirlos. Quien los recibe se los pone al día siguiente, los enseña en la oficina y descubre que un pack de dos pares da para muchas más salidas de las que parece.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FT8FC81K/?tag=skaldcraft-21",
+    "image": "/images/calcetines-potmodernos.webp",
+    "classification": {
+      "primary_profile": "amigo_invisible",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja mejor como detalle con gracia y algo de identidad, sin perder la facilidad de acierto del intercambio."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
+    "searchTerms": [
+      "calcetines",
+      "artisticos",
+      "post",
+      "modernos"
+    ]
+  },
+  {
     "id": "for-invisible-friend-under15-esponja-scrub",
     "recipient": "PARA AMIGO INVISIBLE",
     "emoji": "🕵️‍♂️",
@@ -4479,43 +4518,30 @@
     ]
   },
   {
-    "id": "for-invisible-friend-under15-calcetines-artisticos",
+    "id": "for-invisible-friend-under15-Jammerlappen-coleccionista",
     "recipient": "PARA AMIGO INVISIBLE",
     "emoji": "🕵️‍♂️",
     "tier": "occasion",
     "price_range": "under15",
-    "asin": "B0FT8FC81K",
-    "product_name": "Calcetines artísticos Post Modernos – Pack 2 pares, talla única",
-    "justification": "En amigo invisible suelen funcionar muy bien las cosas con un punto divertido que nadie siente como relleno, y estos calcetines van justo por ahí. El diseño tiene gracia desde el primer vistazo y, al mismo tiempo, sigue siendo una compra fácil de acertar porque todo el mundo acaba usando calcetines de verdad.",
-    "why_it_works": "Los calcetines en un amigo invisible suelen ser el recurso fácil, pero estos no son unos calcetines cualquiera. El diseño posmoderno y llamativo los convierte en tema de conversación nada más abrirlos. Quien los recibe se los pone al día siguiente, los enseña en la oficina y descubre que un pack de dos pares da para muchas más salidas de las que parece.",
+    "asin": "B0CVKWR81Q",
+    "product_name": "DENKRIESEN - JAMMERLAPPEN® - Edición de coleccionista",
+    "justification": "Cuando el amigo invisible pide algo con chispa que no se quede en el típico detalle discreto pero olvidable, este juego de cartas lo borda: risas, pique y movimiento en la mesa desde la primera ronda, sin necesidad de mucho presupuesto.",
+    "why_it_works": "En toda reunión de amigos llega el momento en que la conversación se apaga y alguien termina mirando el móvil. Jammerlappen la reactiva al instante con cartas de acción que obligan a moverse, reír y competir por no llorar. La edición coleccionista en caja metálica y las cartas resistentes al desgarro aguantan el ritmo de muchas partidas. Quien lo recibe lo estrena en la primera quedada y se convierte en el centro del plan sin haberlo planeado.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0FT8FC81K/?tag=skaldcraft-21",
-    "image": "/images/calcetines-potmodernos.webp",
-    "classification": {
-      "primary_profile": "amigo_invisible",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario",
-        "detalle"
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CVKWR81Q/?tag=skaldcraft-21",
+    "image": "/images/jammerlappen.webp",
+    "staging": {
+      "status": "ready_to_source",
+      "target_profiles": [
+        "amigo_invisible",
+        "mejor_amigo"
       ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "alto",
-      "practicality_level": "medio",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Encaja mejor como detalle con gracia y algo de identidad, sin perder la facilidad de acierto del intercambio."
-    },
-    "derived": {
-      "editorial_slot": "con_personalidad"
-    },
-    "searchTerms": [
-      "calcetines",
-      "artisticos",
-      "post",
-      "modernos"
-    ]
+      "editorial_slot_candidate": "sorpresa",
+      "promotion_priority": "alta",
+      "blockers": [],
+      "why_here": "Juego de cartas con personalidad, humor y formato coleccionista que encaja en amigo invisible y también como detalle divertido para amigos."
+    }
   },
   {
     "id": "basicos-utiles-under15-organizador-protector",

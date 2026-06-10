@@ -229,14 +229,16 @@ function promote(idOrAsin) {
             for (let i = gifts.length - 1; i >= 0; i--) {
                 const g = gifts[i];
                 const gProfile = getProfileFromId(g.id);
+                const gPrice = normalizePriceRange(g.price_range);
+                const productPrice = normalizePriceRange(product.price_range);
                 if (productTier2 === 'occasion') {
-                    if (g.tier === 'occasion' && gProfile === productProfile2) {
-                        insertIndex = i + 1;
+                    if (g.tier === 'occasion' && gProfile === productProfile2 && gPrice === productPrice) {
+                        insertIndex = i;
                         break;
                     }
                 } else {
-                    if (g.tier === productTier2 && gProfile === productProfile2) {
-                        insertIndex = i + 1;
+                    if (g.tier === productTier2 && gProfile === productProfile2 && gPrice === productPrice) {
+                        insertIndex = i;
                         break;
                     }
                 }

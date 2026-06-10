@@ -443,7 +443,7 @@ export const getSortedUniqueGifts = (gifts) => {
     const profilePriceKey = `${candidate.profileId}::${normalizedPriceRange}`;
     const existing = latestByProfileAndPrice.get(profilePriceKey);
 
-    if (!existing || candidate.index < existing.index) {
+    if (!existing || candidate.index > existing.index) {
       latestByProfileAndPrice.set(profilePriceKey, candidate);
     }
   });

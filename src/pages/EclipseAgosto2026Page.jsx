@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useMemo } from 'react';
+import ThemedPageTemplate from '@/components/ThemedPageTemplate';
+import { useGifts } from '@/hooks/useGifts';
+import { eclipseAgosto2026Guide } from '@/data/themed-guides/eclipse-agosto-2026';
 
 export default function EclipseAgosto2026Page() {
-  useEffect(() => {
-    window.location.replace('/eclipse-agosto-2026/');
-  }, []);
-  return <div className="min-h-[40vh]" />;
+  const { gifts } = useGifts();
+  return <ThemedPageTemplate guide={eclipseAgosto2026Guide} gifts={gifts} />;
 }
