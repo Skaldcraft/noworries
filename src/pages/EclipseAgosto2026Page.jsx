@@ -1,8 +1,3 @@
-import ThemedPageTemplate from '@/components/ThemedPageTemplate';
-import { useGifts } from '@/hooks/useGifts';
-import { eclipseAgosto2026Guide } from '@/data/themed-guides';
-
 export default function EclipseAgosto2026Page() {
-  const { gifts } = useGifts();
-  return <ThemedPageTemplate guide={eclipseAgosto2026Guide} gifts={gifts} />;
+  return <div className="min-h-[40vh]" />;
 }

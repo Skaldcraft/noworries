@@ -3759,6 +3759,49 @@
     ]
   },
   {
+    "id": "for-cooks-15-35-cinnani-botes-cocina",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0CQCFT71F",
+    "product_name": "12 botes de cocina para guardar comida",
+    "justification": "Un cocinillas que se toma en serio la cocina también se toma en serio el orden. Este set de 12 botes herméticos entra muy bien porque resuelve justo lo que más falta hace en cualquier despensa: ver lo que hay, tenerlo a mano y que se conserve fresco sin que el plástico de siempre estropee la comida.",
+    "why_it_works": "Abrir un armario de cocina y encontrar bolsas abiertas, arroz sin cerrar y especias mezcladas es una experiencia cotidiana que nadie que cocine de verdad debería sufrir. Estos botes transparentes con tapa hermética de 4 lados mantienen la pasta, los cereales y la harina frescos mucho más tiempo, además de permitir ver de un vistazo lo que queda sin tener que abrir cada uno. Incluyen etiquetas reutilizables y un rotulador para marcar fechas, y el diseño apilable aprovecha mejor el espacio. Quien los recibe organiza la despensa una vez y no vuelve atrás.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CQCFT71F/?tag=skaldcraft-21",
+    "image": "/images/botes-cocina.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Set práctico y muy agradecido para cocinillas que valoran el orden en la despensa y la conservación de los alimentos."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "searchTerms": [
+      "botes",
+      "cocina",
+      "almacenaje",
+      "hermeticos",
+      "cereales",
+      "pasta",
+      "arroz",
+      "cinnani"
+    ]
+  },
+  {
     "id": "for-cooks-35-70-raclette-grill",
     "recipient": "PARA COCINILLAS",
     "emoji": "👨‍🍳",
@@ -4524,9 +4567,9 @@
     "tier": "occasion",
     "price_range": "under15",
     "asin": "B0CVKWR81Q",
-    "product_name": "DENKRIESEN - JAMMERLAPPEN® - Edición de coleccionista",
-    "justification": "Cuando el amigo invisible pide algo con chispa que no se quede en el típico detalle discreto pero olvidable, este juego de cartas lo borda: risas, pique y movimiento en la mesa desde la primera ronda, sin necesidad de mucho presupuesto.",
-    "why_it_works": "En toda reunión de amigos llega el momento en que la conversación se apaga y alguien termina mirando el móvil. Jammerlappen la reactiva al instante con cartas de acción que obligan a moverse, reír y competir por no llorar. La edición coleccionista en caja metálica y las cartas resistentes al desgarro aguantan el ritmo de muchas partidas. Quien lo recibe lo estrena en la primera quedada y se convierte en el centro del plan sin haberlo planeado.",
+    "product_name": "Competir por no llorar",
+    "justification": "Cuando el amigo invisible pide algo con chispa que no se quede en el típico detalle discreto pero olvidable, el DENKRIESEN JAMMERLAPPEN en Edición de coleccionista lo borda: risas, pique y movimiento en la mesa desde la primera ronda, sin necesidad de mucho presupuesto.",
+    "why_it_works": "En toda reunión de amigos llega el momento en que la conversación se apaga y alguien termina mirando el móvil. Este juego de cartas la reactiva al instante con cartas de acción que obligan a moverse, reír y competir por no llorar. La edición coleccionista en caja metálica y las cartas resistentes al desgarro aguantan el ritmo de muchas partidas. Quien lo recibe lo estrena en la primera quedada y se convierte en el centro del plan sin haberlo planeado.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CVKWR81Q/?tag=skaldcraft-21",

@@ -436,7 +436,11 @@ export const getSortedUniqueGifts = (gifts) => {
     }
   });
 
-  // Homepage should only keep one recommendation per profile and price range.
+  // --- HOMEPAGE: un producto por (perfil + rango de precio) ---
+  // Regla permanente: de entre todos los productos que comparten perfil y rango de
+  // precio, la homepage muestra exclusivamente el que tiene el índice más alto
+  // (el último añadido al array). Los anteriores del mismo perfil+precio siguen
+  // apareciendo en la página de perfil y en los filtros, pero no en homepage.
   const latestByProfileAndPrice = new Map();
   [...latestByProductKey.values()].forEach((candidate) => {
     const normalizedPriceRange = normalizePriceRange(candidate.gift.price_range);

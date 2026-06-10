@@ -162,17 +162,15 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
           </div>
         </section>
 
-        {guide.profilesSection ? (
-          <section id={guide.profilesSection.id} className="worldcup-guide__section">
-            <div className="worldcup-guide__section-label">{guide.profilesSection.label}</div>
-            <h2>{guide.profilesSection.title}</h2>
-            <HtmlBlock
-              className="worldcup-guide__section-intro"
-              html={guide.profilesSection.introHtml}
-            />
-            <SectionCards cards={guide.profilesSection.cards} />
-          </section>
-        ) : null}
+        <section id={guide.profilesSection.id} className="worldcup-guide__section">
+          <div className="worldcup-guide__section-label">{guide.profilesSection.label}</div>
+          <h2>{guide.profilesSection.title}</h2>
+          <HtmlBlock
+            className="worldcup-guide__section-intro"
+            html={guide.profilesSection.introHtml}
+          />
+          <SectionCards cards={guide.profilesSection.cards} />
+        </section>
 
         <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} />
 

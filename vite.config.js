@@ -25,11 +25,33 @@ function inlineCriticalCss() {
 	};
 }
 
+function serveEclipseStatic() {
+	return {
+		name: 'eclipse-static-dev',
+		configureServer(server) {
+			server.middlewares.use((req, res, next) => {
+				const url = req.url;
+				if (url === '/eclipse-agosto-2026' || url === '/eclipse-agosto-2026/') {
+					const filePath = path.resolve(__dirname, 'public', 'eclipse-agosto-2026', 'index.html');
+					if (fs.existsSync(filePath)) {
+						const content = fs.readFileSync(filePath, 'utf-8');
+						res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+						res.end(content);
+						return;
+					}
+				}
+				next();
+			});
+		},
+	};
+}
+
 export default defineConfig({
 	base: '/',
 	plugins: [
 		react(),
 		inlineCriticalCss(),
+		serveEclipseStatic(),
 	],
 	server: {
 		cors: true,
