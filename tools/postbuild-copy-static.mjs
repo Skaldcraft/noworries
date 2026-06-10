@@ -23,16 +23,17 @@ if (fs.existsSync(htaccessSource)) {
   console.log('[postbuild] Copied .htaccess to dist:', htaccessTarget);
 }
 
-// Copy static page directories from public/ to dist/
+// Copy static HTML files from public/ to dist/ (flat files, no directories)
 const publicDir = path.join(root, 'public');
-const staticDirs = ['eclipse-agosto-2026'];
-for (const dir of staticDirs) {
-  const srcDir = path.join(publicDir, dir);
-  const dstDir = path.join(targetDir, dir);
-  if (fs.existsSync(srcDir)) {
-    fs.cpSync(srcDir, dstDir, { recursive: true, force: true });
-    console.log(`[postbuild] Copied static dir to dist: ${dstDir}`);
+const staticFiles = ['eclipse-agosto-2026.html'];
+for (const file of staticFiles) {
+  const srcFile = path.join(publicDir, file);
+  const dstFile = path.join(targetDir, file);
+  if (fs.existsSync(srcFile)) {
+    fs.mkdirSync(targetDir, { recursive: true });
+    fs.copyFileSync(srcFile, dstFile);
+    console.log(`[postbuild] Copied static file to dist: ${dstFile}`);
   } else {
-    console.warn(`[postbuild] Static dir not found: ${srcDir}`);
+    console.warn(`[postbuild] Static file not found: ${srcFile}`);
   }
 }

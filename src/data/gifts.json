@@ -3561,6 +3561,51 @@
     ]
   },
   {
+    "id": "for-traveler-15-35-almohada-viaje",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0CYPZBKV7",
+    "product_name": "Almohada de viaje cervical ajustable con espuma viscoelástica",
+    "justification": "Dormir en un avión, tren o coche sin despertarse con tortícolis es una de esas pequeñas victorias de viaje que se agradecen más de lo que parecen. Esta almohada suele entrar muy bien con gente viajera porque ajusta al cuello de cada persona, se guarda en casi nada y resuelve justo lo que más molesta en los trayectos largos sin ocupar sitio en la maleta.",
+    "why_it_works": "Llevas cinco horas de vuelo, la cabeza se te cae hacia delante, despiertas con el cuello bloqueado y la almohada de viaje que compraste en el duty free no sirve de nada. Esta evita esa escena porque tiene botones a presión que permiten ajustar el tamaño al contorno del cuello, espuma viscoelástica que sujeta la cabeza sin hundirse y un respaldo más plano que mantiene una postura erguida al reclinarte. Incluye máscara de ojos, tapones y una bolsa de transporte donde cabe plegada, de modo que no ocupa más sitio que un estuche. La primera vez que la usas en un vuelo largo, dejas de considerar las almohadas de viaje como un adorno inútil.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CYPZBKV7/?tag=skaldcraft-21",
+    "image": "/images/almohada-viaje.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "viajar",
+        "descanso",
+        "trayectos_largos"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Almohada de viaje que resuelve el problema real de dormir en asientos de avión o coche con ajuste personalizado y materiales de calidad."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "almohada",
+      "viaje",
+      "cuello",
+      "cervical",
+      "avion",
+      "coche",
+      "viscoelastica",
+      "memoria",
+      "ajustable"
+    ]
+  },
+  {
     "id": "for-traveler-70-150-osprey-fairview",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚂",
@@ -3799,6 +3844,49 @@
       "pasta",
       "arroz",
       "cinnani"
+    ]
+  },
+  {
+    "id": "for-cooks-15-35-molinillos-sal-pimienta",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0DF7136M6",
+    "product_name": "2 molinillos de sal y pimienta de madera con mecanismo cerámico",
+    "justification": "Quien cocina con frecuencia nota al instante la diferencia entre especias recién molidas y las que llevan semanas en un bote. Este par de molinillos de madera de acacia con mecanismo de cerámica entra muy bien porque pone sal y pimienta siempre frescas en la mesa sin ocupar casi sitio y sin el plástico barato de los molinillos de supermercado.",
+    "why_it_works": "El gesto de moler sal o pimienta justo sobre el plato cambia por completo la percepción de una comida, incluso de la más sencilla. Estos molinillos lo hacen posible con un mecanismo cerámico ajustable que no se oxida ni absorbe sabores: gira la tuerca superior para moler fino o grueso según lo que se esté cocinando. La ventana de acrílico transparente permite ver de un vistazo cuánto queda sin tener que abrirlos, y la madera de acacia queda bonita encima de la mesa sin parecer un electrodoméstico más. Quien los tiene en casa deja de comprar pimienta ya molida para siempre.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DF7136M6/?tag=skaldcraft-21",
+    "image": "/images/sal-pimienta.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario",
+        "mesa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "medio",
+      "editorial_note": "Par de molinillos que mejoran cualquier comida con especias recién molidas, con materiales de calidad y diseño funcional."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "molinillo",
+      "pimienta",
+      "sal",
+      "especias",
+      "madera",
+      "ceramica",
+      "acacia"
     ]
   },
   {
