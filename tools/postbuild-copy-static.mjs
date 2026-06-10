@@ -25,7 +25,7 @@ if (fs.existsSync(htaccessSource)) {
 
 // Copy static page directories from public/ to dist/
 const publicDir = path.join(root, 'public');
-const staticDirs = ['eclipse-agosto-2026'];
+const staticDirs = [];
 for (const dir of staticDirs) {
   const srcDir = path.join(publicDir, dir);
   const dstDir = path.join(targetDir, dir);
