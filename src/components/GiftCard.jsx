@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -40,13 +39,8 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
   };
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -8, scale: 1.01 }}
-      transition={{ type: "spring", stiffness: 300, damping: 25 }}
-      className="bg-card rounded-2xl shadow-soft hover:shadow-xl transition-shadow duration-500 p-3 sm:p-4 flex flex-col relative overflow-hidden h-full border border-[#C8E63A] group/card"
+    <div
+      className="bg-card rounded-2xl shadow-soft hover:shadow-xl transition-all duration-500 p-3 sm:p-4 flex flex-col relative overflow-hidden h-full border border-[#C8E63A] group/card hover:-translate-y-2 hover:scale-[1.01]"
       style={{ minHeight: 420 }}
     >
       {!compact && (
@@ -195,7 +189,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
           <span className="text-[9px] text-muted-foreground/50 uppercase tracking-wider">Afiliado</span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 

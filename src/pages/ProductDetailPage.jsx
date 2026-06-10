@@ -6,7 +6,7 @@ import { ArrowLeft, ShieldCheck, Truck, Quote } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { getMarketGifts } from '@/data/market-gifts';
+import { useGifts } from '@/hooks/useGifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
@@ -30,20 +30,69 @@ const GIFT_TYPE_LABELS = {
 };
 
 const USE_CONTEXT_LABELS = {
+    aire_libre: 'Aire libre',
     ambiente: 'Para crear ambiente',
+    amigos: 'Quedada con amigos',
     animacion: 'Para animar',
+    aniversario: 'Aniversario',
+    armario: 'Armario y orden',
+    autocuidado: 'Autocuidado',
+    autonomia: 'Autonomía',
+    aventura: 'Aventura',
     bienestar: 'Para bienestar diario',
+    bricolaje: 'Bricolaje',
+    calma: 'Calma y relax',
     casa: 'Para casa',
+    celebracion: 'Celebración',
     compartir: 'Para compartir',
+    coche: 'En el coche',
+    cocina: 'En la cocina',
     confort: 'Para más confort',
+    creacion: 'Creación',
+    cuidado: 'Cuidado',
+    cumpleanos: 'Cumpleaños',
+    deporte: 'Deporte',
+    desarrollo: 'Desarrollo',
     descanso: 'Para descansar mejor',
+    despedida: 'Despedida',
     detalle: 'Detalle fácil de encajar',
+    entreno: 'Entreno',
+    entretenimiento: 'Entretenimiento',
+    equipaje: 'En el equipaje',
+    escapada: 'Escapada',
     escritorio: 'Para escritorio',
+    familia: 'En familia',
+    fiesta: 'Fiesta',
+    invierno: 'Invierno',
+    jardin: 'Jardín',
+    juego: 'Juego',
     lectura: 'Para ratos de lectura',
+    mochila: 'En la mochila',
+    movil: 'Con el móvil',
     movilidad: 'Para llevar encima',
+    movimiento: 'Movimiento',
+    musica: 'Música',
+    noche: 'Noche',
+    oficina: 'En la oficina',
+    parque: 'Al parque',
+    paseo: 'Paseo',
+    quedada: 'Quedada',
+    recuerdo: 'Recuerdo',
+    recuerdos: 'Recuerdos',
+    recuperacion: 'Recuperación',
+    reto: 'Reto',
+    revision: 'Revisión',
+    ruta: 'Ruta',
+    rutina: 'Rutina',
+    salida: 'Salida',
+    seguridad: 'Seguridad',
+    senderismo: 'Senderismo',
     setup: 'Para mejorar el setup',
     trabajo: 'Para trabajo diario',
+    tv: 'En el sofá',
     uso_diario: 'Uso diario',
+    viajar: 'Para viajar',
+    viaje: 'Viaje',
     videollamada: 'Para videollamadas',
 };
 
@@ -232,64 +281,10 @@ function getRelatedProfilesForProduct(product, primaryProfileId) {
         .slice(0, 2);
 }
 
-function getProfileFitSummary(product, profile) {
-    const audience = getProfileAudienceText(profile?.title) || 'quien quieres regalar';
-    const archetype = detectArchetype(String(product?.product_name || ''));
-    const primaryContext = Array.isArray(product?.classification?.use_contexts)
-        ? String(product.classification.use_contexts[0] || '').trim().toLowerCase()
-        : '';
-    const giftType = String(product?.classification?.gift_type || '').trim().toLowerCase();
-    const practicalityLevel = String(product?.classification?.practicality_level || '').trim().toLowerCase();
-    const riskLevel = String(product?.classification?.risk_level || '').trim().toLowerCase();
-    const editorialSlot = String(product?.derived?.editorial_slot || '').trim().toLowerCase();
-
-    const contextLabel = USE_CONTEXT_LABELS[primaryContext]?.toLowerCase() || '';
-    const isPractical = practicalityLevel === 'alto' || giftType === 'practico' || giftType === 'accesorio';
-    const isLowRisk = riskLevel === 'bajo' || editorialSlot === 'apuesta_segura';
-
-    if (archetype === 'experience') {
-        return `quieres regalar algo que active un plan compartido y no se quede solo en el momento de abrirlo.`;
-    }
-
-    if (archetype === 'wellness') {
-        return `buscas cuidado visible, alivio diario y una idea fácil de agradecer sin demasiada complicación.`;
-    }
-
-    if (archetype === 'decor') {
-        return `quieres dar forma a un espacio con un detalle que tenga presencia y siga diciendo algo después.`;
-    }
-
-    if (archetype === 'tech') {
-        return isLowRisk
-            ? `te interesa una mejora clara, útil y fácil de justificar para ${audience}.`
-            : `quieres que el cambio se note desde los primeros usos y tenga utilidad real en la rutina.`;
-    }
-
-    if (archetype === 'practical') {
-        return isPractical
-            ? `prefieres acertar con algo útil, directo y fácil de incorporar al día a día.`
-            : `la idea es resolver algo concreto con un regalo que entre bien a la primera.`;
-    }
-
-    if (giftType === 'comida') {
-        return `quieres quedar bien con ${audience} sin forzar demasiado y con un gesto que se disfrute enseguida.`;
-    }
-
-    if (contextLabel) {
-        return `buscas una idea que funcione bien ${contextLabel} y no pida demasiada explicación.`;
-    }
-
-    if (isLowRisk) {
-        return `quieres acertar con naturalidad y con algo que resulte fácil de regalar.`;
-    }
-
-    return `buscas una opción convincente, fácil de regalar y fácil de agradecer.`;
-}
-
 function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
-    const giftsData = useMemo(() => getMarketGifts(), []);
+    const { gifts: giftsData, isLoading: giftsLoading } = useGifts();
 
     const product = useMemo(() => giftsData.find((item) => item.asin === asin), [asin, giftsData]);
     const profileId = product ? getProfileIdFromGiftId(product.id) : null;
@@ -311,10 +306,6 @@ function ProductDetailPage() {
         [product, profileId]
     );
     const profileAudience = profile ? getProfileAudienceText(profile.title) : '';
-    const profileFitSummary = useMemo(
-        () => (product && profile ? getProfileFitSummary(product, profile) : ''),
-        [product, profile]
-    );
     const productSchema = product ? {
         '@context': 'https://schema.org',
         '@type': 'Product',
@@ -350,6 +341,29 @@ function ProductDetailPage() {
             },
         ],
     } : null;
+
+    if (giftsLoading) {
+        return (
+            <div className="min-h-screen bg-[#F5F5F4] flex flex-col">
+                <Header />
+                <main className="flex-grow py-12 px-6">
+                    <div className="max-w-[1100px] mx-auto animate-pulse space-y-8">
+                        <div className="h-6 bg-gray-200 rounded w-1/4" />
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                            <div className="h-96 bg-gray-200 rounded-3xl" />
+                            <div className="space-y-6">
+                                <div className="h-8 bg-gray-200 rounded w-3/4" />
+                                <div className="h-4 bg-gray-200 rounded w-1/2" />
+                                <div className="h-32 bg-gray-200 rounded-3xl" />
+                                <div className="h-20 bg-gray-200 rounded-3xl" />
+                            </div>
+                        </div>
+                    </div>
+                </main>
+                <Footer />
+            </div>
+        );
+    }
 
     if (!product) {
         return (
@@ -571,15 +585,26 @@ function ProductDetailPage() {
 
                                 {profile && (
                                     <div className="pt-8 border-t border-[#E7E5E4]">
-                                        <h4 className="text-[13px] font-bold text-[#78716C] uppercase tracking-widest mb-4 italic">
-                                            Ideal si...
-                                        </h4>
-                                        <p className="text-[14px] text-[#57534E] leading-loose">
-                                            {profileFitSummary}
-                                        </p>
+                                        {product?.classification?.use_contexts?.length > 0 && (
+                                            <>
+                                                <h4 className="text-[13px] font-bold text-[#78716C] uppercase tracking-widest mb-4 italic">
+                                                    Mejor para
+                                                </h4>
+                                                <div className="flex flex-wrap gap-2.5 mb-4">
+                                                    {product.classification.use_contexts.map((ctx) => (
+                                                        <span
+                                                            key={ctx}
+                                                            className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)]"
+                                                        >
+                                                            {USE_CONTEXT_LABELS[ctx] || ctx}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        )}
 
                                         {relatedProfiles.length > 0 && (
-                                            <div className="mt-5 space-y-3">
+                                            <div className="space-y-3">
                                                 <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#A8A29E]">
                                                     También puede encajar para
                                                 </p>

@@ -124,10 +124,10 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
       <main className="worldcup-guide__main">
         <header style={{ padding: '1.8rem 0 1rem', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.1rem' }}>
-            <span style={{ fontSize: '1.32rem', color: 'var(--ink2)', fontFamily: "'Playfair Display', serif", fontWeight: 700, letterSpacing: '0.01em', textTransform: 'lowercase' }}>vuelve a ⮕</span>
+            <span style={{ fontSize: '1.32rem', color: 'var(--ink2)', fontFamily: "'Outfit', serif", fontWeight: 700, letterSpacing: '0.01em', textTransform: 'lowercase' }}>vuelve a ⮕</span>
             <Link
               to="/"
-              style={{ textDecoration: 'none', color: 'inherit', fontFamily: "'Playfair Display', serif", fontWeight: 700, fontSize: '1.75rem', letterSpacing: '-0.05em', display: 'inline-block' }}
+              style={{ textDecoration: 'none', color: 'inherit', fontFamily: "'Outfit', serif", fontWeight: 700, fontSize: '1.75rem', letterSpacing: '-0.05em', display: 'inline-block' }}
             >
               noworries.gift 🎁
             </Link>

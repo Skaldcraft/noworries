@@ -15,8 +15,8 @@ import { fetchProductsBatch } from '@/lib/paapi';
 import { getCacheStats, getCacheSize, getCacheContents, clearCache } from '@/lib/cacheDebug';
 import { useGiftFilters } from '@/hooks/useGiftFilters';
 import { AMAZON_CONFIG, BUDGET_RANGE_MAP } from '@/config';
-import { getMarketGifts } from '@/data/market-gifts';
 import { getSortedUniqueGifts } from '@/lib/profiles';
+import { useGifts } from '@/hooks/useGifts';
 import { filterGiftsForBanner } from '@/lib/banner-filter';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
@@ -69,7 +69,22 @@ function HomePage() {
   }, []);
   const [searchParams, setSearchParams] = useSearchParams();
   const restoredHomeState = useMemo(() => readStoredHomeState(), []);
-  const giftsData = useMemo(() => getMarketGifts(), []);
+  const { gifts: giftsData, isLoading: giftsLoading } = useGifts();
+
+  if (giftsLoading) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col">
+        <div className="container mx-auto max-w-[1100px] px-6 py-8 animate-pulse space-y-8">
+          <div className="h-12 bg-muted rounded-lg w-1/2 mx-auto" />
+          <div className="h-6 bg-muted rounded w-1/3 mx-auto" />
+          <div className="h-14 bg-muted rounded-full w-72 mx-auto" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-[600px] mx-auto">
+            {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-10 bg-muted rounded-full" />)}
+          </div>
+        </div>
+      </div>
+    );
+  }
   const displayGifts = useMemo(() => getSortedUniqueGifts(giftsData), [giftsData]);
   const searchSessionId = useMemo(() => {
     if (typeof window === 'undefined') return 'server-render';

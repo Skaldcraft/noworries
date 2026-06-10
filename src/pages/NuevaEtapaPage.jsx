@@ -4,8 +4,8 @@ import { Helmet } from 'react-helmet';
 import { ArrowLeft, ExternalLink, ChevronRight } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { getMarketGifts } from '@/data/market-gifts';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel } from '@/lib/profiles';
+import { useGifts } from '@/hooks/useGifts';
 import { getImageUrl } from '@/utils/getImageUrl';
 import { buildProductPath } from '@/lib/seo-routes';
 import { getOccasionSeoBrief } from '@/lib/content-seo-briefs';
@@ -19,7 +19,7 @@ const PRICE_COPY = {
 };
 
 function NuevaEtapaPage() {
-  const giftsData = useMemo(() => getMarketGifts(), []);
+  const { gifts: giftsData } = useGifts();
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/ocasion/nueva-etapa`;
   const seoBrief = getOccasionSeoBrief('nueva-etapa');
 

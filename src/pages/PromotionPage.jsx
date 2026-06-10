@@ -54,7 +54,7 @@ function PromotionPage() {
                         initial={{ opacity: 0, y: 40 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 1, ease: "circOut" }}
-                        className="font-['Playfair Display'] font-bold text-[clamp(2rem,6vw,4.25rem)] leading-[1.06] sm:leading-[1.04] mb-4 sm:mb-5 tracking-tight whitespace-normal sm:whitespace-nowrap text-[#1C1917]"
+                        className="font-['Outfit'] font-bold text-[clamp(2rem,6vw,4.25rem)] leading-[1.06] sm:leading-[1.04] mb-4 sm:mb-5 tracking-tight whitespace-normal sm:whitespace-nowrap text-[#1C1917]"
                     >
                         El{' '}
                         <motion.span
@@ -86,7 +86,7 @@ function PromotionPage() {
                         initial={{ opacity: 0, y: 28 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2, ease: "circOut" }}
-                        className="font-['Playfair Display'] text-[clamp(1.28rem,3.05vw,2.05rem)] font-bold tracking-tight mt-8 sm:mt-9 mb-4 sm:mb-5 text-[#1C1917]"
+                        className="font-['Outfit'] text-[clamp(1.28rem,3.05vw,2.05rem)] font-bold tracking-tight mt-8 sm:mt-9 mb-4 sm:mb-5 text-[#1C1917]"
                     >
                         Deja de buscar. Empieza a encontrar.
                     </motion.h2>
@@ -150,7 +150,7 @@ function PromotionPage() {
                         transition={{ delay: 1.9 }}
                         className="mt-5 sm:mt-6 mb-2 pt-7 sm:pt-8 pb-2 px-6 sm:px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center"
                     >
-                        <h2 className="font-['Playfair Display'] font-bold text-[clamp(1.32rem,3.1vw,2.1rem)] text-center tracking-tight mb-5 text-[#1C1917]">
+                        <h2 className="font-['Outfit'] font-bold text-[clamp(1.32rem,3.1vw,2.1rem)] text-center tracking-tight mb-5 text-[#1C1917]">
                             El atajo inteligente entre tú y el regalo ideal
                         </h2>
                         <p className="mx-auto max-w-[40rem] text-[#666] text-[clamp(0.98rem,1.95vw,1.14rem)] font-normal leading-[1.68] text-center">
@@ -169,8 +169,8 @@ function PromotionPage() {
                         >
                             NO MÁS ESTRÉS
                         </motion.span>
-                        <h2 className="font-['Playfair Display'] font-bold text-4xl sm:text-6xl text-center mb-8 sm:mb-10 tracking-tighter text-[#1C1917]">Tan simple como práctico</h2>
-                        <h3 className="font-['Playfair Display'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-6 text-[#1C1917]">
+                        <h2 className="font-['Outfit'] font-bold text-4xl sm:text-6xl text-center mb-8 sm:mb-10 tracking-tighter text-[#1C1917]">Tan simple como práctico</h2>
+                        <h3 className="font-['Outfit'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-6 text-[#1C1917]">
                             Acierta siempre, incluso con los que «tienen de todo».
                         </h3>
                         <p className="mx-auto max-w-4xl text-center text-[#666] text-[clamp(1rem,2.05vw,1.2rem)] font-normal leading-relaxed mb-12 sm:mb-16">
@@ -235,7 +235,7 @@ function PromotionPage() {
                                     className="bg-white p-8 rounded-[2.25rem] text-center shadow-[0_10px_32px_-16px_rgba(0,0,0,0.08)] border border-black/5 hover:shadow-2xl transition-all duration-500 h-full min-h-[21.5rem] flex flex-col justify-start"
                                 >
                                     <div className="text-5xl mb-6 drop-shadow-lg">{feature.icon}</div>
-                                    <h3 className="font-['Playfair Display'] font-bold text-[1.6rem] mb-4 text-[#1C1917]">{feature.title}</h3>
+                                    <h3 className="font-['Outfit'] font-bold text-[1.6rem] mb-4 text-[#1C1917]">{feature.title}</h3>
                                     <p className=" text-[#1C1917] font-semibold leading-snug mb-3 max-w-[30ch] mx-auto text-base">{feature.lead}</p>
                                     <p className=" text-[#666] font-normal leading-relaxed max-w-[33ch] mx-auto text-[1rem]">{feature.desc}</p>
                                 </motion.div>
@@ -246,10 +246,10 @@ function PromotionPage() {
                             <span className="block text-center text-[#228B22] font-black tracking-[0.4em] text-sm mb-8 uppercase">
                                 GARANTÍA NO WORRIES
                             </span>
-                            <h2 className="font-['Playfair Display'] font-bold text-4xl sm:text-6xl text-center mb-6 tracking-tighter text-[#1C1917]">
+                            <h2 className="font-['Outfit'] font-bold text-4xl sm:text-6xl text-center mb-6 tracking-tighter text-[#1C1917]">
                                 Selección manual libre de estrés
                             </h2>
-                            <h3 className="font-['Playfair Display'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-2 text-[#1C1917]">
+                            <h3 className="font-['Outfit'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-2 text-[#1C1917]">
                                 Con las mejores opciones de Amazon
                             </h3>
                         </div>
@@ -274,7 +274,7 @@ function PromotionPage() {
 
                 <footer className="bg-[#1C1917] py-20 text-center text-white/40 md:rounded-b-[1.5rem] lg:rounded-b-[2.5rem]">
                     <div className="container mx-auto px-6">
-                        <div className="font-['Playfair Display'] font-bold text-3xl text-white mb-4 tracking-tighter">noworries.gift</div>
+                        <div className="font-['Outfit'] font-bold text-3xl text-white mb-4 tracking-tighter">noworries.gift</div>
                         <p className="text-white/60 font-bold mb-12">Haz que cada detalle cuente.</p>
                         <p className="text-xs font-medium">© 2026 noworries.gift / Skaldcraft. Todos los derechos reservados.</p>
                     </div>

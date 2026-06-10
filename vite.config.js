@@ -1,10 +1,35 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+function inlineCriticalCss() {
+	const criticalCssPath = path.resolve(__dirname, 'src', 'critical.css');
+	return {
+		name: 'inline-critical-css',
+		enforce: 'post',
+		apply: 'build',
+		transformIndexHtml(html) {
+			if (!fs.existsSync(criticalCssPath)) return html;
+			const criticalCss = fs.readFileSync(criticalCssPath, 'utf-8');
+			const appCssRegex = /<link[^>]*rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*\/?>/i;
+			const match = html.match(appCssRegex);
+			if (!match) return html;
+			const href = match[1];
+			const asyncLink = `<link rel="stylesheet" crossorigin href="${href}" media="print" onload="this.media='all';this.onload=null" fetchpriority="high" />\n\t\t<noscript><link rel="stylesheet" crossorigin href="${href}" /></noscript>`;
+			return html.replace(appCssRegex, `<style>${criticalCss}</style>\n\t\t${asyncLink}`);
+		},
+	};
+}
 
 export default defineConfig({
 	base: '/',
 	plugins: [
-		react()
+		react(),
+		inlineCriticalCss(),
 	],
 	server: {
 		cors: true,

@@ -1,6 +1,7 @@
 /**
  * compress-images.mjs
  * Convierte todas las imágenes JPG/PNG de public/images a WebP optimizado.
+ * También genera la variante -320.webp para responsive.
  * Requiere: npm install --save-dev sharp
  *
  * Uso:
@@ -76,6 +77,7 @@ async function main() {
 
   let totalOriginal = 0;
   let totalOutput   = 0;
+  let totalThumb    = 0;
   let converted     = 0;
   let skipped       = 0;
 
@@ -88,9 +90,15 @@ async function main() {
     const srcStat = await stat(src);
     totalOriginal += srcStat.size;
 
-    if (!FORCE && existsSync(webpPath)) {
+    const thumbPath = isHero ? null : webpPath.replace('.webp', '-320.webp');
+
+    if (!FORCE && existsSync(webpPath) && (isHero || existsSync(thumbPath))) {
       const outStat = await stat(webpPath);
       totalOutput  += outStat.size;
+      if (!isHero && existsSync(thumbPath)) {
+        const thumbStat = await stat(thumbPath);
+        totalThumb += thumbStat.size;
+      }
       skipped++;
       continue;
     }
@@ -103,7 +111,18 @@ async function main() {
           .webp({ quality: isHero ? 85 : 80, effort: 4 })
           .toBuffer();
         totalOutput += buf.length;
-        console.log(`  ${basename(src).padEnd(35)} ${await formatSize(srcStat.size)} → ${await formatSize(buf.length)}  (${Math.round((1 - buf.length / srcStat.size) * 100)}% smaller)`);
+        let thumbSize = 0;
+        if (!isHero) {
+          const thumbBuf = await sharp(src)
+            .resize(320, 320, { fit: 'inside', withoutEnlargement: true })
+            .webp({ quality: 80, effort: 4 })
+            .toBuffer();
+          thumbSize = thumbBuf.length;
+          totalThumb += thumbSize;
+        }
+        const combined = buf.length + thumbSize;
+        const totalPct = Math.round((1 - combined / srcStat.size) * 100);
+        console.log(`  ${basename(src).padEnd(35)} ${await formatSize(srcStat.size)} → ${await formatSize(buf.length)} + ${await formatSize(thumbSize)}  (${totalPct}% smaller)`);
       } catch (err) {
         console.warn(`  ⚠️  ${basename(src)}: ${err.message}`);
         totalOutput += srcStat.size;
@@ -120,7 +139,20 @@ async function main() {
 
       const outStat = await stat(webpPath);
       totalOutput  += outStat.size;
-      console.log(`  ✅  ${basename(src).padEnd(35)} ${await formatSize(srcStat.size)} → ${await formatSize(outStat.size)}`);
+
+      let thumbSize = 0;
+      if (!isHero) {
+        await sharp(src)
+          .resize(320, 320, { fit: 'inside', withoutEnlargement: true })
+          .webp({ quality: 80, effort: 4 })
+          .toFile(thumbPath);
+        const thumbStat = await stat(thumbPath);
+        thumbSize = thumbStat.size;
+        totalThumb += thumbSize;
+      }
+
+      const combined = outStat.size + thumbSize;
+      console.log(`  ✅  ${basename(src).padEnd(35)} ${await formatSize(srcStat.size)} → ${await formatSize(outStat.size)} + ${await formatSize(thumbSize)}`);
       converted++;
     } catch (err) {
       console.warn(`  ⚠️  ${basename(src)}: ${err.message}`);
@@ -128,15 +160,15 @@ async function main() {
     }
   }
 
-  const saved = totalOriginal - totalOutput;
+  const saved = totalOriginal - (totalOutput + totalThumb);
   const pct   = totalOriginal > 0 ? Math.round((saved / totalOriginal) * 100) : 0;
 
   console.log('\n──────────────────────────────────────────────');
   if (REPORT) {
     console.log(`📊  Ahorro estimado: ${await formatSize(saved)} (${pct}% menos)`);
-    console.log(`    Original: ${await formatSize(totalOriginal)}  →  WebP: ${await formatSize(totalOutput)}`);
+    console.log(`    Original: ${await formatSize(totalOriginal)}  →  WebP: ${await formatSize(totalOutput)} + thumbnails: ${await formatSize(totalThumb)}`);
   } else {
-    console.log(`✅  ${converted} convertidas  |  ${skipped} ya existían`);
+    console.log(`✅  ${converted} convertidas (+ ${converted} thumbnails -320)  |  ${skipped} ya existían`);
     console.log(`    Ahorro real: ${await formatSize(saved)} (${pct}%)`);
     console.log('\n💡  Recuerda actualizar las referencias en gifts.json de .jpg → .webp');
     console.log('    o añadir <picture> + <source type="image/webp"> en GiftCard.jsx');

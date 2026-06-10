@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
+import { useGifts } from '@/hooks/useGifts';
 import { getProfileIdFromGiftId, profileDisplayLabels, hiddenProfiles } from '@/lib/profiles';
 
 function FilterBar({ onFilterChange, activeFilters }) {
   const { t } = useTranslation();
   const [showAllProfiles, setShowAllProfiles] = useState(false);
-  const giftsData = useMemo(() => getMarketGifts(), []);
+  const { gifts: giftsData } = useGifts();
 
   const segments = [
     { key: 'person', label: t('filters.categories.person') },
@@ -198,7 +198,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
               <div className="flex flex-col items-center gap-2 mb-3">
                 <h3
                   className="text-[11px] font-medium text-[#b0b0b0] uppercase tracking-[0.16em] text-center"
-                  style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
+                  style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
                 >
                   {activeSegmentLabel ? `Perfiles de ${activeSegmentLabel.toLowerCase()}` : 'Perfiles destacados'}
                 </h3>
@@ -224,7 +224,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
                         ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
                         : 'bg-white border-[#C8E63A] font-medium'
                       }`}
-                    style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
+                    style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
                   >
                     <span className="block leading-tight text-center">{profile.label}</span>
                   </button>
@@ -273,7 +273,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
                                 ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
                                 : 'bg-white border-[#C8E63A] font-medium'
                               }`}
-                            style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}
+                            style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
                           >
                             <span className="block leading-tight text-center">{profile.label}</span>
                           </button>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
+import { useGifts } from '@/hooks/useGifts';
 import { getProfileIdFromGiftId, profileSegmentById, hiddenProfiles, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
 
 const segmentLabels = {
@@ -50,7 +50,7 @@ export function ProfilesSelector({
   hideTabs,
 }) {
   const [showAllProfiles, setShowAllProfiles] = useState(false);
-  const giftsData = useMemo(() => getMarketGifts(), []);
+  const { gifts: giftsData } = useGifts();
 
   const orderedProfiles = useMemo(() => {
     const profiles = [];
@@ -126,7 +126,7 @@ export function ProfilesSelector({
 
       <div className="pt-2 sm:pt-3">
         <div className="flex flex-col items-center gap-1 mb-1.5">
-          <h3 className="text-[11px] font-medium text-[#b0b0b0] uppercase tracking-[0.16em] text-center" style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif" }}>
+          <h3 className="text-[11px] font-medium text-[#b0b0b0] uppercase tracking-[0.16em] text-center" style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}>
             {selectedTier === 'all' ? 'Todos los perfiles' : (segmentLabels[activeSegment] ? `Perfiles de ${segmentLabels[activeSegment].toLowerCase()}` : 'Perfiles destacados')}
           </h3>
         </div>
@@ -142,7 +142,7 @@ export function ProfilesSelector({
                 ? 'profile-chip--selected is-active bg-[#c8e63a] border-[#c8e63a] font-semibold'
                 : 'bg-[#f7f7f2] border-[#c8e63a] font-medium'
               }`}
-              style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
+              style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
             >
               <span className="block normal-case text-[11px] leading-tight text-center">{profile.label}</span>
             </button>
@@ -179,7 +179,7 @@ export function ProfilesSelector({
                         ? 'profile-chip--selected is-active bg-[#c8e63a] border-[#c8e63a] font-semibold'
                         : 'bg-[#f7f7f2] border-[#c8e63a] font-medium'
                       }`}
-                      style={{ fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
+                      style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
                     >
                       <span className="block normal-case text-[11px] leading-tight text-center">{profile.label}</span>
                     </button>

@@ -6,8 +6,8 @@ import { ArrowLeft, Clock, Share2, Check, ExternalLink } from 'lucide-react';
 import EmojiText from '@/components/EmojiText';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { getMarketGifts } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
+import { useGifts } from '@/hooks/useGifts';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import {
@@ -117,7 +117,7 @@ function ProfilePage() {
   const selectedId = searchParams.get('id');
   const [copied, setCopied] = useState(false);
 
-  const giftsData = useMemo(() => getMarketGifts(), []);
+  const { gifts: giftsData } = useGifts();
   const profileInfo = styleGuide.profiles[profileId];
 
   const profileGifts = useMemo(

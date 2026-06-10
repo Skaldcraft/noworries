@@ -10,7 +10,7 @@ function Header() {
           <div className="min-w-0">
             <h1
               className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.03em] text-[#1a7431] leading-none"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+              style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {t('site.name')}
             </h1>

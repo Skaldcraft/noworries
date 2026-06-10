@@ -25,10 +25,11 @@
             document.head.appendChild(script);
         })();
     </script>
-    <!-- Google Fonts: Playfair Display, Lato, Outfit, Inter -->
+    <!-- Google Fonts: carga asíncrona -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Outfit:wght@600..900&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Outfit:wght@600..900&display=swap" rel="stylesheet" /></noscript>
     <style>
         /* Modern CSS Design System - Premium Overlap */
         :root {
@@ -50,7 +51,7 @@
         }
 
         body {
-            font-family: 'Lato', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: #f9f9f9;
             color: #444;
             line-height: 1.6;
@@ -87,7 +88,7 @@
         }
 
         h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             color: #1C1917;
             line-height: 1.05;
@@ -140,7 +141,7 @@
         }
 
         .logo {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             font-size: 1.75rem;
             color: var(--foreground);
@@ -160,7 +161,7 @@
             margin-bottom: 1.25rem;
             animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
             white-space: normal;
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             color: #1C1917;
         }
@@ -184,7 +185,7 @@
         }
 
         .hero-kicker {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-size: clamp(1.28rem, 3.05vw, 2.05rem);
             font-weight: 700;
             color: #1C1917;
@@ -202,7 +203,7 @@
             font-weight: 400;
             animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
             line-height: 1.65;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .preview-body {
@@ -253,7 +254,7 @@
             align-items: center;
             gap: 0.5rem;
             color: #444;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
             justify-content: center;
         }
 
@@ -262,6 +263,122 @@
             line-height: 1;
         }
 
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+
+    <header class="container">
+        <div class="logo">noworries.gift 🎁</div>
+    </header>
+
+    <section class="hero container">
+        <h1 class="hero-title">El <span class="title-regalo">Regalo</span> Ideal en dos <span class="title-clics">Clics</span></h1>
+        <h2 class="hero-kicker">Deja de buscar. Empieza a encontrar.</h2>
+        <p class="hero-subtitle">Navegamos por el caos de Amazon por ti. Una selección corta, inteligente y directa para que elijas el regalo perfecto en menos de 2 minutos.</p>
+        <div class="category-scroll">
+            <div class="pill"><span>👨</span> Para Papá</div>
+            <div class="pill"><span>👩</span> Para Mamá</div>
+            <div class="pill"><span>🎅</span> Amigo invisible</div>
+            <div class="pill"><span>💕</span> Pareja</div>
+            <div class="pill"><span>🎧</span> Adolescentes</div>
+            <div class="pill"><span>✈️</span> Viajeros</div>
+            <div class="pill"><span>🍳</span> Cocinillas</div>
+            <div class="pill"><span>🛠️</span> Manitas</div>
+            <div class="pill"><span>🐾</span> Mascotas</div>
+            <div class="pill"><span>🕹️</span> Gamers / Tecnológicos</div>
+            <div class="pill"><span>📚</span> Lectores</div>
+            <div class="pill"><span>✨</span> Y muchos más</div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <a href="https://noworries.gift/" class="cta-button" style="background-color: #228B22; box-shadow: 0 12px 26px -12px rgba(34, 139, 34, 0.7);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                    <path d="M6.5 8c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zm10 0c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zM12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm3.5 13c0 1.93-1.57 3.5-3.5 3.5S8.5 17.93 8.5 16 10.07 12.5 12 12.5s3.5 1.57 3.5 3.5z" fill="currentColor"/>
+                </svg>
+                Regalo rápido
+            </a>
+            <p style="margin-top: 0.75rem; color: #999; font-style: italic; font-size: clamp(0.9rem, 2vw, 1rem);">Pruébalo, es más rápido que preguntarle a tu grupo de WhatsApp.</p>
+        </div>
+
+        <div class="reveal-on-scroll" style="--reveal-delay: 0.08s; margin: 2.5rem auto; max-width: 56rem; padding: 2.5rem 2.5rem 0.75rem; border-radius: 1.25rem; border: 1px solid #e4e4e7; box-shadow: 0 4px 24px -8px rgba(0,0,0,0.09); animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;">
+            <h2 style="font-family: 'Outfit', serif; font-size: clamp(1.32rem, 3.1vw, 2.1rem); font-weight: 700; color: #1C1917; text-align: center; margin-bottom: 1.25rem; letter-spacing: -0.03em;">El atajo inteligente entre tú y el regalo ideal</h2>
+            <p style="color: #666; font-size: clamp(0.98rem, 1.95vw, 1.14rem); line-height: 1.68; text-align: center; font-weight: 400; max-width: 40rem; margin: 0 auto;">Ni miles de pestañas abiertas ni horas perdidas. Solo los mejores perfiles y presupuestos organizados para que regalar sea, por fin, superfácil.</p>
+        </div>
+
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <span class="section-tag" style="color: #228B22; margin-bottom: 2rem;">NO MÁS ESTRÉS</span>
+
+            <h2 class="section-title" style="margin-bottom: 2.5rem;">Tan simple como práctico</h2>
+            <h3 class="section-lead-title">Acierta siempre, incluso con los que «tienen de todo».</h3>
+            <p class="section-lead-subtitle">Filtramos las opciones más originales según su personalidad y tu presupuesto. Menos opciones mediocres, más aciertos memorables. Desde el gran regalo de amor hasta el pequeño detalle de compromiso.</p>
+            
+            <div class="reveal-on-scroll" style="--reveal-delay: 0.04s; margin: 3rem auto 6rem; max-width: 800px;">
+                <p style="font-family: 'Inter', sans-serif; font-size: clamp(1rem, 2.1vw, 1.3rem); color: #666; text-align: center; margin-bottom: 1.5rem; line-height: 1.65; font-weight: 400; max-width: 44rem; margin-left: auto; margin-right: auto;">Un regalo menos del que preocuparte, un momento más para disfrutar</p>
+                <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);">
+                    <video autoplay loop muted playsinline poster="/images/cabecera.jpg" preload="metadata" style="width: 100%; display: block;">
+                        <source src="/images/no-mas-estres.mp4" type="video/mp4" />
+                        Tu navegador no soporta video HTML5
+                    </video>
+                </a>
+                <p style="font-family: 'Inter', sans-serif; color: #666; font-size: clamp(0.98rem, 1.95vw, 1.14rem); line-height: 1.68; text-align: center; font-weight: 400; max-width: 40rem; margin: 1.25rem auto 0;">Clica en el vídeo, respira hondo y piensa solo en la persona,<br>no en el caos de opciones.</p>
+            </div>
+            
+            <div class="grid" style="gap: 1.75rem;">
+                <!-- Feature 1 -->
+                <div class="feature-card reveal-on-scroll" style="--reveal-delay: 0s;">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Define</h3>
+                    <p class="lead">Define el perfil y tu presupuesto</p>
+                    <p>Dinos para quién buscas y cuánto quieres gastar. Sin cuestionarios eternos, solo lo que importa para empezar.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card reveal-on-scroll" style="animation-delay: 0.2s; --reveal-delay: 0.12s;">
+                    <div class="feature-icon">✨</div>
+                    <h3>Filtra</h3>
+                    <p class="lead">Mira nuestra selección (al grano)</p>
+                    <p>Olvida las 50 pestañas abiertas. Filtramos el caos de Amazon por ti para mostrarte solo 4 o 5 opciones que realmente encajan.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card reveal-on-scroll" style="animation-delay: 0.4s; --reveal-delay: 0.24s;">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Acierta</h3>
+                    <p class="lead">Acierta y olvídate</p>
+                    <p>Elige tu favorito, cómpralo con un clic y disfruta de la tranquilidad de haber encontrado el detalle perfecto sin agobios.</p>
+                </div>
+            </div>
+
+            <div class="reveal-on-scroll" style="--reveal-delay: 0.08s; text-align: center; margin-top: 5rem;">
+                <span class="section-tag" style="margin-bottom: 2rem;">GARANTÍA NO WORRIES</span>
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">Selección manual libre de estrés</h2>
+                <h3 class="section-lead-title" style="margin-bottom: 0.5rem;">Con las mejores opciones de Amazon.</h3>
+            </div>
+
+            <div class="reveal-on-scroll" style="--reveal-delay: 0.14s; text-align: center; margin-top: 6rem;">
+                <a href="https://noworries.gift/" class="cta-button" style="background-color: #228B22; box-shadow: 0 12px 26px -12px rgba(34, 139, 34, 0.7);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
+                        <path d="M6.5 8c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zm10 0c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zM12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm3.5 13c0 1.93-1.57 3.5-3.5 3.5S8.5 17.93 8.5 16 10.07 12.5 12 12.5s3.5 1.57 3.5 3.5z" fill="currentColor"/>
+                    </svg>
+                    ¡Busco un regalo!
+                </a>
+                <p style="margin-top: 1rem; color: #999; font-style: italic; font-size: clamp(0.9rem, 2vw, 1rem); text-align: center; max-width: 760px; margin-left: auto; margin-right: auto;">Desde «Mi suegra es difícil» hasta «Mi pareja tiene de todo». Tenemos el perfil exacto.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">noworries.gift</div>
+            <p class="footer-tag">Haz que cada detalle cuente.</p>
+            <p style="font-size: 0.75rem; opacity: 0.5;">© 2026 noworries.gift / Skaldcraft. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <style>
         /* --- Feature Grid --- */
         .features {
             padding: 5.5rem 0 9rem;
@@ -297,12 +414,12 @@
             letter-spacing: 0.4em;
             margin-bottom: 2rem;
             display: block;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .section-title {
             text-align: center;
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             font-size: 3rem;
             margin-bottom: 2.5rem;
@@ -314,7 +431,7 @@
 
         .section-lead-title {
             text-align: center;
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             font-size: clamp(1.15rem, 2.7vw, 1.9rem);
             color: #1C1917;
@@ -332,7 +449,7 @@
             margin: 0 auto 4rem;
             max-width: 980px;
             font-weight: 400;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .grid {
@@ -388,7 +505,7 @@
         }
 
         .feature-card h3 {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             font-size: 1.6rem;
             margin-bottom: 1rem;
@@ -402,7 +519,7 @@
             font-weight: 600;
             max-width: 32ch;
             margin: 0 auto 0.75rem;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
         }
 
         .feature-card p {
@@ -411,7 +528,7 @@
             line-height: 1.7;
             max-width: 33ch;
             margin: 0 auto;
-            font-family: 'Lato', sans-serif;
+            font-family: 'Inter', sans-serif;
             font-weight: 400;
         }
 
@@ -436,7 +553,7 @@
         }
 
         .footer-logo {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Outfit', serif;
             font-weight: 700;
             font-size: 1.875rem;
             margin-bottom: 1rem;
@@ -463,119 +580,6 @@
             .cta-button { min-width: 0; width: min(100%, 20rem); padding: 0.95rem 1.3rem; }
         }
     </style>
-</head>
-<body>
-    <div class="page-shell">
-
-    <header class="container">
-        <div class="logo">noworries.gift 🎁</div>
-    </header>
-
-    <section class="hero container">
-        <h1 class="hero-title">El <span class="title-regalo">Regalo</span> Ideal en dos <span class="title-clics">Clics</span></h1>
-        <h2 class="hero-kicker">Deja de buscar. Empieza a encontrar.</h2>
-        <p class="hero-subtitle">Navegamos por el caos de Amazon por ti. Una selección corta, inteligente y directa para que elijas el regalo perfecto en menos de 2 minutos.</p>
-        <div class="category-scroll">
-            <div class="pill"><span>👨</span> Para Papá</div>
-            <div class="pill"><span>👩</span> Para Mamá</div>
-            <div class="pill"><span>🎅</span> Amigo invisible</div>
-            <div class="pill"><span>💕</span> Pareja</div>
-            <div class="pill"><span>🎧</span> Adolescentes</div>
-            <div class="pill"><span>✈️</span> Viajeros</div>
-            <div class="pill"><span>🍳</span> Cocinillas</div>
-            <div class="pill"><span>🛠️</span> Manitas</div>
-            <div class="pill"><span>🐾</span> Mascotas</div>
-            <div class="pill"><span>🕹️</span> Gamers / Tecnológicos</div>
-            <div class="pill"><span>📚</span> Lectores</div>
-            <div class="pill"><span>✨</span> Y muchos más</div>
-        </div>
-
-        <div style="margin-top: 3rem; text-align: center;">
-            <a href="https://noworries.gift/" class="cta-button" style="background-color: #228B22; box-shadow: 0 12px 26px -12px rgba(34, 139, 34, 0.7);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                    <path d="M6.5 8c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zm10 0c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zM12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm3.5 13c0 1.93-1.57 3.5-3.5 3.5S8.5 17.93 8.5 16 10.07 12.5 12 12.5s3.5 1.57 3.5 3.5z" fill="currentColor"/>
-                </svg>
-                Regalo rápido
-            </a>
-            <p style="margin-top: 0.75rem; color: #999; font-style: italic; font-size: clamp(0.9rem, 2vw, 1rem);">Pruébalo, es más rápido que preguntarle a tu grupo de WhatsApp.</p>
-        </div>
-
-        <div class="reveal-on-scroll" style="--reveal-delay: 0.08s; margin: 2.5rem auto; max-width: 56rem; padding: 2.5rem 2.5rem 0.75rem; border-radius: 1.25rem; border: 1px solid #e4e4e7; box-shadow: 0 4px 24px -8px rgba(0,0,0,0.09); animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.65s backwards;">
-            <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.32rem, 3.1vw, 2.1rem); font-weight: 700; color: #1C1917; text-align: center; margin-bottom: 1.25rem; letter-spacing: -0.03em;">El atajo inteligente entre tú y el regalo ideal</h2>
-            <p style="color: #666; font-size: clamp(0.98rem, 1.95vw, 1.14rem); line-height: 1.68; text-align: center; font-weight: 400; max-width: 40rem; margin: 0 auto;">Ni miles de pestañas abiertas ni horas perdidas. Solo los mejores perfiles y presupuestos organizados para que regalar sea, por fin, superfácil.</p>
-        </div>
-
-    </section>
-
-    <section class="features">
-        <div class="container">
-            <span class="section-tag" style="color: #228B22; margin-bottom: 2rem;">NO MÁS ESTRÉS</span>
-
-            <h2 class="section-title" style="margin-bottom: 2.5rem;">Tan simple como práctico</h2>
-            <h3 class="section-lead-title">Acierta siempre, incluso con los que «tienen de todo».</h3>
-            <p class="section-lead-subtitle">Filtramos las opciones más originales según su personalidad y tu presupuesto. Menos opciones mediocres, más aciertos memorables. Desde el gran regalo de amor hasta el pequeño detalle de compromiso.</p>
-            
-            <div class="reveal-on-scroll" style="--reveal-delay: 0.04s; margin: 3rem auto 6rem; max-width: 800px;">
-                <p style="font-family: 'Lato', sans-serif; font-size: clamp(1rem, 2.1vw, 1.3rem); color: #666; text-align: center; margin-bottom: 1.5rem; line-height: 1.65; font-weight: 400; max-width: 44rem; margin-left: auto; margin-right: auto;">Un regalo menos del que preocuparte, un momento más para disfrutar</p>
-                <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer" style="display: block; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);">
-                    <video autoplay loop muted playsinline poster="/images/cabecera.jpg" preload="metadata" style="width: 100%; display: block;">
-                        <source src="/images/no-mas-estres.mp4" type="video/mp4" />
-                        Tu navegador no soporta video HTML5
-                    </video>
-                </a>
-                <p style="font-family: 'Lato', sans-serif; color: #666; font-size: clamp(0.98rem, 1.95vw, 1.14rem); line-height: 1.68; text-align: center; font-weight: 400; max-width: 40rem; margin: 1.25rem auto 0;">Clica en el vídeo, respira hondo y piensa solo en la persona,<br>no en el caos de opciones.</p>
-            </div>
-            
-            <div class="grid" style="gap: 1.75rem;">
-                <!-- Feature 1 -->
-                <div class="feature-card reveal-on-scroll" style="--reveal-delay: 0s;">
-                    <div class="feature-icon">🎯</div>
-                    <h3>Define</h3>
-                    <p class="lead">Define el perfil y tu presupuesto</p>
-                    <p>Dinos para quién buscas y cuánto quieres gastar. Sin cuestionarios eternos, solo lo que importa para empezar.</p>
-                </div>
-                <!-- Feature 2 -->
-                <div class="feature-card reveal-on-scroll" style="animation-delay: 0.2s; --reveal-delay: 0.12s;">
-                    <div class="feature-icon">✨</div>
-                    <h3>Filtra</h3>
-                    <p class="lead">Mira nuestra selección (al grano)</p>
-                    <p>Olvida las 50 pestañas abiertas. Filtramos el caos de Amazon por ti para mostrarte solo 4 o 5 opciones que realmente encajan.</p>
-                </div>
-                <!-- Feature 3 -->
-                <div class="feature-card reveal-on-scroll" style="animation-delay: 0.4s; --reveal-delay: 0.24s;">
-                    <div class="feature-icon">🎁</div>
-                    <h3>Acierta</h3>
-                    <p class="lead">Acierta y olvídate</p>
-                    <p>Elige tu favorito, cómpralo con un clic y disfruta de la tranquilidad de haber encontrado el detalle perfecto sin agobios.</p>
-                </div>
-            </div>
-
-            <div class="reveal-on-scroll" style="--reveal-delay: 0.08s; text-align: center; margin-top: 5rem;">
-                <span class="section-tag" style="margin-bottom: 2rem;">GARANTÍA NO WORRIES</span>
-                <h2 class="section-title" style="margin-bottom: 1.5rem;">Selección manual libre de estrés</h2>
-                <h3 class="section-lead-title" style="margin-bottom: 0.5rem;">Con las mejores opciones de Amazon.</h3>
-            </div>
-
-            <div class="reveal-on-scroll" style="--reveal-delay: 0.14s; text-align: center; margin-top: 6rem;">
-                <a href="https://noworries.gift/" class="cta-button" style="background-color: #228B22; box-shadow: 0 12px 26px -12px rgba(34, 139, 34, 0.7);">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle; margin-right: 8px;">
-                        <path d="M6.5 8c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zm10 0c0 .828.672 1.5 1.5 1.5s1.5-.672 1.5-1.5-.672-1.5-1.5-1.5-1.5.672-1.5 1.5zM12 3C6.48 3 2 7.48 2 13s4.48 10 10 10 10-4.48 10-10S17.52 3 12 3zm3.5 13c0 1.93-1.57 3.5-3.5 3.5S8.5 17.93 8.5 16 10.07 12.5 12 12.5s3.5 1.57 3.5 3.5z" fill="currentColor"/>
-                    </svg>
-                    ¡Busco un regalo!
-                </a>
-                <p style="margin-top: 1rem; color: #999; font-style: italic; font-size: clamp(0.9rem, 2vw, 1rem); text-align: center; max-width: 760px; margin-left: auto; margin-right: auto;">Desde «Mi suegra es difícil» hasta «Mi pareja tiene de todo». Tenemos el perfil exacto.</p>
-            </div>
-
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <div class="footer-logo">noworries.gift</div>
-            <p class="footer-tag">Haz que cada detalle cuente.</p>
-            <p style="font-size: 0.75rem; opacity: 0.5;">© 2026 noworries.gift / Skaldcraft. Todos los derechos reservados.</p>
-        </div>
-    </footer>
 
     <script>
         (() => {

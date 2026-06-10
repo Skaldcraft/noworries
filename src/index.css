@@ -279,13 +279,13 @@ body {
   transform: translateY(0);
 }
 
-/* Títulos de sección de filtros y microcopy: Montserrat, Arial, Helvetica, sans-serif */
+/* Títulos de sección de filtros y microcopy: Outfit, Arial, Helvetica, sans-serif */
 .filter-section-title,
 [class*="filter-label"],
 .hero-microcopy,
 [class*="microcopy"],
 .filter-intro {
-  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-family: 'Outfit', Arial, Helvetica, sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -524,8 +524,7 @@ body {
 }
 
 .nw-filter-card__label {
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-  font-weight: 600;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   font-size: 0.95rem;
   letter-spacing: 0.01em;
   background: transparent !important;
@@ -560,7 +559,7 @@ body {
   background: #f7f7f2 !important;
   padding: 0.5rem 1rem !important;
   border-radius: 999px;
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -827,7 +826,7 @@ body {
 }
 
 .nw-step-block__badge {
-  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;

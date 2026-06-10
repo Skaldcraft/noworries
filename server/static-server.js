@@ -9,6 +9,7 @@
  */
 
 import express from 'express';
+import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import fs from 'fs';
@@ -137,6 +138,7 @@ function buildSitemapXml() {
 
 
 app.set('trust proxy', 1);
+app.use(compression());
 app.use(express.json({ limit: '16kb' }));
 app.use((req, res, next) => {
   res.set('X-Noworries-App', 'static-server');

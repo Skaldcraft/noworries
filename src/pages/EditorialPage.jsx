@@ -5,7 +5,7 @@ import { ArrowLeft, Tag, ExternalLink } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import EmojiText from '@/components/EmojiText';
-import { getMarketGifts } from '@/data/market-gifts';
+import { useGifts } from '@/hooks/useGifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '@/utils/getImageUrl';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel, getProfileGiftCollections, profileFAQ, profileEmojis } from '@/lib/profiles';
@@ -29,7 +29,7 @@ const editorialSlugToProfile = {
 function EditorialPage() {
   const { editorialSlug } = useParams();
   const profileId = editorialSlugToProfile[editorialSlug];
-  const giftsData = useMemo(() => getMarketGifts(), []);
+  const { gifts: giftsData } = useGifts();
   const profileInfo = styleGuide.profiles?.[profileId];
 
   const { primary, displaced } = useMemo(
