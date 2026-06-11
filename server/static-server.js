@@ -30,19 +30,18 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// ACT-001 — Mandatory environment validation
-// Requires PGPASSWORD with a non-default value. Server will not start without it.
+// ACT-001 — Startup environment check
+// Warns about missing or default DB credentials but does NOT crash — the server
+// can still serve static files and the SPA. DB-backed endpoints return 503 gracefully.
 {
   const required = ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD'];
   const missing = required.filter((v) => !process.env[v]);
   if (missing.length > 0) {
-    console.error(`[startup] FATAL: Missing required DB environment variables: ${missing.join(', ')}`);
-    console.error('[startup] Set these in your .env file or Hostinger environment variables before starting.');
-    process.exit(1);
+    console.error(`[startup] WARNING: Missing DB environment variables: ${missing.join(', ')}`);
+    console.error('[startup] DB-backed endpoints will return 503 until these are set.');
   }
   if (process.env.PGPASSWORD === 'postgres') {
-    console.error('[startup] FATAL: PGPASSWORD is set to the default value \'postgres\'. Choose a strong password.');
-    process.exit(1);
+    console.error('[startup] WARNING: PGPASSWORD is set to the default value \'postgres\'. Choose a strong password in production.');
   }
 }
 
