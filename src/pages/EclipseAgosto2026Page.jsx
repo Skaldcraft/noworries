@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import eclipseHtml from '@/../public/eclipse-agosto-2026.html?raw';
 
@@ -25,6 +26,39 @@ const pageTitle = extractTitle(eclipseHtml);
 const pageDescription = extractMeta(eclipseHtml);
 
 export default function EclipseAgosto2026Page() {
+  useEffect(() => {
+    const target = new Date('2026-08-12T18:30:00+02:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = target - now;
+      const cdD = document.getElementById('cd-d');
+      const cdH = document.getElementById('cd-h');
+      const cdM = document.getElementById('cd-m');
+      const cdS = document.getElementById('cd-s');
+      const note = document.getElementById('nw-shipping-note');
+      if (!cdD || !cdH || !cdM || !cdS) return;
+      if (diff <= 0) {
+        cdD.textContent = '0';
+        cdH.textContent = '0';
+        cdM.textContent = '0';
+        cdS.textContent = '0';
+        if (note) note.textContent = 'El eclipse ha comenzado. ¡A mirar al cielo!';
+        return;
+      }
+      cdD.textContent = Math.floor(diff / 86400000);
+      cdH.textContent = Math.floor((diff % 86400000) / 3600000);
+      cdM.textContent = Math.floor((diff % 3600000) / 60000);
+      cdS.textContent = Math.floor((diff % 60000) / 1000);
+      if (diff <= 7 * 86400000 && note) {
+        note.textContent = 'Últimos días con entrega garantizada antes del eclipse.';
+        note.style.color = '#B8A88A';
+      }
+    }
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <>
       <Helmet>
