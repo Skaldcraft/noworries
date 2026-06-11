@@ -45,16 +45,6 @@ export const mundialFutbol2026Guide = {
     title: 'Qué regalar para vivir mejor el Mundial 2026',
     introHtml:
       'Si buscas ideas para el Mundial 2026, aquí la lógica es simple: elegir según cómo se va a vivir. En casa, viajando a una sede, animando cada partido o montando planes entre encuentros. Y, cuando la ocasión lo pide de verdad, también hay espacio para una o dos opciones especiales.',
-    overviewCards: [
-      {
-        title: 'Qué resuelve esta guía',
-        html: 'Te orienta rápido según el contexto real: ver el Mundial con amigos, viajar, crear ambiente o alargar la experiencia entre partidos.',
-      },
-      {
-        title: 'Cómo está organizada',
-        html: 'Primero van las ideas prácticas y fáciles de usar. Después, las recomendaciones especiales que solo entran cuando aquí sí tiene sentido subir de nivel.',
-      },
-    ],
     anchorLinks: [
       { href: '#perfiles', label: '¿Para quién es el regalo?' },
       { href: '#productos-casa', label: 'Para ver el Mundial en casa' },
@@ -124,9 +114,10 @@ export const mundialFutbol2026Guide = {
   specialSection: {
     id: 'regalos-estrella',
     label: 'Opciones especiales',
-    title: 'Si este Mundial se va a vivir de verdad, aquí sí puede tener sentido ir un paso más allá',
+    title: 'El siguiente nivel',
+    subtitle: 'Si este Mundial se va a vivir de verdad, aquí sí tiene sentido ir más allá.',
     introHtml:
-      'Estos productos no están aquí por ser más caros, sino porque en esta guía cumplen una función distinta: convierten el salón en punto de encuentro, hacen mucho más cómodo un viaje largo o elevan de verdad la experiencia compartida del torneo. Son excepciones justificadas, no catálogo paralelo.',
+      'Hay mundiales que se ven y mundiales que se viven. Lo que marca la diferencia no siempre es el billete de avión: a veces es una decisión que sigue dando juego mucho después del pitido final.<br /><br />Un regalo así —o un autorregalo bien elegido— multiplica el Mundial mientras dura y sigue dando mucho después de que termine.',
     infoCards: [
       {
         title: 'Cuándo sí compensa',
@@ -172,7 +163,7 @@ export const mundialFutbol2026Guide = {
       paragraphsHtml: [
         'La <strong>Copa Mundial de la FIFA</strong> de este año será mucho más que un torneo: será una excusa perfecta para ver partidos juntos, montar planes, viajar y crear recuerdos que seguirán teniendo sentido mucho después de la final.',
         'Por eso los mejores regalos aquí no son los más llamativos sin más, sino los que mejoran algo real: ver mejor, viajar mejor, animar más o convertir la quedada en una experiencia más completa.',
-        'El Mundial dura poco más de un mes. Los recuerdos duran toda la vida.<br /><strong>Elige los accesorios que harán que cada partido cuente.</strong>',
+        'El Mundial dura poco más de un mes. Los recuerdos duran toda la vida.<br /><strong>Elige los accesorios que harán que cada partido sea una experiencia completa y memorable</strong>',
       ],
       listItemsHtml: [
         'Un <strong>altavoz bluetooth</strong> potente para sentir los cantos de la afición en casa',
@@ -182,13 +173,13 @@ export const mundialFutbol2026Guide = {
       ctaButtons: [
         {
           href: '#productos-casa',
-          text: 'Explorar productos para ver el Mundial',
+          text: 'Mundial en casa',
           variant: 'primary',
         },
         {
           href: '#productos-viaje',
-          text: 'Explorar productos para viajar al Mundial',
-          variant: 'outline',
+          text: 'Mundial en vivo',
+          variant: 'primary',
         },
       ],
     },

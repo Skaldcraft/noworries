@@ -72,12 +72,15 @@ function DirectEventCard({ item }) {
   );
 }
 
-export default function ThemedProductGroups({ eventTag, gifts }) {
+export default function ThemedProductGroups({ eventTag, gifts, filterGroupId, excludeGroupId }) {
   const themeConfig = themePages[eventTag];
   const groups = useMemo(() => {
     if (!themeConfig) return [];
-    return getThemeGiftGroups(gifts, themeConfig, eventTag);
-  }, [eventTag, gifts, themeConfig]);
+    let result = getThemeGiftGroups(gifts, themeConfig, eventTag);
+    if (filterGroupId) result = result.filter(g => g.id === filterGroupId);
+    if (excludeGroupId) result = result.filter(g => g.id !== excludeGroupId);
+    return result;
+  }, [eventTag, gifts, themeConfig, filterGroupId, excludeGroupId]);
 
   if (!groups.length) return null;
 

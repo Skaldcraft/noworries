@@ -60,7 +60,7 @@ function EditorialSection({ section }) {
         </ul>
       ) : null}
       {section.ctaButtons?.length ? (
-        <div className="worldcup-guide__cta-row">
+        <div className="worldcup-guide__cta-row worldcup-guide__cta-row--center">
           {section.ctaButtons.map((button) => (
             <a key={button.href} href={button.href} className={getButtonClassName(button.variant)}>
               {button.text}
@@ -162,6 +162,8 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
           </div>
         </section>
 
+        <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} filterGroupId="productos-animar" />
+
         <section id={guide.profilesSection.id} className="worldcup-guide__section">
           <div className="worldcup-guide__section-label">{guide.profilesSection.label}</div>
           <h2>{guide.profilesSection.title}</h2>
@@ -172,12 +174,15 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
           <SectionCards cards={guide.profilesSection.cards} />
         </section>
 
-        <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} />
+        <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} excludeGroupId="productos-animar" />
 
         {guide.specialSection ? (
           <section id={guide.specialSection.id} className="worldcup-guide__section">
             <div className="worldcup-guide__section-label">{guide.specialSection.label}</div>
             <h2>{guide.specialSection.title}</h2>
+            {guide.specialSection.subtitle ? (
+              <p className="worldcup-guide__section-intro" style={{ fontWeight: 700 }}>{guide.specialSection.subtitle}</p>
+            ) : null}
             <HtmlBlock
               className="worldcup-guide__section-intro"
               html={guide.specialSection.introHtml}
