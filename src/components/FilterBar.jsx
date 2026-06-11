@@ -197,7 +197,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
             <div className="pt-5 sm:pt-6">
               <div className="flex flex-col items-center gap-2 mb-3">
                 <h3
-                  className="text-[11px] font-medium text-[#b0b0b0] uppercase tracking-[0.16em] text-center"
+                  className="text-[11px] font-medium text-[#666] uppercase tracking-[0.16em] text-center"
                   style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
                 >
                   {activeSegmentLabel ? `Perfiles de ${activeSegmentLabel.toLowerCase()}` : 'Perfiles destacados'}

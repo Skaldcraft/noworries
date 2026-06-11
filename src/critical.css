@@ -376,9 +376,9 @@ p, .hero-subtitle, .hero-microcopy {
 }
 
 .nw-filter-card--active {
-  background: #c8e63a;
+  background: #228B22;
   color: #fff !important;
-  border-color: #c8e63a;
+  border-color: #228B22;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
   transform: translateY(-1px);
 }
@@ -613,19 +613,3 @@ p, .hero-subtitle, .hero-microcopy {
   outline: none;
 }
 
-.nw-filters-block .nw-filter-card {
-  background-color: #f7f7f2 !important;
-  color: #111 !important;
-}
-
-.nw-filters-block .nw-filter-card--active {
-  background-color: #c8e63a !important;
-  color: #fff !important;
-}
-
-.nw-filters-block .nw-filter-card--active .nw-filter-card__label,
-.nw-filters-block .nw-filter-card--active .nw-filter-card__hint,
-.nw-filters-block .nw-filter-card--active * {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}

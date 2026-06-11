@@ -126,7 +126,7 @@ export function ProfilesSelector({
 
       <div className="pt-2 sm:pt-3">
         <div className="flex flex-col items-center gap-1 mb-1.5">
-          <h3 className="text-[11px] font-medium text-[#b0b0b0] uppercase tracking-[0.16em] text-center" style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}>
+          <h3 className="text-[11px] font-medium text-[#666] uppercase tracking-[0.16em] text-center" style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}>
             {selectedTier === 'all' ? 'Todos los perfiles' : (segmentLabels[activeSegment] ? `Perfiles de ${segmentLabels[activeSegment].toLowerCase()}` : 'Perfiles destacados')}
           </h3>
         </div>

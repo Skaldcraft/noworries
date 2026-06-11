@@ -75,16 +75,7 @@
   padding: 1.5rem; /* 24px */
 }
 
-/* 3. Typography rhythm improvements */
-h1, h2, h3, h4, h5, h6 {
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-p, .hero-subtitle, .hero-microcopy {
-  line-height: 1.6;
-  max-width: 72ch; /* readable line length */
-}
+
 
 /* 5. Color harmonization (align borders and shadows) */
 /* Use button background color tint for borders and shadows */
@@ -125,79 +116,9 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(200,230,58,0.3);
 }
 
-:root {
-  /* Paleta NoWorries / Padelthon refinada */
-  --nw-bg: #f7f7f2;
-  --nw-bg-card: #FFFFFF;
-  --nw-btn-bg: #C8E63A;
-  --nw-btn-text: #1A2A08;
-  --nw-btn-hover-bg: #f7f7f2;
-  --nw-btn-border: #C8E63A;
-  --nw-btn-hover-text: #1A2A08;
-  --nw-text-1: #0D0D0D;
-  --nw-text-2: #3A3A3A;
-  --nw-text-3: #888880;
 
-  /* Paleta para guided section / eclipse */
-  --cream: #FAF8F4;
-  --sand:  #F0EDE6;
-  --taupe: #C8C2B8;
-  --ink:   #1A1916;
-  --ink2:  #4A4844;
-  --ink3:  #8A8880;
-  --gold:  #B8A88A;
-  --night: #0D0C14;
-  --midnight: #1A1830;
-  --star:  #E8E0CC;
 
-  --background: 30 6% 96%;
-  --foreground: 24 9% 10%;
-  --border: 20 6% 90%;
-  --input: 0 0% 100%;
-  --ring: 38 92% 50%;
-  --primary: 38 92% 50%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 25 5% 45%;
-  --secondary-foreground: 24 9% 10%;
-  --destructive: 0 72% 51%;
-  --destructive-foreground: 0 0% 100%;
-  --muted: 30 4% 64%;
-  --muted-foreground: 25 5% 45%;
-  --accent: 141 72% 29%;
-  --accent-foreground: 0 0% 100%;
-  --card: 0 0% 100%;
-  --card-foreground: 24 9% 10%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 24 9% 10%;
-  --radius: 1rem;
-  --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-}
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  background-color: var(--nw-bg) !important;
-  font-family: 'Inter', -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', sans-serif;
-  letter-spacing: -0.02em;
-}
-
-/* ============================================
-   NO WORRIES STYLES - Padelthon Palette v2
-   ============================================ */
-
-/* 1. Fondo global */
-body {
-  background-color: var(--nw-bg) !important;
-}
 
 /* Tarjetas: conservan blanco */
 .product-card,
@@ -502,9 +423,9 @@ body {
 }
 
 .nw-filter-card--active {
-  background: #c8e63a;
+  background: #228B22;
   color: #fff !important;
-  border-color: #c8e63a;
+  border-color: #228B22;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
   transform: translateY(-1px);
 }
@@ -1036,22 +957,6 @@ body {
   color: var(--nw-text-1) !important;
 }
 
-.nw-filters-block .nw-filter-card {
-  background-color: #f7f7f2 !important;
-  color: #111 !important;
-}
-
-.nw-filters-block .nw-filter-card--active {
-  background-color: #c8e63a !important;
-  color: #fff !important;
-}
-
-.nw-filters-block .nw-filter-card--active .nw-filter-card__label,
-.nw-filters-block .nw-filter-card--active .nw-filter-card__hint,
-.nw-filters-block .nw-filter-card--active * {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
 
 
 /* ============================================

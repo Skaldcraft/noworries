@@ -15,8 +15,9 @@ import { Pool } from 'pg';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import * as Sentry from '@sentry/node';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
-import { handleProductsRequest, amazonRateLimit } from './amazon-api.js';
+import { handleProductsRequest, amazonRateLimit, apiKeyAuth } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
@@ -43,6 +44,15 @@ const __dirname = dirname(__filename);
   if (process.env.PGPASSWORD === 'postgres') {
     console.error('[startup] WARNING: PGPASSWORD is set to the default value \'postgres\'. Choose a strong password in production.');
   }
+}
+
+if (process.env.SENTRY_DSN) {
+  Sentry.init({
+    dsn: process.env.SENTRY_DSN,
+    environment: process.env.NODE_ENV || 'production',
+    tracesSampleRate: 0.1,
+  });
+  console.log('[startup] Sentry initialized');
 }
 
 const app = express();
@@ -264,7 +274,7 @@ app.use('/api/', apiRateLimit);
 
 // 1. Amazon PA API proxy — activado cuando AMAZON_ACCESS_KEY y AMAZON_SECRET_KEY
 //    están en las variables de entorno; devuelve 503 si no están configuradas.
-app.post('/api/products', amazonRateLimit, handleProductsRequest);
+app.post('/api/products', apiKeyAuth, amazonRateLimit, handleProductsRequest);
 
 // ─── In-memory search cache ────────────────────────────────────────
 const searchCache = new Map();
@@ -789,7 +799,7 @@ app.get('/api/gifts/suggest', suggestRateLimit, async (req, res) => {
 });
 
 // 1.1.1 Insights endpoint for search analytics (frequent terms, combinations, no-results)
-app.get('/api/search/insights', searchInsightsRateLimit, async (req, res) => {
+app.get('/api/search/insights', apiKeyAuth, searchInsightsRateLimit, async (req, res) => {
   const days = Math.min(toPositiveInt(req.query.days, 30), 365);
   const top = Math.min(toPositiveInt(req.query.top, 20), 100);
 
@@ -947,6 +957,12 @@ app.get('*', (req, res) => {
   }
   res.send(html);
 });
+
+// Sentry error reporting — only active if SENTRY_DSN env var is set
+if (process.env.SENTRY_DSN) {
+  app.use(Sentry.Handlers.requestHandler());
+  app.use(Sentry.Handlers.errorHandler());
+}
 
 // Express error middleware — catches sync throws AND forwards async rejections
 // so the client always gets a response instead of hanging indefinitely.

@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
 import ScrollToTop from './components/ScrollToTop';
 import CampaignSchema from './components/CampaignSchema';
 
@@ -22,6 +23,34 @@ function App() {
 
   return (
     <Router basename={basename}>
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Organization',
+              '@id': 'https://noworries.gift/#organization',
+              name: 'NoWorries',
+              url: 'https://noworries.gift',
+              description: 'Encuentra el regalo perfecto sin estrés. Recomendaciones personalizadas por perfil y presupuesto.',
+              founder: { '@type': 'Person', name: 'Skaldcraft' },
+            },
+            {
+              '@type': 'WebSite',
+              '@id': 'https://noworries.gift/#website',
+              url: 'https://noworries.gift',
+              name: 'NoWorries.gift',
+              description: 'Recomendaciones de regalos personalizadas por perfil y presupuesto.',
+              inLanguage: 'es-ES',
+              potentialAction: {
+                '@type': 'SearchAction',
+                target: { '@type': 'EntryPoint', urlTemplate: 'https://noworries.gift/?q={search_term_string}' },
+                'query-input': 'required name=search_term_string',
+              },
+            },
+          ],
+        })}</script>
+      </Helmet>
       <CampaignSchema />
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-[40vh]" />}>

@@ -13,7 +13,6 @@
  */
 
 import crypto from 'node:crypto';
-import fetch  from 'node-fetch';
 import rateLimit from 'express-rate-limit';
 
 // --- Constantes de PAAPI por región ----------------------------------------
@@ -216,4 +215,19 @@ export async function handleProductsRequest(req, res) {
     console.error('[amazon-api] Network error:', err.message);
     return res.status(503).json({ error: 'Failed to reach Amazon API.' });
   }
+}
+
+/**
+ * API key authentication middleware.
+ * If API_KEY env var is set, requires matching x-api-key header.
+ * If API_KEY is not set, acts as a no-op (safe for development).
+ */
+export function apiKeyAuth(req, res, next) {
+  const expected = process.env.API_KEY;
+  if (!expected) return next();
+  const provided = req.headers['x-api-key'];
+  if (!provided || provided !== expected) {
+    return res.status(401).json({ error: 'Unauthorized. Provide a valid x-api-key header.' });
+  }
+  next();
 }

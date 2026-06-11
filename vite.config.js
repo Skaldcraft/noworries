@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { visualizer } from 'rollup-plugin-visualizer';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -35,6 +36,12 @@ export default defineConfig({
 	plugins: [
 		react(),
 		inlineCriticalCss(),
+		visualizer({
+			filename: 'dist/stats.html',
+			open: false,
+			gzipSize: true,
+			brotliSize: true,
+		}),
 	],
 	server: {
 		cors: true,
@@ -60,8 +67,8 @@ export default defineConfig({
 					if (id.includes('node_modules/@radix-ui')) return 'vendor-radix';
 					// i18n
 					if (id.includes('node_modules/i18next') || id.includes('node_modules/react-i18next')) return 'vendor-i18n';
-					// React core + router
-					if (id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) return 'vendor-react';
+				// React core + router
+				if (id.includes('node_modules/react-dom') || id.includes('node_modules/react') || id.includes('node_modules/react-router')) return 'vendor-react';
 					// Lucide icons
 					if (id.includes('node_modules/lucide-react')) return 'vendor-icons';
 				},

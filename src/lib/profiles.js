@@ -321,6 +321,27 @@ export const getProfileIdFromGiftId = (giftId) => {
   return baseId ? idToProfileMap[baseId] : null;
 };
 
+/**
+ * For landing view: keeps only the newest (highest index) gift per profile+price_range.
+ * Mirrors the rule: gifts accumulate per profile+price_range, only the most recent replaces.
+ */
+export function getLatestPerProfileRange(gifts) {
+  const latestIdx = new Map();
+  gifts.forEach((gift, idx) => {
+    const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
+    const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+    const key = `${profile}::${normalizedRange}`;
+    const prev = latestIdx.get(key);
+    if (prev === undefined || idx > prev) latestIdx.set(key, idx);
+  });
+  return gifts.filter((gift, idx) => {
+    const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
+    const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+    const key = `${profile}::${normalizedRange}`;
+    return latestIdx.get(key) === idx;
+  });
+}
+
 export const getOrderedProfilesFromGifts = (gifts) => {
   const seenProfiles = new Set();
   const orderedProfiles = [];

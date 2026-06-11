@@ -70,6 +70,18 @@
 	<body>
 		<div id="root"></div>
 		<script type="module" src="/src/main.jsx"></script>
-		<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="265836c9-99e5-42a5-bd7f-123a57fe714a" data-blockingmode="auto" type="text/javascript" async></script>
-	</body>
+		<script>
+			window.addEventListener('load', function () {
+				(window.requestIdleCallback || setTimeout)(function () {
+					var s = document.createElement('script');
+					s.src = 'https://consent.cookiebot.com/uc.js';
+					s.id = 'Cookiebot';
+					s.setAttribute('data-cbid', '265836c9-99e5-42a5-bd7f-123a57fe714a');
+					s.setAttribute('data-blockingmode', 'auto');
+					s.async = true;
+					document.body.appendChild(s);
+				}, { timeout: 2000 });
+			});
+		</script>
+</body>
 </html>

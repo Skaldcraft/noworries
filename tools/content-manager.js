@@ -97,7 +97,6 @@ async function callAmazonAPI(target, payload) {
     const signature = sign(signingKey, stringToSign).toString('hex');
     const authHeader = `AWS4-HMAC-SHA256 Credential=${AMAZON_CONFIG.ACCESS_KEY}/${credentialScope}, SignedHeaders=${signedHeaders}, Signature=${signature}`;
 
-    const fetch = (await import('node-fetch')).default;
     const response = await fetch(`https://${AMAZON_CONFIG.HOST}${path}`, {
         method: 'POST',
         headers: {

@@ -1,6 +1,6 @@
 import { Search, X } from 'lucide-react';
 import { MemoGiftCard } from '@/components/GiftCard';
-import { getProfileIdFromGiftId, profileSegmentById, profileGroupMap } from '@/lib/profiles';
+import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap } from '@/lib/profiles';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';import { BUDGET_RANGE_MAP } from '@/config';import {
   SEARCH_STOP_TERMS,
   SEARCH_SYNONYMS_MAP,
@@ -256,23 +256,9 @@ function ResultsGridInner({
       return deduped;
     }
 
-    // Landing view: keep the **last** (newest) product per profile+price range,
-    // matching the rule in profiles.js: de entre todos los productos que comparten
-    // perfil y rango, la homepage muestra el que tiene el índice más alto.
-    const latestIdxPerProfileRange = new Map();
-    deduped.forEach((gift, idx) => {
-      const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
-      const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
-      const key = `${profile}::${normalizedRange}`;
-      const prev = latestIdxPerProfileRange.get(key);
-      if (prev === undefined || idx > prev) latestIdxPerProfileRange.set(key, idx);
-    });
-    return deduped.filter((gift, idx) => {
-      const profile = getProfileIdFromGiftId(gift.id) || gift.recipient || 'unknown';
-      const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
-      const key = `${profile}::${normalizedRange}`;
-      return latestIdxPerProfileRange.get(key) === idx;
-    });
+    // Landing view: keep the **last** (newest) product per profile+price range.
+    // Delegated to profiles.js for a single source of truth.
+    return getLatestPerProfileRange(deduped);
   }, [budget, profileId, searchQuery, tier, visibleGifts]);
 
   useEffect(() => {

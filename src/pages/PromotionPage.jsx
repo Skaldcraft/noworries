@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-vars */
-import { motion, useReducedMotion } from 'framer-motion';
 import { Helmet } from 'react-helmet';
 import { ExternalLink } from 'lucide-react';
 
@@ -17,13 +15,12 @@ const pills = [
     { emoji: '🎧', text: 'Adolescentes' },
     { emoji: '✈️', text: 'Viajeros' },
     { emoji: '🍳', text: 'Cocinillas' },
-    { emoji: '�', text: 'Mascotas' },
+    { emoji: '🐾', text: 'Mascotas' },
     { emoji: '🕹️', text: 'Gamers / Tecnológicos' },
     { emoji: '✨', text: 'Y muchos más' }
 ];
 
 function PromotionPage() {
-    const shouldReduceMotion = useReducedMotion();
     const canonicalUrl = 'https://noworries.gift/regalos-sin-estres';
 
     return (
@@ -38,137 +35,122 @@ function PromotionPage() {
                     <meta property="og:url" content={canonicalUrl} />
                 </Helmet>
 
+                <style>{`
+                    @keyframes nw-fade-down { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+                    @keyframes nw-fade-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+                    @keyframes nw-fade-up-sm { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+                    @keyframes nw-scale-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+                    @keyframes nw-shimmer { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+                    @keyframes nw-bounce-right { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+                    .nw-anim-fade-down { animation: nw-fade-down 0.6s ease-out both; }
+                    .nw-anim-fade-up { animation: nw-fade-up 1s cubic-bezier(0, 0.55, 0.45, 1) both; }
+                    .nw-anim-fade-up-sm { animation: nw-fade-up-sm 0.8s cubic-bezier(0, 0.55, 0.45, 1) both; }
+                    .nw-anim-fade-up-cta { animation: nw-fade-up-sm 0.8s cubic-bezier(0, 0.55, 0.45, 1) 1.5s both; }
+                    .nw-anim-fade-up-cta-sub { animation: nw-fade-up-sm 0.8s cubic-bezier(0, 0.55, 0.45, 1) 1.7s both; }
+                    .nw-anim-fade-up-inset { animation: nw-fade-up-sm 0.8s cubic-bezier(0, 0.55, 0.45, 1) 1.9s both; }
+                    .nw-anim-shimmer { background-size: 180% 180%; animation: nw-shimmer 9s ease-in-out infinite; }
+                    .nw-anim-pill { animation: nw-scale-in 0.5s ease-out both; }
+                    .nw-anim-bounce-right { animation: nw-bounce-right 1.5s ease-in-out infinite; }
+                    .nw-anim-on-view { opacity: 0; animation: nw-fade-up 0.8s cubic-bezier(0, 0.55, 0.45, 1) forwards; }
+                    .nw-anim-on-view-scale { opacity: 0; animation: nw-scale-in 0.5s ease-out forwards; }
+                    .nw-card-hover { transition: all 0.5s ease; }
+                    .nw-card-hover:hover { transform: translateY(-10px); }
+                    .nw-btn-hover { transition: all 0.3s ease; }
+                    .nw-btn-hover:hover { transform: scale(1.05); }
+                    .nw-btn-hover:active { transform: scale(0.95); }
+                    @media (prefers-reduced-motion: reduce) {
+                        .nw-anim-fade-down, .nw-anim-fade-up, .nw-anim-fade-up-sm, .nw-anim-fade-up-cta, .nw-anim-fade-up-cta-sub, .nw-anim-fade-up-inset,
+                        .nw-anim-shimmer, .nw-anim-pill, .nw-anim-bounce-right, .nw-anim-on-view, .nw-anim-on-view-scale { animation: none; opacity: 1; }
+                        .nw-card-hover:hover { transform: none; }
+                        .nw-btn-hover:hover { transform: none; }
+                    }
+                `}</style>
+
                 <header className="container mx-auto px-6 pt-7 pb-1.5 sm:pt-8 sm:pb-2 md:pt-9 md:pb-3 flex justify-center">
-                <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="font-['Outfit'] font-black text-3xl tracking-tighter"
-                >
+                <div className="nw-anim-fade-down font-['Outfit'] font-black text-3xl tracking-tighter">
                     noworries.gift 🎁
-                </motion.div>
+                </div>
                 </header>
 
                 <main>
                     <section className="container mx-auto px-6 pt-7 pb-6 text-center sm:pt-8 sm:pb-8 md:pt-10 md:pb-10 lg:pt-12 lg:pb-10">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1, ease: "circOut" }}
-                        className="font-['Outfit'] font-bold text-[clamp(2rem,6vw,4.25rem)] leading-[1.06] sm:leading-[1.04] mb-4 sm:mb-5 tracking-tight whitespace-normal sm:whitespace-nowrap text-[#1C1917]"
-                    >
+                    <h1 className="nw-anim-fade-up font-['Outfit'] font-bold text-[clamp(2rem,6vw,4.25rem)] leading-[1.06] sm:leading-[1.04] mb-4 sm:mb-5 tracking-tight whitespace-normal sm:whitespace-nowrap text-[#1C1917]">
                         El{' '}
-                        <motion.span
-                            className="bg-clip-text text-transparent inline-block"
+                        <span
+                            className="bg-clip-text text-transparent nw-anim-shimmer"
                             style={{
                                 backgroundImage: 'linear-gradient(135deg, #FBBF24, #D97706, #FBBF24)',
-                                backgroundSize: '180% 180%'
                             }}
-                            animate={shouldReduceMotion ? undefined : { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
-                            transition={shouldReduceMotion ? undefined : { duration: 9, repeat: Infinity, ease: 'easeInOut' }}
                         >
                             Regalo
-                        </motion.span>{' '}
+                        </span>{' '}
                         Ideal en dos{' '}
-                        <motion.span
-                            className="bg-clip-text text-transparent inline-block"
+                        <span
+                            className="bg-clip-text text-transparent nw-anim-shimmer"
                             style={{
                                 backgroundImage: 'linear-gradient(135deg, #4ADE80, #15803D, #4ADE80)',
-                                backgroundSize: '180% 180%'
+                                animationDelay: '0.4s',
                             }}
-                            animate={shouldReduceMotion ? undefined : { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
-                            transition={shouldReduceMotion ? undefined : { duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
                         >
                             Clics
-                        </motion.span>
-                    </motion.h1>
+                        </span>
+                    </h1>
 
-                    <motion.h2
-                        initial={{ opacity: 0, y: 28 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2, ease: "circOut" }}
-                        className="font-['Outfit'] text-[clamp(1.28rem,3.05vw,2.05rem)] font-bold tracking-tight mt-8 sm:mt-9 mb-4 sm:mb-5 text-[#1C1917]"
-                    >
+                    <h2 className="nw-anim-fade-up-sm font-['Outfit'] text-[clamp(1.28rem,3.05vw,2.05rem)] font-bold tracking-tight mt-8 sm:mt-9 mb-4 sm:mb-5 text-[#1C1917]"
+                        style={{ animationDelay: '0.2s' }}>
                         Deja de buscar. Empieza a encontrar.
-                    </motion.h2>
+                    </h2>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 28 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.35, ease: "circOut" }}
-                        className="mx-auto max-w-[44rem] text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.62] sm:leading-[1.65] mb-6 sm:mb-8"
-                    >
+                    <p className="nw-anim-fade-up-sm mx-auto max-w-[44rem] text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.62] sm:leading-[1.65] mb-6 sm:mb-8"
+                        style={{ animationDelay: '0.35s' }}>
                         Navegamos por el caos de Amazon por ti. Una selección corta, inteligente y directa para que elijas el regalo perfecto en menos de 2 minutos.
-                    </motion.p>
+                    </p>
 
                     <div className="max-w-5xl mx-auto mb-9 sm:mb-12 grid grid-cols-2 sm:grid-cols-4 gap-x-5 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-center">
                         {pills.map((pill, i) => (
-                            <motion.div
+                            <div
                                 key={i}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: 0.1 * i, duration: 0.5 }}
-                                className=" font-medium text-[1.08rem] sm:text-[1.16rem] text-[#444] flex items-center gap-1.5 sm:gap-2 justify-center"
+                                className="nw-anim-pill font-medium text-[1.08rem] sm:text-[1.16rem] text-[#444] flex items-center gap-1.5 sm:gap-2 justify-center"
+                                style={{ animationDelay: `${0.1 * i}s` }}
                             >
                                 <span className="text-[1.7rem] leading-none">{pill.emoji}</span>
                                 <span>{pill.text}</span>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.5 }}
-                    >
+                    <div className="nw-anim-fade-up-cta">
                         <a
                             href="https://noworries.gift/"
                             className="inline-flex w-full max-w-[20rem] sm:w-auto sm:max-w-none sm:min-w-[17rem] justify-center items-center bg-[#228B22] text-white px-8 py-4 rounded-full font-semibold text-[1.05rem] tracking-[0.01em] shadow-[0_12px_26px_-12px_rgba(34,139,34,0.7)] hover:bg-[#1f7a1f] hover:-translate-y-1 hover:shadow-[0_16px_30px_-12px_rgba(34,139,34,0.7)] transition-all duration-300 group"
                         >
                             <AmazonIcon />
                             Regalo rápido
-                            <motion.span
-                                animate={{ x: [0, 5, 0] }}
-                                transition={{ repeat: Infinity, duration: 1.5 }}
-                                className="ml-2"
-                            >
+                            <span className="nw-anim-bounce-right ml-2">
                                 <ExternalLink size={20} />
-                            </motion.span>
+                            </span>
                         </a>
-                    </motion.div>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.7 }}
-                        className="mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] font-normal"
-                    >
+                    </div>
+                    <p className="nw-anim-fade-up-cta-sub mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] font-normal">
                         Pruébalo, es más rápido que preguntarle a tu grupo de WhatsApp.
-                    </motion.p>
+                    </p>
 
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 1.9 }}
-                        className="mt-5 sm:mt-6 mb-2 pt-7 sm:pt-8 pb-2 px-6 sm:px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center"
-                    >
+                    <div className="nw-anim-fade-up-inset mt-5 sm:mt-6 mb-2 pt-7 sm:pt-8 pb-2 px-6 sm:px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center">
                         <h2 className="font-['Outfit'] font-bold text-[clamp(1.32rem,3.1vw,2.1rem)] text-center tracking-tight mb-5 text-[#1C1917]">
                             El atajo inteligente entre tú y el regalo ideal
                         </h2>
                         <p className="mx-auto max-w-[40rem] text-[#666] text-[clamp(0.98rem,1.95vw,1.14rem)] font-normal leading-[1.68] text-center">
                             Ni miles de pestañas abiertas ni horas perdidas. Solo los mejores perfiles y presupuestos organizados para que regalar sea, por fin, superfácil.
                         </p>
-                    </motion.div>
+                    </div>
 
                 </section>
 
                     <section className="bg-zinc-50 rounded-[5rem_5rem_0_0] pt-10 sm:pt-12 pb-20 sm:pb-24 border-t border-black/5 md:rounded-[3.25rem_3.25rem_1.5rem_1.5rem] lg:rounded-[4.5rem_4.5rem_2.5rem_2.5rem] xl:pt-14 xl:pb-28">
                         <div className="container mx-auto px-6">
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            className="block text-center text-[#228B22] font-black tracking-[0.4em] text-sm mb-8 uppercase"
-                        >
+                        <span className="nw-anim-on-view block text-center text-[#228B22] font-black tracking-[0.4em] text-sm mb-8 uppercase">
                             NO MÁS ESTRÉS
-                        </motion.span>
+                        </span>
                         <h2 className="font-['Outfit'] font-bold text-4xl sm:text-6xl text-center mb-8 sm:mb-10 tracking-tighter text-[#1C1917]">Tan simple como práctico</h2>
                         <h3 className="font-['Outfit'] font-bold text-[clamp(1.15rem,2.7vw,1.9rem)] text-center tracking-tight mb-6 text-[#1C1917]">
                             Acierta siempre, incluso con los que «tienen de todo».
@@ -177,12 +159,7 @@ function PromotionPage() {
                             Filtramos las opciones más originales según su personalidad y tu presupuesto. Menos opciones mediocres, más aciertos memorables. Desde el gran regalo de amor hasta el pequeño detalle de compromiso.
                         </p>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8 }}
-                            className="mt-12 mb-24 mx-auto"
-                        >
+                        <div className="mt-12 mb-24 mx-auto">
                             <p className=" text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.65] text-center mb-6 max-w-[44rem] mx-auto">
                                 Un regalo menos del que preocuparte, un momento más para disfrutar
                             </p>
@@ -203,7 +180,7 @@ function PromotionPage() {
                             <p className=" text-[#666] text-[clamp(0.98rem,1.95vw,1.14rem)] leading-[1.68] text-center mt-5 max-w-[40rem] mx-auto font-normal">
                                 Clica en el vídeo, respira hondo y piensa solo en la persona,<br />no en el caos de opciones.
                             </p>
-                        </motion.div>
+                        </div>
 
                         <div className="grid md:grid-cols-3 gap-8 items-stretch max-w-5xl mx-auto">
                             {[
@@ -226,19 +203,16 @@ function PromotionPage() {
                                     desc: 'Elige tu favorito, cómpralo con un clic y disfruta de la tranquilidad de haber encontrado el detalle perfecto sin agobios.'
                                 }
                             ].map((feature, i) => (
-                                <motion.div
+                                <div
                                     key={i}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.2 }}
-                                    whileHover={{ y: -10 }}
-                                    className="bg-white p-8 rounded-[2.25rem] text-center shadow-[0_10px_32px_-16px_rgba(0,0,0,0.08)] border border-black/5 hover:shadow-2xl transition-all duration-500 h-full min-h-[21.5rem] flex flex-col justify-start"
+                                    className="nw-card-hover bg-white p-8 rounded-[2.25rem] text-center shadow-[0_10px_32px_-16px_rgba(0,0,0,0.08)] border border-black/5 hover:shadow-2xl h-full min-h-[21.5rem] flex flex-col justify-start"
+                                    style={{ animation: `nw-fade-up 0.8s cubic-bezier(0,0.55,0.45,1) ${i * 0.2}s both` }}
                                 >
                                     <div className="text-5xl mb-6 drop-shadow-lg">{feature.icon}</div>
                                     <h3 className="font-['Outfit'] font-bold text-[1.6rem] mb-4 text-[#1C1917]">{feature.title}</h3>
                                     <p className=" text-[#1C1917] font-semibold leading-snug mb-3 max-w-[30ch] mx-auto text-base">{feature.lead}</p>
                                     <p className=" text-[#666] font-normal leading-relaxed max-w-[33ch] mx-auto text-[1rem]">{feature.desc}</p>
-                                </motion.div>
+                                </div>
                             ))}
                         </div>
 
@@ -255,15 +229,13 @@ function PromotionPage() {
                         </div>
 
                             <div className="mt-10 sm:mt-14 text-center">
-                            <motion.a
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
+                            <a
                                 href="https://noworries.gift/"
-                                className="inline-flex w-full max-w-[20rem] sm:w-auto sm:max-w-none sm:min-w-[17rem] justify-center items-center bg-[#228B22] text-white px-8 py-4 rounded-full font-semibold text-[1.05rem] tracking-[0.01em] shadow-[0_12px_26px_-12px_rgba(34,139,34,0.7)] hover:bg-[#1f7a1f] hover:-translate-y-1 hover:shadow-[0_16px_30px_-12px_rgba(34,139,34,0.7)] transition-all duration-300"
+                                className="nw-btn-hover inline-flex w-full max-w-[20rem] sm:w-auto sm:max-w-none sm:min-w-[17rem] justify-center items-center bg-[#228B22] text-white px-8 py-4 rounded-full font-semibold text-[1.05rem] tracking-[0.01em] shadow-[0_12px_26px_-12px_rgba(34,139,34,0.7)] hover:bg-[#1f7a1f] hover:-translate-y-1 hover:shadow-[0_16px_30px_-12px_rgba(34,139,34,0.7)] transition-all duration-300"
                             >
                                 <AmazonIcon />
                                 ¡Busco un regalo!
-                            </motion.a>
+                            </a>
                             <p className="mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] max-w-2xl mx-auto font-normal">
                                 Desde «Mi suegra es difícil» hasta «Mi pareja tiene de todo». Tenemos el perfil exacto.
                             </p>
