@@ -1,8 +1,8 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Static pages: serve flat HTML file (no directory, avoids mod_dir issues)
-  RewriteRule ^eclipse-agosto-2026/?$ /eclipse-agosto-2026.html [L]
+  # Redirect /eclipse-agosto-2026.html → /eclipse-agosto-2026 (canonical React route)
+  RewriteRule ^eclipse-agosto-2026\.html$ /eclipse-agosto-2026 [R=301,L]
 
   # SPA fallback: serve index.html for all non-file routes
   RewriteBase /preview-noworries-2026/
