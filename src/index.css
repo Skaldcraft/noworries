@@ -268,9 +268,9 @@ textarea:focus {
 .filter-button.is-active,
 [class*="budget-btn"].is-active,
 [class*="filter-btn"].is-active {
-  background-color: #c8e63a !important;
+  background-color: #a4bf2a !important;
   color: #fff !important;
-  border-color: #c8e63a !important;
+  border-color: #a4bf2a !important;
   transform: scale(1.02);
   box-shadow: 0 4px 14px rgba(200, 230, 58, 0.25);
 }
@@ -423,9 +423,9 @@ textarea:focus {
 }
 
 .nw-filter-card--active {
-  background: #228B22;
+  background: #a4bf2a;
   color: #fff !important;
-  border-color: #228B22;
+  border-color: #a4bf2a;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
   transform: translateY(-1px);
 }
@@ -492,9 +492,9 @@ textarea:focus {
 }
 
 .profiles-selector .segment-button--active {
-  background: #c8e63a !important;
+  background: #a4bf2a !important;
   color: #1b1b1b !important;
-  border-color: #c8e63a !important;
+  border-color: #a4bf2a !important;
   box-shadow: 0 4px 16px rgba(200, 230, 58, 0.22);
 }
 
@@ -522,9 +522,9 @@ textarea:focus {
 }
 
 .profiles-selector .profile-chip--selected {
-  background: #c8e63a !important;
+  background: #a4bf2a !important;
   color: #fff !important;
-  border-color: #c8e63a !important;
+  border-color: #a4bf2a !important;
 }
 
 .profiles-selector .profile-chip--all {
@@ -906,7 +906,7 @@ textarea:focus {
 [class*="card"] .card-cta,
 [class*="card-footer"] a,
 [class*="card-footer"] button {
-  background-color: var(--nw-btn-bg) !important;
+  background-color: #e1fc68 !important;
   color: var(--nw-btn-text) !important;
   border: 1.5px solid transparent !important;
   border-radius: 999px !important;

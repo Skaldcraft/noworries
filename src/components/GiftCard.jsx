@@ -16,7 +16,7 @@ const addSizeSuffix = (path, suffix) => {
 };
 
 function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
-  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(eager);
   const navigate = useNavigate();
   const { t } = useTranslation();
 

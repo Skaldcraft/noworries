@@ -139,7 +139,7 @@ export function ProfilesSelector({
               onClick={() => onSelectProfile(profile.id)}
               aria-pressed={selectedProfileId === profile.id}
               className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} shrink-0 px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
-                ? 'profile-chip--selected is-active bg-[#c8e63a] border-[#c8e63a] font-semibold'
+                ? 'profile-chip--selected is-active bg-[#a4bf2a] border-[#a4bf2a] font-semibold'
                 : 'bg-[#f7f7f2] border-[#c8e63a] font-medium'
               }`}
               style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
@@ -176,7 +176,7 @@ export function ProfilesSelector({
                       }}
                       aria-pressed={selectedProfileId === profile.id}
                       className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
-                        ? 'profile-chip--selected is-active bg-[#c8e63a] border-[#c8e63a] font-semibold'
+                        ? 'profile-chip--selected is-active bg-[#a4bf2a] border-[#a4bf2a] font-semibold'
                         : 'bg-[#f7f7f2] border-[#c8e63a] font-medium'
                       }`}
                       style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif", textTransform: 'none' }}
