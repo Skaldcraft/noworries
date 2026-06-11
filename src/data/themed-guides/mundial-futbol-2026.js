@@ -47,27 +47,10 @@ export const mundialFutbol2026Guide = {
       'Si buscas ideas para el Mundial 2026, aquí la lógica es simple: elegir según cómo se va a vivir. En casa, viajando a una sede, animando cada partido o montando planes entre encuentros. Y, cuando la ocasión lo pide de verdad, también hay espacio para una o dos opciones especiales.',
     anchorLinks: [
       { href: '#perfiles', label: '¿Para quién es el regalo?' },
-      { href: '#productos-casa', label: 'Para ver el Mundial en casa' },
-      { href: '#productos-viaje', label: 'Para viajar al Mundial' },
-      { href: '#productos-compartir', label: 'Entre partidos y animación' },
-      { href: '#regalos-estrella', label: 'Opciones para ir un paso más allá' },
-    ],
-    ctaButtons: [
-      {
-        href: '#productos-casa',
-        text: 'Ver regalos para casa',
-        variant: 'primary',
-      },
-      {
-        href: '#productos-viaje',
-        text: 'Ver regalos para viajar',
-        variant: 'primary',
-      },
-      {
-        href: '#regalos-estrella',
-        text: 'Ver opciones especiales',
-        variant: 'outline',
-      },
+      { href: '#productos-casa', label: 'El Mundial en casa' },
+      { href: '#productos-viaje', label: 'Viajar al Mundial' },
+      { href: '#productos-compartir', label: 'Entre partidos' },
+      { href: '#regalos-estrella', label: 'Más allá del Mundial' },
     ],
   },
   profilesSection: {
@@ -174,12 +157,12 @@ export const mundialFutbol2026Guide = {
         {
           href: '#productos-casa',
           text: 'Mundial en casa',
-          variant: 'primary',
+          variant: 'editorial',
         },
         {
           href: '#productos-viaje',
           text: 'Mundial en vivo',
-          variant: 'primary',
+          variant: 'editorial',
         },
       ],
     },

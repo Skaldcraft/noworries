@@ -13,7 +13,9 @@ function HtmlBlock({ as: Tag = 'p', className, html }) {
 }
 
 function getButtonClassName(variant = 'primary') {
-  return `worldcup-guide__btn ${variant === 'outline' ? 'worldcup-guide__btn--outline' : 'worldcup-guide__btn--primary'}`;
+  if (variant === 'outline') return 'worldcup-guide__btn worldcup-guide__btn--outline';
+  if (variant === 'editorial') return 'worldcup-guide__btn worldcup-guide__btn--editorial';
+  return 'worldcup-guide__btn worldcup-guide__btn--primary';
 }
 
 function SectionCards({ cards = [] }) {
@@ -148,18 +150,16 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
               ))}
             </div>
           ) : null}
-          <nav className="worldcup-guide__anchor-nav" aria-label="Secciones de la guía">
-            {guide.hero.anchorLinks.map((link) => (
-              <a key={link.href} href={link.href}>{link.label}</a>
+          <nav className="worldcup-guide__cta-row worldcup-guide__cta-row--center" aria-label="Secciones de la guía">
+            {guide.hero.anchorLinks.slice(0, 3).map((link) => (
+              <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
             ))}
           </nav>
-          <div className="worldcup-guide__cta-row worldcup-guide__cta-row--center">
-            {guide.hero.ctaButtons.map((button) => (
-              <a key={button.href} href={button.href} className={getButtonClassName(button.variant)}>
-                {button.text}
-              </a>
+          <nav className="worldcup-guide__cta-row worldcup-guide__cta-row--center" aria-label="Secciones de la guía" style={{ marginTop: '6px' }}>
+            {guide.hero.anchorLinks.slice(3).map((link) => (
+              <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
             ))}
-          </div>
+          </nav>
         </section>
 
         <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} filterGroupId="productos-animar" />
