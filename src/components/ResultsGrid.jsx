@@ -249,7 +249,8 @@ function ResultsGridInner({
     const isLandingView = searchQuery.trim().length === 0
       && (tier === 'all' || !tier)
       && (budget === 'all' || !budget)
-      && (profileId === 'all' || !profileId);
+      && (profileId === 'all' || !profileId)
+      && !bannerTitle;
 
     // Safety net only for unfiltered landing view.
     if (!isLandingView) {
