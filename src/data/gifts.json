@@ -1325,6 +1325,58 @@
     ]
   },
   {
+    "id": "for-best-friend-70-150-brasero-exterior",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "🔥",
+    "tier": "person",
+    "price_range": "70-150",
+    "asin": "B08MWPBDZ9",
+    "product_name": "Brasero exterior con escudo térmico y atizador, 40,5 × 58,5 cm, negro",
+    "justification": "Tiene un punto de acierto que va más allá del objeto: un brasero así convierte cualquier terraza o jardín en el punto de reunión del verano. Funciona especialmente bien con ese amigo al que le gusta tener la casa preparada para recibir, porque no es un adorno, es una invitación a quedarse hasta tarde alrededor del fuego.",
+    "why_it_works": "Las mejores noches de verano no se planean, pero tener un brasero en la terraza hace que ocurran más a menudo. Sin humaredas molestas (los agujeros de ventilación ayudan), con el escudo térmico para proteger el suelo y el borde alto para evitar accidentes, es de esos regalos que se usa cada vez que hay buena compañía. La primera noche que encienden el fuego y salen las brochetas, el amigo que lo regaló se convierte en el héroe de la velada.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B08MWPBDZ9/?tag=skaldcraft-21",
+    "image": "/images/brasero-exterior.webp",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "secondary_profiles": [
+        "nuevo_hogar"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "aire_libre",
+        "noche",
+        "fiesta",
+        "compartir"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Convierte cualquier terraza o jardín en el epicentro de las noches de verano. Seguro, decorativo y muy compartible."
+    },
+    "searchTerms": [
+      "brasero exterior",
+      "cuenco fuego",
+      "hoguera jardin",
+      "chimenea exterior",
+      "fuego terraza",
+      "brasero acero",
+      "fogata jardin",
+      "cuenco fuego negro",
+      "brasero redondo",
+      "fuego al aire libre"
+    ],
+    "bannerThemes": [
+      "aire-libre",
+      "noche",
+      "fiesta"
+    ]
+  },
+  {
     "id": "for-grandparents-under15-calentador-manos",
     "recipient": "PARA LOS ABUELOS",
     "emoji": "👴👵",
@@ -1895,6 +1947,53 @@
     "bannerThemes": [
       "juego",
       "creatividad"
+    ]
+  },
+  {
+    "id": "for-kids-15-35-tienda-campana-infantil",
+    "recipient": "PARA NIÑOS (5-12 AÑOS)",
+    "emoji": "🏕️",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0793RRQNH",
+    "product_name": "Tienda de campaña infantil plegable, casa de juegos para interiores y exteriores",
+    "justification": "Tiene un punto de acierto que va más allá del juguete: una tienda así convierte cualquier rincón en un reino privado donde leer, esconderse, construir o simplemente estar. Funciona especialmente bien con niños que empiezan a buscar su propio espacio, porque no es un juego que se guarda al terminar el día, es su refugio.",
+    "why_it_works": "Los niños necesitan un lugar que sea solo suyo, y una tienda en medio del salón o del jardín se convierte automáticamente en ese sitio. Caben tres, se monta en minutos sin herramientas y los alambres recubiertos de goma hacen que trepar por ella no acabe en susto. Cuando los amigos vienen a casa, la tienda es lo primero que enseñan.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0793RRQNH/?tag=skaldcraft-21",
+    "image": "/images/tienda-campana-infantil.webp",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "juego",
+        "casa",
+        "aire_libre",
+        "creacion"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Un refugio portátil que se monta en segundos y convierte cualquier espacio en un mundo aparte. Ideal para días de lluvia o tardes al aire libre."
+    },
+    "searchTerms": [
+      "tienda campaña infantil",
+      "casa juegos niños",
+      "carpa infantil",
+      "tienda plegable niños",
+      "castillo princesa",
+      "zona juegos interior",
+      "tienda pop up infantil"
+    ],
+    "bannerThemes": [
+      "juego",
+      "creatividad",
+      "aire-libre",
+      "fiesta"
     ]
   },
   {

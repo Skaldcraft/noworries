@@ -56,7 +56,25 @@ export default function EclipseAgosto2026Page() {
     }
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
+
+    // filterProds se define en window para que los onclick inline del HTML funcionen
+    window.filterProds = function (cat, btn) {
+      document.querySelectorAll('.nw-prod-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.nw-prod-card').forEach(c => {
+        const cats = (c.dataset.cat || '').split(',').map(s => s.trim());
+        if (cat === 'todos' || cats.includes(cat)) {
+          c.classList.add('visible');
+        } else {
+          c.classList.remove('visible');
+        }
+      });
+    };
+
+    return () => {
+      clearInterval(interval);
+      delete window.filterProds;
+    };
   }, []);
 
   return (
