@@ -41,6 +41,10 @@
       "plan para dos",
       "smartbox",
       "parejas"
+    ],
+    "bannerThemes": [
+      "romance",
+      "escapada"
     ]
   },
   {
@@ -97,6 +101,11 @@
       "fotos",
       "digital",
       "wifi"
+    ],
+    "bannerThemes": [
+      "romance",
+      "hogar",
+      "tecnologia"
     ]
   },
   {
@@ -142,6 +151,10 @@
       "escultura",
       "besandose",
       "hierro"
+    ],
+    "bannerThemes": [
+      "romance",
+      "hogar"
     ]
   },
   {
@@ -187,6 +200,11 @@
       "caja",
       "escapada",
       "relajante"
+    ],
+    "bannerThemes": [
+      "romance",
+      "escapada",
+      "bienestar"
     ]
   },
   {
@@ -228,6 +246,10 @@
       "corazon",
       "ganchillo",
       "hecho a mano"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "hogar"
     ]
   },
   {
@@ -269,6 +291,10 @@
       "balsamos",
       "labiales",
       "hidratantes"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "bienestar"
     ]
   },
   {
@@ -310,6 +336,10 @@
       "joyas",
       "collar",
       "pendientes"
+    ],
+    "bannerThemes": [
+      "celebracion",
+      "romance"
     ]
   },
   {
@@ -351,6 +381,11 @@
       "vela",
       "aromatica",
       "joya"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "bienestar",
+      "hogar"
     ]
   },
   {
@@ -391,6 +426,10 @@
       "regalo para mujer",
       "portavelas",
       "mensaje"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "hogar"
     ]
   },
   {
@@ -431,6 +470,10 @@
       "regalo para mujer",
       "colgante",
       "personalizado"
+    ],
+    "bannerThemes": [
+      "celebracion",
+      "romance"
     ]
   },
   {
@@ -470,6 +513,10 @@
       "madre",
       "regalo para mujer",
       "relajante"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso"
     ]
   },
   {
@@ -512,6 +559,10 @@
       "viceroy",
       "joyeria",
       "accesorio"
+    ],
+    "bannerThemes": [
+      "celebracion",
+      "romance"
     ]
   },
   {
@@ -554,6 +605,10 @@
       "bedsure",
       "reversible",
       "franela"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "descanso"
     ]
   },
   {
@@ -596,6 +651,10 @@
       "cristal",
       "grabada",
       "laser"
+    ],
+    "bannerThemes": [
+      "familia",
+      "celebracion"
     ]
   },
   {
@@ -638,6 +697,10 @@
       "cafe",
       "stanley",
       "acero"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo"
     ]
   },
   {
@@ -678,6 +741,11 @@
       "alicates martillo",
       "camping",
       "regalo padre"
+    ],
+    "bannerThemes": [
+      "bricolaje",
+      "escapada",
+      "aire-libre"
     ]
   },
   {
@@ -719,6 +787,10 @@
       "cuidado",
       "barba",
       "cusmay"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "bienestar"
     ]
   },
   {
@@ -757,6 +829,10 @@
       "linterna",
       "frontal",
       "210000"
+    ],
+    "bannerThemes": [
+      "bricolaje",
+      "aire-libre"
     ]
   },
   {
@@ -797,6 +873,10 @@
       "coche",
       "neumaticos",
       "papa"
+    ],
+    "bannerThemes": [
+      "practico",
+      "coche"
     ]
   },
   {
@@ -836,6 +916,10 @@
       "lineas",
       "cruzadas",
       "tripode"
+    ],
+    "bannerThemes": [
+      "bricolaje",
+      "hogar"
     ]
   },
   {
@@ -878,6 +962,10 @@
       "bellroy",
       "hide",
       "seek"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo"
     ]
   },
   {
@@ -919,6 +1007,11 @@
       "caja",
       "experiencias",
       "conduccion"
+    ],
+    "bannerThemes": [
+      "celebracion",
+      "escapada",
+      "aventura"
     ]
   },
   {
@@ -970,6 +1063,10 @@
       "previa",
       "partido en casa",
       "regalo divertido cerveza"
+    ],
+    "bannerThemes": [
+      "verbena",
+      "fiesta"
     ]
   },
   {
@@ -1017,6 +1114,11 @@
       "throw",
       "avocado",
       "juego"
+    ],
+    "bannerThemes": [
+      "juego",
+      "fiesta",
+      "compartir"
     ]
   },
   {
@@ -1071,6 +1173,9 @@
       "fiestas",
       "previas",
       "atm gaming"
+    ],
+    "bannerThemes": [
+      "fiesta"
     ]
   },
   {
@@ -1113,6 +1218,10 @@
       "musica",
       "microfono",
       "altavoz"
+    ],
+    "bannerThemes": [
+      "fiesta",
+      "noche"
     ]
   },
   {
@@ -1154,6 +1263,11 @@
       "tablas",
       "bambu",
       "receta"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "detalle",
+      "cocina"
     ]
   },
   {
@@ -1203,6 +1317,11 @@
       "escape",
       "room",
       "caja"
+    ],
+    "bannerThemes": [
+      "juego",
+      "sorpresa",
+      "compartir"
     ]
   },
   {
@@ -1246,6 +1365,11 @@
       "recargable",
       "magnetico",
       "ergonomico"
+    ],
+    "bannerThemes": [
+      "practico",
+      "bienestar",
+      "invierno"
     ]
   },
   {
@@ -1289,6 +1413,11 @@
       "lampara",
       "cuello",
       "recargable"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar",
+      "bricolaje"
     ]
   },
   {
@@ -1334,6 +1463,10 @@
       "hombros",
       "termoterapia",
       "abuelos"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso"
     ]
   },
   {
@@ -1377,6 +1510,11 @@
       "caja",
       "escapada",
       "rural"
+    ],
+    "bannerThemes": [
+      "escapada",
+      "descanso",
+      "romance"
     ]
   },
   {
@@ -1417,6 +1555,10 @@
       "bebe",
       "suave",
       "recien nacido"
+    ],
+    "bannerThemes": [
+      "bebe",
+      "practico"
     ]
   },
   {
@@ -1464,6 +1606,10 @@
       "camiseta mujer",
       "mama",
       "bebe"
+    ],
+    "bannerThemes": [
+      "bebe",
+      "familia"
     ]
   },
   {
@@ -1507,6 +1653,10 @@
       "sophie",
       "jirafa",
       "sonajeros"
+    ],
+    "bannerThemes": [
+      "bebe",
+      "juego"
     ]
   },
   {
@@ -1544,6 +1694,10 @@
     "searchTerms": [
       "vigilabebes",
       "audio"
+    ],
+    "bannerThemes": [
+      "bebe",
+      "practico"
     ]
   },
   {
@@ -1584,6 +1738,10 @@
       "estimulo sensorial",
       "motricidad",
       "juego evolutivo"
+    ],
+    "bannerThemes": [
+      "bebe",
+      "juego"
     ]
   },
   {
@@ -1628,6 +1786,11 @@
       "juguete",
       "fiesta",
       "burbujas"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "fiesta"
     ]
   },
   {
@@ -1675,6 +1838,11 @@
       "presas",
       "escalada",
       "multicolores"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "deporte"
     ]
   },
   {
@@ -1723,6 +1891,10 @@
       "classic",
       "caja",
       "ladrillos"
+    ],
+    "bannerThemes": [
+      "juego",
+      "creatividad"
     ]
   },
   {
@@ -1769,6 +1941,11 @@
       "colegio",
       "completo",
       "tirolesa"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "aventura"
     ]
   },
   {
@@ -1816,6 +1993,11 @@
       "zapatillas",
       "ruedas",
       "retractiles"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "deporte"
     ]
   },
   {
@@ -1872,6 +2054,11 @@
       "nina",
       "gol",
       "entrenamiento"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "deporte"
     ]
   },
   {
@@ -1926,6 +2113,10 @@
       "luz led regulable",
       "microfono para movil",
       "control remoto bluetooth"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "creatividad"
     ]
   },
   {
@@ -1969,6 +2160,10 @@
     ],
     "useCaseTags": [
       "entre-partidos"
+    ],
+    "bannerThemes": [
+      "juego",
+      "deporte"
     ]
   },
   {
@@ -2026,6 +2221,10 @@
       "bluetooth",
       "soundcore",
       "q20i"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "musica"
     ]
   },
   {
@@ -2067,6 +2266,11 @@
       "cuaderno bolsillo",
       "escritorio",
       "trabajo"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo",
+      "tecnologia"
     ]
   },
   {
@@ -2110,6 +2314,11 @@
       "semillas",
       "germinador",
       "huerto"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "bienestar",
+      "oficina"
     ]
   },
   {
@@ -2155,6 +2364,10 @@
       "oficina",
       "trabajo",
       "ergonomico"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo"
     ]
   },
   {
@@ -2199,6 +2412,11 @@
       "oficina",
       "temporizador",
       "iluminacion"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo",
+      "hogar"
     ]
   },
   {
@@ -2240,6 +2458,11 @@
       "apilables",
       "equipo",
       "oficina"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "cocina",
+      "detalle"
     ]
   },
   {
@@ -2278,6 +2501,10 @@
       "cepillo",
       "vapor",
       "perros"
+    ],
+    "bannerThemes": [
+      "mascotas",
+      "practico"
     ]
   },
   {
@@ -2322,6 +2549,10 @@
       "cama",
       "impermeable",
       "perro"
+    ],
+    "bannerThemes": [
+      "mascotas",
+      "practico"
     ]
   },
   {
@@ -2383,6 +2614,10 @@
       "podcasting",
       "gaming",
       "grabacion vocal"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "gaming"
     ]
   },
   {
@@ -2438,6 +2673,10 @@
       "fifa ps5",
       "cross play",
       "ultimate team"
+    ],
+    "bannerThemes": [
+      "juego",
+      "gaming"
     ]
   },
   {
@@ -2483,6 +2722,11 @@
       "plegable",
       "bluetooth",
       "touchpad"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "trabajo",
+      "viaje"
     ]
   },
   {
@@ -2533,6 +2777,11 @@
       "barra",
       "monitor",
       "trasera"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "gaming",
+      "trabajo"
     ]
   },
   {
@@ -2588,6 +2837,10 @@
       "emeet",
       "c960",
       "microfono"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "trabajo"
     ]
   },
   {
@@ -2637,6 +2890,11 @@
       "bluetooth",
       "energy",
       "sistem"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "musica",
+      "fiesta"
     ]
   },
   {
@@ -2690,6 +2948,11 @@
       "cine",
       "deportes",
       "ultimea"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "hogar",
+      "musica"
     ]
   },
   {
@@ -2745,6 +3008,11 @@
       "viaje",
       "sol",
       "verano"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "aire-libre",
+      "viaje"
     ]
   },
   {
@@ -2790,6 +3058,11 @@
       "senderismo",
       "plegables",
       "anykuu"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "aire-libre",
+      "viaje"
     ]
   },
   {
@@ -2841,6 +3114,11 @@
       "ciclismo",
       "senderismo",
       "grabacion aventura"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "aventura",
+      "tecnologia"
     ]
   },
   {
@@ -2881,6 +3159,11 @@
     "searchTerms": [
       "almohadilla",
       "terapeutica"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "bienestar",
+      "descanso"
     ]
   },
   {
@@ -2933,6 +3216,11 @@
       "futbol",
       "personalizada",
       "roja"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "fiesta",
+      "celebracion"
     ]
   },
   {
@@ -2975,6 +3263,11 @@
       "inteligente",
       "deportivo",
       "lige"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "tecnologia",
+      "practico"
     ]
   },
   {
@@ -3025,6 +3318,11 @@
       "bolos",
       "finlandeses",
       "madera"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "fiesta"
     ]
   },
   {
@@ -3071,6 +3369,10 @@
       "cuidado de la piel",
       "silicona",
       "plegable"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso"
     ]
   },
   {
@@ -3119,6 +3421,11 @@
       "sostenible",
       "renovable",
       "reutilizable"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "bienestar",
+      "hogar"
     ]
   },
   {
@@ -3170,6 +3477,10 @@
       "sostenible",
       "reutilizable",
       "sin plastico"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "bienestar"
     ]
   },
   {
@@ -3211,6 +3522,10 @@
       "masajeador",
       "ojos",
       "calor"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso"
     ]
   },
   {
@@ -3260,6 +3575,10 @@
       "funda refrescante",
       "arc chill",
       "homca"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso"
     ]
   },
   {
@@ -3311,6 +3630,10 @@
       "soporte cervical",
       "ver la tv",
       "leer en cama"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "descanso"
     ]
   },
   {
@@ -3362,6 +3685,10 @@
       "viaje",
       "impermeable",
       "seguridad"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
     ]
   },
   {
@@ -3413,6 +3740,11 @@
       "reutilizable",
       "sostenible",
       "sin plastico"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "aire-libre",
+      "practico"
     ]
   },
   {
@@ -3465,6 +3797,10 @@
       "viaje",
       "seguridad",
       "tsa"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
     ]
   },
   {
@@ -3511,6 +3847,10 @@
     "searchTerms": [
       "organizadores",
       "maleta"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
     ]
   },
   {
@@ -3558,6 +3898,10 @@
       "lavadora",
       "viaje",
       "cuerda"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
     ]
   },
   {
@@ -3603,6 +3947,10 @@
       "viscoelastica",
       "memoria",
       "ajustable"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "descanso"
     ]
   },
   {
@@ -3654,6 +4002,10 @@
       "cabina",
       "equipaje",
       "mochilon"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
     ]
   },
   {
@@ -3711,6 +4063,11 @@
       "recuerdos",
       "principiantes",
       "creativos"
+    ],
+    "bannerThemes": [
+      "tecnologia",
+      "creatividad",
+      "viaje"
     ]
   },
   {
@@ -3750,6 +4107,10 @@
       "microplane",
       "master",
       "series"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar"
     ]
   },
   {
@@ -3801,6 +4162,11 @@
       "cine en casa",
       "snack",
       "partido"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar",
+      "fiesta"
     ]
   },
   {
@@ -3844,6 +4210,11 @@
       "pasta",
       "arroz",
       "cinnani"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar",
+      "practico"
     ]
   },
   {
@@ -3887,6 +4258,10 @@
       "madera",
       "ceramica",
       "acacia"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar"
     ]
   },
   {
@@ -3938,6 +4313,11 @@
       "cena compartida",
       "picoteo",
       "partido en casa"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar",
+      "fiesta"
     ]
   },
   {
@@ -3977,6 +4357,10 @@
       "papel",
       "acuarela",
       "grano"
+    ],
+    "bannerThemes": [
+      "creatividad",
+      "detalle"
     ]
   },
   {
@@ -4023,6 +4407,10 @@
       "vidrio optico",
       "fatiga ocular",
       "akozon"
+    ],
+    "bannerThemes": [
+      "lectura",
+      "descanso"
     ]
   },
   {
@@ -4061,6 +4449,10 @@
       "caligrafia",
       "china",
       "piezas"
+    ],
+    "bannerThemes": [
+      "creatividad",
+      "detalle"
     ]
   },
   {
@@ -4100,6 +4492,10 @@
       "libros",
       "ceramica",
       "figuras"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "lectura"
     ]
   },
   {
@@ -4139,6 +4535,11 @@
       "rotacion",
       "plegable",
       "bambu"
+    ],
+    "bannerThemes": [
+      "lectura",
+      "practico",
+      "hogar"
     ]
   },
   {
@@ -4178,6 +4579,10 @@
       "aromaticas",
       "soja",
       "aceites"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "bienestar"
     ]
   },
   {
@@ -4220,6 +4625,11 @@
       "chocolates",
       "amatller",
       "lata"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "celebracion",
+      "despedida"
     ]
   },
   {
@@ -4259,6 +4669,11 @@
       "bloc",
       "notas",
       "reutilizable"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo",
+      "detalle"
     ]
   },
   {
@@ -4298,6 +4713,11 @@
       "magica",
       "sensible",
       "calor"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "sorpresa",
+      "hogar"
     ]
   },
   {
@@ -4335,6 +4755,10 @@
     "searchTerms": [
       "hierbas",
       "organicas"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "detalle"
     ]
   },
   {
@@ -4379,6 +4803,11 @@
       "meditacion",
       "tarro",
       "reutilizable",
+      "detalle"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "bienestar",
       "detalle"
     ]
   },
@@ -4427,6 +4856,11 @@
       "sostenible",
       "renovable",
       "reutilizable"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "bienestar",
+      "hogar"
     ]
   },
   {
@@ -4466,6 +4900,10 @@
       "ultrasonico",
       "difusor",
       "aromas"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "bienestar"
     ]
   },
   {
@@ -4517,6 +4955,11 @@
       "ramen japones",
       "caja sorpresa japonesa",
       "regalo exotico"
+    ],
+    "bannerThemes": [
+      "sorpresa",
+      "detalle",
+      "gastronomia"
     ]
   },
   {
@@ -4568,6 +5011,64 @@
       "picoteo",
       "cocktail frutos secos",
       "detalle compartible"
+    ],
+    "bannerThemes": [
+      "gastronomia",
+      "detalle"
+    ]
+  },
+  {
+    "id": "just-because-15-35-farolillos-voladores",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🌌💫",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B09CGYSHM3",
+    "product_name": "Farolillos Voladores de Papel Ediesi, 10 Unidades",
+    "justification": "Pocos gestos tienen tanto impacto visual con tan poca energía: sin pilas, sin enchufe, sin electrónica. Enciendes la pastilla, el farolillo se hincha solo y asciende 1.200 metros iluminando el cielo. Funciona especialmente bien cuando buscas un momento espectacular que se recuerde, sin depender de una pantalla ni de un altavoz. El rotulador para escribir deseos añade un paso previo que convierte el lanzamiento en un pequeño ritual compartido.",
+    "why_it_works": "Los momentos que se recuerdan no suelen ser los más caros, sino los más visuales. Este farolillo vuela entre 10 y 12 minutos, alcanza más de un kilómetro de altura y no necesita electricidad, baterías ni combustible: la propia vela de cera genera la sustentación. Esa eficiencia energética combinada con el espectáculo visual lo hace funcionar en cualquier celebración: una boda, una noche de verbena, una despedida o una quedada al aire libre. Quien lo lanza no habla del farolillo, habla de la sensación de verlo elevarse hasta perderse.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09CGYSHM3/?tag=skaldcraft-21",
+    "image": "/images/farolillos-voladores.webp",
+    "classification": {
+      "primary_profile": "sin_ocasion_especial",
+      "secondary_profiles": [
+        "mejor_amigo",
+        "pareja",
+        "ninos"
+      ],
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "fiesta",
+        "noche",
+        "celebracion",
+        "aire_libre"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "bajo",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Espectáculo visual analógico que no consume energía y no necesita instalación ni pantalla. Ideal para crear un recuerdo compartido al aire libre."
+    },
+    "searchTerms": [
+      "farolillos voladores",
+      "sky lanterns",
+      "farolillos papel",
+      "lanternas voladoras",
+      "deseos farolillo",
+      "velas voladoras",
+      "farolillo biodegradable",
+      "farolillos boda",
+      "farolillos noche"
+    ],
+    "bannerThemes": [
+      "fiesta",
+      "celebracion",
+      "noche",
+      "sorpresa"
     ]
   },
   {
@@ -4607,6 +5108,10 @@
       "artisticos",
       "post",
       "modernos"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "sorpresa"
     ]
   },
   {
@@ -4646,6 +5151,11 @@
       "scrub",
       "mommy",
       "doble"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "practico",
+      "hogar"
     ]
   },
   {
@@ -4716,6 +5226,11 @@
       "organizador",
       "protector",
       "cables"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo",
+      "tecnologia"
     ]
   },
   {
@@ -4764,6 +5279,11 @@
       "organizador",
       "antideslizante",
       "reposabrazos"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar",
+      "viaje"
     ]
   },
   {
@@ -4802,6 +5322,10 @@
       "quitapelusas",
       "electrico",
       "pantalla"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar"
     ]
   },
   {
@@ -4852,6 +5376,11 @@
       "enchufes",
       "electrico",
       "tester"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar",
+      "bricolaje"
     ]
   },
   {
@@ -4907,6 +5436,11 @@
     ],
     "profiles": [
       "Nuevo hogar"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "practico",
+      "tecnologia"
     ]
   },
   {
@@ -4945,6 +5479,11 @@
       "monitor",
       "calidad",
       "aire"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "tecnologia",
+      "bienestar"
     ]
   },
   {
@@ -4984,6 +5523,10 @@
       "caos",
       "orden",
       "pensar"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar"
     ]
   },
   {
@@ -5022,6 +5565,65 @@
       "autocultivo",
       "setas",
       "casa"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "sorpresa",
+      "creatividad"
+    ]
+  },
+  {
+    "id": "for-someone-who-has-everything-35-70-maquina-fuegos",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "🎆",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0CH9KYFD3",
+    "product_name": "Mini Máquina de Fuegos Artificiales Fríos de Fuente",
+    "profiles": [
+      "Para quien lo tiene todo"
+    ],
+    "justification": "Para quien ya lo ha visto casi todo, una máquina de chispas frías controlada por control remoto tiene ese punto de magia contenida que todavía puede sorprender. Perfecta para fiestas, conciertos en casa o momentos especiales de San Juan, porque no todos los fuegos artificiales necesitan cielo abierto: algunos se encienden sobre una mesa y transforman cualquier reunión en algo memorable.",
+    "why_it_works": "Las chispas frías se han convertido en el recurso visual de cualquier celebración que quiera un momento especial, pero hasta ahora montarlas era complicado. Esta máquina lo resuelve con un control remoto de 70 metros de alcance que permite encender hasta 12 receptores a la vez, programar secuencias y sincronizar varios equipos sin chispas reales, humo ni riesgo. Basta colocar las fuentes luminiscentes en la base, elegir el momento desde el mando, y dejar que el espectáculo ocurra. Quien la usa la primera vez en una cena de San Juan no tarda en buscarle otra ocasión.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CH9KYFD3/?tag=skaldcraft-21",
+    "image": "/images/maquina-fuegos.webp",
+    "classification": {
+      "primary_profile": "quien_lo_tiene_todo",
+      "gift_type": "experiencia",
+      "use_contexts": [
+        "fiesta",
+        "noche",
+        "celebracion"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Espectáculo de chispas frías sin riesgo, controlable por control remoto. Ideal para quien ya lo tiene todo y busca emociones nuevas."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "searchTerms": [
+      "fuegos",
+      "artificiales",
+      "frios",
+      "fiesta",
+      "san juan",
+      "espectaculo",
+      "chispas",
+      "control remoto",
+      "fuente",
+      "noche"
+    ],
+    "bannerThemes": [
+      "verbena",
+      "noche-magica",
+      "fiesta"
     ]
   },
   {
@@ -5071,6 +5673,11 @@
       "oficina",
       "posavasos",
       "calefactable"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo",
+      "hogar"
     ]
   }
 ]

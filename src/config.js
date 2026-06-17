@@ -64,3 +64,14 @@ export const BUDGET_RANGE_MAP = {
   high: '35-70',
   wow: '70-150',
 };
+
+// Schema obligatorio para nuevos regalos en gifts.json
+// Cada regalo NUEVO debe incluir estos campos además de los existentes:
+export const GIFT_SCHEMA_REQUIRED = {
+  bannerThemes: {
+    type: 'array',
+    items: { type: 'string' },
+    description: 'Temas de banner que activan este producto. Debe coincidir con bannerSchedule[].themes. Ej: ["viaje", "escapada", "aire-libre"]',
+    required: true,
+  },
+};

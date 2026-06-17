@@ -56,48 +56,48 @@ export const BANNER_SCHEDULE = [
   // ─── JUNIO ───────────────────────────────────────────────────────
   // Fin de curso, San Juan (23 jun), verano
   { month: 5,  from: 1,  to: 15, text: "🎓 Fin de curso: el detalle perfecto para profesores y compañeros",                         path: "/perfil/companeros",  query: "fin de curso profesores compañeros",
-    filter: { profiles: ['companeros', 'mejor_amigo', 'sin_ocasion_especial'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia', 'comida'], excludeAsins: ['B0D8L7CRVK'], useContexts: ['detalle', 'oficina', 'despedida'] } },
-  { month: 5,  from: 16, to: 23, text: "🔥 San Juan (23 jun): prepara la noche más mágica con los tuyos",                           path: "/perfil/creativos",   query: "san juan original sorpresa divertido",
-    filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'] } },
+    filter: { profiles: ['companeros', 'mejor_amigo', 'sin_ocasion_especial'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia', 'comida'], excludeAsins: ['B0D8L7CRVK'], useContexts: ['detalle', 'oficina', 'despedida'], themes: ['despedida', 'detalle', 'oficina'] } },
+  { month: 5,  from: 16, to: 23, text: "🔥 San Juan (23 jun): prepara la noche más mágica con los tuyos",                           path: "/perfil/quien_lo_tiene_todo",   query: "san juan original sorpresa divertido",
+    filter: { profiles: ['quien_lo_tiene_todo', 'mejor_amigo'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['fiesta', 'noche', 'compartir'], themes: ['verbena', 'noche-magica', 'fiesta'] } },
   { month: 5,  from: 24, to: 30, text: "🏖️ Verano a la vista: prepara las escapadas sin agobios de última hora",                   path: "/perfil/viajeros",    query: "verano viajes escapadas vacaciones",
-    filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'] } },
+    filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'], themes: ['viaje', 'escapada', 'aire-libre'] } },
 
   // ─── JULIO ───────────────────────────────────────────────────────
   // Vacaciones de verano
   { month: 6,  from: 1,  to: 15, text: "☀️ Verano: viajes, piscina y planes para disfrutar del calor con los que quieres",          path: "/perfil/viajeros",    query: "verano viajes vacaciones piscina",
-    filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'] } },
+    filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'], themes: ['viaje', 'escapada', 'aire-libre', 'playa'] } },
   { month: 6,  from: 16, to: 31, text: "🌊 Verano en la playa o la montaña: lo necesario para unos días libres perfectos",          path: "/perfil/basicos_utiles",  query: "verano playa montaña prácticos",
-    filter: { profiles: ['basicos_utiles', 'deportistas'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'uso_diario'] } },
+    filter: { profiles: ['basicos_utiles', 'deportistas'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'uso_diario'], themes: ['aire-libre', 'viaje', 'deporte', 'playa'] } },
 
   // ─── AGOSTO ──────────────────────────────────────────────────────
   // Vacaciones, vuelta al cole
   { month: 7,  from: 1,  to: 15, text: "🏖️ Agosto: el mes de las vacaciones largas, los viajes y los días sin prisa",               path: "/perfil/viajeros",    query: "agosto viajes vacaciones escapada",
-    filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'] } },
+    filter: { profiles: ['viajeros'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'], themes: ['viaje', 'escapada', 'aire-libre'] } },
   { month: 7,  from: 16, to: 31, text: "🗂️ Vuelta al cole: organiza septiembre con calma y evita el caos de última hora",          path: "/perfil/ninos",       query: "vuelta al cole material escolar",
-    filter: { profiles: ['ninos', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['comida', 'experiencia'], useContexts: ['uso_diario', 'juego'] } },
+    filter: { profiles: ['ninos', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['comida', 'experiencia'], useContexts: ['uso_diario', 'juego'], themes: ['practico', 'organizacion', 'escolar'] } },
 
   // ─── SEPTIEMBRE ──────────────────────────────────────────────────
   // Vuelta al cole, nueva rutina
   { month: 8,  from: 1,  to: 15, text: "🎒 Vuelta al cole: todo a punto sin agobios de última hora",                                path: "/perfil/ninos",       query: "vuelta al cole material escolar",
-    filter: { profiles: ['ninos', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['comida', 'experiencia'], useContexts: ['uso_diario', 'juego'] } },
+    filter: { profiles: ['ninos', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['comida', 'experiencia'], useContexts: ['uso_diario', 'juego'], themes: ['practico', 'organizacion', 'escolar'] } },
   { month: 8,  from: 16, to: 30, text: "💼 Nueva rutina: empieza el curso con buen pie y los compañeros contentos",                 path: "/perfil/companeros",  query: "oficina compañeros trabajo rutina",
-    filter: { profiles: ['companeros'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['oficina', 'trabajo', 'uso_diario'] } },
+    filter: { profiles: ['companeros'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['oficina', 'trabajo', 'uso_diario'], themes: ['trabajo', 'practico', 'detalle'] } },
 
   // ─── OCTUBRE ─────────────────────────────────────────────────────
   // Otoño, Halloween (31 oct), Día de Muertos (2 nov)
   { month: 9,  from: 1,  to: 14, text: "🍂 Otoño: días más cortos, tardes acogedoras y detalles que calientan el hogar",            path: "/perfil/nuevo_hogar", query: "hogar acogedor confort otoño",
-    filter: { profiles: ['nuevo_hogar', 'cocinillas', 'vidaconsciente', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['casa', 'cocina', 'ambiente'] } },
+    filter: { profiles: ['nuevo_hogar', 'cocinillas', 'vidaconsciente', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['casa', 'cocina', 'ambiente'], themes: ['hogar', 'bienestar', 'cocina'] } },
   { month: 9,  from: 15, to: 20, text: "🎃 Halloween (31 oct): adelántate para tener los detalles más originales",                  path: "/perfil/creativos",   query: "halloween original divertido",
-    filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'] } },
+    filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'], themes: ['fiesta', 'sorpresa', 'noche'] } },
   { month: 9,  from: 21, to: 31, text: "🎃 Halloween y Día de Muertos: celebra con estilo y da un toque único a tus planes",        path: "/perfil/creativos",   query: "halloween original divertido",
-    filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'] } },
+    filter: { profiles: ['creativos', 'mejor_amigo'], priceRanges: ['under15', '15-35'], useContexts: ['fiesta', 'noche', 'compartir'], themes: ['fiesta', 'sorpresa', 'noche'] } },
 
   // ─── NOVIEMBRE ───────────────────────────────────────────────────
   // Otoño avanzado, Navidad (25 dic)
   { month: 10, from: 1,  to: 14, text: "🍂 Noviembre es tiempo de cuidar a los tuyos antes de que llegue el ajetreo navideño",      path: "/perfil/nuevo_hogar", query: "hogar cuidado personal confort",
-    filter: { profiles: ['nuevo_hogar', 'vidaconsciente', 'cocinillas'], priceRanges: ['15-35', '35-70'], useContexts: ['casa', 'autocuidado', 'calma'] } },
+    filter: { profiles: ['nuevo_hogar', 'vidaconsciente', 'cocinillas'], priceRanges: ['15-35', '35-70'], useContexts: ['casa', 'autocuidado', 'calma'], themes: ['hogar', 'bienestar', 'descanso'] } },
   { month: 10, from: 15, to: 30, text: "🎄 Navidad (25 dic): adelántate y vive diciembre con calma, acierto y sin estrés",          path: "/perfil/amigo_invisible", query: "navidad regalos amigo invisible",
-    filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['detalle', 'celebracion', 'compartir'] } },
+    filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['detalle', 'celebracion', 'compartir'], themes: ['navidad', 'celebracion', 'detalle', 'familia'] } },
 
   // ─── DICIEMBRE ───────────────────────────────────────────────────
   // Navidad (25 dic), Reyes (6 ene)
