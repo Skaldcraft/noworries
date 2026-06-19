@@ -5916,5 +5916,63 @@
       "tecnologia",
       "bienestar"
     ]
+  },
+  {
+    "id": "for-celebration-15-35-nevera-portatil",
+    "recipient": "PARA CELEBRACIONES",
+    "emoji": "🎉",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B082MZ2QJX",
+    "product_name": "Nevera portátil Grande pasiva de Alto Rendimiento",
+    "justification": "Nunca subestimes el poder de una nevera portátil en una celebración. Cuando el sol aprieta, la música suena y todo el mundo tiene sed, ser quien saca las bebidas frías te convierte automáticamente en el anfitrión del año. Ligera, sin BPA y con 15 litros de capacidad que mantiene el frío hasta 1 día, esta nevera es el comodín definitivo para cualquier plan: acampada, eventos deportivos, comidas en el campo o simplemente llevar el picnic al eclipse.",
+    "why_it_works": "Nevera portátil ligera con aislamiento de alto rendimiento para mantener el contenido fresco durante hasta 1 día. Asa para transportar con 1 sola mano. Ideal para viajes largos, acampada, eventos deportivos y transporte de alimentos y bebidas. A pesar de la finura de las paredes, lo que crea más espacio para una mejor refrigeración, posee una excelente estabilidad. Interior sin BPA (norma EN 12456). Dimensiones (ext./int.): 39 x 31 x 27 cm / 32 x 25 x 21 cm. Peso: 2,5 kg. Capacidad: 15 litros.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B082MZ2QJX/?tag=skaldcraft-21",
+    "image": "/images/nevera-portatil.webp",
+    "classification": {
+      "primary_profile": "celebraciones",
+      "secondary_profiles": [
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "aire_libre",
+        "compartir",
+        "aventura"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "medio",
+      "editorial_note": "Nevera de alto rendimiento perfecta para celebraciones al aire libre y planes improvisados donde mantener bebidas y comida fresca marca la diferencia."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "eventTags": [
+      "eclipse-2026"
+    ],
+    "useCaseTags": [
+      "picnic",
+      "excursion"
+    ],
+    "searchTerms": [
+      "nevera portatil",
+      "nevera pasiva",
+      "frio",
+      "acampada",
+      "picnic",
+      "eclipse",
+      "bebidas"
+    ],
+    "bannerThemes": [
+      "aire-libre",
+      "aventura",
+      "fiesta"
+    ]
   }
 ]

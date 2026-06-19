@@ -33,11 +33,8 @@ const REPORT  = process.argv.includes('--report');
 
 const SUPPORTED = new Set(['.jpg', '.jpeg', '.png']);
 
-// Max dimensions for gift card images:
-// GiftCard: max-height 160px, max-width ~220px displayed → 2× DPI + hover scale-105 → 480px bounding box
-// ThemedGiftCard: max-height 180px, max-width ~220px → same 480px bounding box covers both
-const MAX_W = 480;
-const MAX_H = 480;
+const MAX_W = 520;
+const MAX_H = 520;
 
 // cabecera.jpg is a video poster used full-width inside Tailwind's `container` (~1280px)
 const HERO_W = 1280;

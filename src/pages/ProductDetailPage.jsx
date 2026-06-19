@@ -412,31 +412,8 @@ function ProductDetailPage() {
                         )}
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:items-start">
-                            {/* Product Image Section */}
-                            <div className="order-2 lg:order-1 lg:sticky lg:top-[100px]">
-                                <a
-                                    href={product.affiliate_url_format}
-                                    target="_blank"
-                                    rel="noopener noreferrer sponsored"
-                                    className="block bg-white rounded-3xl shadow-xl p-12 border border-[#E7E5E4] transition-transform duration-200 hover:-translate-y-1 hover:shadow-2xl"
-                                    style={{ textDecoration: 'none' }}
-                                >
-                                    <div className="flex items-center justify-center aspect-square">
-                                        <img
-                                            src={getImageUrl(product.image)}
-                                            alt={product.product_name}
-                                            className="max-h-full max-w-full object-contain"
-                                            width="500"
-                                            height="500"
-                                            loading="eager"
-                                            decoding="async"
-                                        />
-                                    </div>
-                                </a>
-                            </div>
-
-                            {/* Product Info Section */}
-                            <div className="order-1 lg:order-2 space-y-10">
+                            {/* Name + Price (first on mobile, right column on desktop) */}
+                            <div className="lg:col-start-2">
                                 <div className="space-y-4">
                                     <div className="flex flex-wrap items-center gap-3">
                                         {productBadges.map((badge) => (
@@ -462,7 +439,33 @@ function ProductDetailPage() {
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
+                            {/* Image (second on mobile, left column on desktop) */}
+                            <div className="lg:sticky lg:top-[100px]">
+                                <a
+                                    href={product.affiliate_url_format}
+                                    target="_blank"
+                                    rel="noopener noreferrer sponsored"
+                                    className="block bg-white rounded-3xl shadow-xl p-12 border border-[#E7E5E4] transition-transform duration-200 hover:-translate-y-1 hover:shadow-2xl"
+                                    style={{ textDecoration: 'none' }}
+                                >
+                                    <div className="flex items-center justify-center aspect-square">
+                                        <img
+                                            src={getImageUrl(product.image)}
+                                            alt={product.product_name}
+                                            className="max-h-full max-w-full object-contain"
+                                            width="500"
+                                            height="500"
+                                            loading="eager"
+                                            decoding="async"
+                                        />
+                                    </div>
+                                </a>
+                            </div>
+
+                            {/* Rest of content (third on mobile, right column on desktop) */}
+                            <div className="lg:col-start-2 space-y-10">
                                 <div className="bg-amber-50 rounded-3xl p-10 border border-amber-100 relative shadow-inner">
                                     <Quote className="absolute top-6 left-6 text-amber-200" size={56} />
                                     <div className="relative z-10">
@@ -584,44 +587,13 @@ function ProductDetailPage() {
                                 </div>
 
                                 {profile && (
-                                    <div className="pt-8 border-t border-[#E7E5E4]">
-                                        {product?.classification?.use_contexts?.length > 0 && (
-                                            <>
-                                                <h4 className="text-[13px] font-bold text-[#78716C] uppercase tracking-widest mb-4 italic">
-                                                    Mejor para
-                                                </h4>
-                                                <div className="flex flex-wrap gap-2.5 mb-4">
-                                                    {product.classification.use_contexts.map((ctx) => (
-                                                        <span
-                                                            key={ctx}
-                                                            className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)]"
-                                                        >
-                                                            {USE_CONTEXT_LABELS[ctx] || ctx}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </>
-                                        )}
-
-                                        {relatedProfiles.length > 0 && (
-                                            <div className="space-y-3">
-                                                <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#A8A29E]">
-                                                    También puede encajar para
-                                                </p>
-                                                <div className="flex flex-wrap gap-2.5">
-                                                    {relatedProfiles.map((relatedProfile) => (
-                                                        <Link
-                                                            key={relatedProfile.id}
-                                                            to={relatedProfile.path}
-                                                            className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCD34D] hover:bg-[#FFF7ED] hover:text-[#9A3412]"
-                                                        >
-                                                            {relatedProfile.title}
-                                                        </Link>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
+                                    <Link
+                                        to={profilePath}
+                                        className="flex items-center justify-center gap-3 w-full bg-white hover:bg-[#FAFAF9] text-[#1C1917] py-5 rounded-2xl text-[18px] font-bold transition-all duration-300 shadow-md hover:-translate-y-1 transform active:scale-95 group border border-[#E7E5E4]"
+                                        style={{ textDecoration: 'none' }}
+                                    >
+                                        <ArrowLeft size={18} /> Volver a {profile.title}
+                                    </Link>
                                 )}
                             </div>
                         </div>
