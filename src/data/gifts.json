@@ -5974,5 +5974,63 @@
       "aventura",
       "fiesta"
     ]
+  },
+  {
+    "id": "for-best-friend-15-35-velas-perfumadas",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "👯‍♂️",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B09T9H5686",
+    "product_name": "Velas Perfumadas Juego de 8 Piezas, Velas Aromáticas Decorativas, Cera de Soja Natural",
+    "justification": "Un juego de 8 velas perfumadas de soja natural suena a detalle pequeño, pero cuando quien las recibe abre la caja y descubre fragancias como Batido de sandía, Lavanda o Champán de rosas, el momento se convierte en una experiencia sensorial completa. Es el tipo de regalo que demuestra que has pensado en sus gustos, en su espacio y en cómo quiere sentirse. Perfecto para una mejor amiga que merece un detalle bonito, sin necesidad de ocasión.",
+    "why_it_works": "Hechas con cera de soja 100% natural y aceites esenciales, sin tintes ni colorantes artificiales, estas velas arden sin humo y desprenden un aroma rico y duradero. Cada vela viene en un bote con diseño artístico reutilizable como joyero, maceta o decoración. El juego incluye 8 fragancias distintas en una caja de regalo lista para entregar. Es un acierto seguro para cualquier persona que aprecie los pequeños placeres, la decoración del hogar y los ambientes acogedores.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09T9H5686/?tag=skaldcraft-21",
+    "image": "/images/velas-perfumadas.webp",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "secondary_profiles": [
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "casa",
+        "bienestar",
+        "relax"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Juego de 8 velas de soja natural con fragancias variadas en caja regalo. Ideal para detalle bonito sin necesidad de ocasión especial."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "eventTags": [
+      "eclipse-2026"
+    ],
+    "useCaseTags": [
+      "relax",
+      "hogar"
+    ],
+    "searchTerms": [
+      "velas perfumadas",
+      "velas soja",
+      "velas aromaticas",
+      "juego velas",
+      "regalo mujer",
+      "decoracion hogar",
+      "aroma"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "bienestar",
+      "relax"
+    ]
   }
 ]
