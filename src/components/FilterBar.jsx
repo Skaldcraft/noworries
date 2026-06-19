@@ -43,6 +43,7 @@ function FilterBar({ onFilterChange, activeFilters }) {
     creativos: 'personality',
     nuevo_hogar: 'occasion',
     nuevo_trabajo: 'occasion',
+    celebraciones: 'occasion',
     amigo_invisible: 'occasion',
     sin_ocasion_especial: 'occasion',
     nueva_etapa: 'occasion',

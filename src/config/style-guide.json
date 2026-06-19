@@ -160,6 +160,14 @@
             "exclusions": ["tallas", "íntimo", "estética marcada", "dependiente de afición"],
             "examples": ["gadgets de escritorio curiosos", "objetos de confort universales", "detalles sensoriales básicos"]
         },
+        "celebraciones": {
+            "title": "CELEBRACIONES",
+            "public_description": "Regalos para celebraciones: cumpleaños, fiestas, Nochevieja y cualquier ocasión que merezca un brindis. Ideas que ponen la guinda al pastel y hacen que el momento sea inolvidable.",
+            "description": "Celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o Nochevieja. Alegre, festivo y compartible. Evitar lo demasiado personal, íntimo o serio. Priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta.",
+            "keywords": ["fiesta", "celebración", "cumpleaños", "alegre", "festivo", "compartir"],
+            "exclusions": ["íntimo", "personal marcado", "tallas", "serio"],
+            "examples": ["máquina de fuegos fríos", "altavoz portátil", "karaoke", "farolillos voladores", "juegos de fiesta"]
+        },
         "nuevo_hogar": {
             "title": "NUEVO HOGAR",
             "public_description": "Detalles bonitos y útiles para convertir cajas en calma.",

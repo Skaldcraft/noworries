@@ -28,13 +28,14 @@ export const idToProfileMap = {
   'just-because': 'sin_ocasion_especial',
   'for-sinocasionespecial': 'sin_ocasion_especial',
   'for-someone-who-has-everything': 'quien_lo_tiene_todo',
+  'for-celebration': 'celebraciones',
   'basicos-utiles': 'basicos_utiles'
 };
 
 export const PROFILE_DISPLAY_ORDER = [
   'pareja', 'mama', 'papa', 'mejor_amigo', 'abuelos', 'bebes', 'ninos', 'adolescentes', 'companeros',
   'mascotas', 'para_videojugadores', 'gente_tecnologica', 'deportistas', 'vidaconsciente', 'viajeros', 'cocinillas', 'creativos',
-  'amigo_invisible', 'nuevo_hogar', 'nueva_etapa', 'sin_ocasion_especial',
+  'amigo_invisible', 'celebraciones', 'nuevo_hogar', 'nueva_etapa', 'sin_ocasion_especial',
   'quien_lo_tiene_todo', 'basicos_utiles',
 ];
 
@@ -58,6 +59,7 @@ export const profileDisplayLabels = {
   cocinillas: 'Para cocinillas',
   creativos: 'Para creativos y lectores',
   amigo_invisible: '🕵️‍♂️',
+  celebraciones: 'Para celebraciones',
   nueva_etapa: 'Nueva etapa',
   sin_ocasion_especial: 'Un detalle sin más',
   quien_lo_tiene_todo: '🪄',
@@ -86,6 +88,7 @@ export const profileSEOTitles = {
   nuevo_hogar: 'Regalos para nuevo hogar — detalles para estrenar casa con buen pie',
   amigo_invisible: 'Regalos para amigo invisible — ideas originales con presupuesto ajustado',
   sin_ocasion_especial: 'Regalos sin ocasión especial — un detalle bonito sin necesitar motivo',
+  celebraciones: 'Regalos para celebraciones — ideas para cumpleaños, fiestas y ocasiones especiales',
   nueva_etapa: 'Regalos para una nueva etapa — para despedidas, ascensos y cambios que se celebran',
   basicos_utiles: 'Regalos básicos y útiles — cosas que se usan todos los días y siempre se agradecen',
 };
@@ -112,6 +115,7 @@ export const profileMetaDescriptions = {
   nuevo_hogar: 'Regalos para estrenar hogar que hacen la casa acogedora desde el primer día. Detalles prácticos y bonitos para empezar bien.',
   amigo_invisible: 'Regalos para amigo invisible que se notan pensados, no escogidos con prisas. Ideas originales con presupuesto ajustado.',
   sin_ocasion_especial: 'Regalos sin ocasión especial para cuando quieres hacer un detalle. Cosas prácticas y bonitas que cualquiera agradece.',
+  celebraciones: 'Regalos para celebraciones: cumpleaños, fiestas y ocasiones especiales. Ideas originales que ponen la guinda al pastel y hacen que el momento sea aún más especial.',
   nueva_etapa: 'Regalos para una nueva etapa: trabajo, mudanza o despedida. Ideas para celebrar cambios con un detalle con significado.',
   basicos_utiles: 'Ideas de regalo prácticas y seguras para cuando no hay tiempo. Auriculares, baterías y organizadores que siempre vienen bien.',
 };
@@ -137,6 +141,7 @@ export const PROFILE_EMOJI_MAP = {
   cocinillas: '👨‍🍳',
   creativos: '🎨',
   amigo_invisible: '🕵️‍♂️',
+  celebraciones: '🎉',
   nuevo_hogar: '🏡',
   nueva_etapa: '🌟',
   sin_ocasion_especial: '🎁',
@@ -236,6 +241,7 @@ export const profileSegmentById = {
 
   nuevo_hogar: 'occasion',
   amigo_invisible: 'occasion',
+  celebraciones: 'occasion',
   sin_ocasion_especial: 'occasion',
   nueva_etapa: 'occasion',
   basicos_utiles: 'occasion',
@@ -297,10 +303,11 @@ export const relatedProfilesMap = {
   creativos: ['mejor_amigo', 'sin_ocasion_especial', 'cocinillas'],
   quien_lo_tiene_todo: ['basicos_utiles', 'sin_ocasion_especial', 'pareja'],
   nuevo_hogar: ['cocinillas', 'mama', 'sin_ocasion_especial'],
-  amigo_invisible: ['companeros', 'sin_ocasion_especial'],
+  amigo_invisible: ['companeros', 'celebraciones', 'sin_ocasion_especial'],
+  celebraciones: ['mejor_amigo', 'nueva_etapa', 'sin_ocasion_especial'],
   sin_ocasion_especial: ['creativos', 'mejor_amigo', 'basicos_utiles', 'quien_lo_tiene_todo'],
-  nueva_etapa: ['nuevo_hogar', 'companeros', 'viajeros', 'basicos_utiles'],
-  basicos_utiles: ['sin_ocasion_especial', 'quien_lo_tiene_todo', 'papa'],
+  nueva_etapa: ['nuevo_hogar', 'celebraciones', 'companeros', 'viajeros', 'basicos_utiles'],
+  basicos_utiles: ['sin_ocasion_especial', 'quien_lo_tiene_todo', 'papa', 'celebraciones'],
 };
 
 // Perfiles agregados: agrupan productos de varios perfiles internos
