@@ -1070,6 +1070,58 @@
     ]
   },
   {
+    "id": "for-best-friend-15-35-encendedor-zippo",
+    "recipient": "PARA TU MEJOR AMIGO/A",
+    "emoji": "🔥",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0764N3B64",
+    "product_name": "Encendedor Zippo a Prueba de Viento — Modelo Ace of Spades",
+    "justification": "Un Zippo no es un mechero cualquiera: tiene ese clic inconfundible que aparece en el cine, la música y la cultura pop desde hace décadas. Con un mejor amigo o amiga funciona muy bien porque mezcla utilidad real con un punto de estilo que no necesita explicación. El diseño Ace of Spades y el acabado Iron Stone le dan un carácter atrevido que encaja con quien aprecia los objetos con historia.",
+    "why_it_works": "El mejor amigo que sale al campo, hace barbacoa o simplemente disfruta del ritual de encender una vela en casa termina usando un mechero genérico que se pierde cada dos semanas. Este Zippo cambia eso: su llama a prueba de viento enciende en cualquier condición, se recarga con gasolina y tiene garantía de por vida. Cada vez que lo usa, el clic al abrirlo recuerda que no es un encendedor cualquiera, y el diseño de póker genera comentario allí donde aparece. El primero que recibe uno en el grupo acaba siendo el que lo enciende todo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0764N3B64/?tag=skaldcraft-21",
+    "image": "/images/encendedor-prueba-viento.webp",
+    "classification": {
+      "primary_profile": "mejor_amigo",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "aire_libre",
+        "acampada",
+        "noche",
+        "fiesta"
+      ],
+      "effort_level": "minimo",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Clásico Zippo con diseño de póker: llama a prueba de viento, recargable y con garantía de por vida. Ideal para amistades que disfrutan del aire libre y los objetos con personalidad."
+    },
+    "derived": {
+      "editorial_slot": "practicidad_alta"
+    },
+    "searchTerms": [
+      "encendedor",
+      "zippo",
+      "mechero",
+      "viento",
+      "poker",
+      "fumador",
+      "acampada",
+      "barbacoa",
+      "fuego",
+      "coleccionista"
+    ],
+    "bannerThemes": [
+      "fiesta",
+      "aire-libre",
+      "noche"
+    ]
+  },
+  {
     "id": "for-best-friend-35-70-juego-escape-cluebox",
     "recipient": "PARA TU MEJOR AMIGO/A",
     "emoji": "👯‍♂️",
