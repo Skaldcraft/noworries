@@ -1118,7 +1118,9 @@
     "bannerThemes": [
       "fiesta",
       "aire-libre",
-      "noche"
+      "noche",
+      "verbena",
+      "noche-magica"
     ]
   },
   {
@@ -2837,7 +2839,8 @@
     "bannerThemes": [
       "tecnologia",
       "musica",
-      "fiesta"
+      "fiesta",
+      "verbena"
     ]
   },
   {
@@ -3164,7 +3167,8 @@
     "bannerThemes": [
       "juego",
       "aire-libre",
-      "fiesta"
+      "fiesta",
+      "verbena"
     ]
   },
   {
@@ -3855,7 +3859,9 @@
     "bannerThemes": [
       "viaje",
       "escapada",
-      "aire-libre"
+      "aire-libre",
+      "fiesta",
+      "verbena"
     ]
   },
   {
@@ -4975,9 +4981,6 @@
     "profileTags": [
       "mejor_amigo"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos",
       "aficionado-experto"
@@ -4991,7 +4994,11 @@
       "atm gaming"
     ],
     "bannerThemes": [
-      "fiesta"
+      "juego",
+      "noche"
+    ],
+    "eventTags": [
+      "mundial-2026"
     ]
   },
   {
@@ -5039,8 +5046,7 @@
     ],
     "bannerThemes": [
       "juego",
-      "aire-libre",
-      "fiesta"
+      "aire-libre"
     ]
   },
   {
@@ -5078,9 +5084,6 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa"
     ],
@@ -5095,8 +5098,10 @@
     ],
     "bannerThemes": [
       "cocina",
-      "hogar",
-      "fiesta"
+      "hogar"
+    ],
+    "eventTags": [
+      "mundial-2026"
     ]
   },
   {
@@ -5134,9 +5139,6 @@
     "profileTags": [
       "mejor_amigo"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos"
     ],
@@ -5147,8 +5149,10 @@
     ],
     "bannerThemes": [
       "juego",
-      "fiesta",
       "compartir"
+    ],
+    "eventTags": [
+      "mundial-2026"
     ]
   },
   {
