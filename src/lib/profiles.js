@@ -496,7 +496,7 @@ export const getSortedUniqueGifts = (gifts) => {
       const priceDiff = a.__priceRank - b.__priceRank;
       if (priceDiff !== 0) return priceDiff;
 
-      return a.__sourceIndex - b.__sourceIndex;
+      return b.__sourceIndex - a.__sourceIndex;
     });
 };
 
@@ -529,7 +529,7 @@ function sortProfileEntries(a, b) {
   const priceDiff = a.__priceRank - b.__priceRank;
   if (priceDiff !== 0) return priceDiff;
 
-  return a.__sourceIndex - b.__sourceIndex;
+  return b.__sourceIndex - a.__sourceIndex;
 }
 
 function getSelectionScore(gift, selected) {
@@ -585,10 +585,10 @@ function getLegacyProfileGiftCollections(profileGifts) {
   const primary = [...latestByPrice.values()].sort((a, b) => {
     const priceDiff = a.__priceRank - b.__priceRank;
     if (priceDiff !== 0) return priceDiff;
-    return a.__sourceIndex - b.__sourceIndex;
+    return b.__sourceIndex - a.__sourceIndex;
   });
 
-  displaced.sort((a, b) => a.__priceRank - b.__priceRank || a.__sourceIndex - b.__sourceIndex);
+  displaced.sort((a, b) => a.__priceRank - b.__priceRank || b.__sourceIndex - a.__sourceIndex);
 
   return { primary, displaced };
 }
