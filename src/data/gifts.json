@@ -5755,15 +5755,15 @@
     ]
   },
   {
-    "id": "for-invisible-friend-under15-Jammerlappen-coleccionista",
-    "recipient": "PARA AMIGO INVISIBLE",
-    "emoji": "🕵️‍♂️",
+    "id": "for-celebration-under15-jammerlappen-coleccionista",
+    "recipient": "PARA CELEBRACIONES",
+    "emoji": "🎉",
     "tier": "occasion",
     "price_range": "under15",
     "asin": "B0CVKWR81Q",
-    "product_name": "Competir por no llorar",
-    "justification": "Cuando el amigo invisible pide algo con chispa que no se quede en el típico detalle discreto pero olvidable, el DENKRIESEN JAMMERLAPPEN en Edición de coleccionista lo borda: risas, pique y movimiento en la mesa desde la primera ronda, sin necesidad de mucho presupuesto.",
-    "why_it_works": "En toda reunión de amigos llega el momento en que la conversación se apaga y alguien termina mirando el móvil. Este juego de cartas la reactiva al instante con cartas de acción que obligan a moverse, reír y competir por no llorar. La edición coleccionista en caja metálica y las cartas resistentes al desgarro aguantan el ritmo de muchas partidas. Quien lo recibe lo estrena en la primera quedada y se convierte en el centro del plan sin haberlo planeado.",
+    "product_name": "Competir por no llorar — Edición coleccionista",
+    "justification": "En cualquier celebración siempre hay un momento en que la conversación se aplana y alguien saca el móvil. Este juego evita ese bajón: cartas de acción, risas y una dinámica absurda que obliga a todos a participar. Se saca en la primera ronda de la fiesta y no se guarda hasta que alguien pide tregua.",
+    "why_it_works": "Las fiestas en casa necesitan algo que encienda el grupo cuando la música de fondo ya no basta. Competir por no llorar funciona porque mezcla cartas de acción con pruebas que nadie espera: desde contar una historia triste sin reírse hasta imitar a alguien sin hablar. Cada ronda es rápida, el que pierde provoca más risas que el que gana, y la edición coleccionista en caja metálica aguanta el ritmo de muchas celebraciones. La primera partida no termina hasta que todos han participado, y la segunda empieza antes de que nadie se dé cuenta.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0CVKWR81Q/?tag=skaldcraft-21",
@@ -5778,6 +5778,38 @@
       "promotion_priority": "alta",
       "blockers": [],
       "why_here": "Juego de cartas con personalidad, humor y formato coleccionista que encaja en amigo invisible y también como detalle divertido para amigos."
-    }
+    },
+    "classification": {
+      "primary_profile": "celebraciones",
+      "gift_type": "juego",
+      "use_contexts": [
+        "fiesta",
+        "juego",
+        "casa",
+        "compartir"
+      ],
+      "effort_level": "minimo",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Juego de cartas para fiestas que activa la risa y el pique sano desde la primera ronda."
+    },
+    "bannerThemes": [
+      "fiesta",
+      "juego",
+      "noche"
+    ],
+    "searchTerms": [
+      "juego de cartas",
+      "fiesta",
+      "reir",
+      "competir",
+      "amigos",
+      "party game",
+      "coleccionista",
+      "jammerlappen"
+    ]
   }
 ]
