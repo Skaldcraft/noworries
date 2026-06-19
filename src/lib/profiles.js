@@ -165,7 +165,7 @@ export function getProfileEmoji(giftId) {
 // Perfiles que actúan como accesos destacados, no como categorías taxonómicas
 export const featuredAccessProfiles = ['basicos_utiles', 'quien_lo_tiene_todo'];
 
-export const hiddenProfiles = ['despedida', 'nuevotrabajo'];
+export const hiddenProfiles = ['despedida', 'nuevo_trabajo'];
 
 export const profileFAQ = {
   mama: [
