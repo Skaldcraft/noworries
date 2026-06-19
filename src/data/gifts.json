@@ -3806,6 +3806,59 @@
     ]
   },
   {
+    "id": "for-traveler-under15-vasos-plastico-duro",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🪪",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B084HDPNY5",
+    "product_name": "Neo vasos plástico duro 30 x 250 ml — reutilizables",
+    "justification": "Cuando alguien viaja mucho o disfruta del aire libre, los detalles que marcan la diferencia son los que evitan el plástico de un solo uso sin ocupar espacio. Este set de 30 vasos reutilizables cabe en cualquier equipaje y convierte un picnic improvisado, una acampada o una terraza al atardecer en un plan más cuidado. Con un viajero o viajera funciona porque resuelve una necesidad real sin que parezca un encargo.",
+    "why_it_works": "La persona que viaja con frecuencia conoce la escena: llegar a un destino, querer montar algo de comer al aire libre y tener que beber en vasos de plástico endeble que se doblan al primer sorbo. Estos vasos de policarbonato resistente aguantan fríos y calientes, son aptos para lavavajillas y ocupan muy poco plegados. La primera vez que se usan en una excursión o en un camping, el dueño del set se convierte en el organizador oficioso del grupo. Y como vienen 30, sobran para compartir.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B084HDPNY5/?tag=skaldcraft-21",
+    "image": "/images/vasos-plastico-duro.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "viaje",
+        "escapada",
+        "aire_libre",
+        "acampada",
+        "fiesta"
+      ],
+      "effort_level": "minimo",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Set de vasos reutilizables irrompibles: ligeros, apilables y perfectos para camping, excursiones o picnics."
+    },
+    "derived": {
+      "editorial_slot": "practicidad_alta"
+    },
+    "searchTerms": [
+      "vasos",
+      "camping",
+      "viaje",
+      "picnic",
+      "excursion",
+      "reutilizable",
+      "plastico duro",
+      "irrompible",
+      "acampada",
+      "aire libre"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "escapada",
+      "aire-libre"
+    ]
+  },
+  {
     "id": "for-traveler-15-35-almohada-viaje",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚂",
