@@ -61,15 +61,15 @@ export default function EstrellaCard({ product }) {
       <p className="estrella-card__description">{description}</p>
 
       {why_here && (
-        <p className="estrella-card__description"><strong>Por qué aquí tiene sentido:</strong> {why_here}</p>
+        <p className="estrella-card__description"><strong>Por qué puede merecer la pena:</strong> {why_here}</p>
       )}
 
       {best_for && (
-        <p className="estrella-card__description"><strong>Compensa sobre todo si:</strong> {best_for}</p>
+        <p className="estrella-card__description"><strong>Es ideal si...</strong> {best_for}</p>
       )}
 
       {not_ideal_for && (
-        <p className="estrella-card__description"><strong>No tanto si:</strong> {not_ideal_for}</p>
+        <p className="estrella-card__description"><strong>Mejor mira otra sección si...</strong> {not_ideal_for}</p>
       )}
 
       {/* CTA → Amazon */}
