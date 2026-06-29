@@ -203,7 +203,7 @@ function createRateLimit(max, windowSec) {
     },
   });
 }
-const apiRateLimit      = createRateLimit(60, 60);    // 1 req/s global for /api/
+const apiRateLimit      = createRateLimit(600, 60);   // 10 req/s safety net for /api/ (per-route limiters handle granular control)
 const searchRateLimit   = createRateLimit(30, 60);    // 1 req per 2 s
 const suggestRateLimit  = createRateLimit(60, 60);    // 1 req/s
 const searchLogRateLimit = createRateLimit(60, 60);   // 1 req/s

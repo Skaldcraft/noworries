@@ -6036,5 +6036,185 @@
       "bienestar",
       "relax"
     ]
+  },
+  {
+    "id": "for-traveler-35-70-ventilador-portatil",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0D2HQCPX2",
+    "product_name": "Momcozy 8000mAh Ventilador Portátil para Cochecito, Batería de Duración 27H, 360° Rotación, 4 Velocidades, Luz de Noche",
+    "justification": "Un ventilador que aguanta 27 horas, se engancha a cualquier lado y carga por USB es el tipo de detalle práctico que quien viaja con niños pequeños agradece en cada escapada, paseo o día de playa. Para gente viajera encaja porque resuelve justo lo que más se echa en falta cuando el calor aprieta y el plan es estar fuera de casa sin depender de enchufes.",
+    "why_it_works": "Salir con un bebé en verano implica preparar mil cosas, y el calor suele ser la más incómoda de gestionar. Este ventilador Momcozy se engancha al cochecito, a la cuna, a la silla del coche o se coloca sobre cualquier superficie gracias a su trípode flexible, y enciende una brisa continua durante horas sin preocuparte de si quedará batería para la vuelta. Con 8000 mAh, dura hasta 27 horas en velocidad baja y se recarga con cualquier cable USB, así que puede ir cargándose en el coche o con un power bank mientras el peque duerme. El cabezal gira 360° para dirigir el aire donde se necesita, el espacio entre aspas es menor de 5 mm para proteger los dedos del bebé, y la luz nocturna LED con dos modos lo convierte también en un aliado para dormir fuera de casa. El primer día de playa o de paseo con calor se convierte en uno de esos objetos que no sabías que necesitabas hasta que lo tienes.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D2HQCPX2/?tag=skaldcraft-21",
+    "image": "/images/ventilador-portatil.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "secondary_profiles": [
+        "bebes"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "viaje",
+        "verano",
+        "bebe",
+        "escapada"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Ventilador portátil recargable con batería de gran capacidad, trípode flexible y rotación 360° para usar en viajes, paseos y escapadas de verano con bebé."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "searchTerms": [
+      "ventilador",
+      "portatil",
+      "cochecito",
+      "viaje",
+      "bebe",
+      "momcozy",
+      "bateria",
+      "usb",
+      "verano",
+      "cargable",
+      "tripoide",
+      "luz nocturna"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "escapada",
+      "aire-libre",
+      "tecnologia",
+      "practico"
+    ]
+  },
+  {
+    "id": "for-selfcare-15-35-gafas-sol-polarizadas",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B09XBPDKZ1",
+    "product_name": "Gafas de sol polarizadas Hawkers ONE RAW",
+    "justification": "Unas gafas de sol polarizadas con buen diseño, protección UV y materiales más cuidados son un acierto para alguien que elige con conciencia. Para una persona de vida consciente encajan porque combinan bienestar visual con una fabricación más responsable, sin renunciar a la estética.",
+    "why_it_works": "El sol molesta, pero no todas las gafas protegen igual. Este modelo Hawkers ONE RAW, de la colección Made in Spain, lleva lentes fabricadas en material bio tac polarizado, que reduce los reflejos superficiales y la fatiga visual usando componentes menos dependientes del petróleo. Con filtro de categoría 3, absorben entre el 82 % y el 92 % de la luz solar, lo que las hace ideales para conducir, pasear o simplemente estar al aire libre sin entrecerrar los ojos cada dos minutos. La montura de TR90 pesa muy poco y se adapta bien al rostro siendo un diseño unisex que queda bien en casi cualquier persona. Vienen con funda de microfibra y caja, lo que habla de cuidar tanto el producto como al destinatario. Para quien valora la calidad hecha con criterio, recibir unas gafas que protegen su vista con materiales más conscientes tiene mucho más sentido que un simple accesorio de moda rápida.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09XBPDKZ1/?tag=skaldcraft-21",
+    "image": "/images/gafas-sol-polarizadas.webp",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "viaje",
+        "verano",
+        "aire_libre",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Gafas de sol polarizadas con lentes bio tac, montura ligera TR90 y protección UV categoría 3. Diseño atemporal para el día a día."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "vidaconsciente"
+    ],
+    "searchTerms": [
+      "gafas sol",
+      "polarizadas",
+      "hawkers",
+      "one raw",
+      "made in spain",
+      "lentes bio",
+      "proteccion uv",
+      "unisex",
+      "verano",
+      "accesorio",
+      "viaje"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "escapada",
+      "aire-libre",
+      "playa",
+      "moda"
+    ]
+  },
+  {
+    "id": "for-newparents-15-35-toldo-carrito",
+    "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
+    "emoji": "👨‍🍼👩‍🍼",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0F8BHR28Q",
+    "product_name": "Jané Toldo Solar Carrito Bebé UPF 50+, Universal y Elástico, Parasol Transpirable, Protección UV para Cochecito y Capazo",
+    "justification": "Proteger al bebé del sol durante los paseos de verano es una de esas preocupaciones constantes que este toldo resuelve de golpe: se coloca en segundos, se adapta a cualquier carrito y bloquea la radiación UV sin que el bebé pase calor. Para unos nuevos papás tiene mucho sentido porque resuelve una necesidad real con la máxima sencillez sin añadir más peso ni complicación al día a día.",
+    "why_it_works": "Un paseo con bebé en verano implica estar pendiente de si el sol le da de lleno, si la visera del carrito cubre lo suficiente o si hay que cambiar de acera para buscar sombra. Este toldo Jané lo simplifica todo: se engancha al capazo, al portabebés o a la silla de paseo (tanto a favor como en contra de la marcha) con unos ganchos que ajustan en segundos. Su tejido elástico se adapta a cualquier forma sin que queden huecos por donde entre el sol directo, y su protección UPF 50+ bloquea más del 98 % de la radiación UV. Además, al ser transpirable, el aire circula por debajo y el bebé no se sobrecalienta. Cuando termina el paseo, se pliega y cabe en cualquier sitio sin ocupar espacio. Para unos padres que intentan salir a la calle con todo controlado, marca la diferencia entre un paseo agobiante y uno tranquilo.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0F8BHR28Q/?tag=skaldcraft-21",
+    "image": "/images/toldo-carrito.webp",
+    "classification": {
+      "primary_profile": "bebes",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "verano",
+        "paseo",
+        "viaje",
+        "proteccion"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Toldo solar universal con UPF 50+ para carrito de bebé. Se adapta a cualquier silla o capazo, es transpirable y se pliega fácilmente."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "bebes"
+    ],
+    "searchTerms": [
+      "toldo",
+      "carrito",
+      "bebe",
+      "sol",
+      "proteccion solar",
+      "upf 50",
+      "jane",
+      "parasol",
+      "capazo",
+      "verano",
+      "paseo",
+      "universal"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "escapada",
+      "aire-libre",
+      "bebe",
+      "practico",
+      "verano"
+    ]
   }
 ]
