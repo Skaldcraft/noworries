@@ -12,7 +12,13 @@
             "product_title_length": "Mantener product_name corto y legible: idealmente entre 35 y 65 caracteres; evitar titulos excesivamente largos.",
             "price_range_wording": "No mencionar rangos tecnicos o literales (under15, 15-35, 35-70, 70-150) dentro de justification o why_it_works; expresar el precio de forma indirecta (detalle asequible, opcion equilibrada, regalo con presencia, detalle de impacto).",
             "brand_priority": "Solo mencionar marca en titulo y descripcion cuando aporte valor real (prestigio, fiabilidad o electronica) o en rango medio/alto.",
-            "low_range_brand_usage": "En rangos bajos, evitar marca salvo mencion tangencial cuando sea estrictamente util."
+            "low_range_brand_usage": "En rangos bajos, evitar marca salvo mencion tangencial cuando sea estrictamente util.",
+            "product_title_capitalization": "Solo la primera palabra y nombres propios van en mayuscula. El resto en minuscula.",
+            "product_title_brand_removal": "Eliminar marcas del titulo salvo que aporten prestigio, fiabilidad o sean productos de electronica de gama alta.",
+            "product_title_brand_position": "Cuando se incluya marca, colocarla al final del titulo o eliminarla si no aporta valor.",
+            "product_title_accent_consistency": "Usar tildes correctamente en espanol en los titulos de producto (SEO-friendly pero correcto ortograficamente).",
+            "product_title_avoid_technical": "Priorizar terminos de busqueda comprensibles sobre datos tecnicos (detalles en la descripcion).",
+            "product_title_filename_accentless": "Los nombres de archivo de imagen deben ir sin tildes para mantener uniformidad."
         }
     },
     "profiles": {

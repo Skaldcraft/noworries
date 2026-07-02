@@ -16,7 +16,7 @@ const addSizeSuffix = (path, suffix) => {
 };
 
 function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
-  const [imageLoaded, setImageLoaded] = useState(eager);
+  const [imageLoaded, setImageLoaded] = useState(true);
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -95,7 +95,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
                 alt={displayTitle}
                 width="480"
                 height="480"
-                className={`gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto ${imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+                className="gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto opacity-100"
                 style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
                 loading={eager ? 'eager' : 'lazy'}
                 fetchPriority={eager ? 'high' : 'auto'}

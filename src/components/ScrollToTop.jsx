@@ -3,7 +3,19 @@ import { useEffect, useRef } from 'react';
 
 const scrollStore = new Map();
 
+const HOME_SCROLL_ROUTES = [
+    '/perfil/', '/producto/', '/como-funciona', '/aviso-legal',
+    '/politica-privacidad', '/politica-cookies',
+    '/regalos-sin-estres', '/regalos-sin-estrés',
+    '/eclipse-agosto-2026', '/mundial-futbol-2026', '/regalos-contra-el-calor',
+    '/ocasion/', '/editorial/',
+];
+
 const startsWithRoute = (value, route) => String(value || '').startsWith(route);
+
+const doScroll = (top) => window.requestAnimationFrame(() => {
+    window.scrollTo({ top, left: 0, behavior: 'auto' });
+});
 
 const ScrollToTop = () => {
     const { pathname } = useLocation();
@@ -12,25 +24,15 @@ const ScrollToTop = () => {
 
     useEffect(() => {
         const previousPath = previousPathRef.current;
-        const shouldRestoreHomeFromRoute = [
-            '/perfil/',
-            '/producto/',
-            '/como-funciona',
-            '/aviso-legal',
-            '/politica-privacidad',
-            '/politica-cookies',
-            '/regalos-sin-estres',
-            '/regalos-sin-estrés',
-        ].some((route) => startsWithRoute(previousPath, route));
+        const comingFromGuideOrProduct = HOME_SCROLL_ROUTES.some(
+            (route) => startsWithRoute(previousPath, route)
+        );
 
-        // If Home has an explicit saved position, restore it first and skip any forced top reset.
-        if (pathname === '/' && (sessionStorage.getItem('homeShouldRestoreScroll') === '1' || shouldRestoreHomeFromRoute)) {
-            const savedHomeY = Number(sessionStorage.getItem('homeScrollY') || '0');
-            const storedHomeY = Number(scrollStore.get('/') || 0);
-            const targetY = savedHomeY > 0 ? savedHomeY : storedHomeY;
-
-            if (targetY > 0) {
-                window.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
+        if (pathname === '/' && comingFromGuideOrProduct) {
+            const savedY = Number(sessionStorage.getItem('homeScrollY') || 0)
+                || Number(scrollStore.get('/') || 0);
+            if (savedY > 0) {
+                doScroll(savedY);
                 previousPathRef.current = pathname;
                 return;
             }
@@ -38,19 +40,23 @@ const ScrollToTop = () => {
 
         if (navType === 'POP') {
             const savedY = scrollStore.get(pathname);
-            if (typeof savedY === 'number') {
-                window.scrollTo({ top: savedY, left: 0, behavior: 'auto' });
+            if (typeof savedY === 'number' && savedY > 0) {
+                doScroll(savedY);
                 previousPathRef.current = pathname;
                 return;
             }
         }
 
         if (navType !== 'POP') {
-            window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+            doScroll(0);
         }
 
         return () => {
-            scrollStore.set(pathname, window.scrollY || window.pageYOffset || 0);
+            const currentScroll = window.scrollY || window.pageYOffset || 0;
+            scrollStore.set(pathname, currentScroll);
+            if (pathname === '/') {
+                sessionStorage.setItem('homeScrollY', String(currentScroll));
+            }
             previousPathRef.current = pathname;
         };
     }, [navType, pathname]);

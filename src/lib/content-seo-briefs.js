@@ -1,4 +1,5 @@
 import { buildProfilePath } from '@/lib/seo-routes';
+import { isGuideVisible } from '@/config/guide-visibility';
 
 const editorialBriefs = {
   'regalos-despedida': {
@@ -106,10 +107,22 @@ const occasionBriefs = {
   },
 };
 
+function withVisibleRelatedLinks(brief) {
+  if (!brief) return null;
+  const relatedLinks = Array.isArray(brief.relatedLinks)
+    ? brief.relatedLinks.filter((item) => isGuideVisible(item.to))
+    : [];
+
+  return {
+    ...brief,
+    relatedLinks,
+  };
+}
+
 export function getEditorialSeoBrief(slug) {
-  return editorialBriefs[slug] || null;
+  return withVisibleRelatedLinks(editorialBriefs[slug] || null);
 }
 
 export function getOccasionSeoBrief(slug) {
-  return occasionBriefs[slug] || null;
+  return withVisibleRelatedLinks(occasionBriefs[slug] || null);
 }

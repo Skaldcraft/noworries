@@ -7,11 +7,6 @@ export default function ThemedGiftCard({ gift }) {
   const displayTitle = (gift.product_name || '').replace(/ \(ASIN: .*\)/g, '');
 
   const handleClick = () => {
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
-      sessionStorage.setItem('homeShouldRestoreScroll', '1');
-    }
-
     const productPath = buildProductPath(gift.asin);
     if (productPath) {
       navigate(productPath);

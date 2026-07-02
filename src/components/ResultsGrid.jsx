@@ -54,7 +54,10 @@ function getTokenForms(token) {
 function tokenMatchesEntry(token, entry) {
   if (entry === token) return true;
   if (token.length >= 4 && entry.startsWith(token)) return true; // 'auricular' -> 'auriculares'
-  if (entry.length >= 4 && token.startsWith(entry)) return true; // 'mantas' -> 'manta'
+  if (entry.length >= 4 && token.startsWith(entry)) {
+    const suffix = token.slice(entry.length);
+    if (suffix === 's' || suffix === 'es') return true; // 'mantas' -> 'manta', 'relojes' -> 'reloj'
+  }
   if (token.length >= 4 && entry.length >= 4) return isLikelyTypoMatch(token, entry);
   return false;
 }
@@ -107,10 +110,12 @@ function ResultsGridInner({
     }).catch(() => { /* silent — never block the UI */ });
   }, [isServerSearchActive, budget, profileId]);
 
+  const PRICE_RANK = { under15: 0, '15-35': 1, '35-70': 2, '70-150': 3 };
+
   const filteredByFilters = useMemo(() => {
     const budgetRange = BUDGET_RANGE_MAP[budget] || budget;
 
-    return filterSourceGifts.filter((gift) => {
+    const matched = filterSourceGifts.filter((gift) => {
       // Always derive normalized profileId for filtering
       const normalizedProfileId = getProfileIdFromGiftId(gift.id);
       const giftTier = profileSegmentById[normalizedProfileId] || gift.tier || 'all';
@@ -124,6 +129,39 @@ function ResultsGridInner({
 
       return tierMatch && budgetMatch && profileMatch;
     });
+
+    // When a profile filter is active, sort by featured + date_added (newest first),
+    // then limit to max 3 products per price range.
+    if (profileId !== 'all' && profileId) {
+      // Sort: featured products first, then by date_added descending
+      matched.sort((a, b) => {
+        if (a.featured && !b.featured) return -1;
+        if (!a.featured && b.featured) return 1;
+        const dateA = a.date_added ? new Date(a.date_added).getTime() : 0;
+        const dateB = b.date_added ? new Date(b.date_added).getTime() : 0;
+        return dateB - dateA;
+      });
+
+      // Group by price_range and keep max 3 per group
+      const groups = new Map();
+      for (const gift of matched) {
+        const range = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+        if (!groups.has(range)) groups.set(range, []);
+        const group = groups.get(range);
+        if (group.length < 3) group.push(gift);
+      }
+
+      // Flatten in price order
+      const PRICE_ORDER = ['under15', '15-35', '35-70', '70-150'];
+      const result = [];
+      for (const range of PRICE_ORDER) {
+        const group = groups.get(range);
+        if (group) result.push(...group);
+      }
+      return result;
+    }
+
+    return matched;
   }, [budget, filterSourceGifts, profileId, tier]);
 
 
@@ -159,14 +197,28 @@ function ResultsGridInner({
   const visibleGifts = useMemo(() => {
     if (!searchQuery.trim()) return filteredByFilters;
 
-    // When server search is active, results are already keyword-matched by the server.
-    // Apply active filters (budget/profile/tier) and return directly — no client re-filter.
-    if (isServerSearchActive) return filteredByFilters;
-
     const cleanTokens = tokenizeQuery(searchQuery).filter(
       (t) => t && !SEARCH_STOP_TERMS.has(t)
     );
     if (cleanTokens.length === 0) return filteredByFilters;
+
+    // Apply client-side keyword filter as safety net regardless of server search.
+    // This prevents unrelated products from appearing when the server returns a superset.
+    const clientTierA = filteredByFilters.filter((gift) => {
+      const corpus = buildGiftCorpus(gift);
+      const corpusTokens = corpus.split(' ').filter(Boolean);
+      return cleanTokens.every((token) =>
+        getTokenForms(token).some((form) =>
+          corpusTokens.some((entry) => tokenMatchesEntry(form, entry))
+        )
+      );
+    });
+
+    // When server search is active, prefer server results but filter through client keywords.
+    if (isServerSearchActive) {
+      if (clientTierA.length > 0) return clientTierA;
+      return filteredByFilters;
+    }
 
     // Tier A (strict AND): use if any results found
     if (tierAGifts.length > 0) return tierAGifts;
@@ -235,6 +287,12 @@ function ResultsGridInner({
     return () => clearTimeout(logTimerRef.current);
   }, [searchQuery, visibleGifts.length, tierAGifts.length, isServerSearchActive, logClientSearch]);
 
+  const isLandingView = searchQuery.trim().length === 0
+    && (tier === 'all' || !tier)
+    && (budget === 'all' || !budget)
+    && (profileId === 'all' || !profileId)
+    && !bannerTitle;
+
   const dedupedVisibleGifts = useMemo(() => {
     const seen = new Set();
     const deduped = [];
@@ -246,12 +304,6 @@ function ResultsGridInner({
       deduped.push(gift);
     });
 
-    const isLandingView = searchQuery.trim().length === 0
-      && (tier === 'all' || !tier)
-      && (budget === 'all' || !budget)
-      && (profileId === 'all' || !profileId)
-      && !bannerTitle;
-
     // Safety net only for unfiltered landing view.
     if (!isLandingView) {
       return deduped;
@@ -260,7 +312,19 @@ function ResultsGridInner({
     // Landing view: keep the **last** (newest) product per profile+price range.
     // Delegated to profiles.js for a single source of truth.
     return getLatestPerProfileRange(deduped);
-  }, [budget, profileId, searchQuery, tier, visibleGifts]);
+  }, [budget, isLandingView, profileId, searchQuery, tier, visibleGifts]);
+
+  const flatOrderedGifts = useMemo(() => {
+    if (!isLandingView) return dedupedVisibleGifts;
+    // Preserve the original grouped-by-profile order but render as flat grid.
+    const groups = new Map();
+    dedupedVisibleGifts.forEach((gift) => {
+      const profile = getProfileIdFromGiftId(gift.id) || 'unknown';
+      if (!groups.has(profile)) groups.set(profile, []);
+      groups.get(profile).push(gift);
+    });
+    return [...groups.values()].flat();
+  }, [dedupedVisibleGifts, isLandingView]);
 
   useEffect(() => {
     if (onFetchProducts && dedupedVisibleGifts.length > 0) {
@@ -474,7 +538,7 @@ function ResultsGridInner({
       ) : (
         <>
           <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-            {dedupedVisibleGifts.map((gift, index) => (
+            {flatOrderedGifts.map((gift, index) => (
               <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
                 <MemoGiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} eager={index < 12} />
               </div>

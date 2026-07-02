@@ -5,6 +5,8 @@ import GuidesSection from '@/components/GuidesSection';
 import ThemedProductGroups from '@/components/ThemedProductGroups';
 import EstrellaCard from '@/components/EstrellaCard';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
+import { getImageUrl } from '@/utils/getImageUrl';
+import './ThemedPageTemplate.css';
 
 function HtmlBlock({ as: Tag = 'p', className, html }) {
   if (!html) return null;
@@ -18,25 +20,62 @@ function getButtonClassName(variant = 'primary') {
   return 'worldcup-guide__btn worldcup-guide__btn--primary';
 }
 
-function SectionCards({ cards = [] }) {
+function SectionCards({ cards = [], columns = 2 }) {
   if (!cards.length) return null;
 
   return (
-    <div className="worldcup-guide__grid worldcup-guide__grid--2">
-      {cards.map((card) => (
-        <article className="worldcup-guide__card" key={card.title}>
-          <h3>{card.title}</h3>
-          <HtmlBlock html={card.html} />
-          <HtmlBlock html={card.detailHtml} />
-          {card.href && (
-            <div className="worldcup-guide__cta-row">
-              <a href={card.href} className="worldcup-guide__btn worldcup-guide__btn--outline">
-                {card.ctaText || 'Ver regalos'}
+    <div className={`worldcup-guide__grid worldcup-guide__grid--${columns}`}>
+      {cards.map((card) => {
+        if (card.amazon_url) {
+          return (
+            <article className="themed-gift-card" key={card.title}>
+              <div className="themed-gift-card__image-wrap">
+                <a
+                  href={card.amazon_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="themed-gift-card__image-action"
+                  aria-label={`Abrir producto en Amazon: ${card.title}`}
+                >
+                  <img
+                    src={getImageUrl(card.image_url)}
+                    alt={card.title}
+                    className="themed-gift-card__image"
+                    loading="lazy"
+                    width="300"
+                    height="300"
+                  />
+                </a>
+              </div>
+              <h3 className="themed-gift-card__title">{card.title}</h3>
+              <p className="themed-gift-card__snippet">{card.html}</p>
+              <a
+                href={card.amazon_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="themed-gift-card__button"
+                aria-label={`Ver en Amazon: ${card.title}`}
+              >
+                Ver producto en Amazon
               </a>
-            </div>
-          )}
-        </article>
-      ))}
+            </article>
+          );
+        }
+        return (
+          <article className="worldcup-guide__card" key={card.title}>
+            <h3>{card.title}</h3>
+            <HtmlBlock html={card.html} />
+            <HtmlBlock html={card.detailHtml} />
+            {card.href && (
+              <div className="worldcup-guide__cta-row">
+                <a href={card.href} className="worldcup-guide__btn worldcup-guide__btn--outline">
+                  {card.ctaText || 'Ver regalos'}
+                </a>
+              </div>
+            )}
+          </article>
+        );
+      })}
     </div>
   );
 }
@@ -151,12 +190,12 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
             </div>
           ) : null}
           <nav className="worldcup-guide__cta-row worldcup-guide__cta-row--center" aria-label="Secciones de la guía">
-            {guide.hero.anchorLinks.slice(0, 3).map((link) => (
+            {guide.hero.anchorLinks.slice(0, 4).map((link) => (
               <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
             ))}
           </nav>
           <nav className="worldcup-guide__cta-row worldcup-guide__cta-row--center" aria-label="Secciones de la guía" style={{ marginTop: '6px' }}>
-            {guide.hero.anchorLinks.slice(3).map((link) => (
+            {guide.hero.anchorLinks.slice(4).map((link) => (
               <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
             ))}
           </nav>
@@ -171,10 +210,14 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
             className="worldcup-guide__section-intro"
             html={guide.profilesSection.introHtml}
           />
-          <SectionCards cards={guide.profilesSection.cards} />
+          <SectionCards cards={guide.profilesSection.cards} columns={3} />
         </section>
 
         <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} excludeGroupId="productos-animar" />
+
+        {guide.editorialSections?.map((section) => (
+          <EditorialSection key={section.id} section={section} />
+        ))}
 
         {guide.specialSection ? (
           <section id={guide.specialSection.id} className="worldcup-guide__section">
@@ -189,12 +232,49 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
             />
             {guide.specialSection.infoCards?.length ? (
               <div className="worldcup-guide__grid worldcup-guide__grid--2" style={{ marginBottom: '1.5rem' }}>
-                {guide.specialSection.infoCards.map((card) => (
-                  <article className="worldcup-guide__card" key={card.title}>
-                    <h3>{card.title}</h3>
-                    <HtmlBlock html={card.html} />
-                  </article>
-                ))}
+                {guide.specialSection.infoCards.map((card) => {
+                  if (card.amazon_url) {
+                    return (
+                      <article className="themed-gift-card" key={card.title}>
+                        <div className="themed-gift-card__image-wrap">
+                          <a
+                            href={card.amazon_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="themed-gift-card__image-action"
+                            aria-label={`Abrir producto en Amazon: ${card.title}`}
+                          >
+                            <img
+                              src={getImageUrl(card.image_url)}
+                              alt={card.title}
+                              className="themed-gift-card__image"
+                              loading="lazy"
+                              width="300"
+                              height="300"
+                            />
+                          </a>
+                        </div>
+                        <h3 className="themed-gift-card__title">{card.title}</h3>
+                        <p className="themed-gift-card__snippet">{card.html}</p>
+                        <a
+                          href={card.amazon_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="themed-gift-card__button"
+                          aria-label={`Ver en Amazon: ${card.title}`}
+                        >
+                          Ver producto en Amazon
+                        </a>
+                      </article>
+                    );
+                  }
+                  return (
+                    <article className="worldcup-guide__card" key={card.title}>
+                      <h3>{card.title}</h3>
+                      <HtmlBlock html={card.html} />
+                    </article>
+                  );
+                })}
               </div>
             ) : null}
             {guide.specialSection.products?.length ? (
@@ -206,10 +286,6 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
             ) : null}
           </section>
         ) : null}
-
-        {guide.editorialSections?.map((section) => (
-          <EditorialSection key={section.id} section={section} />
-        ))}
 
         {guide.faqSection?.items?.length ? (
           <section id={guide.faqSection.id} className="worldcup-guide__section">

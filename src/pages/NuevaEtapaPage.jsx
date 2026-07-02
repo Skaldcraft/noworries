@@ -9,6 +9,7 @@ import { useGifts } from '@/hooks/useGifts';
 import { getImageUrl } from '@/utils/getImageUrl';
 import { buildProductPath } from '@/lib/seo-routes';
 import { getOccasionSeoBrief } from '@/lib/content-seo-briefs';
+import { isGuideVisible } from '@/config/guide-visibility';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 const PRICE_COPY = {
@@ -22,6 +23,18 @@ function NuevaEtapaPage() {
   const { gifts: giftsData } = useGifts();
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/ocasion/nueva-etapa`;
   const seoBrief = getOccasionSeoBrief('nueva-etapa');
+  const editorialCards = useMemo(() => ([
+    {
+      to: '/editorial/regalos-despedida',
+      title: '🎯 Regalos de despedida',
+      description: 'Para quien cierra una etapa y merece un recuerdo especial.',
+    },
+    {
+      to: '/editorial/regalos-nuevo-trabajo',
+      title: '🚀 Regalos por nuevo trabajo o ascenso',
+      description: 'Para celebrar un logro y empezar con energía la nueva etapa.',
+    },
+  ].filter((item) => isGuideVisible(item.to))), []);
 
   const combinedGifts = useMemo(() => {
     return giftsData.filter((gift) => getProfileIdFromGiftId(gift.id) === 'nueva_etapa');
@@ -79,18 +92,17 @@ function NuevaEtapaPage() {
         <main className="flex-grow py-8 sm:py-10 px-4 sm:px-6">
           <div className="max-w-[920px] mx-auto space-y-8 sm:space-y-10">
 
-            <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Link to="/editorial/regalos-despedida" className="bg-card rounded-2xl border border-border p-5 shadow-sm hover:shadow-lg transition-all hover:-translate-y-0.5 group">
-                <h2 className="text-[15px] font-black text-foreground mb-1">🎯 Regalos de despedida</h2>
-                <p className="text-[12px] text-muted-foreground font-medium leading-relaxed">Para quien cierra una etapa y merece un recuerdo especial.</p>
-                <span className="inline-flex items-center gap-1 text-[13px] font-bold text-primary mt-2 group-hover:gap-2 transition-all">Ver editorial <ChevronRight size={14} /></span>
-              </Link>
-              <Link to="/editorial/regalos-nuevo-trabajo" className="bg-card rounded-2xl border border-border p-5 shadow-sm hover:shadow-lg transition-all hover:-translate-y-0.5 group">
-                <h2 className="text-[15px] font-black text-foreground mb-1">🚀 Regalos por nuevo trabajo o ascenso</h2>
-                <p className="text-[12px] text-muted-foreground font-medium leading-relaxed">Para celebrar un logro y empezar con energía la nueva etapa.</p>
-                <span className="inline-flex items-center gap-1 text-[13px] font-bold text-primary mt-2 group-hover:gap-2 transition-all">Ver editorial <ChevronRight size={14} /></span>
-              </Link>
-            </section>
+            {editorialCards.length > 0 && (
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {editorialCards.map((item) => (
+                  <Link key={item.to} to={item.to} className="bg-card rounded-2xl border border-border p-5 shadow-sm hover:shadow-lg transition-all hover:-translate-y-0.5 group">
+                    <h2 className="text-[15px] font-black text-foreground mb-1">{item.title}</h2>
+                    <p className="text-[12px] text-muted-foreground font-medium leading-relaxed">{item.description}</p>
+                    <span className="inline-flex items-center gap-1 text-[13px] font-bold text-primary mt-2 group-hover:gap-2 transition-all">Ver editorial <ChevronRight size={14} /></span>
+                  </Link>
+                ))}
+              </section>
+            )}
 
             {seoBrief && (
               <section className="space-y-6">

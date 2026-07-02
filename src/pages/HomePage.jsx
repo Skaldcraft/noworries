@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useMemo, useLayoutEffect, useState, useRef } from 'react';
+import { useEffect, useCallback, useMemo, useState, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
@@ -415,19 +415,6 @@ function HomePageContent({ giftsData }) {
       window.clearTimeout(timeoutId);
     };
   }, [searchQuery]);
-
-  useLayoutEffect(() => {
-    const shouldRestore = sessionStorage.getItem('homeShouldRestoreScroll') === '1';
-    const savedY = Number(sessionStorage.getItem('homeScrollY') || '0');
-
-    if (shouldRestore && savedY > 0) {
-      window.requestAnimationFrame(() => {
-        window.scrollTo({ top: savedY, left: 0, behavior: 'auto' });
-      });
-    }
-
-    sessionStorage.removeItem('homeShouldRestoreScroll');
-  }, []);
 
   useEffect(() => {
     if (!didMountRef.current) {
