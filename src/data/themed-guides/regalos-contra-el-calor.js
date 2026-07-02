@@ -68,10 +68,10 @@ export const regalosContraElCalorGuide = {
         image_url: '/images/abanico-original.webp',
       },
       {
-        title: 'Paraguas compacto con protección UV',
-        html: 'Un paraguas que no solo protege de la lluvia sino también del sol: pesa apenas 259 g, se pliega hasta 25 cm y cabe en cualquier bolso. Bloquea el 99% de los rayos UV y sirve como protección diaria para paseos, recados, viajes y esperas al sol.',
-        amazon_url: 'https://amazon.es/dp/B07S5LMYBS/?tag=skaldcraft-21',
-        image_url: '/images/sombrilla-proteccion-uv.webp',
+        title: 'Paraguas solar UV plegable con encaje',
+        html: 'Sombrilla plegable, ligera y antiviento con protección UV profesional (UPF 50+) para bloquear más del 99% de rayos UVA/UVB. El tejido impermeable repele la lluvia, la empuñadura antideslizante mejora el agarre y su formato mini cabe fácil en bolso o mochila. El borde de encaje y el estampado floral le dan un toque elegante para uso diario.',
+        amazon_url: 'https://amazon.es/dp/B0FY5NLKQV/?tag=skaldcraft-21',
+        image_url: '/images/sombrilla-uv.webp',
       },
       {
         title: 'Botella de agua acero inoxidable con pajita',

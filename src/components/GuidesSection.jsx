@@ -26,7 +26,7 @@ const GuidesSection = ({ excludeUrl }) => {
         {visibleGuides.map((guide) => {
           const El = Tag(guide);
           const hasDarkCustomBg = Boolean(guide.cardBg);
-          const titleStyle = hasDarkCustomBg ? { color: '#e3d4b8' } : undefined;
+          const titleStyle = hasDarkCustomBg ? { color: '#fdffea' } : undefined;
           const bodyStyle = hasDarkCustomBg ? { color: '#fdffea' } : undefined;
           return (
           <El

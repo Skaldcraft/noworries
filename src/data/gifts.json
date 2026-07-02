@@ -7517,24 +7517,25 @@
     ]
   },
   {
-    "id": "for-grandparents-15-35-sombrilla-proteccion-uv",
-    "recipient": "PARA LOS ABUELOS",
-    "emoji": "👴👵",
-    "tier": "person",
+    "id": "for-sinocasionespecial-15-35-sombrilla-proteccion-uv",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
     "price_range": "15-35",
     "asin": "B07S5LMYBS",
     "product_name": "Paraguas compacto con protección UV",
-    "justification": "Un paraguas que no solo protege de la lluvia sino también del sol es un detalle práctico que los abuelos agradecen cada día: pesa apenas 259 g, se pliega hasta 25 cm y cabe en cualquier bolso. Ideal para paseos, recados o viajes, tanto en días lluviosos como soleados.",
-    "why_it_works": "Los paraguas convencionales solo sirven para la lluvia, y en verano muchos mayores evitan salir a ciertas horas por el sol. Este paraguas Meiyijia tiene un compuesto de nanopolímero que bloquea el 99% de los rayos UV, protegiendo tanto de la lluvia como de la radiación solar. Pesa solo 259 g y mide 25 cm plegado, por lo que cabe en cualquier bolso o mochila sin apenas ocupar espacio. Abierto alcanza 96 cm de diámetro, con un marco de metal resistente, 8 nervaduras de aluminio y fibra de vidrio, y un poste central de aluminio sólido. El tejido 210T de alta densidad con revestimiento súper hidrófobo repele el agua y se seca rápidamente: basta con sacudirlo al cerrarlo.",
+    "justification": "Cuando no hay una ocasión concreta, funciona muy bien un detalle que realmente se use. Este paraguas compacto protege del sol y de la lluvia, se pliega fácil y cabe en el bolso, así que encaja como regalo útil que no se queda en un cajón.",
+    "why_it_works": "Hay regalos pequeños que gustan al abrirlos, pero luego no vuelven a salir de casa. Aquí pasa lo contrario: por tamaño y peso se lleva encima sin pensarlo, y responde tanto en días de lluvia como en pleno sol. El formato plegable, el secado rápido y la protección UV hacen que tenga recorrido real en paseos, recados y viajes.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07S5LMYBS/?tag=skaldcraft-21",
     "image": "/images/sombrilla-proteccion-uv.webp",
     "date_added": "2026-07-02",
     "classification": {
-      "primary_profile": "abuelos",
+      "primary_profile": "sin_ocasion_especial",
       "secondary_profiles": [
-        "viajeros"
+        "viajeros",
+        "abuelos"
       ],
       "gift_type": "accesorio",
       "use_contexts": [
@@ -7548,14 +7549,15 @@
       "practicality_level": "alto",
       "perceived_value_level": "alto",
       "premium_level": "bajo",
-      "editorial_note": "Paraguas compacto con protección UV, ligero y plegable, ideal para mayores y viajeros."
+      "editorial_note": "Paraguas compacto con protección UV y uso diario claro cuando se busca un detalle útil."
     },
     "derived": {
       "editorial_slot": "practico"
     },
     "profileTags": [
-      "abuelos",
-      "viajeros"
+      "sin_ocasion_especial",
+      "viajeros",
+      "abuelos"
     ],
     "eventTags": [
       "calor-2026"
@@ -7576,6 +7578,79 @@
       "verano",
       "viaje",
       "aire-libre",
+      "practico"
+    ]
+  },
+  {
+    "id": "for-grandparents-15-35-sombrilla-uv-encaje",
+    "recipient": "PARA LOS ABUELOS",
+    "emoji": "👴👵",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0FY5NLKQV",
+    "product_name": "Sombrilla UV plegable antiviento con encaje",
+    "justification": "Para los abuelos encaja muy bien cuando hace falta protegerse del sol sin cargar con cosas aparatosas. Es ligero, compacto y fácil de llevar en bolso o mochila, con un diseño elegante de encaje que además tiene personalidad.",
+    "why_it_works": "Combina tres cosas que suelen pedir en el día a día: protección, comodidad y facilidad de uso. El recubrimiento UV bloquea más del 99% de rayos UVA/UVB (UPF 50+), el tejido repelente seca rápido tras la lluvia y la estructura de 8 varillas de aluminio aguanta mejor el viento que un plegable básico. Al plegarse en formato mini con asa de transporte, acompaña paseos, recados o viajes sin estorbar. La empuñadura antideslizante ayuda a usarlo con seguridad y el diseño floral con borde de encaje le da un punto bonito para quien valora también la estética.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FY5NLKQV/?tag=skaldcraft-21",
+    "image": "/images/sombrilla-uv.webp",
+    "date_added": "2026-07-02",
+    "classification": {
+      "primary_profile": "abuelos",
+      "secondary_profiles": [
+        "viajeros",
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "aire_libre",
+        "viaje",
+        "paseo"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Sombrilla plegable UV con encaje decorativo, ligera y antiviento, pensada para paseos y días de sol o lluvia."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "abuelos",
+      "viajeros"
+    ],
+    "eventTags": [
+      "calor-2026"
+    ],
+    "useCaseTags": [
+      "pasear",
+      "viajar",
+      "protegerse-sol"
+    ],
+    "searchTerms": [
+      "sombrilla uv",
+      "paraguas solar",
+      "plegable",
+      "antiviento",
+      "impermeable",
+      "upf 50+",
+      "uva uvb",
+      "encaje",
+      "abuelos",
+      "beige",
+      "azul",
+      "rosa",
+      "morado",
+      "rojo"
+    ],
+    "bannerThemes": [
+      "verano",
+      "aire-libre",
+      "viaje",
       "practico"
     ]
   },

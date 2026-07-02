@@ -13,7 +13,7 @@ const eclipseAgosto2026GuideCard = {
 	cardText: '#FAF8F4',
 	cardTagBg: 'transparent',
 	cardTagBorder: 'rgba(184, 168, 138, 0.3)',
-	cardTagText: '#B8A88A',
+	cardTagText: '#e3d4b8',
 };
 
 const mundialCard = mundialFutbol2026Guide.guideCard;
@@ -21,7 +21,7 @@ mundialCard.cardBg = '#045694';
 mundialCard.cardText = '#FFFFFF';
 mundialCard.cardTagBg = 'transparent';
 mundialCard.cardTagBorder = 'rgba(255, 255, 255, 0.3)';
-mundialCard.cardTagText = '#FFFFFF';
+mundialCard.cardTagText = '#e3d4b8';
 mundialCard.highlight = false;
 
 const calorCard = regalosContraElCalorGuide.guideCard;
@@ -29,7 +29,7 @@ calorCard.cardBg = '#F57C00';
 calorCard.cardText = '#FFFFFF';
 calorCard.cardTagBg = 'transparent';
 calorCard.cardTagBorder = 'rgba(255, 255, 255, 0.3)';
-calorCard.cardTagText = '#FFFFFF';
+calorCard.cardTagText = '#e3d4b8';
 calorCard.highlight = false;
 
 export const guideCards = [
