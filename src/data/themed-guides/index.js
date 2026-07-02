@@ -25,7 +25,7 @@ mundialCard.cardTagText = '#e3d4b8';
 mundialCard.highlight = false;
 
 const calorCard = regalosContraElCalorGuide.guideCard;
-calorCard.cardBg = '#F57C00';
+calorCard.cardBg = '#c91606';
 calorCard.cardText = '#FFFFFF';
 calorCard.cardTagBg = 'transparent';
 calorCard.cardTagBorder = 'rgba(255, 255, 255, 0.3)';

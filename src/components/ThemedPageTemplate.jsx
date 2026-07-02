@@ -20,6 +20,14 @@ function getButtonClassName(variant = 'primary') {
   return 'worldcup-guide__btn worldcup-guide__btn--primary';
 }
 
+function chunkLinks(links = [], size = 3) {
+  const rows = [];
+  for (let i = 0; i < links.length; i += size) {
+    rows.push(links.slice(i, i + size));
+  }
+  return rows;
+}
+
 function SectionCards({ cards = [], columns = 2 }) {
   if (!cards.length) return null;
 
@@ -189,16 +197,18 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
               ))}
             </div>
           ) : null}
-          <nav className="worldcup-guide__cta-row worldcup-guide__cta-row--center" aria-label="Secciones de la guía">
-            {guide.hero.anchorLinks.slice(0, 4).map((link) => (
-              <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
-            ))}
-          </nav>
-          <nav className="worldcup-guide__cta-row worldcup-guide__cta-row--center" aria-label="Secciones de la guía" style={{ marginTop: '6px' }}>
-            {guide.hero.anchorLinks.slice(4).map((link) => (
-              <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
-            ))}
-          </nav>
+          {chunkLinks(guide.hero.anchorLinks, 3).map((row, rowIndex) => (
+            <nav
+              key={`hero-nav-row-${rowIndex}`}
+              className="worldcup-guide__cta-row worldcup-guide__cta-row--center"
+              aria-label="Secciones de la guía"
+              style={rowIndex > 0 ? { marginTop: '6px' } : undefined}
+            >
+              {row.map((link) => (
+                <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--primary">{link.label}</a>
+              ))}
+            </nav>
+          ))}
         </section>
 
         <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} filterGroupId="productos-animar" />
@@ -210,7 +220,7 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
             className="worldcup-guide__section-intro"
             html={guide.profilesSection.introHtml}
           />
-          <SectionCards cards={guide.profilesSection.cards} columns={3} />
+          <SectionCards cards={guide.profilesSection.cards} columns={guide.profilesSection.columns || 3} />
         </section>
 
         <ThemedProductGroups eventTag={guide.eventTag} gifts={gifts} excludeGroupId="productos-animar" />

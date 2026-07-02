@@ -46,17 +46,19 @@ export const mundialFutbol2026Guide = {
     introHtml:
       'Si buscas ideas para el Mundial 2026, aquí la lógica es simple: elegir según cómo se va a vivir. En casa, viajando a una sede, animando cada partido o montando planes entre encuentros. Y, cuando la ocasión lo pide de verdad, también hay espacio para una o dos opciones especiales.',
     anchorLinks: [
-      { href: '#perfiles', label: '¿Para quién es el regalo?' },
-      { href: '#productos-casa', label: 'El Mundial en casa' },
-      { href: '#productos-viaje', label: 'Viajar al Mundial' },
-      { href: '#productos-compartir', label: 'Entre partidos' },
-      { href: '#regalos-estrella', label: 'Más allá del Mundial' },
+      { href: '#productos-animar', label: 'Selección para animar' },
+      { href: '#perfiles', label: 'Perfiles de aficionado' },
+      { href: '#productos-casa', label: 'Selección para casa' },
+      { href: '#productos-viaje', label: 'Selección para viajar' },
+      { href: '#productos-compartir', label: 'Selección para compartir' },
+      { href: '#regalos-estrella', label: 'Opciones especiales' },
     ],
   },
   profilesSection: {
     id: 'perfiles',
     label: 'Perfiles de aficionado',
     title: 'Elige según cómo se va a vivir el Mundial',
+    columns: 2,
     introHtml:
       'Aquí no hace falta pensar en “regalos de fútbol” en abstracto. Funciona mejor bajar un nivel y decidir si el plan real es ver partidos en casa, viajar, animar cada encuentro o llenar de ambiente los ratos entre partidos.',
     cards: [
@@ -64,7 +66,7 @@ export const mundialFutbol2026Guide = {
         title: 'El Anfitrión del Mundial',
         html: 'Quiere que su casa sea el sitio al que todo el mundo quiere volver cuando hay partido grande.',
         detailHtml:
-          '<strong>Qué suele encajar mejor:</strong> sonido, orden, comodidad y algún detalle que haga más fácil reunirse sin improvisarlo todo cada vez.',
+          '<strong>Qué le va bien:</strong> sonido, orden, comodidad y algún detalle que haga más fácil reunirse sin improvisarlo todo cada vez.',
         ctaText: 'Ver regalos para casa',
         href: '#productos-casa',
       },
@@ -72,7 +74,7 @@ export const mundialFutbol2026Guide = {
         title: 'El Viajero Mundialista',
         html: 'Va a cruzar aeropuertos, controles y trayectos largos para vivir al menos una parte del torneo en directo.',
         detailHtml:
-          '<strong>Qué suele encajar mejor:</strong> accesorios ligeros, fáciles de guardar y útiles para moverse mejor, hidratarse y no perder tiempo con el equipaje.',
+          '<strong>Qué le va bien:</strong> accesorios ligeros, fáciles de guardar y útiles para moverse mejor, hidratarse y no perder tiempo con el equipaje.',
         ctaText: 'Ver kit del viajero',
         href: '#productos-viaje',
       },
@@ -80,7 +82,7 @@ export const mundialFutbol2026Guide = {
         title: 'Quien anima cada partido',
         html: 'No se conforma con ver el encuentro: quiere vestir colores, grabar recuerdos, montar ambiente y que el partido se note antes, durante y después.',
         detailHtml:
-          '<strong>Qué suele encajar mejor:</strong> accesorios para animar, grabar y hacer visible la experiencia, no solo para consumirla.',
+          '<strong>Qué le va bien:</strong> accesorios para animar, grabar y hacer visible la experiencia, no solo para consumirla.',
         ctaText: 'Ver regalos para animar',
         href: '#productos-animar',
       },
@@ -88,7 +90,7 @@ export const mundialFutbol2026Guide = {
         title: 'Quien vive el Mundial entre partidos',
         html: 'Le importan tanto las previas, la sobremesa y las risas como el partido en sí. Quiere que la experiencia no se corte cuando el árbitro pita el final.',
         detailHtml:
-          '<strong>Qué suele encajar mejor:</strong> juegos, dinámicas y detalles que alargan el ambiente y convierten cada quedada en un plan completo.',
+          '<strong>Qué le va bien:</strong> juegos, dinámicas y detalles que alargan el ambiente y convierten cada quedada en un plan completo.',
         ctaText: 'Ver juegos y regalos',
         href: '#productos-compartir',
       },
