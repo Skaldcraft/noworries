@@ -25,6 +25,9 @@ const GuidesSection = ({ excludeUrl }) => {
       <div className="guided-section__grid">
         {visibleGuides.map((guide) => {
           const El = Tag(guide);
+          const hasDarkCustomBg = Boolean(guide.cardBg);
+          const titleStyle = hasDarkCustomBg ? { color: '#e3d4b8' } : undefined;
+          const bodyStyle = hasDarkCustomBg ? { color: '#fdffea' } : undefined;
           return (
           <El
             key={guide.url}
@@ -38,9 +41,9 @@ const GuidesSection = ({ excludeUrl }) => {
           >
             <div className="guide-card__meta"><span className="guide-card__tag" style={guide.cardTagBg ? { backgroundColor: guide.cardTagBg, borderColor: guide.cardTagBorder, color: guide.cardTagText } : undefined}>{guide.tag}</span></div>
             <div className="guide-card__emoji">{guide.emoji}</div>
-            <h3 className="guide-card__title">{guide.title}</h3>
-            <p className="guide-card__desc">{guide.desc}</p>
-            <span className="guide-card__cta">Ver la guía →</span>
+            <h3 className="guide-card__title" style={titleStyle}>{guide.title}</h3>
+            <p className="guide-card__desc" style={bodyStyle}>{guide.desc}</p>
+            <span className="guide-card__cta" style={bodyStyle}>Ver la guía →</span>
           </El>
           );
         })}
