@@ -71,8 +71,39 @@ export default function EclipseAgosto2026Page() {
       });
     };
 
+    // Carrusel automático eclipse - bucle infinito real
+    const carouselTrack = document.getElementById('eclipse-carousel-track');
+    let carouselInterval;
+    if (carouselTrack) {
+      const carouselImgs = 6;
+      const imgWidth = 320;
+      const imgGap = 19.2;
+      let carouselIndex = 0;
+      function moveCarousel() {
+        carouselIndex++;
+        if (carouselIndex === carouselImgs) {
+          const offset = -(carouselIndex * (imgWidth + imgGap));
+          carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+          carouselTrack.style.transform = `translateX(${offset}px)`;
+          setTimeout(() => {
+            carouselTrack.style.transition = 'none';
+            carouselIndex = 0;
+            carouselTrack.style.transform = `translateX(0px)`;
+            void carouselTrack.offsetWidth;
+            carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+          }, 700);
+          return;
+        }
+        const offset = -(carouselIndex * (imgWidth + imgGap));
+        carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+        carouselTrack.style.transform = `translateX(${offset}px)`;
+      }
+      carouselInterval = setInterval(moveCarousel, 2600);
+    }
+
     return () => {
       clearInterval(interval);
+      clearInterval(carouselInterval);
       delete window.filterProds;
     };
   }, []);
