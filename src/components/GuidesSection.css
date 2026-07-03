@@ -8,7 +8,9 @@
   margin: 0 auto;
 }
 .guided-section__header {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-bottom: 48px;
 }
 .guided-section__label {
