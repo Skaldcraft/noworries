@@ -80,7 +80,7 @@ export default function EstrellaCard({ product }) {
         className="themed-gift-card__button estrella-card__cta"
         aria-label={`Ver en Amazon: ${name}`}
       >
-        Ver propuesta en Amazon
+        Ver en Amazon
       </a>
     </article>
   );

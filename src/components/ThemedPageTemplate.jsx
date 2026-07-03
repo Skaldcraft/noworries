@@ -64,7 +64,7 @@ function SectionCards({ cards = [], columns = 2 }) {
                 className="themed-gift-card__button"
                 aria-label={`Ver en Amazon: ${card.title}`}
               >
-                Ver producto en Amazon
+                Ver en Amazon
               </a>
             </article>
           );
@@ -273,7 +273,7 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
                           className="themed-gift-card__button"
                           aria-label={`Ver en Amazon: ${card.title}`}
                         >
-                          Ver producto en Amazon
+                          Ver en Amazon
                         </a>
                       </article>
                     );
@@ -297,7 +297,22 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
           </section>
         ) : null}
 
-        {guide.faqSection?.items?.length ? (
+        {guide.faqSection?.criterioHtml ? (
+          <section id={guide.faqSection.id} className="worldcup-guide__section">
+            <div className="worldcup-guide__section-label">{guide.faqSection.label}</div>
+            <h2>{guide.faqSection.title}</h2>
+            <div dangerouslySetInnerHTML={{ __html: guide.faqSection.criterioHtml }} />
+            {guide.faqSection.criterioLinks?.length ? (
+              <div className="worldcup-guide__cta-row worldcup-guide__cta-row--center" style={{ marginTop: '1.5rem' }}>
+                {guide.faqSection.criterioLinks.map((link) => (
+                  <a key={link.href} href={link.href} className="worldcup-guide__btn worldcup-guide__btn--outline">
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </section>
+        ) : guide.faqSection?.items?.length ? (
           <section id={guide.faqSection.id} className="worldcup-guide__section">
             <div className="worldcup-guide__section-label">{guide.faqSection.label}</div>
             <h2>{guide.faqSection.title}</h2>

@@ -1,33 +1,19 @@
-import { useNavigate } from 'react-router-dom';
 import { getImageUrl } from '@/utils/getImageUrl';
-import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 
 export default function ThemedGiftCard({ gift }) {
-  const navigate = useNavigate();
   const displayTitle = (gift.product_name || '').replace(/ \(ASIN: .*\)/g, '');
-
-  const handleClick = () => {
-    const productPath = buildProductPath(gift.asin);
-    if (productPath) {
-      navigate(productPath);
-      return;
-    }
-
-    const profilePath = buildProfilePathFromGiftId(gift.id);
-    if (profilePath) {
-      navigate(`${profilePath}?id=${gift.id}`);
-    }
-  };
+  const amazonUrl = gift.affiliate_url_format;
 
   return (
     <article className="themed-gift-card">
       <div className="themed-gift-card__image-wrap">
         {gift.image ? (
-          <button
-            type="button"
-            onClick={handleClick}
+          <a
+            href={amazonUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
             className="themed-gift-card__image-action"
-            aria-label={`Abrir detalle de ${displayTitle}`}
+            aria-label={`Abrir producto en Amazon: ${displayTitle}`}
           >
             <img
               src={getImageUrl(gift.image)}
@@ -42,7 +28,7 @@ export default function ThemedGiftCard({ gift }) {
                 }
               }}
             />
-          </button>
+          </a>
         ) : (
           <div className="themed-gift-card__placeholder">Sin imagen</div>
         )}
@@ -54,14 +40,15 @@ export default function ThemedGiftCard({ gift }) {
         <p className="themed-gift-card__snippet">{gift.fitSnippet}</p>
       )}
 
-      <button
-        type="button"
-        onClick={handleClick}
+      <a
+        href={amazonUrl}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
         className="themed-gift-card__button"
-        aria-label={`Por qué elegirlo: ${displayTitle}`}
+        aria-label={`Ver en Amazon: ${displayTitle}`}
       >
-        Por qué elegirlo
-      </button>
+        Ver en Amazon
+      </a>
     </article>
   );
 }

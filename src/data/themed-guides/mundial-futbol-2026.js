@@ -42,7 +42,7 @@ export const mundialFutbol2026Guide = {
   },
   hero: {
     tagline: 'Guía Mundial 2026',
-    title: 'Qué regalar para vivir mejor el Mundial 2026',
+    title: 'Qué regalar(se) para vivir mejor el Mundial 2026',
     introHtml:
       'Si buscas ideas para el Mundial 2026, aquí la lógica es simple: elegir según cómo se va a vivir. En casa, viajando a una sede, animando cada partido o montando planes entre encuentros. Y, cuando la ocasión lo pide de verdad, también hay espacio para una o dos opciones especiales.',
     anchorLinks: [
@@ -170,22 +170,16 @@ export const mundialFutbol2026Guide = {
     },
   ],
   faqSection: {
-    id: 'faq-mundial',
-    label: 'Preguntas frecuentes',
-    title: 'Dudas rápidas antes de elegir',
-    items: [
-      {
-        q: 'Qué regalar a alguien que vive el Mundial con amigos en casa',
-        a: 'Lo que mejor funciona suele mejorar la experiencia compartida del partido: sonido, organización, ambiente o algún plan para alargar la reunión cuando termina el encuentro.',
-      },
-      {
-        q: 'Tiene sentido incluir opciones más caras en una guía del Mundial',
-        a: 'Sí, pero solo cuando mejoran de verdad cómo se vive el evento. No se trata de subir precio porque sí, sino de señalar productos que aquí sí pueden tener una justificación especial, como una pantalla grande o una solución premium para viajar.',
-      },
-      {
-        q: 'Cómo elegir entre regalos para casa, viaje o entre partidos',
-        a: 'La forma más rápida es pensar en el contexto principal: ver los partidos en grupo, desplazarse a una sede o llenar los ratos entre encuentros con ambiente, juego y recuerdo compartido.',
-      },
+    id: 'criterio-seleccion',
+    label: 'CRITERIO DE SELECCIÓN',
+    title: 'Lo que sí tiene sentido regalar(se) aquí',
+    items: [],
+    criterioHtml: `<p>En una guía del Mundial no todo lo que «suena a fútbol» merece estar. Lo que de verdad compensa es lo que mejora una parte concreta de la experiencia: ver mejor los partidos, moverse mejor si hay viaje, o hacer que el plan siga teniendo sentido cuando el encuentro termina.</p><p>Por eso esta selección mezcla cosas muy distintas entre sí, pero con una lógica clara. Algunas sirven para entrar en ambiente; otras resuelven comodidad, organización o uso real; y unas pocas merecen subir de nivel porque no se agotan en el torneo y siguen teniendo recorrido después.</p><p><strong>Para casa:</strong> cuando el Mundial se va a vivir reuniendo gente, lo importante no es "decorar" el partido, sino verlo y compartirlo mejor.</p><p><strong>Para viajar:</strong> aquí mandan la ligereza, el orden y la facilidad de uso; todo lo que estorba o complica, sobra.</p><p><strong>Para compartir:</strong> funcionan mejor los regalos que prolongan la experiencia entre partidos que los que se consumen en cinco minutos.</p><p><strong>Opciones especiales:</strong> solo tienen sentido cuando cambian de verdad cómo se vive el plan y siguen justificándose después del Mundial.</p>`,
+    criterioLinks: [
+      { href: '#productos-casa', label: 'Ver regalos para casa' },
+      { href: '#productos-viaje', label: 'Ver regalos para viajar' },
+      { href: '#productos-compartir', label: 'Ver regalos para compartir' },
+      { href: '#regalos-estrella', label: 'Ver opciones especiales' },
     ],
   },
 };
