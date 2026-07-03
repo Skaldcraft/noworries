@@ -197,7 +197,7 @@ export default function ThemedPageTemplate({ guide, gifts = [] }) {
               ))}
             </div>
           ) : null}
-          {chunkLinks(guide.hero.anchorLinks, 3).map((row, rowIndex) => (
+          {chunkLinks(guide.hero.anchorLinks, 4).map((row, rowIndex) => (
             <nav
               key={`hero-nav-row-${rowIndex}`}
               className="worldcup-guide__cta-row worldcup-guide__cta-row--center"
