@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet';
 import { ExternalLink } from 'lucide-react';
+import Footer from '@/components/Footer';
 
 const AmazonIcon = () => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '8px' }}>
@@ -17,6 +18,8 @@ const pills = [
     { emoji: '🍳', text: 'Cocinillas' },
     { emoji: '🐾', text: 'Mascotas' },
     { emoji: '🕹️', text: 'Gamers / Tecnológicos' },
+    { emoji: '👴', text: 'Abuelos' },
+    { emoji: '🤝', text: 'Mejor amigo/a' },
     { emoji: '✨', text: 'Y muchos más' }
 ];
 
@@ -67,9 +70,12 @@ function PromotionPage() {
                 `}</style>
 
                 <header className="container mx-auto px-6 pt-7 pb-1.5 sm:pt-8 sm:pb-2 md:pt-9 md:pb-3 flex justify-center">
-                <div className="nw-anim-fade-down font-['Outfit'] font-black text-3xl tracking-tighter">
-                    noworries.gift 🎁
-                </div>
+                    <div className="nw-anim-fade-down" style={{ display: 'flex', alignItems: 'center', gap: '1.1rem' }}>
+                        <span style={{ fontSize: '1.32rem', color: '#666', fontFamily: "'Outfit', serif", fontWeight: 700, letterSpacing: '0.01em', textTransform: 'lowercase' }}>visita ⮕</span>
+                        <a href="https://noworries.gift/" style={{ textDecoration: 'none', color: 'inherit', fontFamily: "'Outfit', serif", fontWeight: 700, fontSize: '1.75rem', letterSpacing: '-0.05em', display: 'inline-block' }}>
+                            noworries.gift 🎁
+                        </a>
+                    </div>
                 </header>
 
                 <main>
@@ -103,7 +109,7 @@ function PromotionPage() {
 
                     <p className="nw-anim-fade-up-sm mx-auto max-w-[44rem] text-[#666] text-[clamp(1rem,2.1vw,1.3rem)] font-normal leading-[1.62] sm:leading-[1.65] mb-6 sm:mb-8"
                         style={{ animationDelay: '0.35s' }}>
-                        Navegamos por el caos de Amazon por ti. Una selección corta, inteligente y directa para que elijas el regalo perfecto en menos de 2 minutos.
+                        Navegamos por el caos de Amazon por ti. Una selección corta,<br /> inteligente y directa para que elijas el regalo perfecto<br /> en menos de 2 minutos.
                     </p>
 
                     <div className="max-w-5xl mx-auto mb-9 sm:mb-12 grid grid-cols-2 sm:grid-cols-4 gap-x-5 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-center">
@@ -131,11 +137,11 @@ function PromotionPage() {
                             </span>
                         </a>
                     </div>
-                    <p className="nw-anim-fade-up-cta-sub mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] font-normal">
-                        Pruébalo, es más rápido que preguntarle a tu grupo de WhatsApp.
+                    <p className="nw-anim-fade-up-cta-sub mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] font-normal text-center">
+                        Pruébalo, es más rápido y eficiente que preguntarle a tu grupo de WhatsApp.
                     </p>
 
-                    <div className="nw-anim-fade-up-inset mt-5 sm:mt-6 mb-2 pt-7 sm:pt-8 pb-2 px-6 sm:px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center">
+                    <div className="nw-anim-fade-up-inset mt-5 sm:mt-6 mb-2 pt-7 sm:pt-8 pb-8 sm:pb-10 px-6 sm:px-10 rounded-2xl border border-zinc-200 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.09)] max-w-[56rem] mx-auto text-center">
                         <h2 className="font-['Outfit'] font-bold text-[clamp(1.32rem,3.1vw,2.1rem)] text-center tracking-tight mb-5 text-[#1C1917]">
                             El atajo inteligente entre tú y el regalo ideal
                         </h2>
@@ -156,7 +162,7 @@ function PromotionPage() {
                             Acierta siempre, incluso con los que «tienen de todo».
                         </h3>
                         <p className="mx-auto max-w-4xl text-center text-[#666] text-[clamp(1rem,2.05vw,1.2rem)] font-normal leading-relaxed mb-12 sm:mb-16">
-                            Filtramos las opciones más originales según su personalidad y tu presupuesto. Menos opciones mediocres, más aciertos memorables. Desde el gran regalo de amor hasta el pequeño detalle de compromiso.
+                            Filtramos las opciones más originales según su personalidad y tu presupuesto.<br /> Menos opciones mediocres, más aciertos memorables. Desde el gran regalo de amor<br /> hasta el pequeño detalle de compromiso.
                         </p>
 
                         <div className="mt-12 mb-24 mx-auto">
@@ -244,13 +250,9 @@ function PromotionPage() {
                     </section>
                 </main>
 
-                <footer className="bg-[#1C1917] py-20 text-center text-white/40 md:rounded-b-[1.5rem] lg:rounded-b-[2.5rem]">
-                    <div className="container mx-auto px-6">
-                        <div className="font-['Outfit'] font-bold text-3xl text-white mb-4 tracking-tighter">noworries.gift</div>
-                        <p className="text-white/60 font-bold mb-12">Haz que cada detalle cuente.</p>
-                        <p className="text-xs font-medium">© 2026 noworries.gift / Skaldcraft. Todos los derechos reservados.</p>
-                    </div>
-                </footer>
+                <div className="md:rounded-b-[1.5rem] lg:rounded-b-[2.5rem] overflow-hidden bg-[#1C1917]">
+                    <Footer />
+                </div>
             </div>
         </div>
     );
