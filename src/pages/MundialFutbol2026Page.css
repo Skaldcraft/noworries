@@ -441,7 +441,7 @@
   font-size: 1.05rem !important;
   line-height: 1.28 !important;
   letter-spacing: -0.02em !important;
-  color: var(--nw-text-1) !important;
+  color: var(--nw-text-1);
 }
 
 .themed-gift-card__snippet {

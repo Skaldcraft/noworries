@@ -6,18 +6,18 @@ export const regalosContraElCalorGuide = {
     tag: 'TEMPORADA · VERANO 2026',
     emoji: '🌞',
     title: 'Regalos para combatir el calor',
-    desc: '32 ideas prácticas y sostenibles para combatir el calor: desde cortinas térmicas hasta sábanas de bambú.',
+    desc: 'Ideas para dormir mejor, moverse sin fundirse y aguantar el verano sin asustarse por la factura de la luz.',
     highlight: false,
   },
   seo: {
     title: 'Regalos para combatir el calor · 32 ideas frescas y sostenibles',
     description:
-      '¿Buscas un regalo para el verano? 32 ideas prácticas y sostenibles para combatir el calor: desde cortinas térmicas hasta sábanas de bambú. Encuentra el regalo perfecto en NoWorries.gift',
+      '¿Buscas un regalo para el verano? Ideas para dormir mejor, moverse sin fundirse y aguantar el verano sin asustarse por la factura de la luz. Encuentra el regalo perfecto en NoWorries.gift',
     keywords:
       'regalos verano, combatir calor, regalos sostenibles calor, ideas refrescantes, cortinas térmicas, sábanas bambú, regalos prácticos verano',
     ogTitle: 'Regalos para combatir el calor · 32 ideas frescas y sostenibles',
     ogDescription:
-      '32 ideas prácticas y sostenibles para combatir el calor: desde cortinas térmicas hasta sábanas de bambú.',
+      'Ideas para dormir mejor, moverse sin fundirse y aguantar el verano sin asustarse por la factura de la luz.',
     twitterTitle: 'Regalos para combatir el calor · ideas frescas',
     twitterDescription:
       'Guía con 32 ideas prácticas para combatir el calor en casa, en el coche, durmiendo, en la calle o haciendo deporte.',
