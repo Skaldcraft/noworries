@@ -137,7 +137,7 @@ function PromotionPage() {
                             </span>
                         </a>
                     </div>
-                    <p className="nw-anim-fade-up-cta-sub mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] font-normal text-center">
+                    <p className="nw-anim-fade-up-cta-sub mt-6 text-[#999] italic text-[clamp(0.9rem,2vw,1rem)] font-normal" style={{ textAlign: 'center' }}>
                         Pruébalo, es más rápido y eficiente que preguntarle a tu grupo de WhatsApp.
                     </p>
 
