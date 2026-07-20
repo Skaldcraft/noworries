@@ -51,6 +51,8 @@ export const amazonRateLimit = rateLimit({
   legacyHeaders:  false,
   message:        { error: 'Too many requests.' },
   handler:        (req, res) => {
+    const clientIp = req.ip || req.socket?.remoteAddress || 'unknown';
+    console.warn(`[rate-limit] 429 — ${req.method} ${req.path} (amazon) from ${clientIp}`);
     res.set('X-Noworries-RateLimit', 'express-rate-limit');
     res.status(429).json({
       error: 'Too many requests.',

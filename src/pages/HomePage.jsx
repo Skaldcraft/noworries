@@ -126,6 +126,7 @@ function HomePageContent({ giftsData }) {
   const [bannerFilter, setBannerFilter] = useState(null);
   const [bannerTitle, setBannerTitle] = useState('');
   const didMountRef = useRef(false);
+  const rateLimitRetryRef = useRef({ count: 0, timer: null });
   const { toast } = useToast();
   const { t } = useTranslation();
   const homeTitle = t('seo.home_title');
@@ -306,61 +307,79 @@ function HomePageContent({ giftsData }) {
     const timeoutId = window.setTimeout(async () => {
       setIsServerSearching(true);
 
-      try {
-        const params = new URLSearchParams({ q: term, limit: '24', offset: '0' });
-        if (priceRangeFilter) params.set('price_range', priceRangeFilter);
+      const doFetch = async (attempt) => {
+        if (controller.signal.aborted) return;
 
-        const response = await fetch(`/api/gifts/search?${params.toString()}`, {
-          method: 'GET',
-          signal: controller.signal,
-          headers: {
-            Accept: 'application/json',
-            'X-Search-Session': searchSessionId,
-          },
-        });
+        try {
+          const params = new URLSearchParams({ q: term, limit: '24', offset: '0' });
+          if (priceRangeFilter) params.set('price_range', priceRangeFilter);
 
-        if (response.status === 429) {
-          throw new Error('RATE_LIMITED');
-        }
-        if (!response.ok) {
-          throw new Error(`Search request failed with status ${response.status}`);
-        }
+          const response = await fetch(`/api/gifts/search?${params.toString()}`, {
+            method: 'GET',
+            signal: controller.signal,
+            headers: {
+              Accept: 'application/json',
+              'X-Search-Session': searchSessionId,
+            },
+          });
 
-        const payload = await response.json();
-        setServerSearchGifts(Array.isArray(payload?.gifts) ? payload.gifts : []);
-        setServerSearchMeta({
-          total: Number(payload?.pagination?.total || 0),
-          limit: Number(payload?.pagination?.limit || 24),
-          offset: Number(payload?.pagination?.offset || 0),
-        });
-        setRecentSearches((prev) => {
-          const next = [term, ...prev.filter((item) => item.toLowerCase() !== term.toLowerCase())].slice(0, 6);
-          try {
-            window.sessionStorage.setItem('nw_recent_searches', JSON.stringify(next));
-          } catch {
-            // no-op if sessionStorage is unavailable
+          if (response.status === 429) {
+            throw new Error('RATE_LIMITED');
           }
-          return next;
-        });
-        setServerSearchFailed(false);
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-        if (error.message === 'RATE_LIMITED') {
-          setServerSearchFailed(true);
-          return;
-        }
+          if (!response.ok) {
+            throw new Error(`Search request failed with status ${response.status}`);
+          }
 
-        setServerSearchFailed(true);
-      } finally {
-        if (!controller.signal.aborted) {
-          setIsServerSearching(false);
+          rateLimitRetryRef.current.count = 0;
+          const payload = await response.json();
+          setServerSearchGifts(Array.isArray(payload?.gifts) ? payload.gifts : []);
+          setServerSearchMeta({
+            total: Number(payload?.pagination?.total || 0),
+            limit: Number(payload?.pagination?.limit || 24),
+            offset: Number(payload?.pagination?.offset || 0),
+          });
+          setRecentSearches((prev) => {
+            const next = [term, ...prev.filter((item) => item.toLowerCase() !== term.toLowerCase())].slice(0, 6);
+            try {
+              window.sessionStorage.setItem('nw_recent_searches', JSON.stringify(next));
+            } catch {
+              // no-op if sessionStorage is unavailable
+            }
+            return next;
+          });
+          setServerSearchFailed(false);
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          if (error.message === 'RATE_LIMITED') {
+            rateLimitRetryRef.current.count++;
+            if (rateLimitRetryRef.current.count <= 3) {
+              const delay = Math.min(1000 * Math.pow(2, rateLimitRetryRef.current.count), 16000);
+              console.warn(`[rate-limit] 429 on search, retry ${rateLimitRetryRef.current.count}/3 in ${delay}ms`);
+              setServerSearchFailed(true);
+              rateLimitRetryRef.current.timer = window.setTimeout(() => doFetch(rateLimitRetryRef.current.count), delay);
+              return;
+            }
+            setServerSearchFailed(true);
+            return;
+          }
+          setServerSearchFailed(true);
+        } finally {
+          if (!controller.signal.aborted && !rateLimitRetryRef.current.timer) {
+            setIsServerSearching(false);
+          }
         }
-      }
+      };
+
+      await doFetch(0);
     }, 400);
 
     return () => {
       controller.abort();
       window.clearTimeout(timeoutId);
+      if (rateLimitRetryRef.current.timer) {
+        window.clearTimeout(rateLimitRetryRef.current.timer);
+        rateLimitRetryRef.current.timer = null;
+      }
     };
   }, [budget, searchQuery, tier]);
 

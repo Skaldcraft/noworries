@@ -194,6 +194,8 @@ function createRateLimit(max, windowSec) {
     },
     keyGenerator: (req) => getClientIp(req) || 'unknown',
     handler: (req, res) => {
+      const clientIp = getClientIp(req);
+      console.warn(`[rate-limit] 429 — ${req.method} ${req.path} from ${clientIp} (${req.headers['user-agent']?.slice(0,80) || 'no-ua'})`);
       res.set('X-Noworries-RateLimit', 'express-rate-limit');
       res.status(429).json({
         error: 'Too many requests. Please wait a moment.',
@@ -203,11 +205,11 @@ function createRateLimit(max, windowSec) {
     },
   });
 }
-const apiRateLimit      = createRateLimit(600, 60);   // 10 req/s safety net for /api/ (per-route limiters handle granular control)
-const searchRateLimit   = createRateLimit(30, 60);    // 1 req per 2 s
-const suggestRateLimit  = createRateLimit(60, 60);    // 1 req/s
-const searchLogRateLimit = createRateLimit(60, 60);   // 1 req/s
-const searchInsightsRateLimit = createRateLimit(5, 60);   // 5 req/min for expensive aggregation queries
+const apiRateLimit      = createRateLimit(1800, 60);  // 30 req/s safety net for /api/ (per-route limiters handle granular control)
+const searchRateLimit   = createRateLimit(120, 60);   // 2 req/s — was 30, kept hitting limit on active laptop usage
+const suggestRateLimit  = createRateLimit(180, 60);   // 3 req/s
+const searchLogRateLimit = createRateLimit(120, 60);  // 2 req/s
+const searchInsightsRateLimit = createRateLimit(10, 60);  // 10 req/min for expensive aggregation queries
 
 // HTTPS and host normalization.
 app.use((req, res, next) => {
