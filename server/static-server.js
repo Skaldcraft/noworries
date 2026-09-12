@@ -952,9 +952,18 @@ app.get('*', (req, res) => {
 });
 
 // Sentry error reporting — only active if SENTRY_DSN env var is set
+// Compatible con Sentry v7 (Handlers) y v8 (setupExpressErrorHandler)
 if (process.env.SENTRY_DSN) {
-  app.use(Sentry.Handlers.requestHandler());
-  app.use(Sentry.Handlers.errorHandler());
+  try {
+    if (Sentry.Handlers?.requestHandler) {
+      app.use(Sentry.Handlers.requestHandler());
+      app.use(Sentry.Handlers.errorHandler());
+    } else if (typeof Sentry.setupExpressErrorHandler === 'function') {
+      Sentry.setupExpressErrorHandler(app);
+    }
+  } catch (e) {
+    console.warn('[sentry] failed to setup handlers:', e.message);
+  }
 }
 
 // Express error middleware — catches sync throws AND forwards async rejections
