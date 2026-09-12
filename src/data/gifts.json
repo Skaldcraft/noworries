@@ -6086,6 +6086,67 @@
     ]
   },
   {
+    "id": "basicos-utiles-under15-set-abridores-ergonomicos",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0FG7JDCJG",
+    "product_name": "Set de abridores ergonómicos para tarros y botellas",
+    "profiles": [
+      "Básicos útiles"
+    ],
+    "justification": "Abrir un bote de conservas al vacío o una botella atascada suele convertirse en un forcejeo frustrante en la cocina, sobre todo para personas mayores o con artritis en las manos. Tiene muy buena entrada porque aporta un alivio inmediato y seguro ante una molestia diaria, resolviendo el agarre con palanca mecánica sin forzar las muñecas.",
+    "why_it_works": "El pack incluye dos herramientas ergonómicas con recubrimiento antideslizante que abarcan desde botes de conserva al vacío hasta chapas, anillas de latas y tapones de rosca. Su diseño de palanca multiplica la fuerza de giro para que cualquier tapa ceda sin esfuerzo ni resbalones, evitando tener que recurrir a cuchillos o golpes en la encimera. Se limpia con facilidad y se guarda colgado en un gancho o en el cajón de los cubiertos para tenerlo a mano en cada comida.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FG7JDCJG/?tag=skaldcraft-21",
+    "image": "/images/abridor-botellas.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "abuelos"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Solución ergonómica de cocina que elimina el esfuerzo al abrir botes y tapas difíciles."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "basicos_utiles",
+      "abuelos"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "cocina",
+      "hogar"
+    ],
+    "searchTerms": [
+      "abridor",
+      "botellas",
+      "tarros",
+      "abrelatas",
+      "tapas",
+      "ergonomico",
+      "artritis"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar"
+    ]
+  },
+  {
     "id": "basicos-utiles-15-35-comprobador-enchufes",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
