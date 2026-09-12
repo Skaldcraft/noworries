@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ShieldCheck, Truck, Quote } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Truck, Quote, Home } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -403,12 +403,21 @@ function ProductDetailPage() {
                 <main className="flex-grow py-12 px-6">
                     <div className="max-w-[1100px] mx-auto">
                         {profile && (
-                            <Link
-                                to={profilePath}
-                                className="inline-flex items-center gap-2 text-[14px] text-[#78716C] hover:text-[#1C1917] mb-12 transition-colors uppercase tracking-widest font-bold"
-                            >
-                                <ArrowLeft size={16} /> Volver a {profile.title}
-                            </Link>
+                            <div className="flex items-center gap-3 mb-12">
+                                <Link
+                                    to={profilePath}
+                                    className="inline-flex items-center gap-2 text-[14px] text-[#78716C] hover:text-[#1C1917] transition-colors uppercase tracking-widest font-bold"
+                                >
+                                    <ArrowLeft size={16} /> Volver a {profile.title}
+                                </Link>
+                                <Link
+                                    to="/"
+                                    aria-label="Ir a inicio"
+                                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#78716C] hover:text-[#1C1917] transition-colors"
+                                >
+                                    <Home size={16} />
+                                </Link>
+                            </div>
                         )}
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:items-start">
@@ -587,13 +596,22 @@ function ProductDetailPage() {
                                 </div>
 
                                 {profile && (
-                                    <Link
-                                        to={profilePath}
-                                        className="flex items-center justify-center gap-3 w-full bg-white hover:bg-[#FAFAF9] text-[#1C1917] py-5 rounded-2xl text-[18px] font-bold transition-all duration-300 shadow-md hover:-translate-y-1 transform active:scale-95 group border border-[#E7E5E4]"
-                                        style={{ textDecoration: 'none' }}
-                                    >
-                                        <ArrowLeft size={18} /> Volver a {profile.title}
-                                    </Link>
+                                    <div className="flex items-center gap-3">
+                                        <Link
+                                            to={profilePath}
+                                            className="flex flex-1 items-center justify-center gap-3 bg-white hover:bg-[#FAFAF9] text-[#1C1917] py-5 rounded-2xl text-[18px] font-bold transition-all duration-300 shadow-md hover:-translate-y-1 transform active:scale-95 group border border-[#E7E5E4]"
+                                            style={{ textDecoration: 'none' }}
+                                        >
+                                            <ArrowLeft size={18} /> Volver a {profile.title}
+                                        </Link>
+                                        <Link
+                                            to="/"
+                                            aria-label="Ir a inicio"
+                                            className="inline-flex items-center justify-center w-[56px] h-[56px] rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#78716C] hover:text-[#1C1917] transition-colors shadow-md"
+                                        >
+                                            <Home size={20} />
+                                        </Link>
+                                    </div>
                                 )}
                             </div>
                         </div>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, Clock, Share2, Check, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Clock, Share2, Check, ExternalLink, Home } from 'lucide-react';
 
 import EmojiText from '@/components/EmojiText';
 import Header from '@/components/Header';
@@ -261,9 +261,18 @@ function ProfilePage() {
           <div className="max-w-[1100px] mx-auto space-y-10">
             <section className="rounded-[32px] border border-[#E7E5E4] bg-white shadow-sm overflow-hidden">
               <div className="bg-[linear-gradient(135deg,#fffdf7_0%,#ffffff_55%,#f7f4ea_100%)] px-8 py-8 sm:px-10 sm:py-10 lg:px-12">
-                <Link to="/" className="inline-flex items-center gap-2 text-[13px] text-[#78716C] hover:text-[#1C1917] mb-6 transition-colors uppercase tracking-widest font-bold">
-                  <ArrowLeft size={14} /> Volver a la selección
-                </Link>
+                <div className="flex items-center gap-3 mb-6">
+                  <Link to="/" className="inline-flex items-center gap-2 text-[13px] text-[#78716C] hover:text-[#1C1917] transition-colors uppercase tracking-widest font-bold">
+                    <ArrowLeft size={14} /> Volver a la selección
+                  </Link>
+                  <Link
+                    to="/"
+                    aria-label="Ir a inicio"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#78716C] hover:text-[#1C1917] transition-colors"
+                  >
+                    <Home size={16} />
+                  </Link>
+                </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-[auto,1fr] gap-6 lg:gap-8 items-start">
                   <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[28px] border border-[#E7E5E4] bg-[#FAFAF9] shadow-inner flex items-center justify-center shrink-0">
