@@ -32,39 +32,16 @@ export const idToProfileMap = {
   'basicos-utiles': 'basicos_utiles'
 };
 
-export const PROFILE_DISPLAY_ORDER = [
-  'pareja', 'mama', 'papa', 'mejor_amigo', 'abuelos', 'bebes', 'ninos', 'adolescentes', 'companeros',
-  'mascotas', 'para_videojugadores', 'gente_tecnologica', 'deportistas', 'vidaconsciente', 'viajeros', 'cocinillas', 'creativos',
-  'amigo_invisible', 'celebraciones', 'nuevo_hogar', 'nueva_etapa', 'sin_ocasion_especial',
-  'quien_lo_tiene_todo', 'basicos_utiles',
-];
+import styleGuide from '@/config/style-guide.json';
 
-export const profileDisplayLabels = {
-  pareja: '💕',
-  mama: 'Para mamá',
-  papa: 'Para papá',
-  bebes: 'Para bebés / nuevos papás',
-  ninos: 'Para niños (5-12 años)',
-  adolescentes: 'Para adolescentes',
-  abuelos: 'Para los abuelos',
-  mejor_amigo: 'Para tu mejor amigo/a',
-  companeros: 'Para compañero/a',
-  deportistas: '🏃‍♀️',
-  vidaconsciente: 'Vida consciente',
-  viajeros: 'Para gente viajera',
-  mascotas: '🐾',
-  gente_tecnologica: '🖥️',
-  para_videojugadores: 'Para videojugadores',
-  nuevo_hogar: 'Nuevo hogar',
-  cocinillas: 'Para cocinillas',
-  creativos: 'Para creativos y lectores',
-  amigo_invisible: '🕵️‍♂️',
-  celebraciones: 'Para celebraciones',
-  nueva_etapa: 'Nueva etapa',
-  sin_ocasion_especial: 'Un detalle sin más',
-  quien_lo_tiene_todo: '🪄',
-  basicos_utiles: '🧲'
-};
+export const PROFILE_DISPLAY_ORDER = Object.keys(styleGuide.profiles || {});
+
+export const profileDisplayLabels = Object.fromEntries(
+  Object.entries(styleGuide.profiles || {}).map(([profileId, profile]) => [
+    profileId,
+    String(profile?.title || profileId).trim(),
+  ])
+);
 
 export const profileSEOTitles = {
   pareja: 'Regalos para tu pareja — ideas originales para sorprender de verdad',
