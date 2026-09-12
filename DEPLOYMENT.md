@@ -138,7 +138,24 @@ All non-asset URLs are served as `index.html` by the SPA fallback. If 404s occur
 
 ---
 
-## 8. Rollback
+## 8. Monitoring (Uptime + Sentry)
+
+**Uptime externo (gratis):** UptimeRobot o Checkly
+1. Crea 2 checks HTTP(s):
+   - `https://noworries.gift/ping` → expect `200 pong` cada 1 min
+   - `https://noworries.gift/api/health` → expect `200 {"status":"healthy"}` cada 1 min
+2. Alerta email/Slack si ≠200 o `degraded` >2 min
+3. Local: `npm run check:health` o `BASE_URL=https://noworries.gift node tools/check-health.mjs` (exit 1 si falla, para cron/CI)
+
+**Sentry:**
+- hPanel → Node.js → `SENTRY_DSN=https://...@o...ingest.sentry.io/...` + build `VITE_SENTRY_DSN` igual
+- Restart → verifica `Sentry initialized` en logs → provoca test `telemetry.error('test-monitor')` → debe aparecer en dashboard
+
+**Hostinger sin PM2:** sin monitor, un crash queda en 429/503 hasta que entres a hPanel.
+
+---
+
+## 9. Rollback
 
 To roll back to the previous deployment:
 
