@@ -248,9 +248,9 @@
             "examples": ["café de especialidad origen único", "velas de marca artesanal premium", "experiencias de cata en casa", "objetos de diseño de nicho"]
         },
         "basicos_utiles": {
-            "title": "BÁSICOS ÚTILES",
-            "public_description": "Para cuando no tienes una ocasión clara ni un perfil muy definido, pero quieres acertar con algo práctico que se use de verdad. Aquí verás cosas que siempre vienen bien en casa o en el día a día, sin rarezas ni trastos que acaban en un cajón.",
-            "support_text": "Son ideas pensadas para casi cualquier persona: útiles, fáciles de justificar y perfectas para aprovechar rebajas u ofertas sin volverte loco con el buscador.",
+            "title": "El detalle funcional",
+            "public_description": "Para ese momento en que quieres tener un detalle sin complicarte: algo útil que no se queda en el cajón, que resuelve un pequeño lío del día a día y que dice \"he pensado en ti\" sin necesidad de una fecha marcada.",
+            "support_text": "Objetos sencillos que sorprenden por lo prácticos que resultan: fáciles de regalar, fáciles de agradecer y con uso real desde el primer día.",
             "description": "Regalos universalmente útiles para casi cualquier persona. Ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. Evitar lo muy específico o tecnológico de nicho. Priorizar lo cotidiano de calidad.",
             "keywords": ["práctico", "universal", "cotidiano", "calidad accesible"],
             "exclusions": ["gadgets muy específicos", "decoración de gusto personal", "ropa", "alimentos perecederos"],

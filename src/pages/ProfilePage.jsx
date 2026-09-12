@@ -169,7 +169,7 @@ function ProfilePage() {
     return ids
       .map((id) => ({
         id,
-        title: id === 'basicos_utiles' ? 'Voy con prisa' : (profileDisplayLabels[id] || styleGuide.profiles[id]?.title || id),
+        title: profileDisplayLabels[id] || styleGuide.profiles[id]?.title || id,
       }))
       .filter((profile) => styleGuide.profiles[profile.id]);
   }, [profileId]);
@@ -178,8 +178,8 @@ function ProfilePage() {
 
   const isQuickPick = profileId === 'basicos_utiles';
   const isToughPick = profileId === 'quien_lo_tiene_todo';
-  const pageTitle = isQuickPick ? 'Voy con prisa' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
-  const pageSubtitle = isQuickPick ? 'Ideas seguras que siempre funcionan' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
+  const pageTitle = isQuickPick ? 'El detalle funcional' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
+  const pageSubtitle = isQuickPick ? 'Ideas que resuelven y muestran atención' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
   const profileAudience = getProfileAudienceText(profileInfo?.title || pageTitle);
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
   const getGiftDetailPath = (gift) => buildProductPath(gift?.asin) || `/perfil/${getProfileSlug(profileId)}?id=${gift?.id}`;

@@ -229,7 +229,7 @@ export const profileSegmentById = {
 // Registro de cambios para mantener reversibilidad durante la migración.
 export const taxonomyChangeLog = {
   // Antes 'personality' (Características) → ahora sin segmento (ruta especial)
-  basicos_utiles: { oldSegment: 'personality', newSegment: null, reason: 'ruta especial destacada: "Voy con prisa" / "Ideas seguras"' },
+  basicos_utiles: { oldSegment: 'personality', newSegment: null, reason: 'ruta especial destacada: "El detalle funcional" / "Ideas que resuelven y muestran atención"' },
   quien_lo_tiene_todo: { oldSegment: 'personality', newSegment: null, reason: 'acceso destacado: resolver el caso de regalar a alguien difícil de sorprender' },
   // Fusionado en bebes
   nuevos_papis: { oldSegment: 'person', newSegment: 'bebes', reason: 'fusionado en bebes: mismo contexto de compra e intención de búsqueda' },
