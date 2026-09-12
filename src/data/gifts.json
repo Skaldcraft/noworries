@@ -8506,5 +8506,50 @@
       "practico",
       "tecnologia"
     ]
+  },
+  {
+    "id": "new-home-15-35-tira-led-ambilight",
+    "recipient": "NUEVO HOGAR",
+    "emoji": "🏡",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B0DZ6BWJ9Z",
+    "product_name": "Tira led para tv con luz ambiental y música",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DZ6BWJ9Z/?tag=skaldcraft-21",
+    "image": "/images/ambilight.webp",
+    "classification": {
+      "primary_profile": "nuevo_hogar",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "casa",
+        "ambiente"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Luz ambiental que transforma salón sin obra; efecto cine en casa inmediato."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "tira led",
+      "ambilight",
+      "luz ambiental",
+      "rgb",
+      "tv",
+      "cine en casa"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "bienestar"
+    ],
+    "justification": "Una casa recién estrenada gana mucho con un detalle que cambie el ambiente sin obra. Esta tira de 6 m con 16 millones de colores y control por Bluetooth desde el móvil crea luz envolvente para tv de 65-80 pulgadas, con modo música que sigue el ritmo y adhesivo fuerte fácil de colocar.",
+    "why_it_works": "Funciona porque se usa cada noche: cine en casa, gaming o cena, sin curva de aprendizaje. Se instala una vez con adhesivo, se controla desde la app o el mando, y el efecto cine se repite sin esfuerzo. Es un detalle que se ve y se disfruta a diario, también en Halloween o Navidad."
   }
 ]
