@@ -1,6 +1,6 @@
 import { Search, X } from 'lucide-react';
 import { MemoGiftCard } from '@/components/GiftCard';
-import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap } from '@/lib/profiles';
+import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';import { BUDGET_RANGE_MAP } from '@/config';import {
   SEARCH_STOP_TERMS,
   SEARCH_SYNONYMS_MAP,
@@ -130,10 +130,9 @@ function ResultsGridInner({
       return tierMatch && budgetMatch && profileMatch;
     });
 
-    // When a profile filter is active, sort by featured + date_added (newest first),
-    // then limit to max 3 products per price range.
+    // Cuando hay perfil filtrado, mantenemos featured+fecha pero dentro del mismo perfil.
+    // Para perfil único, el orden de perfil no afecta (todos son del mismo).
     if (profileId !== 'all' && profileId) {
-      // Sort: featured products first, then by date_added descending
       matched.sort((a, b) => {
         if (a.featured && !b.featured) return -1;
         if (!a.featured && b.featured) return 1;
@@ -142,7 +141,6 @@ function ResultsGridInner({
         return dateB - dateA;
       });
 
-      // Group by price_range and keep max 3 per group
       const groups = new Map();
       for (const gift of matched) {
         const range = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
@@ -151,7 +149,6 @@ function ResultsGridInner({
         if (group.length < 3) group.push(gift);
       }
 
-      // Flatten in price order
       const PRICE_ORDER = ['under15', '15-35', '35-70', '70-150'];
       const result = [];
       for (const range of PRICE_ORDER) {
@@ -161,7 +158,21 @@ function ResultsGridInner({
       return result;
     }
 
-    return matched;
+    // Regla permanente: sin filtro de perfil, ordenar siempre por PROFILE_DISPLAY_ORDER
+    // (mismo orden que "Todos los perfiles" en homepage). Esto hace que cualquier
+    // filtro (presupuesto, tier, búsqueda) mantenga el orden canónico de perfiles.
+    return [...matched].sort((a, b) => {
+      const pa = getProfileIdFromGiftId(a.id) || a.recipient || '';
+      const pb = getProfileIdFromGiftId(b.id) || b.recipient || '';
+      const oa = PROFILE_DISPLAY_ORDER.indexOf(pa);
+      const ob = PROFILE_DISPLAY_ORDER.indexOf(pb);
+      const diff = (oa === -1 ? 999 : oa) - (ob === -1 ? 999 : ob);
+      if (diff !== 0) return diff;
+      const priceA = PRICE_RANK[a.price_range === 'under-15' ? 'under15' : a.price_range] ?? 99;
+      const priceB = PRICE_RANK[b.price_range === 'under-15' ? 'under15' : b.price_range] ?? 99;
+      if (priceA !== priceB) return priceA - priceB;
+      return 0;
+    });
   }, [budget, filterSourceGifts, profileId, tier]);
 
 
@@ -316,14 +327,20 @@ function ResultsGridInner({
 
   const flatOrderedGifts = useMemo(() => {
     if (!isLandingView) return dedupedVisibleGifts;
-    // Preserve the original grouped-by-profile order but render as flat grid.
+    // Regla permanente: landing view también respeta PROFILE_DISPLAY_ORDER
+    // Agrupa por perfil y ordena grupos según "Todos los perfiles"
     const groups = new Map();
     dedupedVisibleGifts.forEach((gift) => {
       const profile = getProfileIdFromGiftId(gift.id) || 'unknown';
       if (!groups.has(profile)) groups.set(profile, []);
       groups.get(profile).push(gift);
     });
-    return [...groups.values()].flat();
+    const orderedProfiles = [...groups.keys()].sort((a, b) => {
+      const oa = PROFILE_DISPLAY_ORDER.indexOf(a);
+      const ob = PROFILE_DISPLAY_ORDER.indexOf(b);
+      return (oa === -1 ? 999 : oa) - (ob === -1 ? 999 : ob);
+    });
+    return orderedProfiles.flatMap((p) => groups.get(p) || []);
   }, [dedupedVisibleGifts, isLandingView]);
 
   useEffect(() => {
