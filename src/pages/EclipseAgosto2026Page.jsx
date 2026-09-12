@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import eclipseHtml from '@/../public/eclipse-agosto-2026.html?raw';
 
 function extractBody(html) {

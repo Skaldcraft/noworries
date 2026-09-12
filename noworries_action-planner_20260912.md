@@ -17,18 +17,18 @@
 
 **Artifacts consumidos:** 3 (todos 2026-09-12). Confianza High en overview+security (evidencia file:line), Medium-High en quality (runtime sin profiler).
 
-**Total acciones identificadas:** 14 (5 Now, 5 Next, 4 Later)
+**Total acciones identificadas:** 14 (4 Now, 5 Next, 5 Later) — *2026-09-12 rev.1: Business Web Hosting no trae PG, ACT-001 movido a Later externo*
 
 | Grupo | Cantidad | IDs |
 |---|---|---|
-| **Now** (quick wins) | 5 | ACT-001, ACT-002, ACT-003, ACT-004, ACT-005 |
+| **Now** (quick wins) | 4 | ACT-002, ACT-003, ACT-004, ACT-005 |
 | **Next** (near-term) | 5 | ACT-006, ACT-007, ACT-008, ACT-009, ACT-010 |
-| **Later** (strategic) | 4 | ACT-011, ACT-012, ACT-013, ACT-014 |
+| **Later** (strategic) | 5 | ACT-001 (PG externo opcional), ACT-011, ACT-012, ACT-013, ACT-014 |
 
 **Top 3 expected outcomes si Now se completa:**
-1. Búsqueda y sugerencias dejan de ser 503 — `/api/gifts/search?q=papa` y `/api/gifts/suggest` 200 con datos reales PG, desbloqueando validación de relevancia.
-2. Postura de seguridad endurecida sin deuda de env — sin fallback `postgres`, headers en 3 servidores, limiter sin bypass, `.env.example` completo reduce riesgo de deploy con defaults.
-3. Repo limpio y build reproducible — sin `DataMashup.zip`/`tmp_*`/`NoWorries-clean/`, env documentado, base para CI/coverage.
+1. Postura de seguridad endurecida sin deuda de env — sin fallback `postgres`, headers en 3 servidores, limiter sin bypass, `.env.example` completo reduce riesgo de deploy con defaults.
+2. Repo limpio y build reproducible — sin `DataMashup.zip`/`tmp_*`/`NoWorries-clean/`, env documentado, base para CI/coverage.
+3. Búsqueda fallback local estable; PG externo opcional no bloquea deploy — `/` 200 siempre, `/api/gifts/search` 503 es degradación esperada sin PG externo.
 
 **Conflictos resueltos (Implementation Guide §7 — mayor severidad gana, ambas registradas):**
 - **Env drift:** Overview Risk *Medium* (.env desfasado) vs Security SEC-009 *Medium* vs Quality QP-040 *High* → **High gana** → ACT-005 listado como High (Quality evaluación). Fuentes merged en un ACT.
@@ -44,7 +44,7 @@
 
 | ID | Title | Priority | Source Finding | Severity | Impact | Effort | Owner Profile |
 |---|---|---|---|---|---|---|---|
-| ACT-001 | Configurar PostgreSQL en Hostinger y ejecutar 7 migrations | Now | Overview Critical: PG no configurado | Critical | 5 | M | DevOps / Platform Engineer |
+| ACT-001 | Configurar PG externo (Neon/Supabase) y ejecutar 7 migrations — **OPCIONAL**, solo si se quiere búsqueda server | Later | Overview Critical → **Medium (deferrado: Business Hosting sin PG, fallback local válido)** | Medium | 3 | M | DevOps / Platform Engineer |
 | ACT-002 | Fail-fast sin fallback `postgres` (server + 4 tools) | Now | SEC-002 High (hardcoded default) | High | 5 | S | Backend Engineer |
 | ACT-003 | Unificar security headers en 3 servidores (extraer middleware) | Now | SEC-004 High (headers faltantes) | High | 5 | S | Backend Engineer |
 | ACT-004 | Sincronizar `.env.example` con `DEPLOYMENT.md` + SENTRY DSN | Now | QP-040 High / SEC-009 Medium (merged → High) | High | 4 | S | DevOps / Platform Engineer |
@@ -67,31 +67,32 @@
 
 ```
 ACT-002 (fail-fast) ──┐
-ACT-004 (.env) ───────┤──→ ACT-001 (PG) ──→ ACT-006 (rate-limit) puede validar con PG vivo
+ACT-004 (.env) ───────┤──→ ACT-001 (PG externo opcional) ──→ ACT-006 puede validar con PG vivo si existe
 ACT-005 (cleanup) ────┘         │
-                                └──→ ACT-007 (CI) puede usar PG env para test de search
+                                └──→ ACT-007 (CI) — no necesita PG
 ACT-003 (headers) ──→ ACT-006 (comparte middleware rateLimit+security)
 ACT-007 (CI) ──→ ACT-008 (coverage gate en CI)
 ACT-008 (tests) ──→ ACT-009 (helmet swap con red de tests)
-ACT-010 (Sentry/uptime) depende de ACT-004 (DSN doc) y ACT-001 (DB health para monitor)
-ACT-001 ──→ ACT-011 (en locale no requiere PG, pero desbloquear PG libera capacidad DevOps para en)
+ACT-010 (Sentry/uptime) depende de ACT-004 (DSN doc); no depende de ACT-001 en Business Hosting
+ACT-011 (en locale) independiente de PG
 ACT-005 ──→ ACT-012 (imágenes) — limpiar raíz antes de tocar assets
 ACT-013 (content pipeline) independiente de PG pero beneficia de ACT-008 tests
 ACT-014 (version drift) paralelo, mejor tras ACT-008+ACT-007 (tests + CI guardan bump)
 ```
 
-**Blockers:** ACT-001 (PG) y ACT-004 (.env) bloquean casi todo Next que necesite env real. ACT-002 fail-fast debe preceder a ACT-001 para no configurar PG con defaults.
+**Blockers:** ACT-004 (.env) bloquea Next que necesite env real. ACT-001 ya no bloquea — es Later externo opcional. ACT-002 fail-fast no bloquea fallback local.
 
 **Parallel tracks:**
-- Track A Infra/Sec: ACT-002 + ACT-003 + ACT-004 + ACT-005 pueden correr todos en paralelo (Now, sin deps cruzadas salvo doc).
+- Track A Infra/Sec: ACT-002 + ACT-003 + ACT-004 + ACT-005 pueden correr todos en paralelo (Now, sin PG).
 - Track B Quality gates: ACT-007 → ACT-008 (secuencial), ACT-009 paralelo a ACT-007.
 - Track C Perf/Content: ACT-012, ACT-013, ACT-014 paralelos entre sí y con Track B tras Now.
+- PG externo ACT-001 paralelo a todo, opcional.
 
 ```
-ACT-002 ║ ACT-003 ║ ACT-004 ║ ACT-005  (paralelo Now)
-       ╚═══→ ACT-001 (PG) ─→ ACT-006
+ACT-002 ║ ACT-003 ║ ACT-004 ║ ACT-005  (paralelo Now, sin PG)
 ACT-007 ─→ ACT-008 ─→ ACT-009 (pipeline de calidad)
 ACT-010 (paralelo con ACT-006/007)
+ACT-001 (PG externo) paralelo opcional a todo
 ACT-011, ACT-012, ACT-013, ACT-014 (Later paralelos tras Now)
 ```
 
@@ -99,14 +100,14 @@ ACT-011, ACT-012, ACT-013, ACT-014 (Later paralelos tras Now)
 
 ## 4. Action Packages (Now and Next)
 
-### ACT-001: Configurar PostgreSQL en Hostinger y ejecutar 7 migrations
-- **Objective:** Desbloquear búsqueda, sugerencias e insights (`/api/gifts/search`, `/suggest`, `/insights` 200).
-- **Scope:** Incluye set `PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD` en hPanel, `psql -f migrations/*.sql` (7) + `verify_setup.sql`, verificación `curl`. Excluye réplica/backup y tuning de relevancia (ACT separado si se requiere). Amazon excluido.
+### ACT-001: Configurar PG externo (Neon/Supabase) y ejecutar 7 migrations — OPCIONAL
+- **Objective:** Activar búsqueda server real si se decide salir del fallback local (Business Hosting no trae PG). Desbloquearía `/api/gifts/search`, `/suggest`, `/insights` 200.
+- **Scope:** Incluye provisionar PG externo, set `PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD` en hPanel (externo), `psql -f migrations/*.sql` (7) + `verify_setup.sql`, `curl` verify. Excluye réplica/backup. Si no se hace, web sigue en fallback local válido. Amazon excluido.
 - **Owner Profile:** DevOps / Platform Engineer
-- **Required Inputs:** Credenciales PG Hostinger, acceso SSH opcional, archivos `migrations/`
-- **Dependencies:** ACT-002 (fail-fast) y ACT-004 (.env doc) idealmente previos para no configurar con defaults mal documentados.
-- **Parallel with:** ACT-005; puede solaparse con ACT-003.
-- **Effort:** M — 1-2 días (migrations + validación). Rationale: 7 SQL, verify, curl 3 endpoints.
+- **Required Inputs:** Credenciales PG externo (Neon/Supabase), acceso psql local, archivos `migrations/`
+- **Dependencies:** Ninguna obligatoria; ACT-002 y ACT-004 recomendados previos si se activa.
+- **Parallel with:** Todo (opcional, no bloquea).
+- **Effort:** M — 1-2 días si se activa; 0 si se queda en fallback.
 - **Risks and Mitigations:** Migración parcial previa → usar `IF NOT EXISTS` (verificar scripts); timeout de conexión → probar `psql` directo antes de server restart.
 - **Quality Gate:** `GET /api/gifts/search?q=papa` 200 con `gifts[]` + `pagination`; `/api/gifts/suggest?q=reg` 200; `/api/health` `database:up`; `verify_setup.sql` sin errores.
 - **Rollback Note:** Quitar PG env vars en hPanel → endpoints vuelven a 503 degradado (SPA sigue 200).

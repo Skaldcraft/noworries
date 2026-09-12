@@ -1,0 +1,57 @@
+{
+  "site": {
+    "name": "The perfect gift in two steps",
+    "tagline": "Just set budget and profile: find great ideas for any occasion!"
+  },
+  "filters": {
+    "for_whom": "Who are you shopping for?",
+    "budget": "Budget",
+    "clear": "Clear filters",
+    "legal": "",
+    "cta": "Gift ideas for every profile and budget. Use the filters and find great options effortlessly!",
+    "categories": {
+      "all": "All",
+      "person": "Who it's for",
+      "personality": "How they are",
+      "occasion": "What occasion"
+    },
+    "budget_ranges": {
+      "all": "All",
+      "under15_label": "Charming detail",
+      "under15_sub": "Under €15",
+      "r15_35_label": "Just the right touch",
+      "r15_35_sub": "€15–€35",
+      "r35_70_label": "Great without overspending",
+      "r35_70_sub": "€35–€70",
+      "r70_150_label": "The memorable one",
+      "r70_150_sub": "€70–€150"
+    }
+  },
+  "card": {
+    "view_details": "Why choose it",
+    "error": "Error loading data",
+    "unavailable": "Unavailable",
+    "no_image": "No image",
+    "verifying": "Verifying...",
+    "price_ready": "View on Amazon",
+    "go_to_amazon": "View on Amazon"
+  },
+  "home": {
+    "no_results": "No matches for that combination. Adjust filters or try another budget.",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "demo_title": "Demo mode active",
+    "demo_description": "Some products are shown with fallback data while you finalize the commercial integration."
+  },
+  "footer": {
+    "affiliate": "As an Amazon Associate we earn from qualifying purchases.",
+    "price_disclaimer": "We provide approximate price information classified by ranges. Prices may vary by a few euros. The final price is that of the official Amazon website, always verify before buying."
+  },
+  "banner": {
+    "dismiss": "Dismiss seasonal banner"
+  },
+  "seo": {
+    "home_title": "Perfect Gift Ideas - Personalized Gifts",
+    "home_description": "Find the perfect gift for everyone in your life without wasting time. Curated selection by profiles and budgets."
+  }
+}

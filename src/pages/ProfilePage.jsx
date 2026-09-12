@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, Clock, Share2, Check, ExternalLink } from 'lucide-react';
 
 import EmojiText from '@/components/EmojiText';

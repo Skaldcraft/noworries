@@ -1,6 +1,6 @@
 import { useEffect, useCallback, useMemo, useState, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { Activity, ChevronUp, ChevronDown, RefreshCw, Trash2 } from 'lucide-react';
 import Footer from '@/components/Footer';

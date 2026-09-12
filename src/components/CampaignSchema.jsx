@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { selectBanner, extractIcon, deriveCampaignSlug } from './SeasonalBanner';
 
 const CANONICAL = 'https://noworries.gift';

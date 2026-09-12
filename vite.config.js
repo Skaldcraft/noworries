@@ -32,6 +32,16 @@ export default defineConfig({
 		globals: true,
 		environment: 'jsdom',
 		exclude: ['**/node_modules/**', '**/NoWorries-clean/**', '**/dist/**'],
+		coverage: {
+			provider: 'v8',
+			reportsDirectory: './coverage',
+			thresholds: {
+				lines: 40,
+				branches: 30,
+				functions: 35,
+				statements: 40,
+			},
+		},
 	},
 	base: '/',
 	plugins: [

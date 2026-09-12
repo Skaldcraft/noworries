@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, ShieldCheck, Truck, Quote } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';

@@ -1,13 +1,13 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import esES from './locales/es-ES.json';
+import enUS from './locales/en-US.json';
 
 i18n
   .use(initReactI18next)
   .init({
     resources: {
-      // Keep both locale keys mapped to Spanish to enforce full Spanish UI.
-      en: { translation: esES },
+      en: { translation: enUS },
       es: { translation: esES },
     },
     lng: 'es',

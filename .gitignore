@@ -9,6 +9,7 @@ item1*.xml
 analysis_results.txt
 NoWorries-clean/
 dist/
+coverage/
 .DS_Store
 *.log
 .claude/settings.json

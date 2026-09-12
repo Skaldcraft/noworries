@@ -15,13 +15,13 @@
 
 **Scope evaluado:** 4 artifacts 2026-09-12 (Overview Deep, Planner Delivery, Security Comprehensive, Quality Comprehensive). Sin Amazon/SEO por decisión de producto. Review no es pen test.
 
-**Decisión final:** **Conditional** (proceed bajo controles)
+**Decisión final:** **Conditional** (proceed bajo controles) — *rev.1 2026-09-12: Business Hosting sin PG, PG pasa a externo opcional*
 
-**Weighted score:** **70 / 100** (Clarity 20 + Operational 15 + Risk 15 + Execution 12 + Transition 8)
+**Weighted score:** **75 / 100** (Clarity 20 + Operational 20 + Risk 15 + Execution 12 + Transition 8)
 
 **Hold cycle count:** 1 — máximo restantes antes de escalado: 2 (Hold-2 y Hold-3 → `ESCALATION_REQUIRED`).
 
-**Rationale plain-language:** NoWorries está **listo para avanzar con condiciones**. El browsing, build y deploy están verdes (build 1945 módulos verificado, `profiles.js` alias fix, `RewriteBase` fix, Sentry cableado). El único bloqueante crítico funcional es **PostgreSQL sin configurar** — tiene plan de mitigación (ACT-001) y no es un gate fail si se ejecuta bajo controls. La postura de seguridad y calidad tiene 7 High abiertos pero todos con owner, aceptación y gate `with` — ninguno es Critical exploit. Por eso no es Proceed pleno (requiere PG vivo + CI/coverage) pero tampoco Hold: todos los gates pasan o pasan condicional con deferral documentado (G6). El equipo receptor puede empezar la primera semana en paralelo a configurar PG, sin necesidad de escalado.
+**Rationale plain-language:** NoWorries está **listo para avanzar con condiciones**. El browsing, build y deploy están verdes (build 1945 módulos verificado, `profiles.js` alias fix, `RewriteBase` fix, Sentry cableado). **Business Web Hosting no trae PG** — sin creds la web sirve 200 en fallback local `gifts.json`; PG externo (Neon/Supabase) es **opcional** (ACT-001 Later) y no bloquea deploy. La postura de seguridad y calidad tiene 7 High abiertos pero todos con owner y gate — ninguno es Critical exploit. Por eso no es Proceed pleno (requiere CI/coverage + headers/env) pero tampoco Hold: todos los gates pasan o pasan condicional con deferral documentado (G6). El equipo receptor puede empezar la primera semana sin PG, sin escalado.
 
 ---
 
@@ -30,11 +30,11 @@
 | Category | Score | Weight | Weighted | Evidence Summary | Confidence |
 |---|---|---|---|---|---|
 | Clarity and Completeness | 4 /5 | 25 | 20 /25 | Overview Deep 9 secciones completas, capability matrix 15 filas, risk register 11 findings con file:line, recomendaciones 12, assumptions tabular. Confianza High por lectura directa file:line. Minor gap: `build_output.log` truncado previo pero ya reverificado 2026-09-12. | High |
-| Operational Readiness | 3 /5 | 25 | 15 /25 | Build verde + `dist` 447 files + `postbuild` ok + `DEPLOYMENT.md` 7 URL validación; deploy Hostinger `git pull` + `npm run build` documentado. Gap notable: PG no configurado → `/api/gifts/search` 503 y `en.noworries.gift` sirve español; `.env.example` drift; sin CI/uptime. No bloquea browsing SPA (200). | High |
+| Operational Readiness | 4 /5 | 25 | 20 /25 | Build verde + `dist` 447 files + `postbuild` ok + `DEPLOYMENT.md` 7 URL validación; deploy Hostinger `git pull` + `npm run build` documentado. Business Hosting sin PG es esperado — fallback local 200 válido; `.env.example` ya documenta PG externo opcional; sin CI/uptime es gap menor. | High |
 | Risk and Control Posture | 3 /5 | 25 | 15 /25 | Risk register con 1 Critical (PG) + 2 High (tests, monitoring) + 8 Medium/Low, todos con mitigación en Planner (ACT-001..ACT-005). Security 3 High (SEC-002/003/004) con mitigaciones S/M en Planner Next. Quality sin Critical, 4 High con plan. Ningún Critical Open sin path. | High |
 | Execution Readiness | 4 /5 | 15 | 12 /15 | Planner Delivery 14 ACTs (5 Now/5 Next/4 Later) con objective/scope/owner/effort/quality gate/rollback/acceptance por cada ACT Now/Next; dependency map con 3 tracks paralelos; later roadmap tabular. Minor gap: later estimaciones direccionales no validadas por receptor. | High |
 | Transition Quality | 4 /5 | 10 | 8 /10 | Deployment single-source `app-config.js`, 3 variantes servidor, 7 migrations, 25 tools, chunking manual. Minimum next steps 5 pasos claros para receptor. Gap menor: `NoWorries-clean/` duplicado requiere clarificación ret policy. | High |
-| **Total** |  |  | **70 /100** |  |  |
+| **Total** |  |  | **75 /100** |  |  |
 
 **Threshold:** 80-100 Proceed | 65-79 Conditional | 0-64 Hold → **Conditional**.
 
@@ -58,9 +58,9 @@
 
 ## 4. Top Blockers
 
-1. **PG no configurado** — sin ACT-001, búsqueda real no validable; bloquea relevancia tuning y monitor de `dbHealthy`. Severidad Critical (funcional) pero con path.
-2. **Sin CI/coverage gate** — sin ACT-007/008, cada PR puede romper `profiles.js` mapping o filtros sin detección.
-3. **Headers no compartidos + rate-limit bypass** — sin ACT-003/006, secundario `api-proxy.js` expone sin CSP/HSTS y `Host: localhost` bypasa limiter — riesgo si se despliega variante equivocada.
+1. **Sin CI/coverage gate** — sin ACT-007/008, cada PR puede romper `profiles.js` mapping o filtros sin detección.
+2. **Headers no compartidos + rate-limit bypass** — sin ACT-003/006, secundario `api-proxy.js` expone sin CSP/HSTS y `Host: localhost` bypasa limiter — riesgo si se despliega variante equivocada.
+3. **PG externo no configurado** — opcional en Business Hosting; sin ACT-001, búsqueda queda en fallback local sin ranking server, pero no bloquea deploy.
 
 Ninguno bloquea handoff Conditional; deben cerrarse durante ejecución bajo §6 controls.
 
@@ -68,14 +68,15 @@ Ninguno bloquea handoff Conditional; deben cerrarse durante ejecución bajo §6 
 
 ## 5. Mandatory Fixes
 
-*Solo bloqueantes de gate o críticos sin mitigación previa. Al ser Conditional, estos son condiciones a cerrar durante la ejecución (no pre-handoff Hold).*
+*Solo bloqueantes de gate o críticos sin mitigación previa. Al ser Conditional, estos son condiciones a cerrar durante la ejecución (no pre-handoff Hold). — rev.1: Business Hosting sin PG, MF-01 pasa a opcional*
 
 | Fix | Rationale | Owner Profile | Acceptance Criterion | Effort |
 |---|---|---|---|---|
-| **MF-01: Configurar PG y migrations (ACT-001)** — `PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD` en hPanel + `psql -f migrations/*.sql` + verify | Critical funcional sin PG = búsqueda 503; gate Operational 3/5 no sube sin esto | DevOps / Platform Engineer | `curl /api/gifts/search?q=papa` 200 + `gifts[]` + `pagination`; `curl /api/gifts/suggest?q=reg` 200; `curl /api/ready` 200; `verify_setup.sql` sin error | M |
 | **MF-02: Fail-fast credenciales default (ACT-002 / SEC-002)** — remover fallback `postgres` | High security — deploy con default expone PG si firewalled mal | Backend Engineer | `grep -R password.*postgres server/` 0; `PGPASSWORD=postgres node server/static-server.js` exit 1 con mensaje | S |
 | **MF-03: Headers compartidos (ACT-003 / SEC-004)** — `securityHeaders` middleware en 3 servidores | High — secundario sin CSP/HSTS es High per headers | Backend Engineer | `curl -I` CSP/HSTS/XFO/XCTO en 3 servidores | S |
-| **MF-04: Sync `.env.example` (ACT-004 / SEC-009 / QP-040)** — listar PG* + SENTRY vars | High — onboarding no puede reproducir prod sin doc; bloquea MF-01/05 | DevOps / Platform Engineer | `grep process.env` keys todas en `.env.example`; `tools/env-check.mjs` parity pass | S |
+| **MF-04: Sync `.env.example` (ACT-004 / SEC-009 / QP-040)** — listar PG* + SENTRY vars | High — onboarding no puede reproducir prod sin doc | DevOps / Platform Engineer | `grep process.env` keys todas en `.env.example`; `tools/env-check.mjs` parity pass | S |
+
+*MF-01 PG externo (ACT-001) es **opcional Later** — no mandatory en Business Hosting. Si se activa, criterio: `curl /api/gifts/search?q=papa` 200 + `health up` + `verify_setup.sql` clean.*
 
 *G6 condición separada: ver §6.*
 
@@ -85,27 +86,27 @@ Ninguno bloquea handoff Conditional; deben cerrarse durante ejecución bajo §6 
 
 **Qué puede proceder ahora y bajo qué controles:**
 
-- **Permitido ahora:** Todo Now (ACT-002..ACT-005) + Next (ACT-006..ACT-010) puede arrancar **en paralelo** a MF-01 (PG). No se requiere PG vivo para: `fail-fast`, `headers`, `.env` doc, `cleanup`, `CI`, `coverage` scaffolding, `react-helmet-async` swap, `Sentry DSN` wiring (Sentry no requiere PG). Búsqueda real se valida cuando PG esté vivo, pero el resto de tracks no espera.
+- **Permitido ahora:** Todo Now (ACT-002..ACT-005) + Next (ACT-006..ACT-010) puede arrancar **sin PG**. No se requiere PG vivo para: `fail-fast`, `headers`, `.env` doc, `cleanup`, `CI`, `coverage`, `react-helmet-async`, `Sentry`. PG externo (ACT-001 Later) es paralelo opcional.
 - **Controles:**
-  1. No hacer `deploy` a `noworries.gift` con PG vars aún vacías como “ready” — mantener `dbHealthy=false` visible en `/api/health` `degraded` hasta MF-01 cierre.
-  2. Semana 1 daily check: `curl /api/health` y `curl /api/ready` logueado; si degrade >24h, pausar feature work y priorizar MF-01.
+  1. Deploy a `noworries.gift` con PG vars vacías es **válido** — `degraded` en `/api/health` es estado esperado en fallback local, no bloqueo.
+  2. Si se activa PG externo más adelante, daily check `curl /api/health` + `curl /api/ready` hasta `up`.
   3. G6: antes de anunciar `en.noworries.gift` o de indexar público, ejecutar **Skill 06 SEO post-delivery** (deferrado) — no es opcional para launch internacional.
-- **Qué dispara pausa mandatoria:** Si MF-01 no cierra en **14 días** desde handoff, convertir Conditional → Hold y re-evaluar en ciclo 2 con `verify_setup.sql` evidencia. Si `npm audit` (SEC-010) hallara Critical CVE durante Later, pausar y abrir ACT ad-hoc.
-- **Quién monitorea:** **Technical Lead** (dueño de gate) + **DevOps** (MF-01) reportan daily en standup; Gatekeeper re-review a los 14 días o al cerrar MF-01..MF-04, lo que ocurra primero.
+- **Qué dispara pausa mandatoria:** Si MF-02/03/04 no cierran en **14 días**, convertir Conditional → Hold. PG externo no dispara Hold. Si `npm audit` hallara Critical CVE, pausar y abrir ACT ad-hoc.
+- **Quién monitorea:** **Technical Lead** + **DevOps** reportan daily en standup; Gatekeeper re-review a los 14 días o al cerrar MF-02..MF-04.
 
 ---
 
 ## 7. Re-Review Plan
 
-- **Trigger:** Cierre de MF-01..MF-04 verificado (curl + grep + headers) **o** 14 días desde 2026-09-12, lo que ocurra antes.
-- **Owner que presenta artifacts revisados:** **DevOps / Platform Engineer** (MF-01) + **Backend Engineer** (MF-02/03) + **Technical Lead** (MF-04 + cleanup).
+- **Trigger:** Cierre de MF-02..MF-04 verificado (grep + headers + `.env` parity) **o** 14 días desde 2026-09-12, lo que ocurra antes. PG externo es trigger separado opcional.
+- **Owner que presenta artifacts revisados:** **Backend Engineer** (MF-02/03) + **Technical Lead** (MF-04 + cleanup) + **DevOps** (PG externo si se activa).
 - **Acceptance por fix:**
-  - MF-01: `api/search?q=papa` 200 + `api/health` `up` + `verify_setup.sql` clean.
   - MF-02: grep 0 + exit 1 en default.
   - MF-03: headers en 3 servidores.
   - MF-04: `.env.example` parity.
+  - MF-01 (opcional): `api/search?q=papa` 200 + `health up` + `verify_setup.sql` clean — solo si PG externo se decide.
   - G6: deferral aceptado — para Proceed futuro se requiere artifact Skill 06 + `en-US.json` si se quiere G6 Pass.
-- **Hold cycles:** Actual 1, máximo restantes 2. Si tras 14 días MF-01 sigue Open, **Hold-2** con plan re-entry focalizado solo en PG (no re-plan completo). Tercer Hold → `ESCALATION_REQUIRED` con decisión humana.
+- **Hold cycles:** Actual 1, máximo restantes 2. Si tras 14 días MF-02/03/04 siguen Open, **Hold-2** focalizado. Tercer Hold → `ESCALATION_REQUIRED`.
 
 ---
 

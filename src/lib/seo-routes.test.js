@@ -1,0 +1,16 @@
+import { describe, it, expect } from 'vitest';
+import { buildProfilePath, buildProductPath, isValidAsin } from './seo-routes.js';
+
+describe('seo-routes', () => {
+  it('validates ASIN', () => {
+    expect(isValidAsin('B0FG7JDCJG')).toBe(true);
+    expect(isValidAsin('ASIN')).toBe(false);
+    expect(isValidAsin('')).toBe(false);
+  });
+
+  it('builds paths', () => {
+    expect(buildProfilePath('mama')).toBe('/perfil/mama');
+    expect(buildProductPath('B0FG7JDCJG')).toBe('/producto/B0FG7JDCJG');
+    expect(buildProductPath('bad')).toBe(null);
+  });
+});

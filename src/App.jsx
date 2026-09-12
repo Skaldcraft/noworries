@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
 import ScrollToTop from './components/ScrollToTop';
 import CampaignSchema from './components/CampaignSchema';
 
@@ -23,7 +23,8 @@ function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   return (
-    <Router basename={basename}>
+    <HelmetProvider>
+      <Router basename={basename}>
       <Helmet>
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
@@ -72,7 +73,8 @@ function App() {
           <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
         </Routes>
       </Suspense>
-    </Router>
+      </Router>
+    </HelmetProvider>
   );
 }
 

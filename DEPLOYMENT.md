@@ -6,21 +6,23 @@
 - Git access to the `main` branch
 - Hostinger hPanel access
 - SSH access to the Hostinger server (optional but recommended)
-- PostgreSQL database already created in Hostinger
+- PostgreSQL **opcional**: Business Web Hosting trae MariaDB/MySQL, no PG. Sin PG la web funciona en fallback local (`gifts.json`). Para búsqueda server real usa PG externo (Neon/Supabase/Railway) — ver §1.
 
 ---
 
 ## 1. Environment Setup (first deployment only)
 
+> **Nota 2026-09-12:** Business Web Hosting no incluye PG. El bloque PG de abajo es **opcional** — solo si usas PG externo (Neon/Supabase/Railway) para activar `/api/gifts/search`. Sin PG la SPA sirve 200 con fallback local.
+
 In Hostinger hPanel → **Node.js** → **Environment Variables**, add:
 
 | Variable | Description |
 |---|---|
-| `PGHOST` | Hostinger DB host (e.g., `localhost` or the DB server IP) |
-| `PGPORT` | PostgreSQL port (default: `5432`) |
-| `PGDATABASE` | Database name |
-| `PGUSER` | Database user |
-| `PGPASSWORD` | Database password |
+| `PGHOST` | PG externo host (ej `ep-xxx.neon.tech`) — **opcional**, omitir para fallback |
+| `PGPORT` | PostgreSQL port (default: `5432`) — opcional |
+| `PGDATABASE` | Database name — opcional |
+| `PGUSER` | Database user — opcional |
+| `PGPASSWORD` | Database password — opcional (no usar `postgres`) |
 | `AMAZON_ACCESS_KEY` | Amazon PA API access key (**optional** — omit to disable Amazon product lookup) |
 | `AMAZON_SECRET_KEY` | Amazon PA API secret key (**optional**) |
 | `AMAZON_PARTNER_TAG` | Amazon associate tag (**optional**) |

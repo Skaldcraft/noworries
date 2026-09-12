@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import Footer from '@/components/Footer';
 import GuidesSection from '@/components/GuidesSection';
 import ThemedProductGroups from '@/components/ThemedProductGroups';
