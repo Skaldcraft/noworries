@@ -27,10 +27,11 @@ const MARKET_CONFIG = {
     currency: 'EUR',
   },
   us: {
-    partnerTag: 'noworriesgift-20',
-    marketplace: 'www.amazon.com',
-    region: 'us-east-1',
-    currency: 'USD',
+    // noworriesgift-20 reservado para fase en — hasta entonces usa skaldcraft-21 en ambos mercados
+    partnerTag: 'skaldcraft-21',
+    marketplace: 'www.amazon.es',
+    region: 'eu-west-1',
+    currency: 'EUR',
   },
 };
 

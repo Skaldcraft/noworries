@@ -34,6 +34,12 @@ jobs:
       - name: Validate titles (style-guide product_title_*)
         run: node tools/validate-titles.mjs
 
+      - name: Validate affiliate tags (no amzn.to, skaldcraft-21 required)
+        run: |
+          rg -q 'skaldcraft-21' src/data/gifts.json || (echo "FAIL: skaldcraft-21 not found in gifts.json" && exit 1)
+          node -e "const fs=require('fs'); const c=fs.readFileSync('src/data/gifts.json','utf8'); if(c.includes('amzn.to')){console.error('FAIL: amzn.to found — use https://www.amazon.es/dp/{ASIN}/?tag=skaldcraft-21'); process.exit(1)} else {console.log('OK: no amzn.to')}"
+          echo "OK: affiliate tags validated"
+
       - name: Build (capture full log)
         run: npm run build 2>&1 | tee build_output.log
 

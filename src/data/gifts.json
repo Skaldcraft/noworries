@@ -4049,7 +4049,7 @@
     "note": "En los aeropuertos de EE.UU. y en cualquier aeropuerto con destino a este país, la seguridad puede abrir tu maleta sin avisarte. Un candado TSA tiene una cerradura especial que solo ellos pueden abrir. El equipaje quedará protegido y podrán revisarlo sin romperte el candado.",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://amzn.to/4fFO9EJ",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07KBHNPLP/?tag=skaldcraft-21",
     "image": "/images/candados-tsa.webp",
     "classification": {
       "primary_profile": "viajeros",
@@ -8553,11 +8553,11 @@
     "why_it_works": "Funciona porque se usa cada noche: cine en casa, gaming o cena, sin curva de aprendizaje. Se instala una vez con adhesivo, se controla desde la app o el mando, y el efecto cine se repite sin esfuerzo. Es un detalle que se ve y se disfruta a diario, también en Halloween o Navidad."
   },
   {
-    "id": "basicos-utiles-15-35-cuadrados-masilla",
+    "id": "basicos-utiles-under15-cuadrados-masilla",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
     "tier": "occasion",
-    "price_range": "15-35",
+    "price_range": "under15",
     "asin": "B00ABJVBXA",
     "product_name": "Cuadrados de masilla adhesiva para fijar sin marcas",
     "tag": "skaldcraft-21",
@@ -8594,7 +8594,7 @@
       "hogar",
       "practico"
     ],
-    "justification": "Paredes, puertas o ventanas piden colgar algo sin hacer agujeros. Estos cuadrados de masilla blanca fijan carteles y fotos de hasta 250 g por pieza, se retiran sin dejar rastro y se amasan de nuevo para reutilizar. Sirven en metal, vidrio y superficies lisas y son seguros para proyectos con niños.",
-    "why_it_works": "Funciona porque resuelve lo que chinchetas y celo no hacen: sujeta sin manchar, sin taladrar y sin residuos, y se reutiliza muchas veces. En casa, cole u oficina se usa a diario para láminas, fotos o manualidades, sin disolventes y limpio."
+    "justification": "Un cajón, una pared o la puerta de la nevera piden un detalle que no haga agujeros. Estos 65 cuadrados blancos de masilla fijan carteles y fotos de hasta 250 g por pieza, se retiran sin dejar rastro y se amasan de nuevo para reutilizar. En metal, vidrio y superficies lisas son limpios, sin disolventes y seguros para manualidades con niños, por un coste muy contenido.",
+    "why_it_works": "Funciona porque es el clásico detalle que se usa sin pensar: cuelga láminas, fotos o recordatorios sin chinchetas ni celo, sin manchar y sin residuos, y se reutiliza muchas veces. En casa, cole u oficina resuelve un pequeño lío del día a día por poco dinero y se agradece desde el primer uso."
   }
 ]
