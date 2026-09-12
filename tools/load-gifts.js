@@ -12,9 +12,12 @@ import { enrichGiftCopy } from '../src/lib/giftCopy.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+if (!process.env.PGPASSWORD && !process.env.ALLOW_DEFAULT_PG) {
+  console.warn('[load-gifts] WARNING: PGPASSWORD not set, using default \'postgres\' for local dev. Set PGPASSWORD env var for production.');
+}
 const DB_CONFIG = {
   host: process.env.PGHOST || 'localhost',
-  port: process.env.PGPORT || 5432,
+  port: Number(process.env.PGPORT || 5432),
   user: process.env.PGUSER || 'postgres',
   password: process.env.PGPASSWORD || 'postgres',
 };

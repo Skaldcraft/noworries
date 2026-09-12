@@ -1,6 +1,13 @@
 node_modules
 .env
 tmp/
+tmp_*/
+tmp_excel_*/
+DataMashup.zip
+*.zip
+item1*.xml
+analysis_results.txt
+NoWorries-clean/
 dist/
 .DS_Store
 *.log

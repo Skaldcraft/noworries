@@ -13,6 +13,7 @@ import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { DEPLOYMENT_CONFIG } from '../app-config.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
+import { securityHeaders } from './middleware/securityHeaders.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -23,6 +24,9 @@ const PORT = process.env.PORT || DEPLOYMENT_CONFIG.PORT || 3000;
 // Must match `base` in vite.config.js — trailing slash removed for Express routes
 const BASE = DEPLOYMENT_CONFIG.BASE_PATH;
 const DIST = join(__dirname, '..', 'dist');
+
+app.set('trust proxy', 1);
+app.use(securityHeaders);
 const GIFTS_SOURCE = join(__dirname, '..', 'src', 'data', 'gifts.json');
 
 function loadSitemapGifts() {

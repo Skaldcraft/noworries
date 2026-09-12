@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 import { Pool } from 'pg';
 
+if (!process.env.PGPASSWORD && !process.env.ALLOW_DEFAULT_PG) {
+  console.warn('[test-db] WARNING: PGPASSWORD not set, using default \'postgres\' for local dev. Set PGPASSWORD env var for production.');
+}
 const pool = new Pool({
-  host: 'localhost',
-  port: 5432,
-  database: 'appdb',
-  user: 'postgres',
-  password: 'postgres',
+  host: process.env.PGHOST || 'localhost',
+  port: Number(process.env.PGPORT || 5432),
+  database: process.env.PGDATABASE || 'appdb',
+  user: process.env.PGUSER || 'postgres',
+  password: process.env.PGPASSWORD || 'postgres',
 });
 
 pool.connect()

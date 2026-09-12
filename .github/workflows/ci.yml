@@ -7,18 +7,46 @@ on:
     branches: [main]
 
 jobs:
-  ci:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx eslint . --quiet
-        continue-on-error: true
-      - run: npm test
-      - run: npm run build
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm run test -- --run
         env:
-          VITE_MANUAL_PRODUCT_MODE: "true"
+          ALLOW_DEFAULT_PG: 'true'
+
+      - name: Build (capture full log)
+        run: npm run build 2>&1 | tee build_output.log
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          grep -q "RewriteBase /" dist/.htaccess
+          test $(wc -c < build_output.log) -gt 5000 || (echo "build_output.log truncated" && exit 1)
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ github.sha }}
+          path: |
+            dist/
+            build_output.log
+            dist/stats.html
+          retention-days: 7

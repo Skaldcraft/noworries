@@ -3,6 +3,9 @@ import { Client } from 'pg';
 import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 
+if (!process.env.PGPASSWORD && !process.env.ALLOW_DEFAULT_PG) {
+  console.warn('[search-stress-test] WARNING: PGPASSWORD not set, using default \'postgres\' for local dev. Set PGPASSWORD env var for production.');
+}
 const DB_CONFIG = {
   host: process.env.PGHOST || '127.0.0.1',
   port: Number(process.env.PGPORT || 5433),

@@ -2,11 +2,15 @@
 /* eslint-disable no-undef */
 const { Client } = require('pg');
 async function runMigrations() {
+  // dev-only fallback — never use default password in production (see server/static-server.js fail-fast)
+  if (!process.env.PGPASSWORD && !process.env.ALLOW_DEFAULT_PG) {
+    console.warn('[migrate] WARNING: PGPASSWORD not set, using default \'postgres\' for local dev. Set PGPASSWORD env var for production.');
+  }
   const client = new Client({
-    user: 'postgres',
-    host: 'localhost',
-    database: 'appdb',
-    password: 'postgres'
+    user: process.env.PGUSER || 'postgres',
+    host: process.env.PGHOST || 'localhost',
+    database: process.env.PGDATABASE || 'appdb',
+    password: process.env.PGPASSWORD || 'postgres'
   });
 
   try {

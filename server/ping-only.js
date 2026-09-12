@@ -1,9 +1,11 @@
 import express from 'express';
+import { securityHeaders } from './middleware/securityHeaders.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
 app.set('trust proxy', 1);
+app.use(securityHeaders);
 
 app.use((req, res, next) => {
   res.set('X-Noworries-App', 'ping-only');

@@ -27,6 +27,7 @@ import {
   normalizeSpanishText,
   tokenizeQuery,
 } from '../src/lib/searchSynonyms.js';
+import { securityHeaders } from './middleware/securityHeaders.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -42,7 +43,15 @@ const __dirname = dirname(__filename);
     console.error('[startup] DB-backed endpoints will return 503 until these are set.');
   }
   if (process.env.PGPASSWORD === 'postgres') {
-    console.error('[startup] WARNING: PGPASSWORD is set to the default value \'postgres\'. Choose a strong password in production.');
+    const allowDefault = process.env.ALLOW_DEFAULT_PG === 'true' || process.env.NODE_ENV === 'test';
+    const msg = '[startup] PGPASSWORD is set to the default value \'postgres\'. Choose a strong password in production.';
+    if (allowDefault) {
+      console.error(`[startup] WARNING: ${msg} (ALLOW_DEFAULT_PG=true)`);
+    } else {
+      console.error(`[startup] FATAL: ${msg} Set a non-default password or set ALLOW_DEFAULT_PG=true for local dev.`);
+      console.error('[startup] FATAL: Server will not start with default DB password in production.');
+      process.exit(1);
+    }
   }
 }
 
@@ -155,29 +164,8 @@ app.use((req, res, next) => {
   next();
 });
 
-// Security headers
-app.use((req, res, next) => {
-  res.set('X-Content-Type-Options', 'nosniff');
-  res.set('X-Frame-Options', 'DENY');
-  res.set('X-XSS-Protection', '1; mode=block');
-  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-  res.set(
-    'Content-Security-Policy',
-    [
-      "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://consent.cookiebot.com https://consentcdn.cookiebot.com https://www.googletagmanager.com https://www.google-analytics.com",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      "font-src 'self' https://fonts.gstatic.com",
-      "img-src 'self' data: https: blob:",
-      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com",
-      "frame-src https://consent.cookiebot.com",
-      "object-src 'none'",
-      "base-uri 'self'",
-    ].join('; ')
-  );
-  next();
-});
+// Security headers — shared middleware (see server/middleware/securityHeaders.js)
+app.use(securityHeaders);
 
 // Rate limiters for public endpoints (per-route, per-IP).
 // Each route gets its own counter so one busy endpoint doesn't starve another.
@@ -189,6 +177,9 @@ function createRateLimit(max, windowSec) {
     legacyHeaders: false,
     message: { error: 'Too many requests. Please wait a moment.' },
     skip: (req) => {
+      // Bypass solo en dev con flag explícito — no en producción (SEC-003)
+      if (process.env.ALLOW_LOCALHOST_BYPASS !== 'true') return false;
+      if (process.env.NODE_ENV === 'production') return false;
       const host = (req.headers.host || '').split(':')[0];
       return host === 'localhost' || host === '127.0.0.1';
     },
@@ -880,8 +871,8 @@ app.get('/api/search/insights', apiKeyAuth, searchInsightsRateLimit, async (req,
   }
 });
 
-// 1.2 New Gift Search Endpoint (search param required)
-app.get('/api/gifts', async (req, res) => {
+// 1.2 New Gift Search Endpoint (search param required) — rate-limited (SEC-003)
+app.get('/api/gifts', searchRateLimit, async (req, res) => {
   const searchTerm = typeof req.query.search === 'string' ? req.query.search.trim() : '';
 
   if (!searchTerm) {
