@@ -1656,6 +1656,67 @@
     ]
   },
   {
+    "id": "for-fitness-15-35-Barra-dominadas-puerta",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "occasion",
+    "price_range": "15-35",
+    "asin": "B0C88MN138",
+    "product_name": "PROIRON Barra Dominadas para Puerta, Sin tornillos, Ajustable de 72-97 cm",
+    "justification": "Equipamiento de entrenamiento seguro y portable para entrenar en casa sin taladrar. Ajustable entre 72 y 97 cm con fijación antideslizante y soporta hasta 200 kg.",
+    "why_it_works": "Soluciona la falta de espacio para calistenia y dominadas en casa; protege el marco de la puerta y ofrece agarres desmontables acolchados y lavables.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/barra-dominadas.webp",
+    "profiles": [
+      "Para deportistas"
+    ],
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "deporte"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Barra de dominadas portátil sin tornillos para entrenar fuerza en casa en cualquier puerta estándar."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "deportistas"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "fitness",
+      "casa"
+    ],
+    "searchTerms": [
+      "barra",
+      "dominadas",
+      "puerta",
+      "calistenia",
+      "pull up",
+      "ejercicio",
+      "fitness",
+      "entrenamiento",
+      "fuerza",
+      "sin tornillos"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "fitness"
+    ]
+  },
+  {
     "id": "for-newparents-35-70-vigilabebes-audio",
     "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
     "emoji": "👨‍🍼👩‍🍼",
@@ -3356,51 +3417,6 @@
       "deporte",
       "aire-libre",
       "viaje"
-    ]
-  },
-  {
-    "id": "for-fitness-15-35-almohadilla-terapeutica",
-    "recipient": "PARA DEPORTISTAS",
-    "emoji": "🏃‍♀️",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0181UY1U0",
-    "product_name": "Almohadilla terapéutica para cuello y lumbares",
-    "justification": "Después de entrenar o de una semana de sobrecarga, el cuerpo avisa y ahí es donde esta almohadilla tiene sentido de verdad. Para alguien deportista entra bien porque no adorna: ayuda a aliviar cuello, espalda o lumbares justo cuando más se nota y más se agradece.",
-    "why_it_works": "El cuerpo avisa después de un entreno intenso, de una semana cargando tensión o de esas horas mal dormidas que dejan el cuello y los hombros como un bloque. Esta almohadilla aplica calor justo donde duele, envuelve la zona y en pocos minutos convierte la molestia en alivio sin necesidad de cremas ni visitas. La forma ergonómica abraza bien la zona y los niveles de calor se adaptan a si el día ha sido muy duro o solo regular. Cuando aprieta la sobrecarga, es lo primero que busca.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0181UY1U0/?tag=skaldcraft-21",
-    "image": "/images/almohadilla-terapeutica.webp",
-    "classification": {
-      "primary_profile": "deportistas",
-      "secondary_profiles": [
-        "vidaconsciente"
-      ],
-      "gift_type": "autocuidado",
-      "use_contexts": [
-        "recuperacion",
-        "descanso"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "bajo",
-      "editorial_note": "Opción clara para deportistas que valoran aliviar sobrecargas y recuperarse mejor en casa."
-    },
-    "derived": {
-      "editorial_slot": "valor_percibido"
-    },
-    "searchTerms": [
-      "almohadilla",
-      "terapeutica"
-    ],
-    "bannerThemes": [
-      "deporte",
-      "bienestar",
-      "descanso"
     ]
   },
   {
@@ -6037,55 +6053,6 @@
     ]
   },
   {
-    "id": "basicos-utiles-under15-organizador-protector",
-    "recipient": "BÁSICOS ÚTILES",
-    "emoji": "🧲",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "B09PG6JYPW",
-    "product_name": "Organizador / protector de cables 3 m",
-    "justification": "Hay básicos poco vistosos que se agradecen muchísimo en cuanto se colocan, y un protector de cables entra justo en esa categoría. Tiene buena entrada porque arregla de golpe ese rincón con cables sueltos que siempre molesta un poco y casi nunca se resuelve por iniciativa propia.",
-    "why_it_works": "Ese lío de cables detrás del escritorio o la regleta que siempre engancha el pie al pasar es de esas cosas que todo el mundo odia pero nadie arregla. Este organizador de 3 metros canaliza, protege y ordena los cables sin obra ni herramientas. Quien lo instala nota el cambio al instante y se pregunta por qué no lo había puesto antes.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09PG6JYPW/?tag=skaldcraft-21",
-    "image": "/images/organizador-cables.webp",
-    "classification": {
-      "primary_profile": "basicos_utiles",
-      "secondary_profiles": [
-        "gente_tecnologica"
-      ],
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "casa",
-        "detalle"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "bajo",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Solución pequeña y fácil de acertar para ordenar cables y mejorar visualmente un rincón en segundos."
-    },
-    "derived": {
-      "editorial_slot": "practico"
-    },
-    "profileTags": [
-      "gente_tecnologica"
-    ],
-    "searchTerms": [
-      "organizador",
-      "protector",
-      "cables"
-    ],
-    "bannerThemes": [
-      "practico",
-      "trabajo",
-      "tecnologia"
-    ]
-  },
-  {
     "id": "basicos-utiles-under15-set-abridores-ergonomicos",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
@@ -6140,6 +6107,69 @@
       "tapas",
       "ergonomico",
       "artritis"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar"
+    ]
+  },
+  {
+    "id": "basicos-utiles-under15-comprobador-pilas-digital",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0FCYT5P9R",
+    "product_name": "AKIELO+ Comprobador de Pilas Universal Digital con Pantalla LCD",
+    "justification": "Tester universal que comprueba al instante el estado de pilas de 1,5V y 9V (AA, AAA, C, D, botón y 9V). Su pantalla digital codificada por colores en 18 niveles indica si la pila está cargada, baja o para sustituir, sin necesidad de pilas internas para funcionar.",
+    "why_it_works": "Acaba de raíz con la duda de si falla el aparato o se ha agotado la pila, evitando tirar pilas con carga o acumularlas en el cajón. Se autoalimenta de la propia pila analizada, así que siempre está listo para usar sin configuraciones ni mantenimiento.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "image": "/images/comprobador-pilas.webp",
+    "profiles": [
+      "Básicos útiles"
+    ],
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Comprobador universal de pilas con pantalla LCD que no necesita alimentación propia. Básico doméstico útil y sorprendente."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "basicos_utiles",
+      "sin_ocasion_especial"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "hogar"
+    ],
+    "searchTerms": [
+      "comprobador",
+      "pilas",
+      "tester",
+      "bateria",
+      "AA",
+      "AAA",
+      "digital",
+      "LCD",
+      "medidor",
+      "pila"
     ],
     "bannerThemes": [
       "practico",
