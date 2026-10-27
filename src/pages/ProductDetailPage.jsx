@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ShieldCheck, Truck, Quote } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Truck, Quote, Home } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -11,12 +11,6 @@ import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import { getPriceColor, getPriceLabel, getPriceRank, getProfileIdFromGiftId, getProfileSlug, normalizePriceRange } from '@/lib/profiles';
-
-const EXPERIENCE_PATTERN = /smartbox|escapada|spa|caja regalo|experiencia|hotel|masaje/i;
-const TECH_PATTERN = /wifi|bluetooth|usb|digital|pantalla|smart|webcam|teclado|auriculares|camara|proyector|monitor/i;
-const DECOR_PATTERN = /escultura|marco|figura|lampara|maceta|cuadro|vela/i;
-const ORGANIZATION_PATTERN = /organizador|maleta|mochila|botella|soporte|cable|set|kit/i;
-const WELLNESS_PATTERN = /masaje|descanso|almohada|manta|aroma|difusor|spa/i;
 
 const GIFT_TYPE_LABELS = {
     accesorio: 'Accesorio útil',
@@ -105,12 +99,6 @@ const EDITORIAL_SLOT_LABELS = {
     valor_percibido: 'Alta percepción de regalo',
 };
 
-function toSentenceCase(text = '') {
-    const value = String(text || '').trim();
-    if (!value) return '';
-    return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 function getProfileAudienceText(profileTitle = '') {
     const value = String(profileTitle || '').trim();
 
@@ -135,98 +123,9 @@ function getPrimaryTerms(product) {
     )];
 }
 
-function detectArchetype(productName = '') {
-    if (EXPERIENCE_PATTERN.test(productName)) return 'experience';
-    if (TECH_PATTERN.test(productName)) return 'tech';
-    if (DECOR_PATTERN.test(productName)) return 'decor';
-    if (ORGANIZATION_PATTERN.test(productName)) return 'practical';
-    if (WELLNESS_PATTERN.test(productName)) return 'wellness';
-    return 'general';
-}
-
-function getEditorialData(product, profile) {
-    const productName = String(product?.product_name || '').trim();
-    const profileTitle = profile?.title || toSentenceCase(String(product?.recipient || '').toLowerCase());
-    const profileAudience = getProfileAudienceText(profileTitle) || String(profileTitle).toLowerCase();
-    const profileKeywords = Array.isArray(profile?.keywords) ? profile.keywords.slice(0, 3) : [];
-    const searchTerms = getPrimaryTerms(product);
-    const highlightedTerms = searchTerms.slice(0, 4);
-    const priceLabel = getPriceLabel(product?.price_range).toLowerCase();
-    const archetype = detectArchetype(productName);
-
-    const summaryMap = {
-        experience: `Si buscas una recomendación con salida real del catálogo al plan, ${productName} destaca porque se convierte rápido en experiencia compartida y no se queda en un objeto pasivo.`,
-        tech: `Si quieres una recomendación con uso frecuente y presencia diaria, ${productName} gana puntos porque mezcla utilidad clara con sensación de mejora visible.`,
-        decor: `Si el objetivo es dejar huella en el espacio y no solo resolver una compra correcta, ${productName} entra bien porque tiene presencia y carga simbólica desde el primer día.`,
-        practical: `Si prefieres acertar con algo que simplifique rutinas en lugar de buscar un efecto sorpresa breve, ${productName} funciona porque aporta utilidad concreta desde el arranque.`,
-        wellness: `Si el regalo tiene que sentirse como pausa, cuidado o alivio cotidiano, ${productName} destaca por aterrizar bienestar en una rutina real.`,
-        general: `Si quieres una opción equilibrada entre intención, uso y recuerdo, ${productName} sostiene bien esa mezcla sin depender solo del efecto novedad.`,
-    };
-
-    const fitMap = {
-        experience: `Encaja sobre todo para ${profileAudience} que valoran tiempo compartido, planes fáciles de activar y regalos que se recuerdan más por lo vivido que por lo acumulado.`,
-        tech: `Encaja mejor para ${profileAudience} que agradecen mejoras tangibles en su setup, su escritorio o su rutina digital, especialmente si usan el producto de forma constante.`,
-        decor: `Encaja especialmente para ${profileAudience} que disfrutan teniendo detalles visibles en casa y prefieren regalos con presencia continua en vez de consumo rápido.`,
-        practical: `Encaja muy bien para ${profileAudience} que priorizan comodidad, orden o facilidad diaria y suelen valorar más el uso repetido que el gesto teatral.`,
-        wellness: `Encaja mejor para ${profileAudience} que necesitan una excusa legítima para bajar ritmo, cuidarse y convertir el regalo en un pequeño ritual útil.`,
-        general: `Encaja para ${profileAudience} cuando la prioridad es acertar con una recomendación que se use, se vea y siga teniendo sentido semanas después.`,
-    };
-
-    const contextMap = {
-        experience: `Tiene más sentido cuando quieres regalar algo de presupuesto ${priceLabel} que ya nazca con plan dentro: aniversario, celebración puntual, reconciliación o simple necesidad de salir de la rutina.`,
-        tech: `Tiene más sentido cuando el contexto es trabajo, estudio, ocio digital o espacio personal y quieres que la mejora se note desde el primer uso sin esperar meses para amortizarla.`,
-        decor: `Tiene más sentido cuando quieres acompañar un hogar, una habitación o un rincón concreto con una pieza que siga diciendo algo incluso cuando ya ha pasado el momento del regalo.`,
-        practical: `Tiene más sentido cuando la compra busca aliviar una necesidad concreta: viajar mejor, ordenar, facilitar una tarea o hacer más agradable una rutina repetida.`,
-        wellness: `Tiene más sentido cuando el momento vital pide descanso, autocuidado o bajar revoluciones y quieres que el regalo entre en una rutina relajante de forma natural.`,
-        general: `Tiene más sentido cuando buscas una recomendación con encaje amplio y quieres equilibrar percepción de acierto, utilidad real y presupuesto ${priceLabel}.`,
-    };
-
-    const limitsMap = {
-        experience: 'No es la mejor opción si la otra persona prefiere abrir algo tangible en el momento o si sabes que luego le cuesta reservar, canjear o fijar fecha.',
-        tech: 'Pierde fuerza si el destinatario evita cualquier mínima configuración o si buscas un regalo puramente emocional sin componente funcional claro.',
-        decor: 'No es la mejor opción si la otra persona cambia mucho de estilo, tiene poco espacio o tiende a valorar más lo práctico que lo simbólico.',
-        practical: 'Puede quedarse corto si la ocasión pide impacto emocional fuerte, un acabado más aspiracional o una sensación de capricho más marcada.',
-        wellness: 'No es la mejor opción si la persona rechaza este tipo de rituales o si la ocasión pide algo más social, exhibible o compartible.',
-        general: 'Pierde encaje si lo que necesitas es una recomendación hiperpersonal o una sorpresa de nicho muy marcada.',
-    };
-
-    const differentialMap = {
-        experience: 'Su ángulo diferencial frente a otros regalos correctos es que promete un recuerdo futuro, no solo una entrega presente.',
-        tech: 'Su ángulo diferencial está en que mejora una rutina concreta y por eso acumula valor cada vez que se usa.',
-        decor: 'Su ángulo diferencial es la permanencia visual: sigue diciendo algo del gesto incluso cuando ya nadie habla del regalo.',
-        practical: 'Su ángulo diferencial es la fricción que elimina: el regalo se vuelve valioso porque hace más fácil algo repetido.',
-        wellness: 'Su ángulo diferencial es que convierte bienestar abstracto en una acción cotidiana fácil de mantener.',
-        general: 'Su ángulo diferencial es el equilibrio entre utilidad, intención y continuidad de uso.',
-    };
-
-    const signals = [
-        `Se mueve en un presupuesto ${priceLabel}, útil para filtrar expectativas desde el principio.`,
-        profileKeywords.length
-            ? `Conecta con claves del perfil como ${profileKeywords.join(', ')}.`
-            : `Parte de una recomendación editorial enfocada a ${profileAudience}.`,
-        highlightedTerms.length
-            ? `También encaja con búsquedas e intenciones como ${highlightedTerms.join(', ')}.`
-            : `Su encaje no depende de una sola ocasión puntual, sino de un uso reconocible.`,
-    ];
-
-    return {
-        summary: summaryMap[archetype],
-        fit: fitMap[archetype],
-        context: contextMap[archetype],
-        limits: limitsMap[archetype],
-        differential: differentialMap[archetype],
-        signals,
-        highlightedTerms,
-    };
-}
-
-function getProductBadges(product, profile) {
+function getProductBadges(product) {
     if (!product) return [];
 
-    const profileAudience = getProfileAudienceText(profile?.title);
-    const profileLabel = profileAudience
-        ? `Regalo para ${profileAudience}`
-        : '';
     const giftType = String(product?.classification?.gift_type || '').trim().toLowerCase();
     const useContext = Array.isArray(product?.classification?.use_contexts)
         ? String(product.classification.use_contexts[0] || '').trim().toLowerCase()
@@ -234,7 +133,6 @@ function getProductBadges(product, profile) {
     const editorialSlot = String(product?.derived?.editorial_slot || '').trim().toLowerCase();
 
     return [
-        profileLabel,
         GIFT_TYPE_LABELS[giftType] || '',
         USE_CONTEXT_LABELS[useContext] || '',
         EDITORIAL_SLOT_LABELS[editorialSlot] || '',
@@ -259,13 +157,13 @@ function ProductDetailPage() {
     const profile = profileId ? styleGuide.profiles[profileId] : null;
     const productDescription = product ? `${product.justification} ${product.why_it_works}`.trim() : '';
     const profilePath = profileId ? `/perfil/${getProfileSlug(profileId)}` : '/';
-    const editorialData = useMemo(
-        () => (product ? getEditorialData(product, profile) : null),
-        [product, profile]
-    );
     const productBadges = useMemo(
-        () => getProductBadges(product, profile),
-        [product, profile]
+        () => getProductBadges(product),
+        [product]
+    );
+    const keywords = useMemo(
+        () => (product ? getPrimaryTerms(product).slice(0, 6) : []),
+        [product]
     );
     const priceColor = product ? getPriceColor(product.price_range) : '#15803D';
     const priceRangeHint = product ? getPriceRangeHint(product.price_range) : '';
@@ -388,9 +286,10 @@ function ProductDetailPage() {
                             <div className="flex items-center gap-3 mb-12">
                                 <Link
                                     to="/"
+                                    aria-label="Ir al inicio"
                                     className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] sm:text-[14px] text-[#78716C] hover:text-[#1C1917] transition-colors uppercase tracking-widest font-bold"
                                 >
-                                    <ArrowLeft size={16} /> Volver a la selección
+                                    <ArrowLeft size={16} /> Inicio
                                 </Link>
                             </div>
                         )}
@@ -399,16 +298,18 @@ function ProductDetailPage() {
                             {/* Name + Price (first on mobile, right column on desktop) */}
                             <div className="lg:col-start-2">
                                 <div className="space-y-4">
-                                    <div className="flex flex-wrap items-center gap-3">
-                                        {productBadges.map((badge) => (
-                                            <span
-                                                key={badge}
-                                                className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest"
-                                            >
-                                                {badge}
-                                            </span>
-                                        ))}
-                                    </div>
+                                    {productBadges.length > 0 && (
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            {productBadges.map((badge) => (
+                                                <span
+                                                    key={badge}
+                                                    className="bg-amber-100 text-amber-700 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-widest"
+                                                >
+                                                    {badge}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
 
                                     <h1 className="text-[30px] sm:text-[34px] font-black text-[#1C1917] leading-tight tracking-tight">
                                         {product.product_name}
@@ -459,6 +360,24 @@ function ProductDetailPage() {
                                         <p className="text-[20px] text-amber-900 italic leading-relaxed font-serif">
                                             {product.justification}
                                         </p>
+
+                                        {keywords.length > 0 && (
+                                            <div className="mt-6">
+                                                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-700/70 mb-2">
+                                                    Palabras clave
+                                                </p>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {keywords.map((term) => (
+                                                        <span
+                                                            key={term}
+                                                            className="inline-flex items-center rounded-full border border-amber-200 bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-900"
+                                                        >
+                                                            {term}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
 
@@ -470,74 +389,6 @@ function ProductDetailPage() {
                                         {product.why_it_works}
                                     </p>
                                 </div>
-
-                                {editorialData && (
-                                    <div className="space-y-6">
-                                        <div className="bg-[#FDFCF8] rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
-                                            <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                En pocas palabras
-                                            </h3>
-                                            <p className="text-[16px] text-[#44403C] leading-loose font-medium">
-                                                {editorialData.summary}
-                                            </p>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                            <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
-                                                <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                    Para quién
-                                                </h3>
-                                                <p className="text-[15px] text-[#57534E] leading-loose font-medium">
-                                                    {editorialData.fit}
-                                                </p>
-                                            </div>
-
-                                            <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
-                                                <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                    Contexto de uso
-                                                </h3>
-                                                <p className="text-[15px] text-[#57534E] leading-loose font-medium">
-                                                    {editorialData.context}
-                                                </p>
-                                            </div>
-
-                                            <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm md:col-span-2">
-                                                <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                    Señales objetivas
-                                                </h3>
-                                                <ul className="space-y-3 text-[15px] text-[#57534E] leading-loose font-medium">
-                                                    {editorialData.signals.map((signal) => (
-                                                        <li key={signal} className="flex items-start gap-3">
-                                                            <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[#F59E0B] shrink-0" />
-                                                            <span>{signal}</span>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        </div>
-
-                                        <div className="bg-white rounded-3xl p-8 border border-[#E7E5E4] shadow-sm">
-                                            <h3 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-4">
-                                                Ángulo diferencial
-                                            </h3>
-                                            <p className="text-[15px] text-[#57534E] leading-loose font-medium mb-5">
-                                                {editorialData.differential}
-                                            </p>
-                                            {editorialData.highlightedTerms.length > 0 && (
-                                                <div className="flex flex-wrap gap-2">
-                                                    {editorialData.highlightedTerms.map((term) => (
-                                                        <span
-                                                            key={term}
-                                                            className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-[#78716C]"
-                                                        >
-                                                            {term}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                )}
 
                                 <div className="space-y-8 py-4">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -571,13 +422,28 @@ function ProductDetailPage() {
                                     </a>
                                 </div>
 
-                                <Link
-                                    to="/"
-                                    className="flex items-center justify-center gap-2 w-full sm:w-auto sm:inline-flex min-h-[52px] px-6 py-3 rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#1C1917] text-[14px] font-bold whitespace-nowrap transition-colors"
-                                    style={{ textDecoration: 'none' }}
-                                >
-                                    <ArrowLeft size={16} className="shrink-0" /> Volver a la selección
-                                </Link>
+                                {profileId && (
+                                    <div className="flex items-stretch gap-3">
+                                        <Link
+                                            to={`/?profile=${encodeURIComponent(profileId)}`}
+                                            state={{ skipHomeScrollRestore: true }}
+                                            className="flex flex-1 items-center justify-center gap-2 min-h-[52px] px-5 py-3 rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#1C1917] text-[14px] font-bold text-center leading-snug transition-colors"
+                                            style={{ textDecoration: 'none' }}
+                                        >
+                                            <ArrowLeft size={16} className="shrink-0" />
+                                            <span>Ver más para {profileAudience || 'este perfil'}</span>
+                                        </Link>
+                                        <Link
+                                            to="/"
+                                            aria-label="Ir al inicio"
+                                            title="Ir al inicio"
+                                            className="inline-flex items-center justify-center w-[52px] shrink-0 rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#78716C] hover:text-[#1C1917] transition-colors"
+                                            style={{ textDecoration: 'none' }}
+                                        >
+                                            <Home size={20} />
+                                        </Link>
+                                    </div>
+                                )}
 
                                 {relatedGifts.length > 0 && (
                                     <div className="mt-10 pt-8 border-t border-[#E7E5E4]">

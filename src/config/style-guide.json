@@ -8,6 +8,7 @@
             "justification_opening": "No abrir justification ni why_it_works con el titulo literal del producto; empezar por beneficio, contexto de uso o problema que resuelve.",
             "title_repetition_limit": "No repetir el titulo exacto mas de una vez entre justification y why_it_works.",
             "natural_attention_copy": "La redaccion debe sonar natural y captar atencion; evitar textos plantilla o catalogo descriptivo.",
+            "cross_gift_repetition": "Evitar repetir estructuras, coletillas o frases entre regalos distintos: cada ficha debe apoyarse en detalles concretos del producto y sonar propia. No reutilizar parrafos de otro regalo cambiando solo el nombre.",
             "product_title_clarity": "El product_name debe comunicar de forma clara y sencilla que es el producto, sin frases promocionales o relleno de marketplace.",
             "product_title_length": "Mantener product_name corto y legible: idealmente entre 35 y 65 caracteres; evitar titulos excesivamente largos.",
             "product_title_style": "El titulo debe sonar humano y comercial, no como una copia de Amazon: breve, atractivo, orientado a beneficio, uso o ambiente, sin tecnicismos redundantes ni listas de especificaciones. Priorizar lo que hace sentir o la ventaja real del producto sobre la exhaustiva descripcion de fabrica.",

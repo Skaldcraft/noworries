@@ -18,7 +18,7 @@ const doScroll = (top) => window.requestAnimationFrame(() => {
 });
 
 const ScrollToTop = () => {
-    const { pathname } = useLocation();
+    const { pathname, state } = useLocation();
     const navType = useNavigationType();
     const previousPathRef = useRef(pathname);
 
@@ -27,8 +27,9 @@ const ScrollToTop = () => {
         const comingFromGuideOrProduct = HOME_SCROLL_ROUTES.some(
             (route) => startsWithRoute(previousPath, route)
         );
+        const skipHomeScrollRestore = Boolean(state?.skipHomeScrollRestore);
 
-        if (pathname === '/' && comingFromGuideOrProduct) {
+        if (pathname === '/' && comingFromGuideOrProduct && !skipHomeScrollRestore) {
             const savedY = Number(sessionStorage.getItem('homeScrollY') || 0)
                 || Number(scrollStore.get('/') || 0);
             if (savedY > 0) {
@@ -59,7 +60,7 @@ const ScrollToTop = () => {
             }
             previousPathRef.current = pathname;
         };
-    }, [navType, pathname]);
+    }, [navType, pathname, state]);
 
     return null;
 }
