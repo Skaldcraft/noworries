@@ -27,6 +27,25 @@ function inlineCriticalCss() {
 	};
 }
 
+// En dev, critical.css no se inyecta (solo se inlinea en el build) y sin sus
+// variables CSS el tema base queda sin color de fondo/texto. Lo cargamos como
+// hoja de estilos normal para que dev se parezca a producción.
+function devCriticalCss() {
+	const criticalCssPath = path.resolve(__dirname, 'src', 'critical.css');
+	return {
+		name: 'dev-critical-css',
+		apply: 'serve',
+		transformIndexHtml() {
+			if (!fs.existsSync(criticalCssPath)) return [];
+			return [{
+				tag: 'link',
+				attrs: { rel: 'stylesheet', href: '/src/critical.css' },
+				injectTo: 'head-prepend',
+			}];
+		},
+	};
+}
+
 export default defineConfig({
 	test: {
 		globals: true,
@@ -47,6 +66,7 @@ export default defineConfig({
 	plugins: [
 		react(),
 		inlineCriticalCss(),
+		devCriticalCss(),
 		visualizer({
 			filename: 'dist/stats.html',
 			open: false,

@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ShieldCheck, Truck, Quote, Home } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Truck, Quote } from 'lucide-react';
 import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -10,7 +10,7 @@ import { useGifts } from '@/hooks/useGifts';
 import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
-import { getPriceColor, getPriceLabel, getProfileIdFromGiftId, getProfileSlug, hiddenProfiles } from '@/lib/profiles';
+import { getPriceColor, getPriceLabel, getPriceRank, getProfileIdFromGiftId, getProfileSlug, normalizePriceRange } from '@/lib/profiles';
 
 const EXPERIENCE_PATTERN = /smartbox|escapada|spa|caja regalo|experiencia|hotel|masaje/i;
 const TECH_PATTERN = /wifi|bluetooth|usb|digital|pantalla|smart|webcam|teclado|auriculares|camara|proyector|monitor/i;
@@ -121,11 +121,6 @@ function getProfileAudienceText(profileTitle = '') {
         .replace(/^para\s+/i, '')
         .trim()
         .toLowerCase();
-}
-
-function getReadableProfileTitle(profileTitle = '') {
-    const audience = getProfileAudienceText(profileTitle);
-    return audience ? toSentenceCase(audience) : '';
 }
 
 function getPrimaryTerms(product) {
@@ -254,33 +249,6 @@ function getPriceRangeHint(range) {
     return normalized ? `${normalized} €` : '';
 }
 
-function getRelatedProfilesForProduct(product, primaryProfileId) {
-    const secondaryProfiles = Array.isArray(product?.classification?.secondary_profiles)
-        ? product.classification.secondary_profiles
-        : [];
-
-    return [...new Set(
-        secondaryProfiles
-            .map((value) => String(value || '').trim())
-            .filter(Boolean)
-    )]
-        .filter((profileId) => profileId !== primaryProfileId)
-        .filter((profileId) => !hiddenProfiles.includes(profileId))
-        .map((profileId) => {
-            const profileData = styleGuide.profiles?.[profileId];
-
-            if (!profileData?.title) return null;
-
-            return {
-                id: profileId,
-                title: getReadableProfileTitle(profileData.title) || profileData.title,
-                path: `/perfil/${getProfileSlug(profileId)}`,
-            };
-        })
-        .filter(Boolean)
-        .slice(0, 2);
-}
-
 function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
@@ -301,10 +269,24 @@ function ProductDetailPage() {
     );
     const priceColor = product ? getPriceColor(product.price_range) : '#15803D';
     const priceRangeHint = product ? getPriceRangeHint(product.price_range) : '';
-    const relatedProfiles = useMemo(
-        () => (product ? getRelatedProfilesForProduct(product, profileId) : []),
-        [product, profileId]
-    );
+    const relatedGifts = useMemo(() => {
+        if (!product || !profileId) return [];
+
+        return giftsData
+            .map((gift, index) => ({
+                gift,
+                index,
+                priceRank: getPriceRank(normalizePriceRange(gift.price_range)),
+            }))
+            .filter(({ gift }) => (
+                gift.asin
+                && gift.asin !== product.asin
+                && getProfileIdFromGiftId(gift.id) === profileId
+            ))
+            .sort((a, b) => (a.priceRank - b.priceRank) || (b.index - a.index))
+            .slice(0, 3)
+            .map(({ gift }) => gift);
+    }, [giftsData, product, profileId]);
     const profileAudience = profile ? getProfileAudienceText(profile.title) : '';
     const productSchema = product ? {
         '@context': 'https://schema.org',
@@ -405,17 +387,10 @@ function ProductDetailPage() {
                         {profile && (
                             <div className="flex items-center gap-3 mb-12">
                                 <Link
-                                    to={profilePath}
-                                    className="inline-flex items-center gap-2 text-[14px] text-[#78716C] hover:text-[#1C1917] transition-colors uppercase tracking-widest font-bold"
-                                >
-                                    <ArrowLeft size={16} /> Volver a {profile.title}
-                                </Link>
-                                <Link
                                     to="/"
-                                    aria-label="Ir a inicio"
-                                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#78716C] hover:text-[#1C1917] transition-colors"
+                                    className="inline-flex items-center gap-2 whitespace-nowrap text-[13px] sm:text-[14px] text-[#78716C] hover:text-[#1C1917] transition-colors uppercase tracking-widest font-bold"
                                 >
-                                    <Home size={16} />
+                                    <ArrowLeft size={16} /> Volver a la selección
                                 </Link>
                             </div>
                         )}
@@ -588,58 +563,62 @@ function ProductDetailPage() {
                                         href={product.affiliate_url_format}
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
-                                        className="flex items-center justify-center gap-3 w-full bg-[#1C1917] hover:bg-[#F59E0B] text-white py-5 rounded-2xl text-[18px] transition-all duration-300 shadow-xl hover:-translate-y-1 transform active:scale-95 group"
+                                        className="flex items-center justify-center gap-3 w-full min-h-[64px] bg-[#1C1917] hover:bg-[#F59E0B] text-white px-6 py-4 rounded-2xl text-[17px] sm:text-[18px] text-center transition-all duration-300 shadow-xl hover:-translate-y-1 transform active:scale-95"
                                         style={{ textDecoration: 'none' }}
                                     >
-                                        Ver en Amazon <AmazonMarkIcon size={22} className="text-white transition-transform group-hover:translate-x-1" />
+                                        <span>Ver en Amazon</span>
+                                        <AmazonMarkIcon size={22} className="text-white shrink-0" />
                                     </a>
                                 </div>
 
-{profile && (
-                                <div className="flex items-center gap-3 mb-6">
-                                    <button
-                                        onClick={() => {
-                                            sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
-                                            sessionStorage.setItem('homeShouldRestoreScroll', '1');
-                                            window.close();
-                                        }}
-                                        className="flex items-center justify-center gap-2 bg-[#7C2D12] hover:bg-[#9D4022] text-white py-3 rounded-2xl text-[14px] font-bold transition-all"
-                                    >
-                                        <ArrowLeft size={16} /> Volver a selección
-                                    </button>
-                                    <a
-                                        href={product.affiliate_url_format}
-                                        target="_blank"
-                                        rel="noopener noreferrer sponsored"
-                                        className="flex items-center justify-center gap-2 bg-[#1C1917] hover:bg-[#F59E0B] text-white py-3 rounded-2xl text-[16px] font-bold transition-all"
-                                        style={{ textDecoration: 'none' }}
-                                    >
-                                        Ver en Amazon <AmazonMarkIcon size={20} className="text-white transition-transform group-hover:translate-x-1" />
-                                    </a>
-                                </div>
-                            )}
+                                <Link
+                                    to="/"
+                                    className="flex items-center justify-center gap-2 w-full sm:w-auto sm:inline-flex min-h-[52px] px-6 py-3 rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#1C1917] text-[14px] font-bold whitespace-nowrap transition-colors"
+                                    style={{ textDecoration: 'none' }}
+                                >
+                                    <ArrowLeft size={16} className="shrink-0" /> Volver a la selección
+                                </Link>
 
-                            {/* Productos sugeridos del mismo perfil - compacto */}
-                            {profile && relatedProfiles.length > 0 && (
-                                <div className="mt-8 border-t pt-8 text-center">
-                                    <p className="text-[12px] text-[#78716C] mb-4">
-                                        También te pueden gustar
-                                    </p>
-                                    <div className="flex flex-wrap justify-center gap-4">
-                                        {relatedProfiles.slice(0, 3).map((p) => (
-                                            <a
-                                                key={p.id}
-                                                href={`/perfil/${getProfileSlug(p.id)}`}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="px-4 py-2 bg-[#F5F5F4] text-[#7C2D12] rounded text-[12px] font-semibold hover:bg-[#E7E5E4] transition-colors"
-                                            >
-                                                {p.title}
-                                            </a>
-                                        ))}
+                                {relatedGifts.length > 0 && (
+                                    <div className="mt-10 pt-8 border-t border-[#E7E5E4]">
+                                        <p className="text-[11px] font-bold uppercase tracking-widest text-[#A8A29E] mb-4">
+                                            Más opciones para este perfil
+                                        </p>
+                                        <div className="space-y-3">
+                                            {relatedGifts.map((gift) => (
+                                                <Link
+                                                    key={gift.asin}
+                                                    to={`/producto/${gift.asin}`}
+                                                    className="flex items-center gap-4 p-3 rounded-2xl bg-white border border-[#E7E5E4] hover:border-[#1C1917] hover:shadow-md transition-all"
+                                                    style={{ textDecoration: 'none' }}
+                                                >
+                                                    <div className="w-14 h-14 rounded-xl bg-[#FAFAF9] flex items-center justify-center overflow-hidden shrink-0">
+                                                        {gift.image && (
+                                                            <img
+                                                                src={getImageUrl(gift.image)}
+                                                                alt={gift.product_name}
+                                                                className="w-full h-full object-contain p-1"
+                                                                loading="lazy"
+                                                            />
+                                                        )}
+                                                    </div>
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="text-[13px] font-bold text-[#1C1917] leading-snug line-clamp-2">
+                                                            {gift.product_name}
+                                                        </p>
+                                                        <span
+                                                            className="text-[12px] font-semibold"
+                                                            style={{ color: getPriceColor(gift.price_range) }}
+                                                        >
+                                                            {getPriceLabel(gift.price_range)}
+                                                        </span>
+                                                    </div>
+                                                    <ArrowLeft size={16} className="rotate-180 text-[#A8A29E] shrink-0" />
+                                                </Link>
+                                            ))}
+                                        </div>
                                     </div>
-                                </div>
-                            )}
+                                )}
                             </div>
                         </div>
                     </div>
