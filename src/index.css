@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 /* Uniformiza imágenes de tarjetas de regalo */
 .gift-card-image {
@@ -1008,7 +1006,7 @@ textarea:focus {
     @apply bg-transparent;
   }
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-muted/30 rounded-full hover:bg-muted/50 transition-colors;
+    @apply bg-blue-500 rounded-full hover:bg-blue-700 transition-colors;
   }
 }
 
