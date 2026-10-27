@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import styleGuide from './config/style-guide.json';
+import styleGuide from './config/style-guide.json' with { type: 'json' };
 import { PROFILE_DISPLAY_ORDER, profileDisplayLabels } from './lib/profiles';
 
 describe('App', () => {

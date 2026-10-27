@@ -7,7 +7,7 @@ import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useGifts } from '@/hooks/useGifts';
-import styleGuide from '@/config/style-guide.json';
+import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import { getPriceColor, getPriceLabel, getProfileIdFromGiftId, getProfileSlug, hiddenProfiles } from '@/lib/profiles';

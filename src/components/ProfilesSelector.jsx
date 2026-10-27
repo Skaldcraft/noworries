@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import styleGuide from '@/config/style-guide.json';
+import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { useGifts } from '@/hooks/useGifts';
 import { getProfileIdFromGiftId, profileSegmentById, hiddenProfiles, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
 
