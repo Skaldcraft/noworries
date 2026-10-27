@@ -595,24 +595,51 @@ function ProductDetailPage() {
                                     </a>
                                 </div>
 
-                                {profile && (
-                                    <div className="flex items-center gap-3">
-                                        <Link
-                                            to={profilePath}
-                                            className="flex flex-1 items-center justify-center gap-3 bg-white hover:bg-[#FAFAF9] text-[#1C1917] py-5 rounded-2xl text-[18px] font-bold transition-all duration-300 shadow-md hover:-translate-y-1 transform active:scale-95 group border border-[#E7E5E4]"
-                                            style={{ textDecoration: 'none' }}
-                                        >
-                                            <ArrowLeft size={18} /> Volver a {profile.title}
-                                        </Link>
-                                        <Link
-                                            to="/"
-                                            aria-label="Ir a inicio"
-                                            className="inline-flex items-center justify-center w-[56px] h-[56px] rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#78716C] hover:text-[#1C1917] transition-colors shadow-md"
-                                        >
-                                            <Home size={20} />
-                                        </Link>
+{profile && (
+                                <div className="flex items-center gap-3 mb-6">
+                                    <button
+                                        onClick={() => {
+                                            sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
+                                            sessionStorage.setItem('homeShouldRestoreScroll', '1');
+                                            window.close();
+                                        }}
+                                        className="flex items-center justify-center gap-2 bg-[#7C2D12] hover:bg-[#9D4022] text-white py-3 rounded-2xl text-[14px] font-bold transition-all"
+                                    >
+                                        <ArrowLeft size={16} /> Volver a selección
+                                    </button>
+                                    <a
+                                        href={product.affiliate_url_format}
+                                        target="_blank"
+                                        rel="noopener noreferrer sponsored"
+                                        className="flex items-center justify-center gap-2 bg-[#1C1917] hover:bg-[#F59E0B] text-white py-3 rounded-2xl text-[16px] font-bold transition-all"
+                                        style={{ textDecoration: 'none' }}
+                                    >
+                                        Ver en Amazon <AmazonMarkIcon size={20} className="text-white transition-transform group-hover:translate-x-1" />
+                                    </a>
+                                </div>
+                            )}
+
+                            {/* Productos sugeridos del mismo perfil - compacto */}
+                            {profile && relatedProfiles.length > 0 && (
+                                <div className="mt-8 border-t pt-8 text-center">
+                                    <p className="text-[12px] text-[#78716C] mb-4">
+                                        También te pueden gustar
+                                    </p>
+                                    <div className="flex flex-wrap justify-center gap-4">
+                                        {relatedProfiles.slice(0, 3).map((p) => (
+                                            <a
+                                                key={p.id}
+                                                href={`/perfil/${getProfileSlug(p.id)}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="px-4 py-2 bg-[#F5F5F4] text-[#7C2D12] rounded text-[12px] font-semibold hover:bg-[#E7E5E4] transition-colors"
+                                            >
+                                                {p.title}
+                                            </a>
+                                        ))}
                                     </div>
-                                )}
+                                </div>
+                            )}
                             </div>
                         </div>
                     </div>
