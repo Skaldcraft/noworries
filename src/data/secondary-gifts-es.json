@@ -346,5 +346,227 @@
       "trabajo",
       "tecnologia"
     ]
+  },
+  {
+    "id": "basicos-utiles-under15-cuadrados-masilla",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B00ABJVBXA",
+    "product_name": "Cuadrados de masilla adhesiva para fijar sin marcas",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00ABJVBXA/?tag=skaldcraft-21",
+    "image": "/images/cuadrados-masilla.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Solución limpia y reutilizable para colgar sin taladrar."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "masilla adhesiva",
+      "cuadrados masilla",
+      "pritt",
+      "multi tack",
+      "adhesivo reutilizable",
+      "fijar sin taladrar"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "practico"
+    ],
+    "justification": "Un cajón, una pared o la puerta de la nevera piden un detalle que no haga agujeros. Estos 65 cuadrados blancos de masilla fijan carteles y fotos de hasta 250 g por pieza, se retiran sin dejar rastro y se amasan de nuevo para reutilizar. En metal, vidrio y superficies lisas son limpios, sin disolventes y seguros para manualidades con niños, por un coste muy contenido.",
+    "why_it_works": "Funciona porque es el clásico detalle que se usa sin pensar: cuelga láminas, fotos o recordatorios sin chinchetas ni celo, sin manchar y sin residuos, y se reutiliza muchas veces. En casa, cole u oficina resuelve un pequeño lío del día a día por poco dinero y se agradece desde el primer uso."
+  },
+  {
+    "id": "basicos-utiles-under15-set-abridores-ergonomicos",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0FG7JDCJG",
+    "product_name": "Set de abridores ergonómicos para tarros y botellas",
+    "profiles": [
+      "Básicos útiles"
+    ],
+    "justification": "Abrir un bote de conservas al vacío o una botella atascada suele convertirse en un forcejeo frustrante en la cocina, sobre todo para personas mayores o con artritis en las manos. Tiene muy buena entrada porque aporta un alivio inmediato y seguro ante una molestia diaria, resolviendo el agarre con palanca mecánica sin forzar las muñecas.",
+    "why_it_works": "El pack incluye dos herramientas ergonómicas con recubrimiento antideslizante que abarcan desde botes de conserva al vacío hasta chapas, anillas de latas y tapones de rosca. Su diseño de palanca multiplica la fuerza de giro para que cualquier tapa ceda sin esfuerzo ni resbalones, evitando tener que recurrir a cuchillos o golpes en la encimera. Se limpia con facilidad y se guarda colgado en un gancho o en el cajón de los cubiertos para tenerlo a mano en cada comida.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FG7JDCJG/?tag=skaldcraft-21",
+    "image": "/images/abridor-botellas.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "abuelos"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Solución ergonómica de cocina que elimina el esfuerzo al abrir botes y tapas difíciles."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "basicos_utiles",
+      "abuelos"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "cocina",
+      "hogar"
+    ],
+    "searchTerms": [
+      "abridor",
+      "botellas",
+      "tarros",
+      "abrelatas",
+      "tapas",
+      "ergonomico",
+      "artritis"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar"
+    ]
+  },
+  {
+    "id": "for-fitness-15-35-botella-acero-inoxidable",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B01MY09LEL",
+    "product_name": "Botella de acero con pajita para entreno diario",
+    "justification": "Para alguien que entrena, camina o simplemente se mueve mucho, la hidratación no es opcional. Esta botella de acero inoxidable mantiene el agua fresca horas, se abre con una mano con su tapa de pajita y el asa la hace cómoda de llevar a todas partes. Sin BPA, apta para lavavajillas y con un acabado resistente que aguanta el uso diario del deporte, los desplazamientos y la rutina.",
+    "why_it_works": "Tener agua siempre a mano cuando se entrena, se viaja o se pasa el día fuera de casa marca la diferencia entre estar bien o ir arrastrando la jornada. Esta botella de acero inoxidable Super Sparrow mantiene la temperatura del agua durante horas, el doble que una botella de plástico convencional. La tapa con pajita permite beber sin inclinar la cabeza, ideal mientras se conduce, se camina o se está en el gimnasio. El tapón con asa la hace fácil de enganchar a una mochila o llevar en la mano. Es de materiales sin BPA y se puede meter en el lavavajillas sin que pierda propiedades. Un básico que quien lo prueba acaba usando a diario.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B01MY09LEL/?tag=skaldcraft-21",
+    "image": "/images/botella-acero-inoxidable.webp",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros",
+        "vidaconsciente"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "deporte",
+        "viaje",
+        "rutina"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Botella reutilizable de acero inoxidable con diseño funcional para hidratación diaria en deporte, viajes y rutina."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "deportistas",
+      "viajeros",
+      "vidaconsciente"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "entrenar",
+      "viajar",
+      "hidratacion"
+    ],
+    "searchTerms": [
+      "botella",
+      "agua",
+      "acero inoxidable",
+      "deporte",
+      "sport",
+      "hidratacion",
+      "reutilizable",
+      "super sparrow",
+      "pajita"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "viaje",
+      "bienestar",
+      "verano"
+    ]
+  },
+  {
+    "id": "for-fitness-15-35-bastones-senderismo",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0DPFQVN3X",
+    "product_name": "Bastones de senderismo plegables Anykuu (par)",
+    "justification": "Ruta larga, terreno irregular y menos carga en piernas y rodillas: en cuanto sales al monte, el sentido de estos bastones se ve rápido. Para alguien senderista tienen muy buena entrada porque no apuntan a \"deporte\" en general, sino a una afición concreta y muy fácil de imaginar en uso real.",
+    "why_it_works": "Una pendiente pronunciada, un descenso con piedra suelta o simplemente media jornada de ruta y las rodillas empiezan a avisar. Ahí es donde este par de bastones marca la diferencia: reparten carga, dan estabilidad en cada paso y permiten caminar más tiempo sin que las piernas acaben pidiendo la hora. Al ser plegables caben en cualquier mochila sin protestar, así que no hay excusa para dejarlos en casa. La primera bajada larga con ellos ya los convierte en imprescindibles.",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DPFQVN3X/?tag=skaldcraft-21",
+    "image": "/images/bastones-senderismo.webp",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "senderismo",
+        "escapada"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo fácil de defender para senderistas porque mejora una afición concreta y se usa de verdad en ruta."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "searchTerms": [
+      "bastones",
+      "senderismo",
+      "plegables",
+      "anykuu"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "aire-libre",
+      "viaje"
+    ]
   }
 ]

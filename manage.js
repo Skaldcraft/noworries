@@ -111,13 +111,27 @@ function clean() {
 function promote(idOrAsin) {
     const { gifts, secondary } = loadData();
     const index = secondary.findIndex(p => p.id === idOrAsin || p.asin === idOrAsin);
-    
-    if (index === -1) {
-        console.log(`\n[!] Error: No se encontró el producto '${idOrAsin}' en el Almacén.`);
+
+    let alreadyInShowcase = false;
+    let showcaseIndex = -1;
+    let product;
+
+    if (index !== -1) {
+        product = JSON.parse(JSON.stringify(secondary[index])); // Clonar para no mutar el original
+    } else {
+        // Fallback: buscar en el Escaparate (gifts) por si ya fue promovido
+        showcaseIndex = gifts.findIndex(p => p.id === idOrAsin || p.asin === idOrAsin);
+        if (showcaseIndex !== -1) {
+            product = JSON.parse(JSON.stringify(gifts[showcaseIndex]));
+            alreadyInShowcase = true;
+            console.log(`\n[*] Producto '${product.product_name}' ya está en el Escaparate. Refrescando posición...`);
+        }
+    }
+
+    if (!product) {
+        console.log(`\n[!] Error: No se encontró el producto '${idOrAsin}' en el Almacén ni en el Escaparate.`);
         return;
     }
-    
-    const product = JSON.parse(JSON.stringify(secondary[index])); // Clonar para no mutar el original
 
     // REFUERZO: Convertir profile_fit (string) en profiles (array) con el nombre de perfil correcto
     if (product.profile_fit && !product.profiles) {
@@ -156,24 +170,28 @@ function promote(idOrAsin) {
         product.id = newId;
     }
     
-    // Check if ASIN already in gifts (only if ASIN is not empty)
-    if (product.asin && gifts.some(p => p.asin === product.asin)) {
+    // Check if ASIN already in gifts (skip if product is already in showcase — we're refreshing)
+    if (!alreadyInShowcase && product.asin && gifts.some(p => p.asin === product.asin)) {
         console.log(`\n[!] Error: El producto '${product.product_name}' ya existe en el escaparate.`);
         return;
     }
     
     // Check if there's already a product with same profile and price_range
     const productProfile = getProfileFromId(product.id);
-    const existingIndex = gifts.findIndex(g => {
-        const gProfile = getProfileFromId(g.id);
-        return gProfile === productProfile && g.price_range === product.price_range;
-    });
+    const normalizedTargetRange = normalizePriceRange(product.price_range);
     
-    if (existingIndex !== -1) {
-        const existing = gifts[existingIndex];
-        console.log(`\n[*] Moviendo producto anterior '${existing.product_name}' al almacén...`);
-        gifts.splice(existingIndex, 1);
-        secondary.push(existing);
+    // Remove ALL competitors (same profile + price_range) — not just the first,
+    // so the refreshed product gets the highest index and wins the homepage dedup
+    for (let i = gifts.length - 1; i >= 0; i--) {
+        // Skip the product itself if it's already in the showcase
+        if (alreadyInShowcase && i === showcaseIndex) continue;
+        const gProfile = getProfileFromId(gifts[i].id);
+        const gRange = normalizePriceRange(gifts[i].price_range);
+        if (gProfile === productProfile && gRange === normalizedTargetRange) {
+            const existing = gifts.splice(i, 1)[0];
+            secondary.push(existing);
+            console.log(`\n[*] Moviendo producto anterior '${existing.product_name}' al almacén...`);
+        }
     }
     
     // Check image
@@ -200,7 +218,16 @@ function promote(idOrAsin) {
         console.log(`\n[?] Aviso: El producto no tiene imagen definida.`);
     }
     
+        // Remove product from its current location (warehouse or showcase)
+    if (alreadyInShowcase) {
+        // Remove from gifts (index may have shifted due to competitor removal)
+        const currentIndex = gifts.findIndex(p => p.asin === product.asin);
+        if (currentIndex !== -1) {
+            gifts.splice(currentIndex, 1);
+        }
+    } else {
         secondary.splice(index, 1);
+    }
 
         // Determinar posición de inserción según perfil y rango de precio
         const order = [
