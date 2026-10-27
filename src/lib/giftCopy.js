@@ -87,6 +87,7 @@ function getProfileFocus(gift) {
   if (idOrRec.includes('cocin') || idOrRec.includes('cook')) return { profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad' };
   if (idOrRec.includes('lector') || idOrRec.includes('reader')) return { profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante' };
   if (idOrRec.includes('creativ') || idOrRec.includes('diy')) return { profile: 'creativos', useCase: 'para proyectos, dibujo o trabajo manual', context: 'flujo creativo y práctico' };
+  if (idOrRec.includes('basicos')) return { profile: 'básicos útiles', useCase: 'para el día a día y detalles prácticos', context: 'uso cotidiano y útil' };
 
   return {
     profile: cleanRecipient(recipient || 'ese perfil').toLowerCase(),
@@ -122,7 +123,7 @@ function detectProductType(productName = '', tier = '') {
   const hay = `${productName} ${tier}`.toLowerCase();
 
   if (/(smartbox|escapada|experiencia|spa|masaje|cluebox|entrada|hotel|conduccion)/.test(hay)) return 'experience';
-  if (/(organizador|kit|monitor|comprobador|humidificador|lavadora|tester|masajeador|filtro|germinador|set|vigilabebes|difusor)/.test(hay)) return 'solution';
+  if (/(organizador|kit|monitor|comprobador|barra|humidificador|lavadora|tester|masajeador|filtro|germinador|set|vigilabebes|difusor)/.test(hay)) return 'solution';
   return 'object';
 }
 
