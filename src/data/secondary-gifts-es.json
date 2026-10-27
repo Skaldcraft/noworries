@@ -299,51 +299,6 @@
     }
   },
   {
-    "id": "for-fitness-15-35-almohadilla-terapeutica",
-    "recipient": "PARA DEPORTISTAS",
-    "emoji": "🏃‍♀️",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0181UY1U0",
-    "product_name": "Almohadilla terapéutica para cuello y lumbares",
-    "justification": "Después de entrenar o de una semana de sobrecarga, el cuerpo avisa y ahí es donde esta almohadilla tiene sentido de verdad. Para alguien deportista entra bien porque no adorna: ayuda a aliviar cuello, espalda o lumbares justo cuando más se nota y más se agradece.",
-    "why_it_works": "El cuerpo avisa después de un entreno intenso, de una semana cargando tensión o de esas horas mal dormidas que dejan el cuello y los hombros como un bloque. Esta almohadilla aplica calor justo donde duele, envuelve la zona y en pocos minutos convierte la molestia en alivio sin necesidad de cremas ni visitas. La forma ergonómica abraza bien la zona y los niveles de calor se adaptan a si el día ha sido muy duro o solo regular. Cuando aprieta la sobrecarga, es lo primero que busca.",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0181UY1U0/?tag=skaldcraft-21",
-    "image": "/images/almohadilla-terapeutica.webp",
-    "classification": {
-      "primary_profile": "deportistas",
-      "secondary_profiles": [
-        "vidaconsciente"
-      ],
-      "gift_type": "autocuidado",
-      "use_contexts": [
-        "recuperacion",
-        "descanso"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "bajo",
-      "editorial_note": "Opción clara para deportistas que valoran aliviar sobrecargas y recuperarse mejor en casa."
-    },
-    "derived": {
-      "editorial_slot": "valor_percibido"
-    },
-    "searchTerms": [
-      "almohadilla",
-      "terapeutica"
-    ],
-    "bannerThemes": [
-      "deporte",
-      "bienestar",
-      "descanso"
-    ]
-  },
-  {
     "id": "basicos-utiles-under15-organizador-protector",
     "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
