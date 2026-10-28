@@ -20,7 +20,9 @@
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
 		"check:health": "node tools/check-health.mjs",
-		"validate:titles": "node tools/validate-titles.mjs"
+		"validate:titles": "node tools/validate-titles.mjs",
+		"guide:add": "node tools/add-guide-product.mjs",
+		"estrella:add": "node tools/add-estrella-product.mjs"
 	},
 	"dependencies": {
 		"@radix-ui/react-alert-dialog": "^1.1.4",

@@ -1,0 +1,248 @@
+{
+  "profilesSection": [
+    {
+      "id": "calor-abanico-original",
+      "asin": "B0GQBZ3CBD",
+      "image": "/images/abanico-original.webp",
+      "title": "Abanico original con diseño",
+      "context": "cualquier situación y uso diario"
+    },
+    {
+      "id": "calor-paraguas-uv",
+      "asin": "B0FY5NLKQV",
+      "image": "/images/sombrilla-uv.webp",
+      "title": "Paraguas solar UV plegable con encaje",
+      "context": "protección solar y paseos con calor"
+    },
+    {
+      "id": "calor-botella-acero",
+      "asin": "B01MY09LEL",
+      "image": "/images/botella-acero-inoxidable.webp",
+      "title": "Botella de agua acero inoxidable con pajita",
+      "context": "hidratación diaria y desplazamientos"
+    },
+    {
+      "id": "calor-spray-refrescante",
+      "asin": "B0C5T25JJP",
+      "image": "/images/spray-refrescante.webp",
+      "title": "Spray refrescante facial",
+      "context": "frescor inmediato en la piel"
+    },
+    {
+      "id": "calor-gel-aloe",
+      "asin": "B07CGMS7D8",
+      "image": "/images/gel-aloe-vera.webp",
+      "title": "Gel de aloe vera orgánico",
+      "context": "alivio y frescor tras el sol"
+    },
+    {
+      "id": "calor-calcetines-transpirables",
+      "asin": "B0CPRBF7BF",
+      "image": "/images/calcetines-transpirables.webp",
+      "title": "12 pares calcetines tobilleros transpirables",
+      "context": "pies frescos y secos en verano"
+    },
+    {
+      "id": "calor-pijama-algodon",
+      "asin": "B09NDCW91F",
+      "image": "/images/pijama-algodon.webp",
+      "title": "Pijama de algodón",
+      "context": "noches calurosas y descanso"
+    },
+    {
+      "id": "calor-plantillas-gel",
+      "asin": "B0121JMG18",
+      "image": "/images/plantillas-gel.webp",
+      "title": "Plantillas de Gel",
+      "context": "confort al caminar con calor"
+    }
+  ],
+  "en-el-coche": [
+    {
+      "id": "parasol-para-el-coche-tipo-paraguas",
+      "asin": "B0H2VN59TP",
+      "image": "/images/parasol-coche.webp",
+      "title": "Parasol para el coche tipo paraguas"
+    },
+    {
+      "id": "bolsa-termica-portatil-para-picnic-y-viaje",
+      "asin": "B0F42N8LDG",
+      "image": "/images/bolsa-termica.webp",
+      "title": "Bolsa térmica portátil para picnic y viaje"
+    },
+    {
+      "id": "nevera-electrica-portatil-32l-para-coche-y-hogar",
+      "asin": "B0DDPRJTY8",
+      "image": "/images/nevera-electrica.webp",
+      "title": "Nevera eléctrica portátil 32L para coche y hogar"
+    },
+    {
+      "id": "funda-volante-universal-antideslizante-y-transpirable",
+      "asin": "B0F8QHT8Y5",
+      "image": "/images/funda-volante.webp",
+      "title": "Funda volante universal antideslizante y transpirable"
+    },
+    {
+      "id": "parasol-para-ventana-de-coche-con-proteccion-uv-2-unidades",
+      "asin": "B0BX6BYX4Z",
+      "image": "/images/parasol-ventana-trasera.webp",
+      "title": "Parasol para ventana de coche con protección UV, 2 unidades"
+    },
+    {
+      "id": "cargador-solar-portatil-con-linterna-led",
+      "asin": "B0GTKBGLC6",
+      "image": "/images/cargador-solar-portatil.webp",
+      "title": "Cargador solar portátil con linterna LED"
+    }
+  ],
+  "para-dormir": [
+    {
+      "id": "sabana-bajera-de-bambu-fresca-para-verano",
+      "asin": "B07MSD8TJL",
+      "image": "/images/sabana-bajera-bambu.webp",
+      "title": "Sábana bajera de bambú fresca para verano"
+    },
+    {
+      "id": "manta-refrescante-de-doble-cara-150-200-cm",
+      "asin": "B0F1C93ZSR",
+      "image": "/images/manta-refrescante.webp",
+      "title": "Manta refrescante de doble cara 150×200 cm"
+    },
+    {
+      "id": "colchoneta-de-bambu-carbonizado-refrescante-y-plegable",
+      "asin": "B0H3238DRD",
+      "image": "/images/colchoneta-bambu.webp",
+      "title": "Colchoneta de bambú carbonizado refrescante y plegable"
+    },
+    {
+      "id": "parches-de-gel-refrescante-para-fiebre-y-calor-20-hojas",
+      "asin": "B0CD2KPQ8J",
+      "image": "/images/parches-gel.webp",
+      "title": "Parches de gel refrescante para fiebre y calor, 20 hojas"
+    }
+  ],
+  "al-aire-libre": [
+    {
+      "id": "gafas-de-sol-polarizadas",
+      "asin": "B09XBPDKZ1",
+      "image": "/images/gafas-sol-polarizadas.webp",
+      "title": "Gafas de sol polarizadas"
+    },
+    {
+      "id": "ventilador-portatil-recargable-con-bateria-de-larga-duracion",
+      "asin": "B0D2HQCPX2",
+      "image": "/images/ventilador-portatil.webp",
+      "title": "Ventilador portátil recargable con batería de larga duración"
+    },
+    {
+      "id": "sombrero-con-proteccion-uv",
+      "asin": "B0D4MFWFW4",
+      "image": "/images/sombrero-proteccion-uv.webp",
+      "title": "Sombrero con protección UV"
+    },
+    {
+      "id": "paraguas-compacto-con-proteccion-uv",
+      "asin": "B07S5LMYBS",
+      "image": "/images/sombrilla-proteccion-uv.webp",
+      "title": "Paraguas compacto con protección UV"
+    }
+  ],
+  "deporte": [
+    {
+      "id": "toalla-de-microfibra-de-secado-rapido",
+      "asin": "B082XJN1CY",
+      "image": "/images/toalla-microfibra.webp",
+      "title": "Toalla de microfibra de secado rápido"
+    },
+    {
+      "id": "toallas-refrescantes-instantaneas-2-unidades",
+      "asin": "B0FDNZGKL5",
+      "image": "/images/toallas-enfriamiento.webp",
+      "title": "Toallas refrescantes instantáneas, 2 unidades"
+    },
+    {
+      "id": "diadema-refrescante-antideslizante-para-deporte-4-piezas",
+      "asin": "B0GW6RH9HY",
+      "image": "/images/diadema-sudor.webp",
+      "title": "Diadema refrescante antideslizante para deporte, 4 piezas"
+    },
+    {
+      "id": "pulsera-refrescante-reutilizable-para-muneca",
+      "asin": "B0H5KXD9ZL",
+      "image": "/images/pulsera-enfriamiento.webp",
+      "title": "Pulsera refrescante reutilizable para muñeca"
+    }
+  ],
+  "mascota": [
+    {
+      "id": "alfombrilla-refrescante-para-mascotas",
+      "asin": "B095TNVNY2",
+      "image": "/images/alfombrilla-mascota.webp",
+      "title": "Alfombrilla refrescante para mascotas"
+    },
+    {
+      "id": "chaleco-refrescante-para-perros",
+      "asin": "B0GQL871M3",
+      "image": "/images/chaleco-refrescante-perros.webp",
+      "title": "Chaleco refrescante para perros"
+    },
+    {
+      "id": "piscina-plegable-para-perros",
+      "asin": "B0CPYBKCMM",
+      "image": "/images/piscina-perros.webp",
+      "title": "Piscina plegable para perros"
+    },
+    {
+      "id": "bebedero-portatil-para-perros",
+      "asin": "B0C26YJNKD",
+      "image": "/images/cuenco-plegable.webp",
+      "title": "Bebedero portátil para perros"
+    }
+  ],
+  "mas-alla-del-calor": [
+    {
+      "id": "ventilador-recargable-para-camping-con-luz-led",
+      "asin": "B0DQY23GFB",
+      "image": "/images/ventilador-camping.webp",
+      "title": "Ventilador recargable para camping con luz LED"
+    },
+    {
+      "id": "climatizador-evaporativo-3-en-1",
+      "asin": "B0F2DX2QRD",
+      "image": "/images/climatizador-evaporativo.webp",
+      "title": "Climatizador evaporativo 3 en 1"
+    },
+    {
+      "id": "ventilador-nebulizador-de-pie-industrial-71-cm-con-deposito-",
+      "asin": "B0H1WJT8CJ",
+      "image": "/images/ventilador-nebulizador.webp",
+      "title": "Ventilador nebulizador de pie industrial 71 cm, con depósito de 42L y ruedas"
+    }
+  ],
+  "en-casa": [
+    {
+      "id": "cortinas-opacas-con-aislamiento-termico",
+      "asin": "B0BYNK13FN",
+      "image": "/images/cortinas-cortas.webp",
+      "title": "Cortinas opacas con aislamiento térmico"
+    },
+    {
+      "id": "estores-opacos-sin-taladrar-con-proteccion-solar",
+      "asin": "B0GJQ78V2B",
+      "image": "/images/estores-opacos.webp",
+      "title": "Estores opacos sin taladrar con protección solar"
+    },
+    {
+      "id": "red-de-sombra-con-ojales-para-jardin-y-terraza-2-3-m",
+      "asin": "B0G6L9YSKM",
+      "image": "/images/red-de-sombra.webp",
+      "title": "Red de sombra con ojales para jardín y terraza, 2×3 m"
+    },
+    {
+      "id": "humidificador-ultrasonico-y-difusor-de-aromas",
+      "asin": "B07MSJDB8M",
+      "image": "/images/humidificador-ultrasonico.webp",
+      "title": "Humidificador ultrasónico y difusor de aromas"
+    }
+  ]
+}

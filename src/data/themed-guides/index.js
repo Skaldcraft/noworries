@@ -1,5 +1,6 @@
 import { mundialFutbol2026Guide } from './mundial-futbol-2026';
 import { regalosContraElCalorGuide } from './regalos-contra-el-calor';
+import { disfrutarDelOtonoGuide } from './disfrutar-del-otono';
 
 const eclipseAgosto2026GuideCard = {
 	url: '/eclipse-agosto-2026',
@@ -32,10 +33,19 @@ calorCard.cardTagBorder = 'rgba(255, 255, 255, 0.3)';
 calorCard.cardTagText = '#e3d4b8';
 calorCard.highlight = false;
 
+const otonoCard = disfrutarDelOtonoGuide.guideCard;
+otonoCard.cardBg = '#5a3e2b';
+otonoCard.cardText = '#FFFFFF';
+otonoCard.cardTagBg = 'transparent';
+otonoCard.cardTagBorder = 'rgba(255, 255, 255, 0.3)';
+otonoCard.cardTagText = '#e3d4b8';
+otonoCard.highlight = false;
+
 export const guideCards = [
 	mundialCard,
 	eclipseAgosto2026GuideCard,
 	calorCard,
+	otonoCard,
 ];
 
-export { mundialFutbol2026Guide, regalosContraElCalorGuide };
+export { mundialFutbol2026Guide, regalosContraElCalorGuide, disfrutarDelOtonoGuide };
