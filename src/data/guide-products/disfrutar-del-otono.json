@@ -4,19 +4,10 @@
       "id": "hervidor-russell-hobbs-adventure-de-1-litro",
       "asin": "B07ND8MYKY",
       "amazon_url": "https://www.amazon.es/dp/B07ND8MYKY",
-      "image": "/images/hervidor-de-agua.jpg",
+      "image": "/images/hervidor-de-agua.webp",
       "title": "Hervidor Russell Hobbs Adventure de 1 litro",
       "context": "Básicos que mejoran cualquier día de otoño",
       "html": "Calienta solo el agua necesaria para una o dos bebidas sin tener que llenar un hervidor grande. Tiene 1 litro de capacidad, 2400 W, filtro extraíble, base giratoria de 360 grados y una zona de ebullición rápida capaz de preparar una taza en algo más de 50 segundos. Una buena opción para quien encadena infusiones, café soluble o chocolate caliente durante el otoño."
-    },
-    {
-      "id": "for-grandparents-15-35-lampara-cuello",
-      "asin": "B0BX98DM61",
-      "amazon_url": "https://www.amazon.es/dp/B0BX98DM61",
-      "image": "/images/lampara-cuello.jpg",
-      "title": "Lámpara de cuello ligera para lectura nocturna",
-      "context": "Básicos que mejoran cualquier día de otoño",
-      "html":
     },
     {
       "id": "termo-stanley-classic-legendary-de-1-9-litros",
@@ -35,6 +26,20 @@
       "title": "Secador eléctrico de zapatos",
       "context": "Básicos que mejoran cualquier día de otoño",
       "html": "El regalo que parece innecesario hasta que llegan varios días seguidos de lluvia. Introduce calor constante en el interior del calzado y lo distribuye en 360 grados para ayudar a secar zapatos, botas o zapatillas sin recurrir al radiador. Especialmente útil para familias con niños, senderistas, ciclistas y personas que trabajan al aire libre. ***"
+    },
+    {
+      "id": "lampara-de-cuello-ligera-para-lectura-nocturna",
+      "asin": "B0BX98DM61",
+      "image": "/images/lampara-cuello.webp",
+      "title": "Lámpara de cuello ligera para lectura nocturna",
+      "context": "lectura y casa"
+    },
+    {
+      "id": "luz-de-lectura-recargable",
+      "asin": "B0HGQH82M5",
+      "image": "/images/placeholder.jpg",
+      "title": "Luz de lectura recargable",
+      "context": "lectura y casa"
     }
   ],
   "para-que-quedarse-en-casa-no-sea-hacer-siempre-lo-mismo": [
