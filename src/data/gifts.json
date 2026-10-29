@@ -4322,6 +4322,37 @@
     "fitSnippet": "Enfocado en movilidad y orden."
   },
   {
+    "id": "for-traveler-35-70-termo-stanley",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B07P6D2F69",
+    "product_name": "Stanley 1913 Classic Legendary Thermal Flask 1.4L - Matte Black",
+    "image": "/images/termo-stanley.webp",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07P6D2F69/?tag=skaldcraft-21",
+    "justification": "Stanley 1913 Classic Legendary Thermal Flask 1.4L encaja con gente viajera para escapadas, trayectos largos y maleta ligera. En este caso, la marca Stanley 1913 suma confianza por calidad y consistencia. Su punto fuerte es que aterriza una necesidad concreta de movilidad y orden. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+    "why_it_works": "Stanley 1913 Classic Legendary Thermal Flask 1.4L funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "fitSnippet": "Ideal para movilidad y orden.",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "coche",
+        "viaje"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Termo clásico para llevar café y bebidas calientes en viajes y uso diario"
+    },
+    "searchable_text": "Stanley 1913 Classic Legendary Thermal Flask 1.4L - Matte Black PARA GENTE VIAJERA Stanley 1913 Classic Legendary Thermal Flask 1.4L encaja con gente viajera para escapadas, trayectos largos y maleta ligera. En este caso, la marca Stanley 1913 suma confianza por calidad y consistencia. Su punto fuerte es que aterriza una necesidad concreta de movilidad y orden. Tiene presencia y calidad suficiente para que el uso no sea puntual. Stanley 1913 Classic Legendary Thermal Flask 1.4L funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. stanley 1913 classic legendary thermal flask 1.4l. para gente viajera. para escapadas, trayectos largos y maleta ligera. movilidad y orden. detalle practico original resulton"
+  },
+  {
     "id": "for-traveler-70-150-osprey-fairview",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚂",
@@ -4375,21 +4406,6 @@
       "practico"
     ],
     "fitSnippet": "Enfocado en movilidad y orden."
-  },
-  {
-    "id": "for-cooks-15-35-hervidor",
-    "recipient": "COCINILLAS",
-    "emoji": "👨‍🍳",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B07ND8MYKY",
-    "product_name": "Hervidor de agua",
-    "image": "/images/hervidor-de-agua.webp",
-    "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B07ND8MYKY/?tag=skaldcraft-21",
-    "justification": "Hervidor de agua funciona bien para cocinillas para cocina diaria y mejora de preparaciones. La propuesta se centra en precisión y facilidad, sin añadir complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
-    "why_it_works": "Hervidor de agua funciona porque tiene uso repetido y encaja en contextos reales de cocinillas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "fitSnippet": "Enfocado en precisión y facilidad."
   },
   {
     "id": "for-cooks-35-70-raclette-grill",
@@ -4773,49 +4789,6 @@
       "hogar"
     ],
     "fitSnippet": "Pensado para uso real y repetido."
-  },
-  {
-    "id": "for-someone-who-has-everything-15-35-kit-autocultivo",
-    "recipient": "PARA QUIEN LO TIENE TODO",
-    "emoji": "🪄",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B0154TI9TU",
-    "product_name": "Kit de autocultivo de setas en casa",
-    "justification": "Kit de autocultivo de setas en casa encaja con quien lo tiene todo para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Por un precio muy razonable, aporta una mejora clara en el día a día.",
-    "why_it_works": "Kit de autocultivo de setas en casa ataca un problema concreto de quien lo tiene todo: ordena la tarea, reduce fricción y deja un resultado visible desde el primer uso. No pide curva de aprendizaje larga y se integra rápido en la rutina.",
-    "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0154TI9TU/?tag=skaldcraft-21",
-    "image": "/images/cultivo-setas.webp",
-    "classification": {
-      "primary_profile": "quien_lo_tiene_todo",
-      "gift_type": "hobby",
-      "use_contexts": [
-        "cocina",
-        "casa"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "medio",
-      "novelty_level": "alto",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "bajo",
-      "editorial_note": "Aquí la gracia está en despertar curiosidad con algo que todavía puede sorprender a quien ya lo ha visto casi todo."
-    },
-    "derived": {
-      "editorial_slot": "sorpresa"
-    },
-    "searchTerms": [
-      "autocultivo",
-      "setas",
-      "casa"
-    ],
-    "bannerThemes": [
-      "cocina",
-      "sorpresa",
-      "creatividad"
-    ],
-    "fitSnippet": "Enfocado en uso real y repetido."
   },
   {
     "id": "for-invisible-friend-under15-calcetines-artisticos",
@@ -6255,68 +6228,6 @@
     "fitSnippet": "Ideal para uso real y repetido."
   },
   {
-    "id": "for-traveler-35-70-ventilador-portatil",
-    "recipient": "PARA GENTE VIAJERA",
-    "emoji": "🚂",
-    "tier": "personality",
-    "price_range": "35-70",
-    "asin": "B0D2HQCPX2",
-    "product_name": "Ventilador portátil plegable para viaje y despacho",
-    "justification": "Ventilador portátil plegable para viaje y despacho tiene sentido para gente viajera para escapadas, trayectos largos y maleta ligera. En este caso, la marca Ventilador suma confianza por calidad y consistencia. Aporta una mejora tangible en movilidad y orden desde el uso cotidiano. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
-    "why_it_works": "Ventilador portátil plegable para viaje y despacho se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda después es un recuerdo claro del momento vivido.",
-    "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D2HQCPX2/?tag=skaldcraft-21",
-    "image": "/images/ventilador-portatil.webp",
-    "classification": {
-      "primary_profile": "viajeros",
-      "secondary_profiles": [
-        "bebes"
-      ],
-      "gift_type": "gadget",
-      "use_contexts": [
-        "viaje",
-        "verano",
-        "bebe",
-        "escapada"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "bajo",
-      "novelty_level": "alto",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Ventilador portátil recargable con batería de gran capacidad, trípode flexible y rotación 360° para usar en desplazamientos, viajes y escapadas."
-    },
-    "derived": {
-      "editorial_slot": "practico"
-    },
-    "profileTags": [
-      "viajeros"
-    ],
-    "searchTerms": [
-      "ventilador",
-      "portatil",
-      "cochecito",
-      "viaje",
-      "bebe",
-      "momcozy",
-      "bateria",
-      "usb",
-      "verano",
-      "cargable",
-      "tripoide",
-      "luz nocturna"
-    ],
-    "bannerThemes": [
-      "viaje",
-      "escapada",
-      "aire-libre",
-      "tecnologia",
-      "practico"
-    ],
-    "fitSnippet": "Enfocado en movilidad y orden."
-  },
-  {
     "id": "for-selfcare-15-35-gafas-sol-polarizadas",
     "recipient": "VIDA CONSCIENTE",
     "emoji": "🧖",
@@ -7655,7 +7566,7 @@
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚂",
     "tier": "personality",
-    "price_range": "0-15",
+    "price_range": "under15",
     "asin": "B0BX6BYX4Z",
     "product_name": "Parasol para coche con protección solar",
     "justification": "Parasol para coche con protección solar tiene sentido para gente viajera para escapadas, trayectos largos y maleta ligera. Aporta una mejora tangible en movilidad y orden desde el uso cotidiano. Mantiene una relación equilibrada entre coste y uso.",
@@ -8284,5 +8195,66 @@
     "justification": "Tira led para tv con luz ambiental y música encaja con nuevo hogar para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
     "why_it_works": "Tira led para tv con luz ambiental y música funciona porque tiene uso repetido y encaja en contextos reales de nuevo hogar. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
     "fitSnippet": "Pensado para uso real y repetido."
+  },
+  {
+    "id": "for-cooks-15-35-hervidor",
+    "recipient": "COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B07ND8MYKY",
+    "product_name": "Hervidor de agua",
+    "image": "/images/hervidor-de-agua.webp",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07ND8MYKY/?tag=skaldcraft-21",
+    "justification": "Hervidor de agua funciona bien para cocinillas para cocina diaria y mejora de preparaciones. La propuesta se centra en precisión y facilidad, sin añadir complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+    "why_it_works": "Hervidor de agua funciona porque tiene uso repetido y encaja en contextos reales de cocinillas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "fitSnippet": "Enfocado en precisión y facilidad.",
+    "classification": {
+      "primary_profile": "cookinillas",
+      "gift_type": "comida",
+      "use_contexts": [
+        "cocina"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Hervidor de agua para cocinillas y uso doméstico"
+    }
+  },
+  {
+    "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-de-prueba",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B07QJ7BTM5",
+    "product_name": "Secador de Zapatos de Prueba",
+    "image": "/images/secador-zapatos.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07QJ7BTM5/?tag=skaldcraft-21",
+    "amazon_description": "Descripción de prueba para validar classification",
+    "classification": {
+      "primary_profile": "quien_lo_tiene_todo",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo para QUIEN LO TIENE TODO en rango 15-35"
+    },
+    "justification": "Secador de Zapatos de Prueba encaja con quien lo tiene todo para su rutina concreta. Aporta descripción de prueba para validar classification. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+    "why_it_works": "Secador de Zapatos de Prueba funciona porque tiene uso repetido y encaja en contextos reales de quien lo tiene todo. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Secador de Zapatos de Prueba QUIEN LO TIENE TODO Descripción de prueba para validar classification Secador de Zapatos de Prueba encaja con quien lo tiene todo para su rutina concreta. Aporta descripción de prueba para validar classification. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Por un precio muy razonable, aporta una mejora clara en el día a día. Secador de Zapatos de Prueba funciona porque tiene uso repetido y encaja en contextos reales de quien lo tiene todo. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. secador de zapatos de prueba. para quien lo tiene todo. para su rutina concreta. uso real y repetido. detalle practico original resulton",
+    "fitSnippet": "Enfocado en uso real y repetido."
   }
 ]

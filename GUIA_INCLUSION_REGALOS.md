@@ -2,125 +2,157 @@
 
 ## 1. Añadir un regalo a un perfil
 
-### Flujo recomendado (evita duplicados y desorden)
-1. Añade el producto al almacén (`src/data/secondary-gifts-es.json`) con los campos mínimos:
-  
-{
-  "id": "small-gift-15-35-nombre-corto",
-  "recipient": "EL DETALLE",
-  "emoji": "",
-  "tier": "person",
-  "price_range": "15-35",
-  "asin": "B0XXXX",
-  "product_name": "Nombre corto del producto",
-  "image": "/images/producto.webp",
-  "tag": "skaldcraft-21",
-  "marketplace": "www.amazon.es",
-  "affiliate_url_format": "https://www.amazon.es/dp/B0XXXX/?tag=skaldcraft-21"
-}
+### Flujo recomendado (un solo comando)
 
-2) Promover al escaparate
-node manage.js promote <ID_o_ASIN>
 
-3) Generar copy automáticamente
-node tools/rewrite-gifts-copy.js
+node tools/add-profile-product.mjs --asin B0XXXX --profile for-someone-who-has-everything --range 15-35 --image /images/secador-zapatos.webp --amazon-title "Secador de Zapatos Eléctrico, Desodorizante y para Secar Zapatos y Secador de Zapatos Portátil con Luz Ultravioleta" --amazon-desc "Secador de zapatos portátil de buena durabilidad..."
 
-4) Validar
+
+node tools/add-profile-product.mjs --asin B07QJ7BVM4 --profile for-someone-who-has-everything --range 15-35 --image /images/secador-zapatos.webp --amazon-title "Secador de Zapatos Eléctrico, Desodorizante y para Secar Zapatos y Secador de Zapatos Portátil con Luz Ultravioleta" --amazon-desc "Secador de zapatos portátil de buena durabilidad: hecho de material de alta calidad, es duradero, resistente al desgaste y se puede utilizar durante mucho tiempo.
+Ahorro de energía y calentamiento rápido: calentamiento rápido, de 360 grados de temperatura constante, sin quemaduras, sin deformaciones, sin dañar los zapatos. Disipación de porosa de doble , circulación de aire caliente, incluso los puntos muertos se pueden secar de manera uniforme.
+Secador de botas multifuncional: y desodoriza zapatos y guantes. Elimina la humedad, el sudor y el mal olor de tu calzado. tus zapatos de la humedad, manteniendo tus pies cómodos y secos.
+Temperatura constante y seguridad: el generador de , temperatura alta de larga duración. El control de temperatura está diseñado para proteger los zapatos del sobrecalentamiento o quemaduras. La temperatura constante puede eliminar eficazmente la humedad y el olor de zapatos sin dañarlos.
+Portátil y fácil de usar: el secador de pies es compacto y versátil, ya que es muy fácil de llevar de viaje y guardar. Imprescindible para deportes al aire libre, tareas domésticas, caza, senderismo, camping, pesca, etc."
+
+
+Esto:
+1. Crea la ficha mínima en `secondary-gifts-es.json`.
+2. La promueve al escaparate (`manage.js promote`).
+3. Genera el copy automáticamente solo para ese producto (`copy:enrich`).
+
+### Campos clave
+- `--profile`: id de perfil (ej. `cocinillas`, `viajeros`, `mama`).
+- `--range`: `under15`, `15-35`, `35-70`, `70-150`.
+- `--amazon-title`: se optimiza automáticamente (primera cláusula, ≤65 caracteres).
+- `--title`: fuerza un título final si no quieres optimización automática.
+- `--amazon-desc`: opcional; mejora mucho el copy (más concreto y variado).
+
+### Validar
+```bash
 npm run validate:titles
 npm run check:health
-   ```
-
-### Notas importantes
-- No edites `gifts.json` a mano si puedes usar `manage.js`; evita duplicados y desorden.
-- Si añades manualmente, asegúrate de que el prefijo del `id` coincide con el perfil (`RECIPIENT_PREFIX_MAP`).
-- `price_range` debe ser uno de: `under15`, `15-35`, `35-70`, `70-150`.
-- La imagen debe existir en `public/images`.
+```
 
 ---
 
 ## 2. Añadir una página temática nueva
 
 ### Estructura mínima
-1. Crea el fichero de guía en `src/data/themed-guides/<slug>.js` siguiendo el patrón de `regalos-contra-el-calor.js`.
-2. Regístrala en `src/data/themed-guides/index.js` (`guideCards`).
-3. Crea la página en `src/pages/<Name>Page.jsx` usando `ThemedPageTemplate`.
-4. Añade la ruta en `src/App.jsx`.
-5. Crea `src/data/guide-products/<slug>.json` para los productos de la guía.
+1. Crear `src/data/themed-guides/<slug>.js` (copiar estructura de `regalos-contra-el-calor.js`).
+2. Registrar en `src/data/themed-guides/index.js`.
+3. Crear página en `src/pages/<Name>Page.jsx`.
+4. Añadir ruta en `src/App.jsx`.
+5. Crear `src/data/guide-products/<slug>.json`.
 
 ### Productos de la guía (esquema mínimo)
-Cada entrada solo necesita:
 ```json
 {
   "id": "id-unico",
   "asin": "B0XXXX",
   "image": "/images/x.webp",
-  "title": "Nombre corto del producto",
-  "context": "contexto de uso (opcional)"
+  "title": "Nombre corto",
+  "context": "contexto de uso (opcional)",
+  "amazon_description": "Descripción breve de Amazon (opcional)"
 }
 ```
-El copy se genera automáticamente con `buildGuideCards(...)`.
 
 En la guía:
 ```js
-import products from '@/data/guide-products/<slug>.json';
-import { buildGuideCards } from '@/lib/guideCopy';
-
-// ...
 cards: buildGuideCards(products['section-id']),
 ```
 
 ### Añadir productos a la guía
 ```bash
-npm run guide:add -- --guide <slug> --section <section-id> --asin B0XXXX --title "Nombre" --image /images/x.webp --context "contexto"
+npm run guide:add -- \
+  --guide <slug> \
+  --section <section-id> \
+  --asin B0XXXX \
+  --title "Nombre corto" \
+  --image /images/x.webp \
+  --context "contexto de uso" \
+  --amazon-desc "Descripción breve de Amazon (opcional)"
 ```
 
 ---
 
-## 3. Añadir un “Regalo Estrella” (Mundial / eventos)
+## 3. Añadir un “Regalo Estrella”
 
 ```bash
-npm run estrella:add -- --badge REGALO_ESTRELLA --name "Nombre" --asin B0XXXX --image /images/x.webp --section casa
+npm run estrella:add -- \
+  --badge REGALO_ESTRELLA \
+  --name "Nombre" \
+  --asin B0XXXX \
+  --image /images/x.webp \
+  --section casa \
+  --amazon-desc "Descripción breve de Amazon (opcional)"
 ```
 
 Opcionales: `--context`, `--why-here`, `--best-for`, `--not-ideal-for`.
 
-Los datos viven en `src/data/guide-products/estrella.json`.  
-`description` se genera automáticamente si no la proporcionas.
+---
+
+## 4. Copy: cómo funciona
+
+- **No se reescribe globalmente** (`rewrite-gifts-copy.js` no se usa en el flujo normal).
+- `copy:enrich` genera copy **solo si falta o es débil**:
+  ```bash
+  npm run copy:enrich            # todos los que falten
+  npm run copy:enrich -- --asin B0XXXX  # uno concreto
+  ```
+- Si aportas `amazon_description`, el copy será más concreto y variado.
+- Si no la aportas, se usa `product_name` + perfil + rango (más genérico).
+
+### Reglas que cumple automáticamente
+- No repite el título literal.
+- No menciona rangos técnicos.
+- Varía por producto (semilla = id + descripción).
+- Combina perfil, uso real, valor diferencial y SEO.
 
 ---
 
-## 4. Evitar errores comunes
+## 5. Imágenes
 
-- **Duplicados**: usa `manage.js promote` o los scripts `guide:add` / `estrella:add` (validan duplicados).
-- **Imágenes**: verifica que existan en `public/images` antes de añadir.
-- **Copy**: no escribas copy manual salvo que aporte un ángulo concreto; deja que se genere automáticamente.
+- Formatos soportados por el flujo: `.webp` (recomendado) y `.jpg/.png` (se convierten con `compress-images.mjs`).
+- Nombres esperados:
+  - Principal: `nombre.webp`
+  - Miniatura (opcional, para `GiftCard`): `nombre-320.webp`
+- Si solo subes `nombre.webp`, funciona, pero `GiftCard` intentará cargar `-320.webp` (fallback al principal).
+
+---
+
+## 6. Evitar errores comunes
+
+- **Duplicados**: los scripts validan por `id` y `asin`.
+- **Imágenes**: verifica que existan en `public/images`.
 - **No mezclar fuentes**:
-  - Perfiles → `gifts.json`
-  - Guías temáticas → `guide-products/<slug>.json`
+  - Perfiles → `gifts.json` (vía `profile:add`)
+  - Guías → `guide-products/<slug>.json`
   - Regalos Estrella → `guide-products/estrella.json`
 - **Validación dirigida** (no toda la web):
   ```bash
   npm run validate:titles
   npm run check:health
-  npx vitest run
   npm run build
   ```
-- **No edites arrays de tarjetas a mano** si puedes usar los scripts; evita inconsistencias.
+- **No ejecutar `rewrite-gifts-copy.js`** salvo que quieras regenerar todo intencionalmente.
 
 ---
 
-## 5. Comandos rápidos
+## 7. Comandos rápidos
 
 ```bash
 # Perfil
-node manage.js promote <ID_o_ASIN>
-node tools/rewrite-gifts-copy.js
+npm run profile:add -- --asin B0XXXX --profile cocinillas --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..."
 
 # Guía temática
-npm run guide:add -- --guide <slug> --section <id> --asin B0XXXX --title "..." --image /images/x.webp
+npm run guide:add -- --guide <slug> --section <id> --asin B0XXXX --title "..." --image /images/x.webp --amazon-desc "..."
 
 # Regalo Estrella
-npm run estrella:add -- --badge REGALO_ESTRELLA --name "..." --asin B0XXXX --image /images/x.webp --section casa
+npm run estrella:add -- --badge REGALO_ESTRELLA --name "..." --asin B0XXXX --image /images/x.webp --section casa --amazon-desc "..."
+
+# Copy
+npm run copy:enrich
+npm run copy:enrich -- --asin B0XXXX
 
 # Validación
 npm run validate:titles

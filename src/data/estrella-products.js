@@ -31,6 +31,7 @@ function enrichEstrellaProduct(entry = {}) {
       product_name: entry.name,
       recipient: entry.context,
       price_range: entry.priceRange || '70-150',
+      amazon_description: entry.amazon_description || entry.amazonDescription || '',
     };
     description = enrichGiftCopy(synthetic).justification;
   }

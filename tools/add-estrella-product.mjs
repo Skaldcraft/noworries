@@ -53,6 +53,7 @@ const section = String(args.section || '').trim();
 const badgeInput = String(args.badge || 'REGALO_ESTRELLA').trim();
 const context = String(args.context || '').trim();
 const priceRange = String(args['price-range'] || args.priceRange || '').trim();
+const amazonDesc = String(args['amazon-desc'] || args.amazonDesc || '').trim();
 const why = String(args['why-here'] || args.why || '').trim();
 const best = String(args['best-for'] || args.best || '').trim();
 const notIdeal = String(args['not-ideal-for'] || args.notIdeal || '').trim();
@@ -87,6 +88,7 @@ const entry = {
   section,
   ...(context ? { context } : {}),
   ...(priceRange ? { priceRange } : {}),
+  ...(amazonDesc ? { amazon_description: amazonDesc } : {}),
   ...(why ? { why_here: why } : {}),
   ...(best ? { best_for: best } : {}),
   ...(notIdeal ? { not_ideal_for: notIdeal } : {}),

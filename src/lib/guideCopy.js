@@ -38,6 +38,7 @@ export function buildGuideCard(entry = {}) {
       recipient: context || 'guia editorial',
       price_range: entry.priceRange || '35-70',
       tier: entry.tier || '',
+      amazon_description: entry.amazonDescription || entry.amazon_description || '',
     };
     const enriched = enrichGiftCopy(syntheticGift);
     const contextLead = context ? `${capitalize(context)}. ` : '';

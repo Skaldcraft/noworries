@@ -44,6 +44,7 @@ const image = String(args.image || '').trim();
 const context = String(args.context || '').trim();
 const html = String(args.html || '').trim();
 const priceRange = String(args['price-range'] || args.priceRange || '').trim();
+const amazonDesc = String(args['amazon-desc'] || args.amazonDesc || '').trim();
 
 if (!guide) fail('Falta --guide (ej. regalos-contra-el-calor)');
 if (!asin) fail('Falta --asin');
@@ -80,6 +81,7 @@ const entry = {
   ...(context ? { context } : {}),
   ...(html ? { html } : {}),
   ...(priceRange ? { priceRange } : {}),
+  ...(amazonDesc ? { amazon_description: amazonDesc } : {}),
 };
 
 data[section].push(entry);

@@ -557,7 +557,7 @@ function ResultsGridInner({
           <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {flatOrderedGifts.map((gift, index) => (
               <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
-                <MemoGiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} eager={index < 12} />
+                <MemoGiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} eager={index < 35} />
               </div>
             ))}
           </div>

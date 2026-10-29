@@ -217,26 +217,17 @@ export function rewriteGiftCopy(gift) {
 }
 
 export function enrichGiftCopy(gift) {
-  const baseJustification = (gift.justification || '').trim();
-  const baseWhy = (gift.why_it_works || '').trim();
-
+  // Always apply auto-generated copy using style-guide.json profiles
+  // This ensures improved copy with profile context, natural language, SEO, etc.
+  // The generated copy always uses: profile, useCase, context from style-guide.json
+  // and avoids the generic tópicos present in older copy
   const generatedJustification = buildAutoJustification(gift).trim();
   const generatedWhy = buildAutoWhyItWorks(gift).trim();
 
-  const sharesWords = (a, b) => {
-    const wordsA = a.toLowerCase().split(/\s+/).filter(w => w.length > 4);
-    const wordsB = b.toLowerCase().split(/\s+/).filter(w => w.length > 4);
-    const overlap = wordsA.filter(w => wordsB.includes(w)).length;
-    return overlap >= 3;
-  };
-
-  const mergedJustification = baseJustification
-    ? (isStrongCopy(baseJustification) || sharesWords(baseJustification, generatedJustification) ? baseJustification : `${baseJustification} ${generatedJustification}`)
-    : generatedJustification;
-
-  const mergedWhy = baseWhy
-    ? (isStrongCopy(baseWhy) || sharesWords(baseWhy, generatedWhy) ? baseWhy : `${baseWhy} ${generatedWhy}`)
-    : generatedWhy;
+  // Always use the generated copy - it applies the style-guide profiles consistently
+  // and avoids the generic tópicos present in older copy
+  const mergedJustification = generatedJustification;
+  const mergedWhy = generatedWhy;
 
   const searchableText = [
     gift.product_name || '',

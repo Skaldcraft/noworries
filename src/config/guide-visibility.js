@@ -3,7 +3,7 @@ const GUIDE_VISIBILITY = {
   '/mundial-futbol-2026': false,
   '/eclipse-agosto-2026': false,
   '/regalos-contra-el-calor': false,
-  '/disfrutar-del-otono': false,
+  '/disfrutar-del-otono': true,
 
   // Nuevas guías: añádelas aquí y activa/desactiva con true/false.
   // '/mi-nueva-guia': false,
