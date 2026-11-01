@@ -7525,38 +7525,6 @@
     "fitSnippet": "Pensado para uso real y repetido."
   },
   {
-    "id": "for-selfcare-under15-test-vida-consciente",
-    "recipient": "VIDA CONSCIENTE",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0000000001",
-    "product_name": "Test Vida Consciente",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0000000001/?tag=skaldcraft-21",
-    "amazon_description": "Test desc",
-    "classification": {
-      "primary_profile": "vida_consciente",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para VIDA CONSCIENTE en rango under15"
-    },
-    "justification": "Test Vida Consciente encaja con vida consciente para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
-    "why_it_works": "Test Vida Consciente funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Vida Consciente VIDA CONSCIENTE Test Vida Consciente encaja con vida consciente para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso. Test Vida Consciente funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test vida consciente. para vida consciente. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Ideal para uso real y repetido."
-  },
-  {
     "id": "for-gamers-under15-test-videojugador",
     "recipient": "VIDEOJUGADORES",
     "emoji": "",
@@ -7715,5 +7683,37 @@
     "why_it_works": "Test Viajeros funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
     "searchable_text": "Test Viajeros VIAJEROS Test Viajeros encaja con gente viajera para escapadas, trayectos largos y maleta ligera. La propuesta se centra en movilidad y orden, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Viajeros funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test viajeros. para gente viajera. para escapadas, trayectos largos y maleta ligera. movilidad y orden. detalle practico original resulton",
     "fitSnippet": "Enfocado en movilidad y orden."
+  },
+  {
+    "id": "for-selfcare-under15-alfombita-de-bebe",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "BTest123",
+    "product_name": "Alfombita de bebé",
+    "image": "/images/alfombra-bebe.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/BTest123/?tag=skaldcraft-21",
+    "amazon_description": "Alfombita suave para el cuarto del bebé",
+    "classification": {
+      "primary_profile": "vida_consciente",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo para VIDA CONSCIENTE en rango under15"
+    },
+    "justification": "Alfombita de bebé funciona bien para vida consciente para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+    "why_it_works": "Alfombita de bebé funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Alfombita de bebé VIDA CONSCIENTE Alfombita de bebé funciona bien para vida consciente para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Es fácil de encajar en compra rápida y mantiene utilidad real. Alfombita de bebé funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. alfombita de bebé. para vida consciente. para su rutina concreta. uso real y repetido. detalle practico original resulton",
+    "fitSnippet": "Ideal para uso real y repetido."
   }
 ]
