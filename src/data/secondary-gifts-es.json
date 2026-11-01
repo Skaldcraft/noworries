@@ -1318,7 +1318,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0GQBZ3CBD/?tag=skaldcraft-21",
     "image": "/images/abanico-original.webp",
     "classification": {
-      "primary_profile": "sin_ocasion_especial",
+      "primary_profile": "detalle",
       "gift_type": "accesorio",
       "use_contexts": [
         "verano",
@@ -1330,7 +1330,8 @@
       "practicality_level": "alto",
       "perceived_value_level": "medio",
       "premium_level": "bajo",
-      "editorial_note": "Detalle simpático y útil para cualquier ocasión, con un toque de personalidad gracias a sus mensajes."
+      "editorial_note": "Detalle simpático y útil para cualquier ocasión, con un toque de personalidad gracias a sus mensajes.",
+      "profile": "detalle"
     },
     "derived": {
       "editorial_slot": "apuesta_segura"
@@ -1370,7 +1371,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0056ST0XO/?tag=skaldcraft-21",
     "image": "/images/taza-magica.webp",
     "classification": {
-      "primary_profile": "sin_ocasion_especial",
+      "primary_profile": "detalle",
       "gift_type": "accesorio",
       "use_contexts": [
         "casa",
@@ -1382,7 +1383,8 @@
       "practicality_level": "medio",
       "perceived_value_level": "medio",
       "premium_level": "bajo",
-      "editorial_note": "Detalle muy sencillo con pequeño efecto sorpresa y uso real desde el primer café o té."
+      "editorial_note": "Detalle muy sencillo con pequeño efecto sorpresa y uso real desde el primer café o té.",
+      "profile": "detalle"
     },
     "derived": {
       "editorial_slot": "sorpresa"
@@ -1414,7 +1416,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
     "image": "/images/set-te.webp",
     "classification": {
-      "primary_profile": "sin_ocasion_especial",
+      "primary_profile": "detalle",
       "gift_type": "autocuidado",
       "use_contexts": [
         "calma",
@@ -1426,7 +1428,8 @@
       "practicality_level": "medio",
       "perceived_value_level": "alto",
       "premium_level": "bajo",
-      "editorial_note": "Encaja bien cuando se busca un detalle amable y algo más cuidado que lo puramente funcional."
+      "editorial_note": "Encaja bien cuando se busca un detalle amable y algo más cuidado que lo puramente funcional.",
+      "profile": "detalle"
     },
     "derived": {
       "editorial_slot": "con_personalidad"
@@ -1784,37 +1787,5 @@
       "practico"
     ],
     "fitSnippet": "Enfocado en movilidad y orden."
-  },
-  {
-    "id": "for-selfcare-under15-test-vida-consciente",
-    "recipient": "VIDA CONSCIENTE",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B0000000001",
-    "product_name": "Test Vida Consciente",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0000000001/?tag=skaldcraft-21",
-    "amazon_description": "Test desc",
-    "classification": {
-      "primary_profile": "vida_consciente",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para VIDA CONSCIENTE en rango under15"
-    },
-    "justification": "Test Vida Consciente encaja con vida consciente para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
-    "why_it_works": "Test Vida Consciente funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Vida Consciente VIDA CONSCIENTE Test Vida Consciente encaja con vida consciente para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso. Test Vida Consciente funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test vida consciente. para vida consciente. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Ideal para uso real y repetido."
   }
 ]
