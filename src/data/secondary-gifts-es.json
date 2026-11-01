@@ -1880,5 +1880,165 @@
     "why_it_works": "Test Product Vida Consciente funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
     "searchable_text": "Test Product Vida Consciente VIDA CONSCIENTE Test Product Vida Consciente funciona bien para vida consciente para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso. Test Product Vida Consciente funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test product vida consciente. para vida consciente. para su rutina concreta. uso real y repetido. detalle practico original resulton",
     "fitSnippet": "Enfocado en uso real y repetido."
+  },
+  {
+    "id": "for-gamers-under15-test-videojugador",
+    "recipient": "VIDEOJUGADORES",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B5555555555",
+    "product_name": "Test Videojugador",
+    "image": "/images/test.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B5555555555/?tag=skaldcraft-21",
+    "amazon_description": "Test desc",
+    "classification": {
+      "primary_profile": "videojugadores",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo para VIDEOJUGADORES en rango under15"
+    },
+    "justification": "Test Videojugador encaja con videojugadores para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+    "why_it_works": "Test Videojugador funciona porque tiene uso repetido y encaja en contextos reales de videojugadores. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Test Videojugador VIDEOJUGADORES Test Videojugador encaja con videojugadores para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Videojugador funciona porque tiene uso repetido y encaja en contextos reales de videojugadores. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test videojugador. para videojugadores. para su rutina concreta. uso real y repetido. detalle practico original resulton",
+    "fitSnippet": "Pensado para uso real y repetido."
+  },
+  {
+    "id": "for-techies-under15-test-tecnologo",
+    "recipient": "TECNOLOGICOS",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B6666666666",
+    "product_name": "Test Tecnologo",
+    "image": "/images/test.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B6666666666/?tag=skaldcraft-21",
+    "amazon_description": "Test desc",
+    "classification": {
+      "primary_profile": "tecnologicos",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo para TECNOLOGICOS en rango under15"
+    },
+    "justification": "Test Tecnologo funciona bien para gente tecnológica y gamers para setup, trabajo y ocio digital. La propuesta se centra en mejora real del uso diario, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
+    "why_it_works": "Test Tecnologo funciona porque tiene uso repetido y encaja en contextos reales de gente tecnológica y gamers. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Test Tecnologo TECNOLOGICOS Test Tecnologo funciona bien para gente tecnológica y gamers para setup, trabajo y ocio digital. La propuesta se centra en mejora real del uso diario, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso. Test Tecnologo funciona porque tiene uso repetido y encaja en contextos reales de gente tecnológica y gamers. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test tecnologo. para gente tecnológica y gamers. para setup, trabajo y ocio digital. mejora real del uso diario. detalle practico original resulton",
+    "fitSnippet": "Ideal para mejora real del uso diario."
+  },
+  {
+    "id": "small-gift-under15-test-detalle",
+    "recipient": "DETALLE",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B7777777777",
+    "product_name": "Test Detalle",
+    "image": "/images/test.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B7777777777/?tag=skaldcraft-21",
+    "amazon_description": "Test desc",
+    "classification": {
+      "primary_profile": "detalle",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo para DETALLE en rango under15"
+    },
+    "justification": "Test Detalle funciona bien para detalle para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Tiene un coste contenido y se aprovecha desde el primer uso.",
+    "why_it_works": "Test Detalle funciona porque tiene uso repetido y encaja en contextos reales de detalle. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Test Detalle DETALLE Test Detalle funciona bien para detalle para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Tiene un coste contenido y se aprovecha desde el primer uso. Test Detalle funciona porque tiene uso repetido y encaja en contextos reales de detalle. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test detalle. para detalle. para su rutina concreta. uso real y repetido. detalle practico original resulton",
+    "fitSnippet": "Pensado para uso real y repetido."
+  },
+  {
+    "id": "nueva-etapa-under15-test-nueva-etapa",
+    "recipient": "NUEVA ETAPA",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B8888888888",
+    "product_name": "Test Nueva Etapa",
+    "image": "/images/test.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B8888888888/?tag=skaldcraft-21",
+    "amazon_description": "Test desc",
+    "classification": {
+      "primary_profile": "nueva_etapa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo para NUEVA ETAPA en rango under15"
+    },
+    "justification": "Test Nueva Etapa encaja con nueva etapa para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+    "why_it_works": "Test Nueva Etapa funciona porque tiene uso repetido y encaja en contextos reales de nueva etapa. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Test Nueva Etapa NUEVA ETAPA Test Nueva Etapa encaja con nueva etapa para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Nueva Etapa funciona porque tiene uso repetido y encaja en contextos reales de nueva etapa. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test nueva etapa. para nueva etapa. para su rutina concreta. uso real y repetido. detalle practico original resulton",
+    "fitSnippet": "Enfocado en uso real y repetido."
+  },
+  {
+    "id": "for-traveler-under15-test-viajeros",
+    "recipient": "VIAJEROS",
+    "emoji": "",
+    "tier": "person",
+    "price_range": "under15",
+    "asin": "B9999999999",
+    "product_name": "Test Viajeros",
+    "image": "/images/test.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B9999999999/?tag=skaldcraft-21",
+    "amazon_description": "Test desc",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo para VIAJEROS en rango under15"
+    },
+    "justification": "Test Viajeros encaja con gente viajera para escapadas, trayectos largos y maleta ligera. La propuesta se centra en movilidad y orden, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+    "why_it_works": "Test Viajeros funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
+    "searchable_text": "Test Viajeros VIAJEROS Test Viajeros encaja con gente viajera para escapadas, trayectos largos y maleta ligera. La propuesta se centra en movilidad y orden, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Viajeros funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test viajeros. para gente viajera. para escapadas, trayectos largos y maleta ligera. movilidad y orden. detalle practico original resulton",
+    "fitSnippet": "Enfocado en movilidad y orden."
   }
 ]
