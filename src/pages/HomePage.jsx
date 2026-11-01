@@ -161,7 +161,7 @@ function HomePageContent({ giftsData }) {
     tier: searchParams.get('tier') || restoredHomeState?.tier || 'all',
     budget: searchParams.get('budget') || restoredHomeState?.budget || 'all',
     profileId: searchParams.get('profile') || restoredHomeState?.profileId || 'all',
-    searchQuery: searchParams.get('q') || restoredHomeState?.searchQuery || '',
+    searchQuery: searchParams.get('q') || '',
   });
 
   const IS_DEV = import.meta.env.DEV;
