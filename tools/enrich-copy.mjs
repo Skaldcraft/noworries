@@ -47,8 +47,7 @@ const next = gifts.map((gift) => {
   const isDifferent =
     enriched.justification !== gift.justification ||
     enriched.why_it_works !== gift.why_it_works ||
-    enriched.searchable_text !== gift.searchable_text ||
-    Boolean(onlyAsin); // Always update when targeting specific ASIN
+    enriched.searchable_text !== gift.searchable_text;
 
   if (isDifferent) changed += 1;
   return isDifferent ? enriched : gift;

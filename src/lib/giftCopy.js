@@ -1,3 +1,4 @@
+import styleGuide from '../config/style-guide.json' with { type: 'json' };
 import { getProfileIdFromGiftId } from './profiles.js';
 
 function cleanRecipient(recipient = '') {
@@ -61,8 +62,34 @@ function pick(seed, options) {
   return options[toKey(seed) % options.length];
 }
 
+function getProfileStyleGuide(gift) {
+  const profileId = (gift && gift.id) ? getProfileIdFromGiftId(gift.id) : null;
+  const recipient = String(gift?.recipient || '').trim().toLowerCase();
+  const normalizedRecipient = recipient.replace(/\s+/g, ' ');
+
+  const detectedProfileId = profileId || Object.entries(styleGuide.profiles || {}).find(([id, profile]) => {
+    const profileLabel = String(profile?.title || '').toLowerCase();
+    const profileDescription = String(profile?.description || '').toLowerCase();
+    const keywordMatch = (profile?.keywords || []).some((keyword) => normalizedRecipient.includes(String(keyword).toLowerCase()));
+    return normalizedRecipient.includes(id.toLowerCase()) || normalizedRecipient.includes(profileLabel.replace(/[^a-záéíóúüñ ]/g, '')) || keywordMatch || profileDescription.includes(normalizedRecipient);
+  })?.[0] || 'sin_ocasion_especial';
+
+  const profile = styleGuide.profiles?.[detectedProfileId] || {};
+  const profileKeywords = Array.isArray(profile.keywords) ? profile.keywords : [];
+
+  return {
+    profileId: detectedProfileId,
+    profile: profile.title ? String(profile.title).toLowerCase() : cleanRecipient(recipient || 'ese perfil').toLowerCase(),
+    useCase: 'para su rutina concreta',
+    context: profile.description ? String(profile.description).toLowerCase() : 'uso real y repetido',
+    keywords: profileKeywords,
+    description: profile.description || 'factores de uso real y repetido',
+  };
+}
+
 function getProfileFocus(gift) {
-  const profileId = (gift && gift.id) ? getProfileIdFromGiftId(gift.id) : '';
+  const profileStyle = getProfileStyleGuide(gift);
+  const profileId = profileStyle.profileId || '';
   const recipient = (gift?.recipient || '').toLowerCase();
   const idOrRec = (profileId || recipient).toLowerCase();
 
@@ -71,28 +98,32 @@ function getProfileFocus(gift) {
       profile: 'tu pareja',
       useCase: 'cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos',
       context: 'tiempo compartido y conexión',
+      keywords: profileStyle.keywords,
+      description: profileStyle.description,
     };
   }
-  if (idOrRec.includes('mama')) return { profile: 'mamá', useCase: 'para su rutina de casa, descanso o autocuidado', context: 'comodidad y bienestar diario' };
-  if (idOrRec.includes('papa')) return { profile: 'papá', useCase: 'para trabajo, ocio o uso diario', context: 'practicidad y continuidad' };
-  if (idOrRec.includes('abuel')) return { profile: 'abuelos', useCase: 'para lectura, descanso o tareas tranquilas en casa', context: 'comodidad y autonomía' };
-  if (idOrRec.includes('adolescent') || idOrRec.includes('teen')) return { profile: 'adolescentes', useCase: 'para música, estudio o entretenimiento', context: 'uso intensivo y sencillo' };
-  if (idOrRec.includes('beb') || idOrRec.includes('newparent')) return { profile: 'bebés y nuevos padres', useCase: 'para etapas de cuidado y descanso', context: 'seguridad y practicidad' };
-  if (idOrRec.includes('nino') || idOrRec.includes('kid')) return { profile: 'niños', useCase: 'para juego activo o creativo', context: 'diversión sostenida' };
-  if ((idOrRec.includes('amigo') && idOrRec.includes('invisible')) || idOrRec.includes('invisible-friend')) return { profile: 'amigo invisible', useCase: 'para intercambios con presupuesto ajustado', context: 'impacto inmediato' };
-  if (idOrRec.includes('tecnolog') || idOrRec.includes('gamer') || idOrRec.includes('techie')) return { profile: 'gente tecnológica y gamers', useCase: 'para setup, trabajo y ocio digital', context: 'mejora real del uso diario' };
-  if (idOrRec.includes('viajer') || idOrRec.includes('travel')) return { profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera', context: 'movilidad y orden' };
-  if (idOrRec.includes('deport') || idOrRec.includes('fit')) return { profile: 'deportistas', useCase: 'para entrenamiento, recuperación o actividad al aire libre', context: 'rendimiento y continuidad' };
-  if (idOrRec.includes('ecolog') || idOrRec.includes('eco')) return { profile: 'personas con foco ecológico', useCase: 'para hábitos sostenibles de cada día', context: 'uso responsable y duradero' };
-  if (idOrRec.includes('cocin') || idOrRec.includes('cook')) return { profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad' };
-  if (idOrRec.includes('lector') || idOrRec.includes('reader')) return { profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante' };
-  if (idOrRec.includes('creativ') || idOrRec.includes('diy')) return { profile: 'creativos', useCase: 'para proyectos, dibujo o trabajo manual', context: 'flujo creativo y práctico' };
-  if (idOrRec.includes('basicos')) return { profile: 'básicos útiles', useCase: 'para el día a día y detalles prácticos', context: 'uso cotidiano y útil' };
+  if (idOrRec.includes('mama')) return { profile: 'mamá', useCase: 'para su rutina de casa, descanso o autocuidado', context: 'comodidad y bienestar diario', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('papa')) return { profile: 'papá', useCase: 'para trabajo, ocio o uso diario', context: 'practicidad y continuidad', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('abuel')) return { profile: 'abuelos', useCase: 'para lectura, descanso o tareas tranquilas en casa', context: 'comodidad y autonomía', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('adolescent') || idOrRec.includes('teen')) return { profile: 'adolescentes', useCase: 'para música, estudio o entretenimiento', context: 'uso intensivo y sencillo', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('beb') || idOrRec.includes('newparent')) return { profile: 'bebés y nuevos padres', useCase: 'para etapas de cuidado y descanso', context: 'seguridad y practicidad', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('nino') || idOrRec.includes('kid')) return { profile: 'niños', useCase: 'para juego activo o creativo', context: 'diversión sostenida', keywords: profileStyle.keywords, description: profileStyle.description };
+  if ((idOrRec.includes('amigo') && idOrRec.includes('invisible')) || idOrRec.includes('invisible-friend')) return { profile: 'amigo invisible', useCase: 'para intercambios con presupuesto ajustado', context: 'impacto inmediato', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('tecnolog') || idOrRec.includes('gamer') || idOrRec.includes('techie')) return { profile: 'gente tecnológica y gamers', useCase: 'para setup, trabajo y ocio digital', context: 'mejora real del uso diario', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('viajer') || idOrRec.includes('travel')) return { profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera', context: 'movilidad y orden', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('deport') || idOrRec.includes('fit')) return { profile: 'deportistas', useCase: 'para entrenamiento, recuperación o actividad al aire libre', context: 'rendimiento y continuidad', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('ecolog') || idOrRec.includes('eco')) return { profile: 'personas con foco ecológico', useCase: 'para hábitos sostenibles de cada día', context: 'uso responsable y duradero', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('cocin') || idOrRec.includes('cook')) return { profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('lector') || idOrRec.includes('reader')) return { profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('creativ') || idOrRec.includes('diy')) return { profile: 'creativos', useCase: 'para proyectos, dibujo o trabajo manual', context: 'flujo creativo y práctico', keywords: profileStyle.keywords, description: profileStyle.description };
+  if (idOrRec.includes('basicos')) return { profile: 'básicos útiles', useCase: 'para el día a día y detalles prácticos', context: 'uso cotidiano y útil', keywords: profileStyle.keywords, description: profileStyle.description };
 
   return {
     profile: cleanRecipient(recipient || 'ese perfil').toLowerCase(),
     useCase: 'para su rutina concreta',
     context: 'uso real y repetido',
+    keywords: profileStyle.keywords,
+    description: profileStyle.description,
   };
 }
 
@@ -127,15 +158,79 @@ function detectProductType(productName = '', tier = '') {
   return 'object';
 }
 
+function getAmazonFeatureSignals(gift) {
+  const raw = String(
+    gift?.amazon_description ||
+    gift?.descriptionShort ||
+    gift?.description ||
+    gift?.product_name ||
+    ''
+  );
+
+  if (!raw) return [];
+
+  const compact = raw
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\s*[:;]\s*/g, ': ')
+    .split(/[.\n]+/)
+    .map((sentence) => sentence.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .filter((sentence) => sentence.length > 18)
+    .slice(0, 4);
+
+  return compact.map((sentence) => sentence.replace(/^[-•*\s]+/, ''));
+}
+
+function buildAmazonDrivenCopy(gift) {
+  const item = getCopyTitle(gift);
+  const { profile, useCase, context } = getProfileFocus(gift);
+  const features = getAmazonFeatureSignals(gift);
+  const signalA = features[0] || 'funciona con un uso práctico y cómodo en la vida diaria';
+  const signalB = features[1] || 'se integra sin complicar la rutina';
+  const signalC = features[2] || 'tiene una propuesta útil y con presencia real';
+
+  const justification = normalizeSentenceSpacing([
+    `${item} encaja con ${profile} porque combina ${signalA.toLowerCase()} con un enfoque útil para ${useCase}.`,
+    `Eso lo convierte en una elección que encaja muy bien en ${context} sin caer en lo genérico.`,
+    `${signalB.charAt(0).toUpperCase() + signalB.slice(1).toLowerCase()}.`,
+    `Y como punto extra, ${signalC.toLowerCase()}.`,
+    getBudgetFocus(gift.price_range, gift.id),
+  ].join(' '));
+
+  const whyItWorks = normalizeSentenceSpacing([
+    `${item} funciona porque no depende del efecto novedad: ${signalA.toLowerCase()} y se entiende bien en la rutina de ${profile}.`,
+    `La mezcla de ${signalB.toLowerCase()} y ${signalC.toLowerCase()} hace que siga teniendo sentido con el paso de los días.`,
+    `No es un detalle decorativo: encaja con la forma real de usarlo y aporta valor de verdad.`,
+  ].join(' '));
+
+  return { justification, whyItWorks };
+}
+
+function buildProfileKeywordAnchor(gift) {
+  const { keywords = [] } = getProfileFocus(gift);
+  const seed = (keywords || []).map((keyword) => String(keyword).toLowerCase());
+  const preferred = seed.filter((keyword) => /(organización|tránsito|compacto|universal|comodidad|confort|seguridad|descanso|calidad|practicidad|estilo|personalidad|experiencia|rapidez|durabilidad|orden)/.test(keyword));
+  return preferred[0] || seed[0] || 'utilidad';
+}
+
 function buildAutoJustification(gift) {
   const brandRelevant = isBrandRelevant(gift);
   const item = getCopyTitle(gift);
   const brand = extractLeadingBrand(gift.product_name);
   const { profile, useCase, context } = getProfileFocus(gift);
+  const amazonDriven = buildAmazonDrivenCopy(gift);
+  const profileAnchor = buildProfileKeywordAnchor(gift);
+  const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
+
+  if (gift?.amazon_description || gift?.descriptionShort || gift?.description) {
+    return amazonDriven.justification;
+  }
+
   const opening = pick(gift.id + '_open', [
-    `${item} encaja con ${profile} ${useCase}.`,
-    `${item} tiene sentido para ${profile} ${useCase}.`,
-    `${item} funciona bien para ${profile} ${useCase}.`,
+    `${item} encaja con ${profile} porque prioriza ${profileAnchor} y funciona muy bien para ${useCaseText}.`,
+    `${item} tiene sentido para ${profile} porque ${profileAnchor} marca la diferencia en su uso diario.`,
+    `${item} funciona bien para ${profile} cuando lo que más cuenta es ${profileAnchor} y una solución práctica.`,
   ]);
 
   const brandHint = brandRelevant && brand
@@ -146,9 +241,9 @@ function buildAutoJustification(gift) {
     : '';
 
   const detail = pick(gift.id + '_detail', [
-    `La propuesta se centra en ${context}, sin añadir complejidad innecesaria.`,
-    `Su punto fuerte es que aterriza una necesidad concreta de ${context}.`,
-    `Aporta una mejora tangible en ${context} desde el uso cotidiano.`,
+    `La propuesta se centra en ${context} y en ${profileAnchor}, sin añadir complejidad innecesaria.`,
+    `Su punto fuerte es que aterriza una necesidad concreta de ${context} y refuerza ${profileAnchor}.`,
+    `Aporta una mejora tangible en ${context} porque mantiene ${profileAnchor} como eje principal.`,
   ]);
 
   return normalizeSentenceSpacing([
@@ -160,34 +255,42 @@ function buildAutoJustification(gift) {
 }
 
 function buildAutoWhyItWorks(gift) {
-  const { profile } = getProfileFocus(gift);
+  const { profile, context } = getProfileFocus(gift);
   const item = firstNounPhrase(gift.product_name);
   const productType = detectProductType(gift.product_name, gift.tier);
+  const profileAnchor = buildProfileKeywordAnchor(gift);
+
+  if (gift?.amazon_description || gift?.descriptionShort || gift?.description) {
+    const amazonDriven = buildAmazonDrivenCopy(gift);
+    return amazonDriven.whyItWorks;
+  }
 
   if (productType === 'experience') {
-    return `${item} se convierte en plan concreto: se elige fecha, se reserva y se disfruta sin pasos ambiguos. ` +
-      `Durante ese tiempo el foco pasa a la experiencia compartida, y lo que queda después es un recuerdo claro del momento vivido.`;
+    return `${item} funciona porque ${profileAnchor} y la experiencia de ${context} hacen que el regalo tenga sentido desde el primer momento. ` +
+      `No depende del efecto novedad: se disfruta por el contexto, la comodidad y lo bien que encaja en la rutina.`;
   }
 
   if (productType === 'solution') {
-    return `${item} ataca un problema concreto de ${profile}: ordena la tarea, reduce fricción y deja un resultado visible desde el primer uso. ` +
-      `No pide curva de aprendizaje larga y se integra rápido en la rutina.`;
+    return `${item} ataca un problema concreto de ${profile}: reduce fricción, refuerza ${profileAnchor} y deja un resultado útil desde el primer uso. ` +
+      `No pide curva de aprendizaje larga y se integra rápido en la vida real.`;
   }
 
-  return `${item} funciona porque tiene uso repetido y encaja en contextos reales de ${profile}. ` +
-    `No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.`;
+  return `${item} funciona porque encaja en situaciones de ${context} y aporta ${profileAnchor} donde más se nota. ` +
+    `No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y un valor claro para ${profile}.`;
 }
 
 function buildSearchableTail(gift) {
   const item = firstNounPhrase(gift.product_name).toLowerCase();
-  const { profile, useCase, context } = getProfileFocus(gift);
+  const { profile, useCase, context, keywords } = getProfileFocus(gift);
   const productType = detectProductType(gift.product_name, gift.tier);
+  const styleKeyword = pick(gift.id + '_search', (keywords.length ? keywords : ['utilidad', 'calidad']));
 
   return [
     `${item}`,
     `para ${profile}`,
     `${useCase}`,
     `${context}`,
+    styleKeyword,
     productType === 'experience' ? 'plan para dos experiencia compartida escapada spa' : '',
     productType === 'solution' ? 'solucion practica uso diario mejora concreta' : '',
     'detalle practico original resulton',
