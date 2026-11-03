@@ -1,4 +1,4 @@
-import styleGuide from '../config/style-guide.json' with { type: 'json' };
+import styleGuide from '../config/style-guide.json';
 import { getProfileIdFromGiftId } from './profiles.js';
 
 function cleanRecipient(recipient = '') {
@@ -130,20 +130,20 @@ function getProfileFocus(gift) {
 function getBudgetFocus(priceRange, seed = '') {
   const byRange = {
     under15: [
-      'Tiene un coste contenido y se aprovecha desde el primer uso.',
-      'Es fácil de encajar en compra rápida y mantiene utilidad real.',
+      'Es una compra práctica y fácil de justificar por su uso diario.',
+      'Aporta valor sin que el desembolso se sienta excesivo.',
     ],
     '15-35': [
-      'Por un precio muy razonable, aporta una mejora clara en el día a día.',
-      'Queda en un punto equilibrado de coste y percepción de calidad.',
+      'Mantiene una relación muy buena entre precio y uso real.',
+      'Es una compra útil sin caer en el gasto innecesario.',
     ],
     '35-70': [
-      'Se nota como una opción cuidada, pensada para uso frecuente.',
-      'Tiene presencia y calidad suficiente para que el uso no sea puntual.',
+      'La calidad y la resistencia compensan muy bien el precio.',
+      'Se nota que está pensado para uso frecuente y duradero.',
     ],
     '70-150': [
-      'Aporta un salto claro en experiencia y acabados.',
-      'Es una opción de tramo alto con impacto real en el uso.',
+      'El precio se justifica por acabados, resistencia y experiencia de uso.',
+      'Es una compra de alto nivel cuando se busca algo que dure y se use mucho.',
     ],
   };
 
@@ -163,11 +163,13 @@ function getAmazonFeatureSignals(gift) {
     gift?.amazon_description ||
     gift?.descriptionShort ||
     gift?.description ||
-    gift?.product_name ||
     ''
   );
 
   if (!raw) return [];
+  if (/descripci[oó]n de prueba|validar classification|lorem ipsum|placeholder|example/i.test(raw)) {
+    return [];
+  }
 
   const compact = raw
     .replace(/\[[^\]]*\]/g, '')
@@ -182,27 +184,101 @@ function getAmazonFeatureSignals(gift) {
   return compact.map((sentence) => sentence.replace(/^[-•*\s]+/, ''));
 }
 
+function cleanFeatureSentence(sentence = '') {
+  const cleaned = String(sentence || '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s•\-*]+/, '')
+    .replace(/\s+([.,;:!?])/g, '$1')
+    .trim();
+
+  if (!cleaned) return '';
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+}
+
+function inferProductDefaultFacts(gift) {
+  const name = String(gift?.product_name || '').toLowerCase();
+
+  if (/(thermo|botella|flask|vacuum|bottle)/.test(name)) {
+    return [
+      'Mantiene la bebida a temperatura durante horas y resulta cómodo de llevar en viajes o salidas diarias.',
+      'La botella está pensada para moverse con facilidad en la mochila, el bolso o el maletero.',
+      'La combinación de aislamiento, portabilidad y resistencia hace que valga la pena llevarla siempre.',
+    ];
+  }
+
+  if (/(organizador|organizer|caja|almohada|bolso|maleta|mochila|estuche)/.test(name)) {
+    return [
+      'Ayuda a mantener el espacio ordenado y reduce el caos diario.',
+      'Se adapta bien a la rutina y mejora la comodidad al usarlo a diario.',
+      'Tiene un uso práctico muy claro y una sensación de calidad que acompaña cada salida.',
+    ];
+  }
+
+  if (/(auriculares|teclado|monitor|proyector|camara|cámara|sensor|wifi|bluetooth|usb)/.test(name)) {
+    return [
+      'La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina.',
+      'La experiencia de uso es más cómoda y más fluida que la de productos más básicos.',
+      'Tiene una propuesta útil y muy clara para quienes buscan algo práctico y fiable.',
+    ];
+  }
+
+  return [
+    'Diseño práctico y cómodo para uso frecuente en la vida diaria.',
+    'Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.',
+    'Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual.',
+  ];
+}
+
 function buildAmazonDrivenCopy(gift) {
   const item = getCopyTitle(gift);
-  const { profile, useCase, context } = getProfileFocus(gift);
+  const { profile, useCase } = getProfileFocus(gift);
+  const profileAnchor = buildProfileKeywordAnchor(gift);
+  const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
   const features = getAmazonFeatureSignals(gift);
-  const signalA = features[0] || 'funciona con un uso práctico y cómodo en la vida diaria';
-  const signalB = features[1] || 'se integra sin complicar la rutina';
-  const signalC = features[2] || 'tiene una propuesta útil y con presencia real';
+  const inferredFacts = inferProductDefaultFacts(gift);
+  const factA = cleanFeatureSentence(features[0] || inferredFacts[0]);
+  const factB = cleanFeatureSentence(features[1] || inferredFacts[1]);
+  const factC = cleanFeatureSentence(features[2] || inferredFacts[2]);
+  const factAFragment = factA.replace(/[.!?]+$/, '');
+  const factBFragment = factB.replace(/[.!?]+$/, '');
+  const factCFragment = factC.replace(/[.!?]+$/, '');
+
+  const introOptions = [
+    `${item} es una buena opción para ${useCaseText} y ayuda a mantener ${profileAnchor} en cada salida.`,
+    `${item} entra muy bien en ${useCaseText} porque aporta utilidad real sin complicar la rutina.`,
+    `${item} destaca por su practicidad en ${useCaseText} y por ese punto de calidad que se nota en el uso diario.`,
+    `${item} se siente bien elegido para ${useCaseText}: útil, claro en su propósito y fácil de aprovechar al día siguiente.`,
+  ];
+  const intro = pick(`${gift.id}-intro-${item}`, introOptions);
+
+  const brand = extractLeadingBrand(gift.product_name);
+  const brandSentence = brand && (gift.price_range === '35-70' || gift.price_range === '70-150' || /wifi|bluetooth|usb|smart|camera|camara|proyector|auriculares|monitor|teclado|electr|sensor/i.test(String(gift.product_name || '')))
+    ? `La marca ${brand} suma confianza por su reputación y por la calidad general del producto.`
+    : '';
+
+  const detailOptions = [
+    `${factAFragment}. ${factB}`,
+    `${factAFragment}. ${factC}`,
+    `Es una compra con sentido para ${profile} porque ${factAFragment.toLowerCase()} y ${factBFragment.toLowerCase()}.`,
+  ];
+  const justificationDetail = pick(`${gift.id}-detail-${item}`, detailOptions);
+
+  const whyVariants = [
+    `Es una compra con sentido para ${profile} porque ${factAFragment.toLowerCase()} y ${factBFragment.toLowerCase()}.`,
+    `Lo que funciona aquí es que ${factBFragment.toLowerCase()} y además ${factAFragment.toLowerCase()} encaja bien en la rutina de ${profile}.`,
+    `No hace falta más que ${factBFragment.toLowerCase()} para que este regalo siga teniendo sentido en la vida real de ${profile}.`,
+  ];
+  const whyItWorks = normalizeSentenceSpacing([
+    pick(`${gift.id}-why-${item}`, whyVariants),
+    brandSentence,
+  ].filter(Boolean).join(' '));
 
   const justification = normalizeSentenceSpacing([
-    `${item} encaja con ${profile} porque combina ${signalA.toLowerCase()} con un enfoque útil para ${useCase}.`,
-    `Eso lo convierte en una elección que encaja muy bien en ${context} sin caer en lo genérico.`,
-    `${signalB.charAt(0).toUpperCase() + signalB.slice(1).toLowerCase()}.`,
-    `Y como punto extra, ${signalC.toLowerCase()}.`,
+    intro,
+    justificationDetail,
+    brandSentence,
     getBudgetFocus(gift.price_range, gift.id),
-  ].join(' '));
-
-  const whyItWorks = normalizeSentenceSpacing([
-    `${item} funciona porque no depende del efecto novedad: ${signalA.toLowerCase()} y se entiende bien en la rutina de ${profile}.`,
-    `La mezcla de ${signalB.toLowerCase()} y ${signalC.toLowerCase()} hace que siga teniendo sentido con el paso de los días.`,
-    `No es un detalle decorativo: encaja con la forma real de usarlo y aporta valor de verdad.`,
-  ].join(' '));
+  ].filter(Boolean).join(' '));
 
   return { justification, whyItWorks };
 }
@@ -215,68 +291,11 @@ function buildProfileKeywordAnchor(gift) {
 }
 
 function buildAutoJustification(gift) {
-  const brandRelevant = isBrandRelevant(gift);
-  const item = getCopyTitle(gift);
-  const brand = extractLeadingBrand(gift.product_name);
-  const { profile, useCase, context } = getProfileFocus(gift);
-  const amazonDriven = buildAmazonDrivenCopy(gift);
-  const profileAnchor = buildProfileKeywordAnchor(gift);
-  const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
-
-  if (gift?.amazon_description || gift?.descriptionShort || gift?.description) {
-    return amazonDriven.justification;
-  }
-
-  const opening = pick(gift.id + '_open', [
-    `${item} encaja con ${profile} porque prioriza ${profileAnchor} y funciona muy bien para ${useCaseText}.`,
-    `${item} tiene sentido para ${profile} porque ${profileAnchor} marca la diferencia en su uso diario.`,
-    `${item} funciona bien para ${profile} cuando lo que más cuenta es ${profileAnchor} y una solución práctica.`,
-  ]);
-
-  const brandHint = brandRelevant && brand
-    ? pick(gift.id + '_brand', [
-      `La marca ${brand} aporta un punto extra de fiabilidad en este tipo de producto.`,
-      `En este caso, la marca ${brand} suma confianza por calidad y consistencia.`,
-    ])
-    : '';
-
-  const detail = pick(gift.id + '_detail', [
-    `La propuesta se centra en ${context} y en ${profileAnchor}, sin añadir complejidad innecesaria.`,
-    `Su punto fuerte es que aterriza una necesidad concreta de ${context} y refuerza ${profileAnchor}.`,
-    `Aporta una mejora tangible en ${context} porque mantiene ${profileAnchor} como eje principal.`,
-  ]);
-
-  return normalizeSentenceSpacing([
-    opening,
-    brandHint,
-    detail,
-    getBudgetFocus(gift.price_range, gift.id),
-  ].filter(Boolean).join(' '));
+  return buildAmazonDrivenCopy(gift).justification;
 }
 
 function buildAutoWhyItWorks(gift) {
-  const { profile, context } = getProfileFocus(gift);
-  const item = firstNounPhrase(gift.product_name);
-  const productType = detectProductType(gift.product_name, gift.tier);
-  const profileAnchor = buildProfileKeywordAnchor(gift);
-
-  if (gift?.amazon_description || gift?.descriptionShort || gift?.description) {
-    const amazonDriven = buildAmazonDrivenCopy(gift);
-    return amazonDriven.whyItWorks;
-  }
-
-  if (productType === 'experience') {
-    return `${item} funciona porque ${profileAnchor} y la experiencia de ${context} hacen que el regalo tenga sentido desde el primer momento. ` +
-      `No depende del efecto novedad: se disfruta por el contexto, la comodidad y lo bien que encaja en la rutina.`;
-  }
-
-  if (productType === 'solution') {
-    return `${item} ataca un problema concreto de ${profile}: reduce fricción, refuerza ${profileAnchor} y deja un resultado útil desde el primer uso. ` +
-      `No pide curva de aprendizaje larga y se integra rápido en la vida real.`;
-  }
-
-  return `${item} funciona porque encaja en situaciones de ${context} y aporta ${profileAnchor} donde más se nota. ` +
-    `No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y un valor claro para ${profile}.`;
+  return buildAmazonDrivenCopy(gift).whyItWorks;
 }
 
 function buildSearchableTail(gift) {

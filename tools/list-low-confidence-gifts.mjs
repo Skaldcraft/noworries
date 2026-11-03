@@ -1,4 +1,4 @@
-import gifts from '../src/data/gifts.json' with { type: 'json' };
+import gifts from '../src/data/gifts.json';
 import { enrichGiftClassification } from '../src/lib/giftClassification.js';
 import { getProfileIdFromGiftId } from '../src/lib/profiles.js';
 
