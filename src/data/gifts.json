@@ -1,37 +1,5 @@
 [
   {
-    "id": "for-couple-under15-test-pareja",
-    "recipient": "PAREJA",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B111111111",
-    "product_name": "Test Pareja",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B111111111/?tag=skaldcraft-21",
-    "amazon_description": "Test",
-    "classification": {
-      "primary_profile": "pareja",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para PAREJA en rango under15"
-    },
-    "justification": "Test Pareja encaja con tu pareja cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos. Su punto fuerte es que aterriza una necesidad concreta de tiempo compartido y conexión. Tiene un coste contenido y se aprovecha desde el primer uso.",
-    "why_it_works": "Test Pareja funciona porque tiene uso repetido y encaja en contextos reales de tu pareja. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Pareja PAREJA Test Pareja encaja con tu pareja cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos. Su punto fuerte es que aterriza una necesidad concreta de tiempo compartido y conexión. Tiene un coste contenido y se aprovecha desde el primer uso. Test Pareja funciona porque tiene uso repetido y encaja en contextos reales de tu pareja. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test pareja. para tu pareja. cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos. tiempo compartido y conexión. detalle practico original resulton",
-    "fitSnippet": "Ideal para tiempo compartido y conexión."
-  },
-  {
     "id": "for-couple-35-70-marco-fotos",
     "recipient": "PARA TU PAREJA",
     "emoji": "💕",
@@ -5009,7 +4977,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0G69384QL/?tag=skaldcraft-21",
     "image": "/images/velas-aromaticas.webp",
     "classification": {
-      "primary_profile": "nuevo_hogar",
+      "primary_profile": "nueva_etapa",
       "gift_type": "decorativo",
       "use_contexts": [
         "casa",
@@ -5052,7 +5020,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B09D7MPQTR/?tag=skaldcraft-21",
     "image": "/images/mesa-auxiliar.webp",
     "classification": {
-      "primary_profile": "nuevo_hogar",
+      "primary_profile": "nueva_etapa",
       "secondary_profiles": [
         "basicos_utiles"
       ],
@@ -5924,7 +5892,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0BYNK13FN/?tag=skaldcraft-21",
     "image": "/images/cortinas-cortas.webp",
     "classification": {
-      "primary_profile": "nuevo_hogar",
+      "primary_profile": "nueva_etapa",
       "gift_type": "decorativo",
       "use_contexts": [
         "casa",
@@ -6549,7 +6517,7 @@
     "image": "/images/estores-opacos.webp",
     "date_added": "2026-07-02",
     "classification": {
-      "primary_profile": "nuevo_hogar",
+      "primary_profile": "nueva_etapa",
       "secondary_profiles": [
         "viajeros",
         "sin_ocasion_especial"
@@ -6877,7 +6845,7 @@
     "image": "/images/red-de-sombra.webp",
     "date_added": "2026-07-02",
     "classification": {
-      "primary_profile": "nuevo_hogar",
+      "primary_profile": "nueva_etapa",
       "secondary_profiles": [
         "viajeros"
       ],
@@ -7270,7 +7238,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0DZ6BWJ9Z/?tag=skaldcraft-21",
     "image": "/images/ambilight-tv.webp",
     "classification": {
-      "primary_profile": "nuevo_hogar",
+      "primary_profile": "nueva_etapa",
       "gift_type": "decorativo",
       "use_contexts": [
         "casa",
@@ -7304,42 +7272,13 @@
     "fitSnippet": "Pensado para uso real y repetido."
   },
   {
-    "id": "for-cooks-15-35-hervidor",
-    "recipient": "COCINILLAS",
-    "emoji": "👨‍🍳",
-    "tier": "personality",
-    "price_range": "15-35",
-    "asin": "B07ND8MYKY",
-    "product_name": "Hervidor de agua",
-    "image": "/images/hervidor-de-agua.webp",
-    "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B07ND8MYKY/?tag=skaldcraft-21",
-    "justification": "Hervidor de agua funciona bien para cocinillas para cocina diaria y mejora de preparaciones. La propuesta se centra en precisión y facilidad, sin añadir complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
-    "why_it_works": "Hervidor de agua funciona porque tiene uso repetido y encaja en contextos reales de cocinillas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "fitSnippet": "Enfocado en precisión y facilidad.",
-    "classification": {
-      "primary_profile": "cookinillas",
-      "gift_type": "comida",
-      "use_contexts": [
-        "cocina"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Hervidor de agua para cocinillas y uso doméstico"
-    }
-  },
-  {
     "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-de-prueba",
     "recipient": "PARA QUIEN LO TIENE TODO",
     "emoji": "",
     "tier": "person",
     "price_range": "15-35",
     "asin": "B07QJ7BTM5",
-    "product_name": "Secador de Zapatos de Prueba",
+    "product_name": "Secador de Zapatos Eléctrico de Alta Eficiencia",
     "image": "/images/secador-zapatos.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
@@ -7395,325 +7334,5 @@
     "why_it_works": "Glocusent Paquete de 2 luces de libro para leer en la cama funciona porque tiene uso repetido y encaja en contextos reales de básicos útiles. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
     "searchable_text": "Glocusent Paquete de 2 luces de libro para leer en la cama BASICOS UTILES Glocusent Paquete de 2 luces de libro para leer en la cama tiene sentido para básicos útiles para el día a día y detalles prácticos. La marca Glocusent Paquete aporta un punto extra de fiabilidad en este tipo de producto. Su punto fuerte es que aterriza una necesidad concreta de uso cotidiano y útil. Se nota como una opción cuidada, pensada para uso frecuente. Glocusent Paquete de 2 luces de libro para leer en la cama funciona porque tiene uso repetido y encaja en contextos reales de básicos útiles. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. glocusent paquete de 2 luces de libro para leer en la cama. para básicos útiles. para el día a día y detalles prácticos. uso cotidiano y útil. detalle practico original resulton",
     "fitSnippet": "Pensado para uso cotidiano y útil."
-  },
-  {
-    "id": "for-creative-persons-***-prensa-para-flores-secas-grande",
-    "recipient": "CREATIVOS",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "***",
-    "asin": "B0H9KBM1CD",
-    "product_name": "Prensa Para Flores Secas Grande",
-    "image": "/images/",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0H9KBM1CD/?tag=skaldcraft-21",
-    "amazon_description": "Juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas. Es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños. Kit de prensa de flores fácil de usar: este juego de prensador de flores permite un montaje seguro en casa. El apilamiento multicapa y el botón giratorio simple aseguran una presión uniforme para que las flores se aplanen y se mantienen sus colores brillantes. Ideal para álbumes de recortes y proyectos florales. Prensa de marcapáginas a granel eficiente: este juego de prensa de flores utiliza un sistema de capas expandible con capacidad de planta ajustable y placas resistentes no deformables para un prensado eficiente y de ahorro de tiempo, ideal para hacer marcadores de flores prensadas. Kit de prensa de flores listo para regalar: este kit de prensa de flores contiene las herramientas básicas para secar flores, lo que le permite crear fácilmente artículos creativos hechos a mano como marcadores, tarjetas y hazañas florales, ideal para decorar el hogar y ideas de regalos especiales. Fidelidad de color y decoración: esta prensa de flores conserva los colores naturales para una conservación a largo plazo y convierte las flores en una mesa o decoración de pared. Ideal como regalo hecho a mano y herramienta de diario de plantas, cada flor prensada está lista para su presentación.",
-    "classification": {
-      "primary_profile": "creativos",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "bajo",
-      "novelty_level": "alto",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para CREATIVOS en rango ***"
-    },
-    "justification": "Prensa Para Flores Secas Grande encaja con creativos para proyectos, dibujo o trabajo manual. Aporta una mejora tangible en flujo creativo y práctico desde el uso cotidiano. Mantiene una relación equilibrada entre coste y uso.",
-    "why_it_works": "Prensa Para Flores Secas Grande funciona porque tiene uso repetido y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Prensa Para Flores Secas Grande CREATIVOS Prensa Para Flores Secas Grande encaja con creativos para proyectos, dibujo o trabajo manual. Aporta una mejora tangible en flujo creativo y práctico desde el uso cotidiano. Mantiene una relación equilibrada entre coste y uso. Prensa Para Flores Secas Grande funciona porque tiene uso repetido y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. prensa para flores secas grande. para creativos. para proyectos, dibujo o trabajo manual. flujo creativo y práctico. detalle practico original resulton",
-    "fitSnippet": "Enfocado en flujo creativo y práctico."
-  },
-  {
-    "id": "despedida-under15-test-despedida",
-    "recipient": "DESPEDIDA",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B2222222222",
-    "product_name": "Test Despedida",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B2222222222/?tag=skaldcraft-21",
-    "amazon_description": "Test desc",
-    "classification": {
-      "primary_profile": "despedida",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para DESPEDIDA en rango under15"
-    },
-    "justification": "Test Despedida encaja con despedida para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Test Despedida funciona porque tiene uso repetido y encaja en contextos reales de despedida. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Despedida DESPEDIDA Test Despedida encaja con despedida para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Despedida funciona porque tiene uso repetido y encaja en contextos reales de despedida. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test despedida. para despedida. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Pensado para uso real y repetido."
-  },
-  {
-    "id": "nuevo-trabajo-under15-test-nuevo-trabajo",
-    "recipient": "NUEVO TRABAJO",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B3333333333",
-    "product_name": "Test Nuevo Trabajo",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B3333333333/?tag=skaldcraft-21",
-    "amazon_description": "Test desc",
-    "classification": {
-      "primary_profile": "nuevo_trabajo",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para NUEVO TRABAJO en rango under15"
-    },
-    "justification": "Test Nuevo Trabajo encaja con nuevo trabajo para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Test Nuevo Trabajo funciona porque tiene uso repetido y encaja en contextos reales de nuevo trabajo. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Nuevo Trabajo NUEVO TRABAJO Test Nuevo Trabajo encaja con nuevo trabajo para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Nuevo Trabajo funciona porque tiene uso repetido y encaja en contextos reales de nuevo trabajo. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test nuevo trabajo. para nuevo trabajo. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Ideal para uso real y repetido."
-  },
-  {
-    "id": "for-celebration-under15-test-celebracion",
-    "recipient": "CELEBRAMOS",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B4444444444",
-    "product_name": "Test Celebración",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B4444444444/?tag=skaldcraft-21",
-    "amazon_description": "Test desc",
-    "classification": {
-      "primary_profile": "celebramos",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para CELEBRAMOS en rango under15"
-    },
-    "justification": "Test Celebración funciona bien para celebramos para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Tiene un coste contenido y se aprovecha desde el primer uso.",
-    "why_it_works": "Test Celebración funciona porque tiene uso repetido y encaja en contextos reales de celebramos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Celebración CELEBRAMOS Test Celebración funciona bien para celebramos para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Tiene un coste contenido y se aprovecha desde el primer uso. Test Celebración funciona porque tiene uso repetido y encaja en contextos reales de celebramos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test celebración. para celebramos. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Pensado para uso real y repetido."
-  },
-  {
-    "id": "for-gamers-under15-test-videojugador",
-    "recipient": "VIDEOJUGADORES",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B222222222",
-    "product_name": "Test Videojugador",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B222222222/?tag=skaldcraft-21",
-    "amazon_description": "Test",
-    "classification": {
-      "primary_profile": "videojugadores",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para VIDEOJUGADORES en rango under15"
-    },
-    "justification": "Test Videojugador encaja con videojugadores para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Test Videojugador funciona porque tiene uso repetido y encaja en contextos reales de videojugadores. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Videojugador VIDEOJUGADORES Test Videojugador encaja con videojugadores para su rutina concreta. La propuesta se centra en uso real y repetido, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Videojugador funciona porque tiene uso repetido y encaja en contextos reales de videojugadores. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test videojugador. para videojugadores. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Pensado para uso real y repetido."
-  },
-  {
-    "id": "for-techies-under15-test-tecnologo",
-    "recipient": "TECNOLOGICOS",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B333333333",
-    "product_name": "Test Tecnologo",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B333333333/?tag=skaldcraft-21",
-    "amazon_description": "Test",
-    "classification": {
-      "primary_profile": "tecnologicos",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para TECNOLOGICOS en rango under15"
-    },
-    "justification": "Test Tecnologo funciona bien para gente tecnológica y gamers para setup, trabajo y ocio digital. La propuesta se centra en mejora real del uso diario, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
-    "why_it_works": "Test Tecnologo funciona porque tiene uso repetido y encaja en contextos reales de gente tecnológica y gamers. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Tecnologo TECNOLOGICOS Test Tecnologo funciona bien para gente tecnológica y gamers para setup, trabajo y ocio digital. La propuesta se centra en mejora real del uso diario, sin añadir complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso. Test Tecnologo funciona porque tiene uso repetido y encaja en contextos reales de gente tecnológica y gamers. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test tecnologo. para gente tecnológica y gamers. para setup, trabajo y ocio digital. mejora real del uso diario. detalle practico original resulton",
-    "fitSnippet": "Ideal para mejora real del uso diario."
-  },
-  {
-    "id": "small-gift-under15-test-detalle",
-    "recipient": "DETALLE",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B444444444",
-    "product_name": "Test Detalle",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B444444444/?tag=skaldcraft-21",
-    "amazon_description": "Test",
-    "classification": {
-      "primary_profile": "detalle",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para DETALLE en rango under15"
-    },
-    "justification": "Test Detalle funciona bien para detalle para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Tiene un coste contenido y se aprovecha desde el primer uso.",
-    "why_it_works": "Test Detalle funciona porque tiene uso repetido y encaja en contextos reales de detalle. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Detalle DETALLE Test Detalle funciona bien para detalle para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Tiene un coste contenido y se aprovecha desde el primer uso. Test Detalle funciona porque tiene uso repetido y encaja en contextos reales de detalle. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test detalle. para detalle. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Pensado para uso real y repetido."
-  },
-  {
-    "id": "nueva-etapa-under15-test-nueva-etapa",
-    "recipient": "NUEVA ETAPA",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B555555555",
-    "product_name": "Test Nueva Etapa",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B555555555/?tag=skaldcraft-21",
-    "amazon_description": "Test",
-    "classification": {
-      "primary_profile": "nueva_etapa",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para NUEVA ETAPA en rango under15"
-    },
-    "justification": "Test Nueva Etapa encaja con nueva etapa para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Test Nueva Etapa funciona porque tiene uso repetido y encaja en contextos reales de nueva etapa. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Nueva Etapa NUEVA ETAPA Test Nueva Etapa encaja con nueva etapa para su rutina concreta. Su punto fuerte es que aterriza una necesidad concreta de uso real y repetido. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Nueva Etapa funciona porque tiene uso repetido y encaja en contextos reales de nueva etapa. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test nueva etapa. para nueva etapa. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Enfocado en uso real y repetido."
-  },
-  {
-    "id": "for-traveler-under15-test-viajeros",
-    "recipient": "VIAJEROS",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "B666666666",
-    "product_name": "Test Viajeros",
-    "image": "/images/test.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B666666666/?tag=skaldcraft-21",
-    "amazon_description": "Test",
-    "classification": {
-      "primary_profile": "viajeros",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para VIAJEROS en rango under15"
-    },
-    "justification": "Test Viajeros encaja con gente viajera para escapadas, trayectos largos y maleta ligera. La propuesta se centra en movilidad y orden, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Test Viajeros funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Test Viajeros VIAJEROS Test Viajeros encaja con gente viajera para escapadas, trayectos largos y maleta ligera. La propuesta se centra en movilidad y orden, sin añadir complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real. Test Viajeros funciona porque tiene uso repetido y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. test viajeros. para gente viajera. para escapadas, trayectos largos y maleta ligera. movilidad y orden. detalle practico original resulton",
-    "fitSnippet": "Enfocado en movilidad y orden."
-  },
-  {
-    "id": "for-selfcare-under15-alfombita-de-bebe",
-    "recipient": "VIDA CONSCIENTE",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "under15",
-    "asin": "BTest123",
-    "product_name": "Alfombita de bebé",
-    "image": "/images/alfombra-bebe.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/BTest123/?tag=skaldcraft-21",
-    "amazon_description": "Alfombita suave para el cuarto del bebé",
-    "classification": {
-      "primary_profile": "vida_consciente",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "facil",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Regalo para VIDA CONSCIENTE en rango under15"
-    },
-    "justification": "Alfombita de bebé funciona bien para vida consciente para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Es fácil de encajar en compra rápida y mantiene utilidad real.",
-    "why_it_works": "Alfombita de bebé funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia.",
-    "searchable_text": "Alfombita de bebé VIDA CONSCIENTE Alfombita de bebé funciona bien para vida consciente para su rutina concreta. Aporta una mejora tangible en uso real y repetido desde el uso cotidiano. Es fácil de encajar en compra rápida y mantiene utilidad real. Alfombita de bebé funciona porque tiene uso repetido y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad y presencia. alfombita de bebé. para vida consciente. para su rutina concreta. uso real y repetido. detalle practico original resulton",
-    "fitSnippet": "Ideal para uso real y repetido."
   }
 ]
