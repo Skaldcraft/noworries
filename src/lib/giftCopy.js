@@ -137,7 +137,7 @@ function getProfileFocus(gift) {
   const keywords = Array.isArray(profileInfo?.keywords) ? profileInfo.keywords.filter(Boolean) : [];
   const useContexts = Array.isArray(gift?.classification?.use_contexts) ? gift.classification.use_contexts : [];
   const useCase = useContexts[0]
-    ? `en contexto de ${String(useContexts[0]).replace(/_/g, ' ')}`
+    ? String(useContexts[0]).replace(/_/g, ' ')
     : (profileInfo?.public_description
       ? String(profileInfo.public_description).split('.').shift()?.trim().toLowerCase()
       : `para ${fallbackRecipient}`);
@@ -148,6 +148,13 @@ function getProfileFocus(gift) {
       : 'uso real y continuidad');
 
   return { profileId, profile, useCase, context, keywords, profileInfo };
+}
+
+function toUseCaseContext(useCase = '') {
+  return String(useCase || '')
+    .replace(/^en contexto de\s+/i, '')
+    .replace(/^para\s+/i, '')
+    .trim();
 }
 
 function getBudgetFocus(priceRange, seed = '') {
@@ -225,9 +232,19 @@ function getAmazonSnippet(gift) {
 function getGiftSpecificAnchor(gift) {
   const terms = Array.isArray(gift?.searchTerms) ? gift.searchTerms : [];
   const contexts = Array.isArray(gift?.classification?.use_contexts) ? gift.classification.use_contexts : [];
+  const genericSingles = new Set([
+    'camara', 'cámara', 'kit', 'set', 'regalo', 'gadget', 'detalle', 'amazon', 'producto', 'casa',
+  ]);
   const pool = [...contexts.map((c) => String(c).replace(/_/g, ' ')), ...terms]
     .map((item) => String(item || '').trim())
-    .filter((item) => item.length >= 4 && item.length <= 28);
+    .filter((item) => {
+      if (item.length < 4 || item.length > 36) return false;
+      const lower = item.toLowerCase();
+      const isSingleWord = !/\s/.test(lower);
+      if (isSingleWord && genericSingles.has(lower)) return false;
+      if (isSingleWord && lower.length < 8) return false;
+      return true;
+    });
   return pool.length ? pick(`${gift?.id || ''}_anchor`, pool) : '';
 }
 
@@ -244,6 +261,7 @@ function buildAutoJustification(gift) {
   const item = getCopyTitle(gift);
   const brand = extractLeadingBrand(gift.product_name);
   const { profile, useCase, context, keywords } = getProfileFocus(gift);
+  const useCaseContext = toUseCaseContext(useCase);
   const amazonSnippet = getAmazonSnippet(gift);
   const specificAnchor = getGiftSpecificAnchor(gift);
   const keywordLead = keywords.length ? keywords.slice(0, 2).join(' y ') : context;
@@ -264,7 +282,7 @@ function buildAutoJustification(gift) {
     amazonSnippet ? `En Amazon se describe ${amazonSnippet.toLowerCase()}, y eso aterriza bien en el uso diario.` : '',
     specificAnchor ? `Además, conecta con un contexto muy concreto: ${specificAnchor.toLowerCase()}.` : '',
     `Tiene foco en ${context}, con aplicación práctica y sin relleno.`,
-    `La utilidad se entiende en contexto de ${useCase}.`,
+    `La utilidad se entiende en contexto de ${useCaseContext || 'su uso real'}.`,
   ].filter(Boolean));
 
   const outcome = pick(gift.id + '_outcome', [
@@ -284,6 +302,7 @@ function buildAutoJustification(gift) {
 
 function buildAutoWhyItWorks(gift) {
   const { profile, useCase } = getProfileFocus(gift);
+  const useCaseContext = toUseCaseContext(useCase);
   const item = firstNounPhrase(gift.product_name);
   const productType = detectProductType(gift.product_name, gift.tier);
   const amazonSnippet = getAmazonSnippet(gift);
@@ -292,7 +311,7 @@ function buildAutoWhyItWorks(gift) {
   if (productType === 'experience') {
     return normalizeSentenceSpacing(
       `Se traduce en plan accionable: eliges fecha, reservas y lo conviertes en experiencia real.` +
-      ` En ${useCase}, eso evita que el regalo se quede en intención.` +
+      ` En ${useCaseContext || 'su contexto natural de uso'}, eso evita que el regalo se quede en intención.` +
       ` ${amazonSnippet ? `Además, ${amazonSnippet.toLowerCase()} refuerza que el uso sea claro desde el inicio.` : 'Deja recuerdo de momento vivido, no solo sorpresa inicial.'}`
     );
   }
