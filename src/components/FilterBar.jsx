@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import styleGuide from '@/config/style-guide.json' with { type: 'json' };
+import styleGuide from '@/config/style-guide.json';
 import { useGifts } from '@/hooks/useGifts';
 import { getProfileIdFromGiftId, profileDisplayLabels, hiddenProfiles } from '@/lib/profiles';
 
