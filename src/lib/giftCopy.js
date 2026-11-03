@@ -1,4 +1,4 @@
-import styleGuide from '../config/style-guide.json' with { type: 'json' };
+import styleGuide from '../config/style-guide.json';
 import { getProfileIdFromGiftId } from './profiles.js';
 
 function cleanRecipient(recipient = '') {
