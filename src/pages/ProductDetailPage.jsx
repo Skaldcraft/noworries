@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, ShieldCheck, Truck, Quote, Home } from 'lucide-react';
@@ -7,6 +7,7 @@ import AmazonMarkIcon from '@/components/AmazonMarkIcon';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useGifts } from '@/hooks/useGifts';
+import { getGiftDetailByAsin } from '@/data/market-gifts';
 import styleGuide from '@/config/style-guide.json';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
@@ -151,11 +152,56 @@ function ProductDetailPage() {
     const { asin } = useParams();
     const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/producto/${asin}`;
     const { gifts: giftsData, isLoading: giftsLoading } = useGifts();
+    const [detailGift, setDetailGift] = useState(null);
+    const [detailLoading, setDetailLoading] = useState(Boolean(asin));
 
-    const product = useMemo(() => giftsData.find((item) => item.asin === asin), [asin, giftsData]);
+    useEffect(() => {
+        if (!asin) {
+            setDetailGift(null);
+            setDetailLoading(false);
+            return undefined;
+        }
+
+        let active = true;
+        setDetailLoading(true);
+
+        getGiftDetailByAsin(asin)
+            .then((gift) => {
+                if (active) {
+                    setDetailGift(gift);
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    setDetailGift(null);
+                }
+            })
+            .finally(() => {
+                if (active) {
+                    setDetailLoading(false);
+                }
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [asin]);
+
+    const product = useMemo(() => {
+        const baseGift = giftsData.find((item) => item.asin === asin);
+
+        if (!baseGift) return null;
+        if (!detailGift) return baseGift;
+
+        return {
+            ...baseGift,
+            ...detailGift,
+        };
+    }, [asin, detailGift, giftsData]);
+
     const profileId = product ? getProfileIdFromGiftId(product.id) : null;
     const profile = profileId ? styleGuide.profiles[profileId] : null;
-    const productDescription = product ? `${product.justification} ${product.why_it_works}`.trim() : '';
+    const productDescription = product ? `${product.justification || ''} ${product.why_it_works || ''}`.trim() : '';
     const profilePath = profileId ? `/perfil/${getProfileSlug(profileId)}` : '/';
     const productBadges = useMemo(
         () => getProductBadges(product),
@@ -358,7 +404,7 @@ function ProductDetailPage() {
                                             Análisis NoWorries
                                         </h3>
                                         <p className="text-[20px] text-amber-900 italic leading-relaxed font-serif">
-                                            {product.justification}
+                                            {(detailLoading || !product.justification) ? 'Cargando análisis...' : product.justification}
                                         </p>
 
                                         {keywords.length > 0 && (
@@ -386,7 +432,7 @@ function ProductDetailPage() {
                                         Por qué conviene
                                     </h3>
                                     <p className="text-[16px] text-[#57534E] leading-loose font-medium">
-                                        {product.why_it_works}
+                                        {(detailLoading || !product.why_it_works) ? 'Cargando explicación...' : product.why_it_works}
                                     </p>
                                 </div>
 

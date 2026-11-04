@@ -32,18 +32,7 @@ export const idToProfileMap = {
   'basicos-utiles': 'basicos_utiles'
 };
 
-let styleGuide;
-
-if (typeof globalThis !== 'undefined' && !!globalThis.process?.versions?.node) {
-  const { readFileSync } = await import('node:fs');
-  const path = await import('node:path');
-  const { fileURLToPath } = await import('node:url');
-  const currentFile = fileURLToPath(import.meta.url);
-  const styleGuidePath = path.join(path.dirname(currentFile), '..', 'config', 'style-guide.json');
-  styleGuide = JSON.parse(readFileSync(styleGuidePath, 'utf8'));
-} else {
-  styleGuide = (await import('../config/style-guide.json')).default;
-}
+import styleGuide from '../config/style-guide.json';
 
 export const PROFILE_DISPLAY_ORDER = Object.keys(styleGuide.profiles || {});
 
