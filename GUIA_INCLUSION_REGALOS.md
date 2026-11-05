@@ -8,11 +8,11 @@
 node tools/add-profile-product.mjs --asin B0XXXX --profile for-someone-who-has-everything --range 15-35 --image /images/secador-zapatos.webp --amazon-title "Secador de Zapatos Eléctrico, Desodorizante y para Secar Zapatos y Secador de Zapatos Portátil con Luz Ultravioleta" --amazon-desc "Secador de zapatos portátil de buena durabilidad..."
 
 
-node tools/add-profile-product.mjs --asin B07QJ7BVM4 --profile for-someone-who-has-everything --range 15-35 --image /images/secador-zapatos.webp --amazon-title "Secador de Zapatos Eléctrico, Desodorizante y para Secar Zapatos y Secador de Zapatos Portátil con Luz Ultravioleta" --amazon-desc "Secador de zapatos portátil de buena durabilidad: hecho de material de alta calidad, es duradero, resistente al desgaste y se puede utilizar durante mucho tiempo.
-Ahorro de energía y calentamiento rápido: calentamiento rápido, de 360 grados de temperatura constante, sin quemaduras, sin deformaciones, sin dañar los zapatos. Disipación de porosa de doble , circulación de aire caliente, incluso los puntos muertos se pueden secar de manera uniforme.
-Secador de botas multifuncional: y desodoriza zapatos y guantes. Elimina la humedad, el sudor y el mal olor de tu calzado. tus zapatos de la humedad, manteniendo tus pies cómodos y secos.
-Temperatura constante y seguridad: el generador de , temperatura alta de larga duración. El control de temperatura está diseñado para proteger los zapatos del sobrecalentamiento o quemaduras. La temperatura constante puede eliminar eficazmente la humedad y el olor de zapatos sin dañarlos.
-Portátil y fácil de usar: el secador de pies es compacto y versátil, ya que es muy fácil de llevar de viaje y guardar. Imprescindible para deportes al aire libre, tareas domésticas, caza, senderismo, camping, pesca, etc."
+node tools/add-profile-product.mjs --asin B07QJ7BVM4 --profile quien_lo_tiene_todo --range 15-35 --image /images/secador-zapatos.webp --amazon-title "Glocusent Paquete de 2 luces de libro para leer en la cama, regalo ideal" --amazon-desc "[Iluminación más amplia y sin sombras: 125% más brillante] A diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila, ofreciendo hasta 100 lúmenes de brillo. El cabezal de la lámpara horizontal ampliado de 4.3 pulgadas hace que sea un 125% más brillante que la luz de lectura típica de libros, mientras que el diseño de gran angular elimina perfectamente las sombras. Es la luz ideal para leer por la noche, proporcionando una iluminación uniforme y cómoda para que te pierdas en tiempo de lectura sin molestar a tu pareja.
+5 temperaturas de color y atenuación continua: compacta pero increíblemente versátil, esta lámpara de lectura ofrece 5 temperaturas de color que van desde ámbar cálido (1800 K) hasta luz diurna fría (6000 K) y 5 niveles de brillo fijos (3 lm a 100 lúmenes). Aún mejor, tanto el color como el brillo admiten un ajuste continuo: simplemente pulsa durante mucho tiempo para ajustar la luz para que coincida con cualquier estado de ánimo, ya sea lectura antes de dormir, relajación o trabajo enfocado. Personaliza tu experiencia de lectura hasta el brillo exacto que prefieras
+[Batería recargable USB-C y de larga duración] Di adiós a la ansiedad de carga. La batería integrada de gran capacidad de 1200 mAh ofrece hasta 90 horas de tiempo de funcionamiento en el ajuste más bajo y hasta 12 horas en el más brillante, eso es 1.5 veces más largo que muchas otras luces de lectura para libros en la cama. Con un práctico puerto USB-C (cable de carga incluido), se recarga completamente rápida y fácilmente. Un compañero indispensable para viajes, lectura al aire libre o como iluminación de emergencia fiable durante cortes de energía
+Cuello de cisne flexible de 360° y clip antideslizante resistente: el cuello de cisne flexible de 360° de alta calidad se dobla y gira a cualquier ángulo, lo que te permite dirigir con precisión la luz exactamente donde la necesites. El clip está equipado con una almohadilla de silicona suave y antideslizante que agarra tu libro, lector electrónico o estante firmemente sin rayar ni deslizarse. Ligero y plegable, este clip de luz de libro cabe sin esfuerzo en cualquier mochila, por lo que es un compañero de lectura nocturna perfecto para llevar en casa o fuera
+[Un regalo cuidadoso y un compromiso] Empaquetado con gran cuidado, este juego de luces de lectura con clip incluye 2 luces Glocusent para libros, 2 cables de carga USB-C, 2 manuales de usuario y 2 marcadores de cortesía, sirviendo como un regalo conmovedor para lectores de todas las edades que disfrutan de la lectura nocturna. Respaldado por una promesa de felicidad de 60 días para regalar sin preocupaciones. Cubierto por patente original y certificado FCC, CE, UKCA, estás eligiendo una mezcla perfecta de calidad, innovación y servicio al cliente."
 
 
 Esto:
@@ -112,11 +112,8 @@ Opcionales: `--context`, `--why-here`, `--best-for`, `--not-ideal-for`.
 
 ## 5. Imágenes
 
-- Formatos soportados por el flujo: `.webp` (recomendado) y `.jpg/.png` (se convierten con `compress-images.mjs`).
-- Nombres esperados:
-  - Principal: `nombre.webp`
-  - Miniatura (opcional, para `GiftCard`): `nombre-320.webp`
-- Si solo subes `nombre.webp`, funciona, pero `GiftCard` intentará cargar `-320.webp` (fallback al principal).
+- Sube directamente archivos `.webp` optimizados en `public/images`.
+- Si no hay `-320.webp`, `GiftCard` usará la imagen principal como fallback.
 
 ---
 
