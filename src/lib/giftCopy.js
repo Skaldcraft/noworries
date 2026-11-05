@@ -1,4 +1,4 @@
-import styleGuide from '../config/style-guide.json';
+import styleGuide from '../config/style-guide.json' with { type: 'json' };
 
 import { getProfileIdFromGiftId } from './profiles.js';
 

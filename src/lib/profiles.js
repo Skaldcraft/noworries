@@ -31,7 +31,7 @@ export const idToProfileMap = {
   'basicos-utiles': 'basicos_utiles'
 };
 
-import styleGuide from '../config/style-guide.json';
+import styleGuide from '../config/style-guide.json' with { type: 'json' };
 
 export const PROFILE_DISPLAY_ORDER = Object.keys(styleGuide.profiles || {});
 
