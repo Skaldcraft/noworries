@@ -21,7 +21,6 @@ export const idToProfileMap = {
   'for-cooks': 'cocinillas',
   'for-creative-persons': 'creativos',
   'for-readers': 'creativos',
-  'for-eco-friendly': 'vidaconsciente',
   'for-invisible-friend': 'amigo_invisible',
   'farewell': 'nueva_etapa',
   'small-gift': 'sin_ocasion_especial',
