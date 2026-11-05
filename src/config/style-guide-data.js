@@ -1,2 +1,2 @@
-import styleGuide from './style-guide.json' with { type: 'json' };
+import styleGuide from './style-guide.json';
 export default styleGuide;
