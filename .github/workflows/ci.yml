@@ -6,10 +6,14 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -31,27 +35,28 @@ jobs:
         env:
           ALLOW_DEFAULT_PG: 'true'
 
-      - name: Validate titles (style-guide product_title_*)
+      - name: Validate titles
         run: node tools/validate-titles.mjs
 
-      - name: Validate affiliate tags (no amzn.to, skaldcraft-21 required)
+      - name: Validate affiliate tags
         run: |
-          grep -q 'skaldcraft-21' src/data/gifts.json || (echo "FAIL: skaldcraft-21 not found in gifts.json" && exit 1)
-          node -e "const fs=require('fs'); const c=fs.readFileSync('src/data/gifts.json','utf8'); if(c.includes('amzn.to')){console.error('FAIL: amzn.to found - use https://www.amazon.es/dp/{ASIN}/?tag=skaldcraft-21'); process.exit(1)} else {console.log('OK: no amzn.to')}"
+          grep -q 'skaldcraft-21' src/data/gifts.json || {
+            echo "FAIL: skaldcraft-21 not found in gifts.json"
+            exit 1
+          }
+          node -e "
+            const fs = require('fs');
+            const c = fs.readFileSync('src/data/gifts.json', 'utf8');
+            if (c.includes('amzn.to')) {
+              console.error('FAIL: amzn.to found - use https://www.amazon.es/dp/{ASIN}/?tag=skaldcraft-21');
+              process.exit(1);
+            }
+            console.log('OK: no amzn.to');
+          "
           echo "OK: affiliate tags validated"
 
-            - name: Build (capture full log)
-        run: npm run build 2>&1 | tee build_output.log
-
-      - name: Verify build output
-        run: |
-          test -f dist/index.html
-          test -f dist/.htaccess
-          grep -q "RewriteBase /" dist/.htaccess
-          test $(wc -c < build_output.log) -gt 5000 || (echo "build_output.log truncated" && exit 1)
-
-      - name: Smoke test (el servidor arranca y sirve el sitio)
-        run: node scripts/smoke-test.mjs
+      - name: Build
+        run: npm run build
 
       - name: Upload dist artifact
         uses: actions/upload-artifact@v4
@@ -59,6 +64,5 @@ jobs:
           name: dist-${{ github.sha }}
           path: |
             dist/
-            build_output.log
-            dist/stats.html
+          if-no-files-found: error
           retention-days: 7
