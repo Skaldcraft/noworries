@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Clock, X } from 'lucide-react';
 

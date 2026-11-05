@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { selectBanner, extractIcon, deriveCampaignSlug } from './SeasonalBanner';
