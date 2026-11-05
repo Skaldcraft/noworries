@@ -12,6 +12,13 @@
 import { BADGE_VALUES } from '@/data/estrella-products';
 import { getImageUrl } from '@/utils/getImageUrl';
 
+const sanitizeDescription = (value = '') =>
+  String(value ?? '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/?[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 export default function EstrellaCard({ product }) {
   const { name, description, amazon_url, image_url, why_here, best_for, not_ideal_for } = product;
 
@@ -72,7 +79,6 @@ export default function EstrellaCard({ product }) {
         <p className="estrella-card__description"><strong>Mejor mira otra sección si...</strong> {not_ideal_for}</p>
       )}
 
-      {/* CTA → Amazon */}
       <a
         href={amazon_url}
         target="_blank"
