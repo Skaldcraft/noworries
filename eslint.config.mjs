@@ -4,7 +4,7 @@ import importPlugin from 'eslint-plugin-import';
 import globals from 'globals';
 
 export default [
-	{ ignores: ['node_modules/**', 'dist/**', 'build/**', 'vite.config.js', 'NoWorries-clean/**', 'src/lib/profiles.js', 'tools/inspect-profile-selection.mjs', 'tools/list-low-confidence-gifts.mjs'] },
+	{ ignores: ['node_modules/**', 'dist/**', 'build/**', 'vite.config.js', 'NoWorries-clean/**', 'tools/inspect-profile-selection.mjs', 'src/config/style-guide-data.js', 'tools/list-low-confidence-gifts.mjs'] },
 	{
 		files: ['**/*.js', '**/*.jsx'],
 		plugins: { react, 'react-hooks': reactHooks, import: importPlugin },

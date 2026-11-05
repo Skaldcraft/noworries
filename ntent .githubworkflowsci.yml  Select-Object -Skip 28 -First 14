@@ -1,0 +1,25 @@
+[35m.github/workflows/ci.yml[m[36m:[m[32m34[m[36m:[m      - name: Validate titles ([1;31mstyle-guide[m product_title_*)
+[35mmanage.js[m[36m:[m[32m4[m[36m:[m// Al promover o añadir un regalo con este script, la inserción en gifts.json respeta automáticamente el orden por perfil (según [1;31mstyle-guide[m.json)
+[35msrc/components/FilterBar.jsx[m[36m:[m[32m3[m[36m:[mimport styleGuide from '@/config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/components/ProfilesSelector.jsx[m[36m:[m[32m2[m[36m:[mimport styleGuide from '@/config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/lib/giftCopy.js[m[36m:[m[32m1[m[36m:[mimport styleGuide from '../config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/lib/giftCopy.js[m[36m:[m[32m343[m[36m:[m  // Always apply auto-generated copy using [1;31mstyle-guide[m.json profiles
+[35msrc/lib/giftCopy.js[m[36m:[m[32m345[m[36m:[m  // The generated copy always uses: profile, useCase, context from [1;31mstyle-guide[m.json
+[35msrc/lib/giftCopy.js[m[36m:[m[32m350[m[36m:[m  // Always use the generated copy - it applies the [1;31mstyle-guide[m profiles consistently
+[35msrc/lib/giftCopy.test.js[m[36m:[m[32m12[m[36m:[m  it('uses the configured profile tone from [1;31mstyle-guide[m.json', () => {
+[35msrc/lib/profiles.js[m[36m:[m[32m34[m[36m:[mimport styleGuide from '../config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/main.test.jsx[m[36m:[m[32m2[m[36m:[mimport styleGuide from './config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/pages/EditorialPage.jsx[m[36m:[m[32m9[m[36m:[mimport styleGuide from '@/config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/pages/ProductDetailPage.jsx[m[36m:[m[32m11[m[36m:[mimport styleGuide from '@/config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35msrc/pages/ProfilePage.jsx[m[36m:[m[32m9[m[36m:[mimport styleGuide from '@/config/[1;31mstyle-guide[m.json' with { type: 'json' };
+[35mtools/audit-titles.mjs[m[36m:[m[32m7[m[36m:[mconst styleGuide = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/config/[1;31mstyle-guide[m.json'), 'utf8'));
+[35mtools/content-manager.js[m[36m:[m[32m40[m[36m:[mconst STYLE_GUIDE_PATH = path.join(__dirname, '../src/config/[1;31mstyle-guide[m.json');
+[35mtools/enrich-copy.mjs[m[36m:[m[32m44[m[36m:[m  // When --asin is specified, always update the copy to ensure [1;31mstyle-guide[m profiles are applied
+[35mtools/enrich-copy.mjs[m[36m:[m[32m45[m[36m:[m  // The generated copy uses profile, useCase, context from [1;31mstyle-guide[m.json, avoiding generic tópicos
+[35mtools/sort-gifts.cjs[m[36m:[m[32m1[m[36m:[m// Ordena gifts.json según el orden de perfiles y rangos de precio definidos en [1;31mstyle-guide[m.json
+[35mtools/sort-gifts.cjs[m[36m:[m[32m8[m[36m:[mconst styleGuidePath = path.join(__dirname, '../src/config/[1;31mstyle-guide[m.json');
+[35mtools/sort-gifts.js[m[36m:[m[32m1[m[36m:[m// Ordena gifts.json según el orden de perfiles y rangos de precio definidos en [1;31mstyle-guide[m.json
+[35mtools/sort-gifts.js[m[36m:[m[32m8[m[36m:[mconst styleGuidePath = path.join(__dirname, '../src/config/[1;31mstyle-guide[m.json');
+[35mtools/sort-gifts.js[m[36m:[m[32m13[m[36m:[m// Orden de perfiles según [1;31mstyle-guide[m
+[35mtools/validate-titles.mjs[m[36m:[m[32m3[m[36m:[m * Valida que todos los product_name cumplan [1;31mstyle-guide[m product_title_*.
+[35mtools/validate-titles.mjs[m[36m:[m[32m36[m[36m:[m  console.error(`\n${fails} títulos no cumplen [1;31mstyle-guide[m product_title_* (ver src/config/[1;31mstyle-guide[m.json)`);
