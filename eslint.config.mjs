@@ -16,6 +16,7 @@ export default [
 		},
 		settings: {
 			react: { version: 'detect' },
+			'import/ignore': ['node_modules', 'style-guide-data\\.js$'],
 			'import/resolver': {
 				node: { extensions: ['.js', '.jsx'] },
 				alias: { map: [['@', './src']], extensions: ['.js', '.jsx'] },
