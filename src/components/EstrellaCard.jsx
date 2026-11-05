@@ -58,7 +58,7 @@ export default function EstrellaCard({ product }) {
       {/* Nombre y descripción */}
       <h3 className="themed-gift-card__title estrella-card__title">{name}</h3>
 
-      <p className="estrella-card__description">{description}</p>
+      <p className="estrella-card__description">{sanitizeDescription(description)}</p>
 
       {why_here && (
         <p className="estrella-card__description"><strong>Por qué puede merecer la pena:</strong> {why_here}</p>
