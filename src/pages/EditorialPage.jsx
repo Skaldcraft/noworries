@@ -6,7 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import EmojiText from '@/components/EmojiText';
 import { useGifts } from '@/hooks/useGifts';
-import styleGuide from '@/config/style-guide.json';
+import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { getImageUrl } from '@/utils/getImageUrl';
 import { getProfileIdFromGiftId, getPriceColor, getPriceLabel, getProfileGiftCollections, profileFAQ, profileEmojis } from '@/lib/profiles';
 import { buildProductPath } from '@/lib/seo-routes';

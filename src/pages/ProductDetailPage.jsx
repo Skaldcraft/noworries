@@ -8,7 +8,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useGifts } from '@/hooks/useGifts';
 import { getGiftDetailByAsin } from '@/data/market-gifts';
-import styleGuide from '@/config/style-guide.json';
+import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import { getPriceColor, getPriceLabel, getPriceRank, getProfileIdFromGiftId, getProfileSlug, normalizePriceRange } from '@/lib/profiles';

@@ -6,7 +6,7 @@ import { ArrowLeft, Clock, Share2, Check, ExternalLink, Home } from 'lucide-reac
 import EmojiText from '@/components/EmojiText';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import styleGuide from '@/config/style-guide.json';
+import styleGuide from '@/config/style-guide.json' with { type: 'json' };
 import { useGifts } from '@/hooks/useGifts';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
