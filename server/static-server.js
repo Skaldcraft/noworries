@@ -13,6 +13,7 @@ import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import fs from 'fs';
+import path from 'path'; // Importando path correctamente
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import * as Sentry from '@sentry/node';
@@ -159,9 +160,12 @@ function buildSitemapXml() {
 app.set('trust proxy', 1);
 app.use(compression());
 app.use(express.json({ limit: '16kb' }));
-app.use((req, res, next) => {
-  res.set('X-Noworries-App', 'static-server');
-  next();
+// Favicon: served from public/assets (not guaranteed to exist at dist root).
+// `root` confines sendFile to that folder; on error we fall through to the next handler.
+app.get('/favicon.ico', (req, res, next) => {
+  res.sendFile('favicon.ico', { root: join(__dirname, '..', 'public', 'assets') }, (err) => {
+    if (err) next();
+  });
 });
 
 // Security headers — shared middleware (see server/middleware/securityHeaders.js)
