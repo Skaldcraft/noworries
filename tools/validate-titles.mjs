@@ -10,7 +10,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const gifts = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/data/gifts.json'), 'utf8'));
+const gifts = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '../src/data/gifts.json'), 'utf8')
+);
 
 const forbiddenPhrases = [
   'ideal para',
@@ -37,18 +39,9 @@ const forbiddenPhrases = [
   'no te arrepentirás',
   'sin duda',
   'lo que funciona aquí es que',
-  'porque encaja con tu estilo de vida'
+  'porque encaja con tu estilo de vida',
 ];
 
-const titleRules = {
-  minLength: 35,
-  maxLength: 65,
-  preferBenefit: true,
-  avoidAmazonStyle: true,
-  avoidCliches: true,
-  avoidSpecs: true,
-  avoidBrandWhenNotNeeded: true
-};
 const titleInvalidPatterns = [
   /ideal para/i,
   /sin complicaciones/i,
@@ -59,57 +52,60 @@ const titleInvalidPatterns = [
   /uso prolongado/i,
   /,\s*\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)/i,
   /\d+\s*x\s*\d+/i,
-  /Q-MAX|ARC-Chill|MIDEA|MIDEA.*ventilador/i
+  /Q-MAX|ARC-Chill|MIDEA|MIDEA.*ventilador/i,
 ];
 
-for (const pattern of titleInvalidPatterns) {
-  if (pattern.test(t)) {
-    issues.push(`patrón no válido: ${pattern}`);
-  }
-}
-const amazonPattern = /(velas.*juego de \d+ piezas|,\s*\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)|cera de soja natural|\d+×\d+|\d+x\d+|Q-MAX|ARC-Chill|MIDEA.*ventilador)/i;
+const amazonPattern =
+  /(velas.*juego de \d+ piezas|,\s*\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)|cera de soja natural|\d+×\d+|\d+x\d+|Q-MAX|ARC-Chill|MIDEA.*ventilador)/i;
 
 let fails = 0;
+
 for (const g of gifts) {
-  const t = g.product_name || '';
+  const t = String(g.product_name || '');
   const len = t.length;
   const issues = [];
-  if (len < 35 || len > 65) issues.push(`longitud ${len} (ideal 35-65)`);
-  if (amazonPattern.test(t) || (t.split(',').length > 2 && t.length > 65)) issues.push('estilo Amazon');
-  for (const c of clichés) if (t.toLowerCase().includes(c)) issues.push(`cliché "${c}"`);
-  if (/\d+\s*(cm|mm|piezas|pcs)/i.test(t) && t.length > 65) issues.push('técnico excesivo');
-  // Mayúsculas: solo primera palabra
-  if (t && t[0] !== t[0].toUpperCase()) issues.push('no empieza mayúscula');
+
+  if (len < 35 || len > 65) {
+    issues.push(`longitud ${len} (ideal 35-65)`);
+  }
+
+  if (amazonPattern.test(t) || (t.split(',').length > 2 && len > 65)) {
+    issues.push('estilo Amazon');
+  }
+
+  for (const phrase of forbiddenPhrases) {
+    if (t.toLowerCase().includes(phrase)) {
+      issues.push(`frase prohibida: "${phrase}"`);
+    }
+  }
+
+  for (const pattern of titleInvalidPatterns) {
+    if (pattern.test(t)) {
+      issues.push(`patrón no válido: ${pattern}`);
+    }
+  }
+
+  if (/\d+\s*(cm|mm|piezas|pcs)/i.test(t) && len > 65) {
+    issues.push('técnico excesivo');
+  }
+
+  if (t && t[0] !== t[0].toUpperCase()) {
+    issues.push('no empieza mayúscula');
+  }
+
   if (issues.length) {
     console.error(`FAIL ${g.id}: "${t}" (${len}) → ${issues.join(', ')}`);
     fails++;
   }
-for (const phrase of forbiddenPhrases) {
-  if (text.toLowerCase().includes(phrase)) {
-    issues.push(`frase prohibida: "${phrase}"`);
-  }
-}
 }
 
 if (fails) {
-  console.error(`\n${fails} títulos no cumplen style-guide product_title_* (ver src/config/style-guide.json)`);
+  console.error(
+    `\n${fails} títulos no cumplen style-guide product_title_* (ver src/config/style-guide.json)`
+  );
   process.exit(1);
 } else {
-  console.log(`OK — ${gifts.length} títulos cumplen product_title_* (35-65, sin Amazon, sin clichés)`);
-}
-
-function buildUsefulTitle(productName, profile, benefitHint) {
-  const cleaned = productName
-    .replace(/^\s*[-–—]\s*/, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const base = cleaned.length > 60 ? cleaned.slice(0, 60).trim() : cleaned;
-
-  const title = `${base}${benefitHint ? ` para ${benefitHint}` : ''}`;
-
-  return title
-    .replace(/\s+/g, ' ')
-    .replace(/\s+,/g, ',')
-    .trim();
+  console.log(
+    `OK — ${gifts.length} títulos cumplen product_title_* (35-65, sin Amazon, sin clichés)`
+  );
 }
