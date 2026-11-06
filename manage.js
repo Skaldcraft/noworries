@@ -5,6 +5,7 @@
 // y por rango de precio (under15, 15-35, 35-70, 70-150). No es necesario ordenar manualmente después de cada inserción.
 // Usa `node manage.js promote [ID/ASIN]` para mantener el catálogo siempre ordenado.
 
+import { buildMarketCatalogSnapshots } from './tools/build-market-data.mjs';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -76,6 +77,8 @@ function saveData(gifts, secondary) {
     fs.writeFileSync(tmpSecondary, JSON.stringify(secondary, null, 2), 'utf8');
     fs.renameSync(tmpGifts, GIFTS_PATH);
     fs.renameSync(tmpSecondary, SECONDARY_PATH);
+
+    buildMarketCatalogSnapshots();
 }
 
 function status() {

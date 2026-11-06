@@ -1,3 +1,5 @@
+import styleGuide from '../config/style-guide-data.js';
+
 export const idToProfileMap = {
   // Personas
   'for-couple': 'pareja',
@@ -41,9 +43,6 @@ export const idToProfileMap = {
 };
 
 export const LEGACY_PROFILE_ALIASES = {
-  tecnologicos: 'tecnologicos',
-  videojugadores: 'videojugadores',
-  detalle: 'detalle',
   nuevos_papis: 'bebes',
   manitas: 'papa',
   lectores: 'creativos',
@@ -53,7 +52,23 @@ export const LEGACY_PROFILE_ALIASES = {
   ecologistas: 'vidaconsciente',
 };
 
-import styleGuide from '../config/style-guide-data.js';
+export const profiles = {
+  pareja: {
+    name: 'pareja',
+    context: 'momentos juntos',
+    keywords: ['relajación', 'citas', 'experiencia', 'detalle']
+  },
+  mama: {
+    name: 'mama',
+    context: 'rutina diaria',
+    keywords: ['descanso', 'bienestar', 'detalle', 'cuidado']
+  },
+  papa: {
+    name: 'papa',
+    context: 'rutina útil',
+    keywords: ['práctico', 'calidad', 'uso real', 'detalle']
+  }
+};
 
 export const PROFILE_DISPLAY_ORDER = Object.keys(styleGuide.profiles || {});
 
@@ -66,7 +81,7 @@ export const profileDisplayLabels = Object.fromEntries(
 
 export const profileSEOTitles = {
   pareja: 'Regalos para tu pareja — ideas originales para sorprender de verdad',
-  mama: 'Regalos para mamá — detalles con cariño que de verdad acierta',
+  mama: 'Regalos para mamá — detalles con cariño que de verdad aciertan',
   papa: 'Regalos para papá — ideas prácticas, herramientas y caprichos',
   bebes: 'Regalos para bebés y nuevos papás — ideas prácticas para los primeros meses',
   ninos: 'Regalos para niños de 5 a 12 años — juguetes y experiencias que enganchan',
@@ -98,7 +113,7 @@ export const profileMetaDescriptions = {
   ninos: 'Juguetes y regalos para niños de 5 a 12 años que enganchan de verdad. Sin pantallas ni personajes de temporada.',
   adolescentes: 'Ideas de regalo para adolescentes que no parecen de adultos intentando ser jóvenes. Tecnología, accesorios y coleccionables.',
   abuelos: 'Regalos para los abuelos que transmiten cariño con calidad. Detalles que se disfrutan sin configuraciones complicadas.',
-  companeros: 'El regalo perfecto para compañero de trabajo: simpático, profesional y que queda bien sin pasarse de personal.',
+  companeros: 'El regalo perfecto para un compañero de trabajo: simpático, profesional y que queda bien sin pasarse de personal.',
   mejor_amigo: 'Regalos para tu mejor amigo/a con personalidad y humor. El capricho que no se compraría solo pero que le encantará.',
   vidaconsciente: 'Regalos para personas que valoran el bienestar, los productos naturales, el autocuidado y vivir de forma más consciente. Ideas que de verdad encajan.',
   deportistas: 'Regalos para deportistas que mejoran el rendimiento o la recuperación. Accesorios de calidad que se usan, no de adorno.',
@@ -111,7 +126,7 @@ export const profileMetaDescriptions = {
   quien_lo_tiene_todo: 'Ideas de regalo para quien parece tenerlo todo. Originales y con personalidad para los más difíciles de sorprender.',
   amigo_invisible: 'Regalos para amigo invisible que se notan pensados, no escogidos con prisas. Ideas originales con presupuesto ajustado.',
   detalle: 'Regalos sin ocasión especial para cuando quieres hacer un detalle. Cosas prácticas y bonitas que cualquiera agradece.',
-  celebraciones: 'Regalos para celebraciones: cumpleaños, fiestas y ocasiones especiales. Ideas originales que ponen la guinda al pastel y hacen que el momento sea aún más especial.',
+  celebraciones: 'Regalos para celebraciones: cumpleaños, fiestas y ocasiones especiales. Ideas originales que ponen la guinda al pastel.',
   nueva_etapa: 'Regalos para una nueva etapa: trabajo, mudanza o despedida. Ideas para celebrar cambios con un detalle con significado.',
   basicos_utiles: 'Ideas de regalo prácticas y seguras para cuando no hay tiempo. Auriculares, baterías y organizadores que siempre vienen bien.',
 };
@@ -145,7 +160,7 @@ export const PROFILE_EMOJI_MAP = {
 };
 
 // Emojis por perfil — usa PROFILE_EMOJI_MAP como fuente única.
-export const profileEmojis = { ...PROFILE_EMOJI_MAP };
+export const profileEmojis = PROFILE_EMOJI_MAP;
 
 /**
  * Devuelve el emoji canónico del perfil para un giftId dado.
@@ -197,7 +212,7 @@ export const profileFAQ = {
     { q: 'Qué regalar a tu mejor amigo o amiga', a: 'El mejor regalo para un amigo es el que solo tú podrías elegir: algo con personalidad, humor o un capricho que no se compraría solo. Piensa en algo que refleje vuestra complicidad.' },
   ],
   deportistas: [
-    { q: 'Regalos para alguien que hace deporte', a: 'Accesorios que mejoren su recuperación, rendimiento o comodidad: masajeadores, botellas térmicas de calidad o gadgets de entrenamiento. Mejor evitar ropa deportiva por las tallas y suplementos.' },
+    { q: 'Regalos para alguien que hace deporte', a: 'Accesorios que mejoren su recuperación, rendimiento o comodidad: masajeadores, botellas térmicas de calidad o gadgets de entrenamiento. Mejor evitar la ropa deportiva (por las tallas) y los suplementos.' },
   ],
   viajeros: [
     { q: 'Qué regalar a alguien que viaja mucho', a: 'Accesorios que hagan viajar más cómodo y organizado: organizadores de equipaje, almohadas ergonómicas o adaptadores universales. Pequeños detalles que marcan la diferencia en cada viaje.' },
@@ -315,83 +330,17 @@ const profileSlugOverrides = {
 
 export const getProfileSlug = (profileId) => profileSlugOverrides[profileId] || profileId;
 
-export const getProfileIdFromGiftId = (giftId) => {
-  if (!giftId || typeof giftId !== 'string') return null;
-
-  const baseId = Object.keys(idToProfileMap)
-    .filter((prefix) => giftId.startsWith(prefix))
-    .sort((a, b) => b.length - a.length)[0];
-
-  return baseId ? normalizeProfileId(idToProfileMap[baseId]) : null;
-};
-
 export const normalizeProfileId = (profileId) =>
   LEGACY_PROFILE_ALIASES[profileId] || profileId;
 
+// Prefijos ordenados de mayor a menor longitud: gana siempre el más específico.
+const PROFILE_ID_PREFIXES = Object.keys(idToProfileMap).sort((a, b) => b.length - a.length);
 
-/**
- * For landing view: keeps only the newest (highest index) gift per profile+price_range.
- * Mirrors the rule: gifts accumulate per profile+price_range, only the most recent replaces.
- */
-export function getLatestPerProfileRange(gifts) {
-  const latestIdx = new Map();
-  gifts.forEach((gift, idx) => {
-    const profile = getProfileIdFromGiftId(gift.id) || 'unknown';
-    const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
-    const key = `${profile}::${normalizedRange}`;
-    const prev = latestIdx.get(key);
-    if (prev === undefined || idx > prev) latestIdx.set(key, idx);
-  });
-  return gifts.filter((gift, idx) => {
-    const profile = getProfileIdFromGiftId(gift.id) || 'unknown';
-    const normalizedRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
-    const key = `${profile}::${normalizedRange}`;
-    return latestIdx.get(key) === idx;
-  });
-}
+export const getProfileIdFromGiftId = (giftId) => {
+  if (!giftId || typeof giftId !== 'string') return null;
 
-export const getOrderedProfilesFromGifts = (gifts) => {
-  const seenProfiles = new Set();
-  const orderedProfiles = [];
-
-  gifts.forEach((gift) => {
-    const profileId = getProfileIdFromGiftId(gift.id);
-    if (profileId && !seenProfiles.has(profileId)) {
-      seenProfiles.add(profileId);
-      orderedProfiles.push(profileId);
-    }
-  });
-
-  return orderedProfiles;
-};
-
-const toSentenceCase = (text) => {
-  if (!text || typeof text !== 'string') return '';
-  const lowered = text.toLowerCase();
-  return lowered.charAt(0).toUpperCase() + lowered.slice(1);
-};
-
-export const getOrderedProfileOptionsFromGifts = (gifts) => {
-  const seenProfiles = new Set();
-  const options = [];
-
-  gifts.forEach((gift) => {
-    const profileId = getProfileIdFromGiftId(gift.id);
-
-    if (!profileId || seenProfiles.has(profileId)) return;
-
-    seenProfiles.add(profileId);
-
-    options.push({
-      id: profileId,
-      label:
-        profileDisplayLabels[profileId] ||
-        styleGuide.profiles?.[profileId]?.title ||
-        profileId,
-    });
-  });
-
-  return options;
+  const prefix = PROFILE_ID_PREFIXES.find((candidate) => giftId.startsWith(candidate));
+  return prefix ? normalizeProfileId(idToProfileMap[prefix]) : null;
 };
 
 const PRICE_ORDER = {
@@ -421,19 +370,40 @@ export const normalizePriceRange = (priceRange) => {
   return priceRange;
 };
 
-const getProfileOrderFromGifts = (gifts) => {
-  const order = [];
-  const seen = new Set();
+const getProfileRangeKey = (gift) =>
+  `${getProfileIdFromGiftId(gift.id) || 'unknown'}::${normalizePriceRange(gift.price_range)}`;
+
+/**
+ * For landing view: keeps only the newest (highest index) gift per profile+price_range.
+ * Mirrors the rule: gifts accumulate per profile+price_range, only the most recent replaces.
+ */
+export function getLatestPerProfileRange(gifts) {
+  const keys = gifts.map(getProfileRangeKey);
+  const latestIdx = new Map();
+  keys.forEach((key, idx) => latestIdx.set(key, idx));
+  return gifts.filter((_, idx) => latestIdx.get(keys[idx]) === idx);
+}
+
+export const getOrderedProfilesFromGifts = (gifts) => {
+  const seenProfiles = new Set();
+  const orderedProfiles = [];
 
   gifts.forEach((gift) => {
     const profileId = getProfileIdFromGiftId(gift.id);
-    if (!profileId || seen.has(profileId)) return;
-    seen.add(profileId);
-    order.push(profileId);
+    if (profileId && !seenProfiles.has(profileId)) {
+      seenProfiles.add(profileId);
+      orderedProfiles.push(profileId);
+    }
   });
 
-  return order;
+  return orderedProfiles;
 };
+
+export const getOrderedProfileOptionsFromGifts = (gifts) =>
+  getOrderedProfilesFromGifts(gifts).map((profileId) => ({
+    id: profileId,
+    label: profileDisplayLabels[profileId] || profileId,
+  }));
 
 const normalizeProductKey = (gift) => {
   const asin = String(gift?.asin || '').trim().toLowerCase();
@@ -510,7 +480,6 @@ export const getPriceLabel = (range) => PRICE_LABELS[normalizePriceRange(range)]
 
 export const getPriceColor = (range) => PRICE_COLORS[normalizePriceRange(range)] || '#008000';
 
-const LEGACY_PROFILE_PRIMARY_LIMIT = 4;
 const MODERN_PROFILE_PRIMARY_LIMIT = 6;
 
 function decorateProfileGift(gift, index) {
@@ -546,8 +515,9 @@ function getSelectionScore(gift, selected) {
   const cluster = gift?.derived?.overlap_cluster || null;
   const priceRank = Number(gift?.__priceRank ?? 0);
 
-  const sameSlotCount = selected.filter((item) => item?.derived?.editorial_slot === slot).length;
-  const sameClusterCount = selected.filter((item) => item?.derived?.overlap_cluster === cluster).length;
+  // Sin slot/cluster no hay solapamiento que penalizar (null no cuenta como coincidencia).
+  const sameSlotCount = slot ? selected.filter((item) => item?.derived?.editorial_slot === slot).length : 0;
+  const sameClusterCount = cluster ? selected.filter((item) => item?.derived?.overlap_cluster === cluster).length : 0;
   const samePriceCount = selected.filter((item) => item?.__priceRank === priceRank).length;
 
   let score = visibility + (fit * 0.12) + (confidence * 1.5);
@@ -581,11 +551,9 @@ function getLegacyProfileGiftCollections(profileGifts) {
   profileGifts.forEach((gift) => {
     const key = normalizePriceRange(gift.price_range);
 
-    if (latestByPrice.has(key)) {
-      displaced.push(gift);
-    } else {
-      latestByPrice.set(key, gift);
-    }
+    // Se recorre en orden de inserción: el último de cada rango es el principal.
+    if (latestByPrice.has(key)) displaced.push(latestByPrice.get(key));
+    latestByPrice.set(key, gift);
   });
 
   const primary = [...latestByPrice.values()].sort((a, b) => {
@@ -613,9 +581,7 @@ export const getProfileGiftCollections = (gifts, profileId) => {
     return getLegacyProfileGiftCollections(profileGifts);
   }
 
-  const maxPrimary = profileGifts.length <= MODERN_PROFILE_PRIMARY_LIMIT
-    ? profileGifts.length
-    : MODERN_PROFILE_PRIMARY_LIMIT;
+  const maxPrimary = Math.min(profileGifts.length, MODERN_PROFILE_PRIMARY_LIMIT);
 
   const sortedCandidates = [...profileGifts].sort(sortProfileEntries);
   const selected = [];
@@ -627,8 +593,7 @@ export const getProfileGiftCollections = (gifts, profileId) => {
 
     selected.push(nextGift);
 
-    const nextIndex = remaining.findIndex((gift) => gift.id === nextGift.id);
-    if (nextIndex >= 0) remaining.splice(nextIndex, 1);
+    remaining.splice(remaining.indexOf(nextGift), 1);
   }
 
   const primary = [...selected].sort(sortProfileEntries);
@@ -636,14 +601,6 @@ export const getProfileGiftCollections = (gifts, profileId) => {
   const displaced = profileGifts
     .filter((gift) => !selectedIds.has(gift.id))
     .sort(sortProfileEntries);
-
-  if (primary.length === 0) {
-    return getLegacyProfileGiftCollections(profileGifts);
-  }
-
-  if (profileGifts.length > MODERN_PROFILE_PRIMARY_LIMIT && primary.length < LEGACY_PROFILE_PRIMARY_LIMIT) {
-    return getLegacyProfileGiftCollections(profileGifts);
-  }
 
   return { primary, displaced };
 };

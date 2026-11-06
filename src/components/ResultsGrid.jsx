@@ -87,7 +87,7 @@ function ResultsGridInner({
 }) {
   const loadMoreRef = useRef(null);
   const logTimerRef = useRef(null);
-  const filterSourceGifts = searchGifts || gifts;
+  const filterSourceGifts = Array.isArray(searchGifts) && searchGifts.length > 0 ? searchGifts : gifts;
 
   // Log client-side searches to the server after the user stops typing (1.5 s debounce).
   // Only fires when server search is NOT active (those are already logged server-side).

@@ -7,6 +7,51 @@ import { enrichGiftCopy } from '../src/lib/giftCopy.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GIFTS_PATH = path.join(__dirname, '..', 'src', 'data', 'gifts.json');
 
+function shouldRewrite(copy) {
+  if (!copy) return true;
+
+  const bad = [
+    /ideal para/i,
+    /sin complicaciones/i,
+    /para cualquier persona/i,
+    /encaja bien/i,
+    /porque encaja/i,
+    /relación calidad-precio/i,
+    /uso prolongado/i,
+    /mejor experiencia/i,
+    /excelente compra/i,
+    /perfecto para/i
+  ];
+
+  return bad.some(r => r.test(copy));
+}
+
+if (shouldRewrite(existingCopy)) {
+  const rewritten = buildUsefulCopy(product, profile);
+  saveCopy(rewritten);
+}
+
+function validateCopy(copy) {
+
+const issues = validateCopy(candidateCopy);
+
+if (issues.length) {
+  throw new Error(`Copy no válida: ${issues.join(', ')}`);
+}
+
+  const issues = [];
+
+  if (!copy || copy.trim().length < 40) issues.push('copy demasiado corto');
+
+  for (const pattern of forbiddenPhrases) {
+    if (copy.toLowerCase().includes(pattern)) {
+      issues.push(`frase prohibida: ${pattern}`);
+    }
+  }
+
+  return issues;
+}
+
 function parseArgs(argv) {
   const args = {};
   for (let i = 0; i < argv.length; i += 1) {
@@ -30,6 +75,23 @@ const force = Boolean(args.force);
 const dryRun = Boolean(args['dry-run'] || args.dryRun);
 const onlyAsin = args.asin ? String(args.asin).trim() : null;
 const onlyMissing = !force && !onlyAsin; // default behavior
+
+const genericCopyPatterns = [
+  /encaja bien/i,
+  /porque encaja/i,
+  /se siente bien elegido/i,
+  /calidad-precio/i,
+  /uso prolongado/i,
+  /ideal para cualquier persona/i,
+  /sin complicaciones/i,
+  /perfeto para/i
+];
+
+for (const pattern of genericCopyPatterns) {
+  if (pattern.test(copy)) {
+    issues.push(`copy genérico: ${pattern}`);
+  }
+}
 
 const gifts = JSON.parse(fs.readFileSync(GIFTS_PATH, 'utf8'));
 let changed = 0;

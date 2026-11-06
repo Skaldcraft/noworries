@@ -2,51 +2,48 @@ import styleGuide from '../config/style-guide-data.js';
 
 import { getProfileIdFromGiftId } from './profiles.js';
 
-function cleanRecipient(recipient = '') {
-  return String(recipient)
-    .replace(/^\s*(PARA|EL|LA|LOS|LAS)\s+/i, '')
+const DEFAULT_PROFILE_ID = 'sin_ocasion_especial';
+const HIGH_TICKET_RANGES = ['35-70', '70-150'];
+const RELIABILITY_RE = /(wifi|bluetooth|usb|smart|camara|camera|detector|proyector|auriculares|teclado|monitor|electr|inalambr|sensor)/;
+
+// Marcas reales que no se pueden detectar por forma (se escriben como una palabra normal).
+// Alternativa más limpia: añadir un campo `brand` al producto.
+const KNOWN_BRANDS = new Set(['Smartbox', 'Rocketbook', 'Stanley', 'Glocusent', 'Impact']);
+
+// ---------------------------------------------------------------------------
+// Utilidades de texto
+// ---------------------------------------------------------------------------
+
+/** Minúsculas y sin tildes, para comparar sin depender de acentos. */
+function plain(value = '') {
+  return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function normalizeText(value = '') {
+  return String(value ?? '')
     .replace(/\s+/g, ' ')
+    .replace(/\s+([.,;:!?])/g, '$1')
     .trim();
+}
+
+/** Minúscula inicial, salvo que la primera palabra sea una sigla, marca o tenga dígitos (USB, WiFi, 3D...). */
+function lowerFirst(text = '') {
+  const [first = ''] = text.split(/\s+/);
+  return /[A-Z].*[A-Z]|\d/.test(first) ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}
+
+function stripFinalPunctuation(text = '') {
+  return text.replace(/[.!?]+$/, '');
+}
+
+function cleanRecipient(recipient = '') {
+  return normalizeText(String(recipient).replace(/^\s*(PARA|EL|LA|LOS|LAS)\s+/i, ''));
 }
 
 function firstNounPhrase(productName = '') {
-  const raw = String(productName).split(/[|,-]/)[0].trim();
+  // Corta en " - ", "|" o ",", pero no en guiones internos (Wi-Fi, anti-caídas...).
+  const raw = String(productName).split(/\s[-–—]\s|[|,]/)[0].trim();
   return raw || 'este producto';
-}
-
-function extractLeadingBrand(productName = '') {
-  const normalized = String(productName || '').trim();
-  if (!normalized) return '';
-
-  const brandRegex = /^([A-Z0-9][A-Za-z0-9\-]+(?:\s+[A-Z0-9][A-Za-z0-9\-]+)?)/;
-  const match = normalized.match(brandRegex);
-  
-  if (match) {
-    const brand = match[1];
-    if (brand.replace(/[^A-Za-z0-9]/g, '').length < 3) return '';
-    return brand;
-  }
-
-  return '';
-}
-
-function isBrandRelevant(gift) {
-  const name = String(gift?.product_name || '').toLowerCase();
-  const highTicket = gift?.price_range === '35-70' || gift?.price_range === '70-150';
-  const reliabilitySensitive = /(wifi|bluetooth|usb|smart|camara|detector|proyector|auriculares|teclado|monitor|electr|inalambr|sensor)/.test(name);
-  return highTicket || reliabilitySensitive;
-}
-
-function getCopyTitle(gift) {
-  const fullTitle = firstNounPhrase(gift?.product_name || '');
-  return fullTitle;
-}
-
-function normalizeSentenceSpacing(text = '') {
-  return String(text)
-    .replace(/\s{2,}/g, ' ')
-    .replace(/\s+([.,;:!?])/g, '$1')
-    .trim();
 }
 
 function toKey(seed = '') {
@@ -58,258 +55,250 @@ function toKey(seed = '') {
   return Math.abs(hash);
 }
 
+/** Elección determinista: el mismo seed da siempre la misma variante. */
 function pick(seed, options) {
   if (!options?.length) return '';
-  return options[toKey(seed) % options.length];
+  return options[toKey(String(seed)) % options.length];
 }
+
+// ---------------------------------------------------------------------------
+// Marca
+// ---------------------------------------------------------------------------
+
+function extractBrand(gift) {
+  const explicit = normalizeText(gift?.brand || '');
+  const name = normalizeText(gift?.product_name || '');
+  if (!explicit && !name) return '';
+
+  const [firstWord = ''] = name.split(' ');
+  const separatorBrand = name.match(/^(\S+(?:\s\S+)?)\s[-–—|]\s/)?.[1];
+  const camelCase = /^[A-Za-z]*[a-z][A-Z][A-Za-z]*$/.test(firstWord) ? firstWord : '';
+
+  const brand = explicit || (KNOWN_BRANDS.has(firstWord) ? firstWord : '') || separatorBrand || camelCase;
+  return brand.replace(/[^A-Za-z0-9]/g, '').length >= 3 ? brand : '';
+}
+
+function isBrandRelevant(gift) {
+  return HIGH_TICKET_RANGES.includes(gift?.price_range) || RELIABILITY_RE.test(plain(gift?.product_name));
+}
+
+// ---------------------------------------------------------------------------
+// Perfil
+// ---------------------------------------------------------------------------
 
 function getProfileStyleGuide(gift) {
-  const profileId = (gift && gift.id) ? getProfileIdFromGiftId(gift.id) : null;
-  const recipient = String(gift?.recipient || '').trim().toLowerCase();
-  const normalizedRecipient = recipient.replace(/\s+/g, ' ');
+  const fromId = gift?.id ? getProfileIdFromGiftId(gift.id) : null;
+  const recipient = plain(gift?.recipient).replace(/\s+/g, ' ').trim();
 
-  const detectedProfileId = profileId || Object.entries(styleGuide.profiles || {}).find(([id, profile]) => {
-    const profileLabel = String(profile?.title || '').toLowerCase();
-    const profileDescription = String(profile?.description || '').toLowerCase();
-    const keywordMatch = (profile?.keywords || []).some((keyword) => normalizedRecipient.includes(String(keyword).toLowerCase()));
-    return normalizedRecipient.includes(id.toLowerCase()) || normalizedRecipient.includes(profileLabel.replace(/[^a-záéíóúüñ ]/g, '')) || keywordMatch || profileDescription.includes(normalizedRecipient);
-  })?.[0] || 'sin_ocasion_especial';
+  let profileId = fromId;
+  if (!profileId && recipient) {
+    profileId = Object.entries(styleGuide.profiles || {}).find(([id, profile]) => {
+      const label = plain(profile?.title).replace(/[^a-z ]/g, '').trim();
+      const description = plain(profile?.description);
+      const keywordMatch = (profile?.keywords || []).some((keyword) => keyword && recipient.includes(plain(keyword)));
+      return (id && recipient.includes(plain(id)))
+        || (label && recipient.includes(label))
+        || keywordMatch
+        || (description && description.includes(recipient));
+    })?.[0];
+  }
 
-  const profile = styleGuide.profiles?.[detectedProfileId] || {};
-  const profileKeywords = Array.isArray(profile.keywords) ? profile.keywords : [];
-
-  return {
-    profileId: detectedProfileId,
-    profile: profile.title ? String(profile.title).toLowerCase() : cleanRecipient(recipient || 'ese perfil').toLowerCase(),
-    useCase: 'para su rutina concreta',
-    context: profile.description ? String(profile.description).toLowerCase() : 'uso real y repetido',
-    keywords: profileKeywords,
-    description: profile.description || 'factores de uso real y repetido',
-  };
+  profileId = profileId || DEFAULT_PROFILE_ID;
+  const keywords = styleGuide.profiles?.[profileId]?.keywords;
+  return { profileId, keywords: Array.isArray(keywords) ? keywords : [] };
 }
+
+// El orden importa: la primera regla que coincide gana (bebés va antes que papá).
+const PROFILE_RULES = [
+  { re: /pareja/, profile: 'tu pareja', useCase: 'cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos', context: 'tiempo compartido y conexión' },
+  { re: /mama/, profile: 'mamá', useCase: 'para su rutina de casa, descanso o autocuidado', context: 'comodidad y bienestar diario' },
+  { re: /abuel/, profile: 'abuelos', useCase: 'para lectura, descanso o tareas tranquilas en casa', context: 'comodidad y autonomía' },
+  { re: /adolescent|\bteen/, profile: 'adolescentes', useCase: 'para música, estudio o entretenimiento', context: 'uso intensivo y sencillo' },
+  { re: /beb|newparent/, profile: 'bebés y nuevos padres', useCase: 'para etapas de cuidado y descanso', context: 'seguridad y practicidad' },
+  { re: /papa/, profile: 'papá', useCase: 'para trabajo, ocio o uso diario', context: 'practicidad y continuidad' },
+  { re: /nino|\bkid/, profile: 'niños', useCase: 'para juego activo o creativo', context: 'diversión sostenida' },
+  { re: /invisible/, profile: 'amigo invisible', useCase: 'para intercambios con presupuesto ajustado', context: 'impacto inmediato' },
+  { re: /tecnolog|gamer|techie|videojug/, profile: 'gente tecnológica y gamers', useCase: 'para setup, trabajo y ocio digital', context: 'mejora real del uso diario' },
+  { re: /viajer|travel/, profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera', context: 'movilidad y orden' },
+  { re: /deport|\bfit/, profile: 'deportistas', useCase: 'para entrenamiento, recuperación o actividad al aire libre', context: 'rendimiento y continuidad' },
+  { re: /\beco/, profile: 'personas con foco ecológico', useCase: 'para hábitos sostenibles de cada día', context: 'uso responsable y duradero' },
+  { re: /cocin|\bcook/, profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad' },
+  { re: /lector|reader/, profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante' },
+  { re: /creativ|\bdiy/, profile: 'creativos', useCase: 'para proyectos, dibujo o trabajo manual', context: 'flujo creativo y práctico' },
+  { re: /basicos/, profile: 'básicos útiles', useCase: 'para el día a día y detalles prácticos', context: 'uso cotidiano y útil' },
+];
 
 function getProfileFocus(gift) {
-  const profileStyle = getProfileStyleGuide(gift);
-  const profileId = profileStyle.profileId || '';
-  const recipient = (gift?.recipient || '').toLowerCase();
-  const idOrRec = (profileId || recipient).toLowerCase();
+  const { profileId, keywords } = getProfileStyleGuide(gift);
+  const recipient = plain(gift?.recipient);
 
-  if (idOrRec.includes('pareja')) {
-    return {
-      profile: 'tu pareja',
-      useCase: 'cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos',
-      context: 'tiempo compartido y conexión',
-      keywords: profileStyle.keywords,
-      description: profileStyle.description,
-    };
+  // Primero el id del perfil; si no encaja con ninguna regla, el destinatario.
+  const rule = PROFILE_RULES.find(({ re }) => re.test(plain(profileId)))
+    || PROFILE_RULES.find(({ re }) => re.test(recipient));
+
+  if (rule) {
+    const { profile, useCase, context } = rule;
+    return { profile, useCase, context, keywords };
   }
-  if (idOrRec.includes('mama')) return { profile: 'mamá', useCase: 'para su rutina de casa, descanso o autocuidado', context: 'comodidad y bienestar diario', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('papa')) return { profile: 'papá', useCase: 'para trabajo, ocio o uso diario', context: 'practicidad y continuidad', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('abuel')) return { profile: 'abuelos', useCase: 'para lectura, descanso o tareas tranquilas en casa', context: 'comodidad y autonomía', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('adolescent') || idOrRec.includes('teen')) return { profile: 'adolescentes', useCase: 'para música, estudio o entretenimiento', context: 'uso intensivo y sencillo', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('beb') || idOrRec.includes('newparent')) return { profile: 'bebés y nuevos padres', useCase: 'para etapas de cuidado y descanso', context: 'seguridad y practicidad', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('nino') || idOrRec.includes('kid')) return { profile: 'niños', useCase: 'para juego activo o creativo', context: 'diversión sostenida', keywords: profileStyle.keywords, description: profileStyle.description };
-  if ((idOrRec.includes('amigo') && idOrRec.includes('invisible')) || idOrRec.includes('invisible-friend')) return { profile: 'amigo invisible', useCase: 'para intercambios con presupuesto ajustado', context: 'impacto inmediato', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('tecnolog') || idOrRec.includes('gamer') || idOrRec.includes('techie')) return { profile: 'gente tecnológica y gamers', useCase: 'para setup, trabajo y ocio digital', context: 'mejora real del uso diario', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('viajer') || idOrRec.includes('travel')) return { profile: 'gente viajera', useCase: 'para escapadas, trayectos largos y maleta ligera', context: 'movilidad y orden', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('deport') || idOrRec.includes('fit')) return { profile: 'deportistas', useCase: 'para entrenamiento, recuperación o actividad al aire libre', context: 'rendimiento y continuidad', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('ecolog') || idOrRec.includes('eco')) return { profile: 'personas con foco ecológico', useCase: 'para hábitos sostenibles de cada día', context: 'uso responsable y duradero', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('cocin') || idOrRec.includes('cook')) return { profile: 'cocinillas', useCase: 'para cocina diaria y mejora de preparaciones', context: 'precisión y facilidad', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('lector') || idOrRec.includes('reader')) return { profile: 'lectores', useCase: 'para lectura cómoda y orden de biblioteca', context: 'ritmo tranquilo y uso constante', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('creativ') || idOrRec.includes('diy')) return { profile: 'creativos', useCase: 'para proyectos, dibujo o trabajo manual', context: 'flujo creativo y práctico', keywords: profileStyle.keywords, description: profileStyle.description };
-  if (idOrRec.includes('basicos')) return { profile: 'básicos útiles', useCase: 'para el día a día y detalles prácticos', context: 'uso cotidiano y útil', keywords: profileStyle.keywords, description: profileStyle.description };
 
   return {
-    profile: cleanRecipient(recipient || 'ese perfil').toLowerCase(),
+    profile: cleanRecipient(gift?.recipient || 'ese perfil').toLowerCase(),
     useCase: 'para su rutina concreta',
     context: 'uso real y repetido',
-    keywords: profileStyle.keywords,
-    description: profileStyle.description,
+    keywords,
   };
 }
+
+const PREFERRED_ANCHOR_RE = /(organización|tránsito|compacto|universal|comodidad|confort|seguridad|descanso|calidad|practicidad|estilo|personalidad|experiencia|rapidez|durabilidad|orden)/;
+
+function getProfileKeywordAnchor(keywords = []) {
+  const lower = keywords.map((keyword) => String(keyword).toLowerCase());
+  return lower.find((keyword) => PREFERRED_ANCHOR_RE.test(keyword)) || lower[0] || 'utilidad';
+}
+
+// ---------------------------------------------------------------------------
+// Presupuesto, tipo de producto y datos del producto
+// ---------------------------------------------------------------------------
+
+const BUDGET_SENTENCES = {
+  under15: [
+    'Es una compra práctica y fácil de justificar por su uso diario.',
+    'Aporta valor sin que el desembolso se sienta excesivo.',
+  ],
+  '15-35': [
+    'Mantiene una relación muy buena entre precio y uso real.',
+    'Es una compra útil sin caer en el gasto innecesario.',
+  ],
+  '35-70': [
+    'La calidad y la resistencia compensan muy bien el precio.',
+    'Se nota que está pensado para uso frecuente y duradero.',
+  ],
+  '70-150': [
+    'El precio se justifica por acabados, resistencia y experiencia de uso.',
+    'Es una compra de alto nivel cuando se busca algo que dure y se use mucho.',
+  ],
+};
 
 function getBudgetFocus(priceRange, seed = '') {
-  const byRange = {
-    under15: [
-      'Es una compra práctica y fácil de justificar por su uso diario.',
-      'Aporta valor sin que el desembolso se sienta excesivo.',
-    ],
-    '15-35': [
-      'Mantiene una relación muy buena entre precio y uso real.',
-      'Es una compra útil sin caer en el gasto innecesario.',
-    ],
-    '35-70': [
-      'La calidad y la resistencia compensan muy bien el precio.',
-      'Se nota que está pensado para uso frecuente y duradero.',
-    ],
-    '70-150': [
-      'El precio se justifica por acabados, resistencia y experiencia de uso.',
-      'Es una compra de alto nivel cuando se busca algo que dure y se use mucho.',
-    ],
-  };
-
-  return pick(seed + priceRange, byRange[priceRange] || ['Mantiene una relación equilibrada entre coste y uso.']);
+  const options = BUDGET_SENTENCES[priceRange] || ['Mantiene una relación equilibrada entre coste y uso.'];
+  return pick(seed + priceRange, options);
 }
 
-function detectProductType(productName = '', tier = '') {
-  const hay = `${productName} ${tier}`.toLowerCase();
+const EXPERIENCE_RE = /\b(?:smartbox|escapadas?|experiencias?|spa|masajes?|cluebox|entradas?|hoteles?|conduccion)\b/;
+const SOLUTION_RE = /\b(?:organizador|kit|monitor|comprobador|barra|humidificador|lavadora|tester|masajeador|filtro|germinador|set|vigilabebes|difusor)/;
 
-  if (/(smartbox|escapada|experiencia|spa|masaje|cluebox|entrada|hotel|conduccion)/.test(hay)) return 'experience';
-  if (/(organizador|kit|monitor|comprobador|barra|humidificador|lavadora|tester|masajeador|filtro|germinador|set|vigilabebes|difusor)/.test(hay)) return 'solution';
+function detectProductType(productName = '') {
+  const name = plain(productName);
+  if (EXPERIENCE_RE.test(name)) return 'experience';
+  if (SOLUTION_RE.test(name)) return 'solution';
   return 'object';
 }
 
+const PLACEHOLDER_RE = /descripci[oó]n de prueba|validar classification|lorem ipsum|placeholder|example/i;
+
 function getAmazonFeatureSignals(gift) {
-  const raw = String(
-    gift?.amazon_description ||
-    gift?.descriptionShort ||
-    gift?.description ||
-    ''
-  );
+  const raw = String(gift?.amazon_description || gift?.descriptionShort || gift?.description || '');
+  if (!raw || PLACEHOLDER_RE.test(raw)) return [];
 
-  if (!raw) return [];
-  if (/descripci[oó]n de prueba|validar classification|lorem ipsum|placeholder|example/i.test(raw)) {
-    return [];
-  }
-
-  const compact = raw
+  return raw
     .replace(/\[[^\]]*\]/g, '')
     .replace(/https?:\/\/\S+/g, '')
-    .replace(/\s*[:;]\s*/g, ': ')
-    .split(/[.\n]+/)
-    .map((sentence) => sentence.replace(/\s+/g, ' ').trim())
-    .filter(Boolean)
+    .split(/[.;\n]+/)
+    .map((sentence) => normalizeText(sentence).replace(/^[-•*\s]+/, ''))
     .filter((sentence) => sentence.length > 18)
-    .slice(0, 4);
-
-  return compact.map((sentence) => sentence.replace(/^[-•*\s]+/, ''));
+    .slice(0, 4)
+    .map((sentence) => sentence.charAt(0).toUpperCase() + sentence.slice(1));
 }
 
-function cleanFeatureSentence(sentence = '') {
-  const cleaned = String(sentence || '')
-    .replace(/\s+/g, ' ')
-    .replace(/^[\s•\-*]+/, '')
-    .replace(/\s+([.,;:!?])/g, '$1')
-    .trim();
-
-  if (!cleaned) return '';
-  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
-}
-
-function inferProductDefaultFacts(gift) {
-  const name = String(gift?.product_name || '').toLowerCase();
-
-  if (/(thermo|botella|flask|vacuum|bottle)/.test(name)) {
-    return [
-      'Mantiene la bebida a temperatura durante horas y resulta cómodo de llevar en viajes o salidas diarias.',
-      'La botella está pensada para moverse con facilidad en la mochila, el bolso o el maletero.',
-      'La combinación de aislamiento, portabilidad y resistencia hace que valga la pena llevarla siempre.',
-    ];
-  }
-
-  if (/(organizador|organizer|caja|almohada|bolso|maleta|mochila|estuche)/.test(name)) {
-    return [
-      'Ayuda a mantener el espacio ordenado y reduce el caos diario.',
-      'Se adapta bien a la rutina y mejora la comodidad al usarlo a diario.',
-      'Tiene un uso práctico muy claro y una sensación de calidad que acompaña cada salida.',
-    ];
-  }
-
-  if (/(auriculares|teclado|monitor|proyector|camara|cámara|sensor|wifi|bluetooth|usb)/.test(name)) {
-    return [
-      'La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina.',
-      'La experiencia de uso es más cómoda y más fluida que la de productos más básicos.',
-      'Tiene una propuesta útil y muy clara para quienes buscan algo práctico y fiable.',
-    ];
-  }
-
-  return [
+const DEFAULT_FACTS = {
+  bottle: [
+    'Mantiene la bebida a temperatura durante horas y resulta cómodo de llevar en viajes o salidas diarias.',
+    'La botella está pensada para moverse con facilidad en la mochila, el bolso o el maletero.',
+    'La combinación de aislamiento, portabilidad y resistencia hace que valga la pena llevarla siempre.',
+  ],
+  storage: [
+    'Ayuda a mantener el espacio ordenado y reduce el caos diario.',
+    'Se adapta bien a la rutina y mejora la comodidad al usarlo a diario.',
+    'Tiene un uso práctico muy claro y una sensación de calidad que acompaña cada salida.',
+  ],
+  tech: [
+    'La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina.',
+    'La experiencia de uso es más cómoda y más fluida que la de productos más básicos.',
+    'Tiene una propuesta útil y muy clara para quienes buscan algo práctico y fiable.',
+  ],
+  generic: [
     'Diseño práctico y cómodo para uso frecuente en la vida diaria.',
     'Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.',
     'Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual.',
-  ];
+  ],
+};
+
+function inferProductDefaultFacts(gift) {
+  const name = plain(gift?.product_name);
+  if (/(thermo|botella|flask|vacuum|bottle)/.test(name)) return DEFAULT_FACTS.bottle;
+  if (/(organizador|organizer|caja|almohada|bolso|maleta|mochila|estuche)/.test(name)) return DEFAULT_FACTS.storage;
+  if (/(auriculares|teclado|monitor|proyector|camara|sensor|wifi|bluetooth|usb)/.test(name)) return DEFAULT_FACTS.tech;
+  return DEFAULT_FACTS.generic;
 }
 
-function buildAmazonDrivenCopy(gift) {
-  const item = getCopyTitle(gift);
-  const { profile, useCase } = getProfileFocus(gift);
-  const profileAnchor = buildProfileKeywordAnchor(gift);
-  const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
-  const features = getAmazonFeatureSignals(gift);
-  const inferredFacts = inferProductDefaultFacts(gift);
-  const factA = cleanFeatureSentence(features[0] || inferredFacts[0]);
-  const factB = cleanFeatureSentence(features[1] || inferredFacts[1]);
-  const factC = cleanFeatureSentence(features[2] || inferredFacts[2]);
-  const factAFragment = factA.replace(/[.!?]+$/, '');
-  const factBFragment = factB.replace(/[.!?]+$/, '');
-  const factCFragment = factC.replace(/[.!?]+$/, '');
+// ---------------------------------------------------------------------------
+// Generación del copy (justification / why_it_works)
+// ---------------------------------------------------------------------------
 
-  const introOptions = [
-    `${item} es una buena opción para ${useCaseText} y ayuda a mantener ${profileAnchor} en cada salida.`,
+function buildCopy(gift, focus = getProfileFocus(gift)) {
+  const item = firstNounPhrase(gift?.product_name);
+  const { profile, useCase, keywords } = focus;
+  const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
+  const anchor = getProfileKeywordAnchor(keywords);
+
+  const features = getAmazonFeatureSignals(gift);
+  const defaults = inferProductDefaultFacts(gift);
+  const [factA, factB, factC] = [0, 1, 2].map((i) => features[i] || defaults[i]);
+  const a = lowerFirst(stripFinalPunctuation(factA));
+  const b = lowerFirst(stripFinalPunctuation(factB));
+
+  const intro = pick(`${gift.id}-intro-${item}`, [
+    `${item} es una buena opción para ${useCaseText} y ayuda a mantener ${anchor} en el día a día.`,
     `${item} entra muy bien en ${useCaseText} porque aporta utilidad real sin complicar la rutina.`,
     `${item} destaca por su practicidad en ${useCaseText} y por ese punto de calidad que se nota en el uso diario.`,
-    `${item} se siente bien elegido para ${useCaseText}: útil, claro en su propósito y fácil de aprovechar al día siguiente.`,
-  ];
-  const intro = pick(`${gift.id}-intro-${item}`, introOptions);
+    `${item} es una elección con criterio para ${useCaseText}: útil, claro en su propósito y fácil de aprovechar al día siguiente.`,
+  ]);
 
-  const brand = extractLeadingBrand(gift.product_name);
-  const brandSentence = brand && (gift.price_range === '35-70' || gift.price_range === '70-150' || /wifi|bluetooth|usb|smart|camera|camara|proyector|auriculares|monitor|teclado|electr|sensor/i.test(String(gift.product_name || '')))
+  const detail = pick(`${gift.id}-detail-${item}`, [
+    `${stripFinalPunctuation(factA)}. ${factB}`,
+    `${stripFinalPunctuation(factA)}. ${factC}`,
+  ]);
+
+  const brand = extractBrand(gift);
+  const brandSentence = brand && isBrandRelevant(gift)
     ? `La marca ${brand} suma confianza por su reputación y por la calidad general del producto.`
     : '';
 
-  const detailOptions = [
-    `${factAFragment}. ${factB}`,
-    `${factAFragment}. ${factC}`,
-    `Es una compra con sentido para ${profile} porque ${factAFragment.toLowerCase()} y ${factBFragment.toLowerCase()}.`,
-  ];
-  const justificationDetail = pick(`${gift.id}-detail-${item}`, detailOptions);
+  const whyItWorks = pick(`${gift.id}-why-${item}`, [
+    `Es una compra con sentido para ${profile} porque ${a} y ${b}.`,
+    `Lo que lo hace útil es que ${b} y que ${a}, algo que cuadra con la rutina de ${profile}.`,
+    `No hace falta más que ${b} para que este regalo siga teniendo sentido en la vida real de ${profile}.`,
+  ]);
 
-  const whyVariants = [
-    `Es una compra con sentido para ${profile} porque ${factAFragment.toLowerCase()} y ${factBFragment.toLowerCase()}.`,
-    `Lo que funciona aquí es que ${factBFragment.toLowerCase()} y además ${factAFragment.toLowerCase()} encaja bien en la rutina de ${profile}.`,
-    `No hace falta más que ${factBFragment.toLowerCase()} para que este regalo siga teniendo sentido en la vida real de ${profile}.`,
-  ];
-  const whyItWorks = normalizeSentenceSpacing([
-    pick(`${gift.id}-why-${item}`, whyVariants),
-    brandSentence,
-  ].filter(Boolean).join(' '));
+  const justification = [intro, detail, brandSentence, getBudgetFocus(gift.price_range, gift.id)];
 
-  const justification = normalizeSentenceSpacing([
-    intro,
-    justificationDetail,
-    brandSentence,
-    getBudgetFocus(gift.price_range, gift.id),
-  ].filter(Boolean).join(' '));
-
-  return { justification, whyItWorks };
+  return {
+    justification: normalizeText(justification.filter(Boolean).join(' ')),
+    whyItWorks: normalizeText(whyItWorks),
+    focus,
+  };
 }
 
-function buildProfileKeywordAnchor(gift) {
-  const { keywords = [] } = getProfileFocus(gift);
-  const seed = (keywords || []).map((keyword) => String(keyword).toLowerCase());
-  const preferred = seed.filter((keyword) => /(organización|tránsito|compacto|universal|comodidad|confort|seguridad|descanso|calidad|practicidad|estilo|personalidad|experiencia|rapidez|durabilidad|orden)/.test(keyword));
-  return preferred[0] || seed[0] || 'utilidad';
-}
-
-function buildAutoJustification(gift) {
-  return buildAmazonDrivenCopy(gift).justification;
-}
-
-function buildAutoWhyItWorks(gift) {
-  return buildAmazonDrivenCopy(gift).whyItWorks;
-}
-
-function buildSearchableTail(gift) {
-  const item = firstNounPhrase(gift.product_name).toLowerCase();
-  const { profile, useCase, context, keywords } = getProfileFocus(gift);
-  const productType = detectProductType(gift.product_name, gift.tier);
-  const styleKeyword = pick(gift.id + '_search', (keywords.length ? keywords : ['utilidad', 'calidad']));
+function buildSearchableTail(gift, focus) {
+  const { profile, useCase, context, keywords } = focus;
+  const productType = detectProductType(gift.product_name);
+  const styleKeyword = pick(`${gift.id}_search`, keywords.length ? keywords : ['utilidad', 'calidad']);
 
   return [
-    `${item}`,
+    firstNounPhrase(gift.product_name).toLowerCase(),
     `para ${profile}`,
-    `${useCase}`,
-    `${context}`,
+    useCase,
+    context,
     styleKeyword,
     productType === 'experience' ? 'plan para dos experiencia compartida escapada spa' : '',
     productType === 'solution' ? 'solucion practica uso diario mejora concreta' : '',
@@ -317,47 +306,143 @@ function buildSearchableTail(gift) {
   ].filter(Boolean).join('. ');
 }
 
-function isStrongCopy(text) {
-  return text.trim().length >= 100;
-}
-
 export function rewriteGiftCopy(gift) {
-  return {
-    ...gift,
-    justification: buildAutoJustification(gift).trim(),
-    why_it_works: buildAutoWhyItWorks(gift).trim(),
-  };
+  const { justification, whyItWorks } = buildCopy(gift);
+  return { ...gift, justification, why_it_works: whyItWorks };
 }
 
 export function enrichGiftCopy(gift) {
-  // Always apply auto-generated copy using style-guide.json profiles
-  // This ensures improved copy with profile context, natural language, SEO, etc.
-  // The generated copy always uses: profile, useCase, context from style-guide.json
-  // and avoids the generic tópicos present in older copy
-  const generatedJustification = buildAutoJustification(gift).trim();
-  const generatedWhy = buildAutoWhyItWorks(gift).trim();
-
-  // Always use the generated copy - it applies the style-guide profiles consistently
-  // and avoids the generic tópicos present in older copy
-  const mergedJustification = generatedJustification;
-  const mergedWhy = generatedWhy;
+  // El copy se genera siempre desde los perfiles del style guide; no se reutiliza el copy anterior.
+  const { justification, whyItWorks, focus } = buildCopy(gift);
 
   const searchableText = [
     gift.product_name || '',
     gift.recipient || '',
     gift.descriptionShort || '',
     Array.isArray(gift.searchTerms) ? gift.searchTerms.join(' ') : (gift.searchTerms || ''),
-    mergedJustification,
-    mergedWhy,
-    buildSearchableTail(gift),
-  ]
-    .filter(Boolean)
-    .join(' ');
+    justification,
+    whyItWorks,
+    buildSearchableTail(gift, focus),
+  ].filter(Boolean).join(' ');
 
   return {
     ...gift,
-    justification: mergedJustification,
-    why_it_works: mergedWhy,
+    justification,
+    why_it_works: whyItWorks,
     searchable_text: searchableText,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Copy "útil" con perfil explícito (validado contra frases prohibidas)
+// ---------------------------------------------------------------------------
+
+const FORBIDDEN_COPY_PHRASES = [
+  'ideal para',
+  'sin complicaciones',
+  'para cualquier persona',
+  'soluciones inteligentes',
+  'mejor experiencia',
+  'encaja bien',
+  'encaja porque',
+  'se siente bien elegido',
+  'relación calidad-precio',
+  'uso prolongado',
+  'perfecto para',
+  'excelente compra',
+  'gran opción',
+  'compra inteligente',
+  'lo que funciona aquí es que',
+  'porque encaja con tu estilo de vida',
+  'fácil de usar',
+  'es una buena elección',
+];
+
+function makeUsefulTitle(gift, profile) {
+  const name = normalizeText(gift?.product_name || '');
+  const brand = extractBrand(gift);
+  const withoutBrand = brand && name.startsWith(brand) ? name.slice(brand.length).replace(/^[\s\-–—:]+/, '') : name;
+
+  const base = withoutBrand || 'regalo útil';
+  const short = base.length > 56 ? `${base.slice(0, 53).replace(/\s+\S*$/, '').trim()}...` : base;
+
+  return normalizeText(`${short} para ${profile?.context || 'la rutina diaria'}`);
+}
+
+function makeNaturalJustification(gift, profile) {
+  const productName = normalizeText(gift?.product_name || '');
+  const context = profile?.context || 'la rutina diaria';
+  const benefit = gift?.benefit || 'comodidad útil';
+
+  return normalizeText(pick(productName + context + benefit, [
+    `Para ${context}, este regalo aporta ${benefit} sin complicarte la vida. Es una opción útil cuando buscas algo que se use de verdad y que tenga sentido con el día a día.`,
+    `Un detalle con criterio para ${context}: aporta ${benefit} y funciona bien porque se integra sin esfuerzo en la rutina.`,
+    `Si buscas un regalo con sentido para ${context}, esta opción aporta ${benefit} sin caer en lo genérico ni en la típica compra de catálogo.`,
+    `No es un regalo por cumplir: es una elección útil para ${context}, con ${benefit} y un uso real desde el primer momento.`,
+  ]));
+}
+
+function makeNaturalWhyItWorks(gift, profile) {
+  const context = profile?.context || 'la rutina diaria';
+  const benefit = gift?.practical_benefit || 'una solución útil y real';
+  const audience = profile?.name || 'esa persona';
+
+  // `benefit` es un sintagma nominal en todas las variantes.
+  return normalizeText(pick(context + benefit + audience, [
+    `La clave está en ${benefit}: funciona muy bien en ${context} y tiene un valor real para ${audience}.`,
+    `No se trata de un detalle superficial: su verdadero valor está en ${benefit}, algo que encaja de verdad con ${context}.`,
+    `Este regalo funciona gracias a ${benefit}, y eso lo hace una opción mucho más natural para ${context}.`,
+    `La ventaja real es ${benefit}, así que encaja mejor con la vida cotidiana y con lo que realmente se usa.`,
+  ]));
+}
+
+function makeSearchableText(gift, profile) {
+  return normalizeText([
+    gift?.product_name,
+    gift?.category,
+    profile.context,
+    ...profile.keywords,
+    gift?.recipient,
+    gift?.price_range,
+  ].filter(Boolean).map(normalizeText).join(' ').toLowerCase());
+}
+
+function validateUsefulCopy(text = '') {
+  const normalized = normalizeText(text);
+  const lower = normalized.toLowerCase();
+  const issues = [];
+
+  if (normalized.length < 35) issues.push('copy demasiado corto');
+
+  for (const phrase of FORBIDDEN_COPY_PHRASES) {
+    if (lower.includes(phrase)) issues.push(`frase prohibida: "${phrase}"`);
+  }
+
+  if (/\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)/i.test(normalized)) issues.push('demasiada especificación técnica');
+  if (normalized.split(',').length > 3) issues.push('estilo catalogo o amazon');
+
+  return issues;
+}
+
+export function buildUsefulGiftCopy(gift = {}, profile = {}) {
+  const profileData = {
+    name: profile?.name || 'esa persona',
+    context: profile?.context || 'la rutina diaria',
+    keywords: Array.isArray(profile?.keywords) ? profile.keywords : [],
+  };
+
+  const title = makeUsefulTitle(gift, profileData);
+  const justification = makeNaturalJustification(gift, profileData);
+  const whyItWorks = makeNaturalWhyItWorks(gift, profileData);
+
+  const copyIssues = [title, justification, whyItWorks].flatMap(validateUsefulCopy);
+
+  return {
+    product_name: title,
+    justification,
+    why_it_works: whyItWorks,
+    searchable_text: makeSearchableText(gift, profileData),
+    copy_issues: copyIssues,
+    valid: copyIssues.length === 0,
   };
 }

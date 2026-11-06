@@ -1,5 +1,6 @@
 import { AMAZON_CONFIG } from '@/config';
 import { enrichGiftClassification } from '@/lib/giftClassification';
+import baseGifts from '@/data/gifts.json';
 
 function normalizeBaseGift(gift) {
   const tag = gift.tag || AMAZON_CONFIG.PARTNER_TAG;
@@ -13,16 +14,11 @@ function normalizeBaseGift(gift) {
   };
 }
 
+const allGifts = Array.isArray(baseGifts) ? baseGifts : [];
 let giftsPromise = null;
-let detailGiftsPromise = null;
 
 export async function getGiftDetailByAsin(asin) {
-  if (!detailGiftsPromise) {
-    detailGiftsPromise = import('@/data/gifts-detail.json').then(({ default: detailGifts }) => detailGifts);
-  }
-
-  const detailGifts = await detailGiftsPromise;
-  const match = detailGifts.find((gift) => gift.asin === asin || gift.id === asin);
+  const match = allGifts.find((gift) => gift.asin === asin || gift.id === asin);
 
   if (!match) return null;
 
@@ -35,10 +31,9 @@ export async function getGiftDetailByAsin(asin) {
 export async function getMarketGifts() {
   if (giftsPromise) return giftsPromise;
 
-  giftsPromise = (async () => {
-    const { default: baseGifts } = await import('@/data/gifts-light.json');
-    return baseGifts.map((gift) => enrichGiftClassification(normalizeBaseGift(gift)));
-  })();
+  giftsPromise = Promise.resolve(
+    allGifts.map((gift) => enrichGiftClassification(normalizeBaseGift(gift)))
+  );
 
   return giftsPromise;
 }
