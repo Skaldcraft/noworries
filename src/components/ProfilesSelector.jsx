@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import styleGuide from '@/config/style-guide-data.js';
 import { useGifts } from '@/hooks/useGifts';
-import { getProfileIdFromGiftId, profileSegmentById, hiddenProfiles, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileSegmentById, hiddenProfiles, PROFILE_DISPLAY_ORDER, profileDisplayLabels } from '@/lib/profiles';
 
 const segmentLabels = {
   all: 'Todos',
@@ -17,8 +17,6 @@ const allProfileOption = {
   label: 'Todos',
   segment: null,
 };
-
-const toLowerLabel = (value) => (typeof value === 'string' ? value.toLocaleLowerCase('es-ES') : value);
 
 export function ProfileTabs({ selectedTier, onSelectTier }) {
   return (
@@ -59,11 +57,11 @@ export function ProfilesSelector({
     giftsData.forEach((gift) => {
       const profileId = getProfileIdFromGiftId(gift.id);
       if (!profileId || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
-      const segment = profileSegmentById[profileId] || gift.tier;
+      const segment = profileSegmentById[profileId];
       if (!segment) return;
       profiles.push({
         id: profileId,
-        label: toLowerLabel(gift.recipient || styleGuide.profiles?.[profileId]?.title || profileId),
+        label: profileDisplayLabels[profileId] || styleGuide.profiles?.[profileId]?.title || profileId,
         segment,
       });
       seen.add(profileId);
@@ -75,7 +73,7 @@ export function ProfilesSelector({
       if (!segment) return;
       profiles.push({
         id: profileId,
-        label: toLowerLabel(styleGuide.profiles?.[profileId]?.title || profileId),
+        label: profileDisplayLabels[profileId] || styleGuide.profiles?.[profileId]?.title || profileId,
         segment,
       });
       seen.add(profileId);
@@ -127,7 +125,7 @@ export function ProfilesSelector({
       <div className="pt-2 sm:pt-3">
         <div className="flex flex-col items-center gap-1 mb-1.5">
           <h3 className="text-[11px] font-medium text-[#666] uppercase tracking-[0.16em] text-center" style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}>
-            {selectedTier === 'all' ? 'Todos los perfiles' : (segmentLabels[activeSegment] ? `Perfiles de ${segmentLabels[activeSegment].toLowerCase()}` : 'Perfiles destacados')}
+            {selectedTier === 'all' ? 'Todos los perfiles' : (segmentLabels[activeSegment] ? `Perfiles de ${segmentLabels[activeSegment]}` : 'Perfiles destacados')}
           </h3>
         </div>
 

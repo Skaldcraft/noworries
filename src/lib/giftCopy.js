@@ -321,21 +321,11 @@ function isStrongCopy(text) {
   return text.trim().length >= 100;
 }
 
-function buildFitSnippet(gift) {
-  const { context } = getProfileFocus(gift);
-  return pick(gift.id + '_fit', [
-    `Ideal para ${context}.`,
-    `Pensado para ${context}.`,
-    `Enfocado en ${context}.`,
-  ]);
-}
-
 export function rewriteGiftCopy(gift) {
   return {
     ...gift,
     justification: buildAutoJustification(gift).trim(),
     why_it_works: buildAutoWhyItWorks(gift).trim(),
-    fitSnippet: buildFitSnippet(gift),
   };
 }
 
@@ -369,6 +359,5 @@ export function enrichGiftCopy(gift) {
     justification: mergedJustification,
     why_it_works: mergedWhy,
     searchable_text: searchableText,
-    fitSnippet: buildFitSnippet(gift),
   };
 }

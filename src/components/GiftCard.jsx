@@ -4,9 +4,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../utils/getImageUrl';
-import { getProfileIdFromGiftId, profileEmojis } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileDisplayLabels, profileEmojis } from '@/lib/profiles';
 import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 import EmojiText from '@/components/EmojiText';
+import styleGuide from '@/config/style-guide-data.js';
 
 const addSizeSuffix = (path, suffix) => {
   if (!path) return path;
@@ -49,11 +50,15 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
             <EmojiText
               value={displayEmoji}
               className="text-[36px] leading-none filter drop-shadow-sm"
-              ariaLabel={gift.recipient}
+              ariaLabel={profileDisplayLabels[profileId] ||
+  styleGuide.profiles?.[profileId]?.title ||
+  null}
             />
           </div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
-            {gift.recipient}
+            {profileDisplayLabels[profileId] ||
+  styleGuide.profiles?.[profileId]?.title ||
+  null}
           </p>
           <div className="flex items-center gap-1 mt-1">
             {gift.badge && (
@@ -150,12 +155,6 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
           {displayTitle}
         </h3>
       </div>
-
-      {gift.fitSnippet && (
-        <p className="text-[11px] text-muted-foreground leading-snug text-center mt-1 mb-2 opacity-75">
-          {gift.fitSnippet}
-        </p>
-      )}
 
       {/* 4. Botón: Ver características */}
       <div className="flex flex-col gap-1 mt-auto">

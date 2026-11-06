@@ -115,54 +115,6 @@
         "termo doble pared"
       ]
     },
-    "mejor_amigo": {
-      "title": "PARA TU MEJOR AMIGO/A",
-      "public_description": "Ese regalo que solo tú podrías elegir. Detalles con personalidad, humor y ese punto atrevido que vuestra amistad permite.",
-      "description": "Regalo para la persona de mayor confianza. Puede ser atrevido, personal y con humor. Evitar lo genérico y seguro. Priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. Criterio: 'solo tú me regalarías esto'.",
-      "keywords": [
-        "personalidad",
-        "humor",
-        "atrevido",
-        "compartir",
-        "confianza"
-      ],
-      "exclusions": [
-        "genérico",
-        "predecible",
-        "políticamente correcto aburrido"
-      ],
-      "examples": [
-        "juegos de mesa atrevidos",
-        "kits de actividad compartida",
-        "objetos con humor inteligente",
-        "experiencias gastronómicas únicas"
-      ]
-    },
-    "abuelos": {
-      "title": "PARA LOS ABUELOS",
-      "public_description": "Detalles que transmiten cariño y consideración. Regalos que valoran la calidad, el confort y los placeres de siempre.",
-      "description": "Personas entre 60–80 años. Valoran calidad y detalle sobre novedad. Evitar tecnología compleja o infantilizantes. Líneas: Confort físico (mantas, ergonomía) y Disfrute (lectura, jardinería, puzzles).",
-      "keywords": [
-        "confort",
-        "bienestar",
-        "calidad clásica",
-        "intuitivo",
-        "tradicional"
-      ],
-      "exclusions": [
-        "configuración técnica",
-        "apps móviles",
-        "moda urbana",
-        "cultura pop reciente",
-        "infantilizante"
-      ],
-      "examples": [
-        "mantas de calidad",
-        "puzzles de arte",
-        "productos gastronómicos selectos",
-        "kits de jardinería intuitivos"
-      ]
-    },
     "bebes": {
       "title": "PARA BEBÉS / NUEVOS PAPÁS",
       "public_description": "Encuentra aquí regalos prácticos que los padres agradecerán. Porque el bebé, mientras esté a gusto... También regalos bonitos sin peligro de colores o tallas no deseados, y detalles pensados para que los nuevos papás y mamás se cuiden un poco.",
@@ -233,25 +185,92 @@
         "altavoz bluetooth"
       ]
     },
-    "companeros": {
-      "title": "PARA COMPAÑERO/A",
-      "public_description": "El detalle perfecto para quedar bien sin pasarse. Simpático y profesional.",
-      "description": "Cordial pero no íntimo. Considerado sin ser personal. Evitar tazas corporativas aburridas.",
+    "abuelos": {
+      "title": "PARA ABUELOS",
+      "public_description": "Detalles que transmiten cariño y consideración. Regalos que valoran la calidad, el confort y los placeres de siempre.",
+      "description": "Personas entre 60–80 años. Valoran calidad y detalle sobre novedad. Evitar tecnología compleja o infantilizantes. Líneas: Confort físico (mantas, ergonomía) y Disfrute (lectura, jardinería, puzzles).",
       "keywords": [
-        "cordial",
-        "detalle",
-        "valor percibido",
-        "profesional"
+        "confort",
+        "bienestar",
+        "calidad clásica",
+        "intuitivo",
+        "tradicional"
       ],
       "exclusions": [
-        "merchandising barato",
-        "perfumes",
-        "ropa interior"
+        "configuración técnica",
+        "apps móviles",
+        "moda urbana",
+        "cultura pop reciente",
+        "infantilizante"
       ],
       "examples": [
-        "planta escritorio cuidada",
-        "set snacks gourmet",
-        "agenda diseño marca"
+        "mantas de calidad",
+        "puzzles de arte",
+        "productos gastronómicos selectos",
+        "kits de jardinería intuitivos"
+      ]
+    },
+    "mejor_amigo": {
+      "title": "PARA TU MEJOR AMIGO/A",
+      "public_description": "Ese regalo que solo tú podrías elegir. Detalles con personalidad, humor y ese punto atrevido que vuestra amistad permite.",
+      "description": "Regalo para la persona de mayor confianza. Puede ser atrevido, personal y con humor. Evitar lo genérico y seguro. Priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. Criterio: 'solo tú me regalarías esto'.",
+      "keywords": [
+        "personalidad",
+        "humor",
+        "atrevido",
+        "compartir",
+        "confianza"
+      ],
+      "exclusions": [
+        "genérico",
+        "predecible",
+        "políticamente correcto aburrido"
+      ],
+      "examples": [
+        "juegos de mesa atrevidos",
+        "kits de actividad compartida",
+        "objetos con humor inteligente",
+        "experiencias gastronómicas únicas"
+      ]
+    },
+    "deportistas": {
+      "title": "PARA DEPORTISTAS",
+      "public_description": "Material de calidad para mejorar su rendimiento sin líos de tallas o suplementos.",
+      "description": "Recuperación, rendimiento o comodidad. Evitar ropa deportiva y suplementos.",
+      "keywords": [
+        "rendimiento",
+        "recuperación",
+        "tecnología deportiva"
+      ],
+      "exclusions": [
+        "ropa deportiva tallaje",
+        "suplementos nutrición"
+      ],
+      "examples": [
+        "masajeador percusión",
+        "botella térmica acero",
+        "foam roller vibrador"
+      ]
+    },
+    "viajeros": {
+      "title": "PARA VIAJEROS",
+      "public_description": "Accesorios que hacen que viajar sea más fácil y organizado.",
+      "description": "Organización y comodidad en tránsito. Evitar maletas grandes y guías.",
+      "keywords": [
+        "organización",
+        "tránsito",
+        "universal",
+        "compacto"
+      ],
+      "exclusions": [
+        "maletas grandes",
+        "guías físicas",
+        "objetos pesados"
+      ],
+      "examples": [
+        "cubos compresión",
+        "almohada viaje ergonómica",
+        "adaptador universal USB"
       ]
     },
     "mascotas": {
@@ -273,6 +292,54 @@
         "collar GPS",
         "árbol rascador diseño",
         "comedero interactivo"
+      ]
+    },
+    "cocinillas": {
+      "title": "PARA COCINILLAS",
+      "public_description": "Herramientas que cualquier chef envidiaría. Regalos para elevar sus platos al siguiente nivel sin que tú tengas que saber cocinar.",
+      "description": "Cocina por placer, le gusta experimentar. Evitar utensilios básicos (sartenes estándar, cuchillos genéricos). Priorizar: ingredientes calidad (especias raras, aceites varietales), utensilios especializados (fermentación, cocina japonesa), libros técnica autor, diseño cuidado. Criterio: ampliar repertorio.",
+      "keywords": [
+        "gastronomía",
+        "técnica",
+        "especializado",
+        "calidad ingrediente",
+        "aficionado entusiasta"
+      ],
+      "exclusions": [
+        "sartén teflón barata",
+        "cuchillos genéricos",
+        "tablas plástico",
+        "utensilios básicos"
+      ],
+      "examples": [
+        "kit fermentación",
+        "especias de origen",
+        "aceite oliva varietal",
+        "rallador especializado Microplane"
+      ]
+    },
+    "creativos": {
+      "title": "PARA CREATIVOS",
+      "public_description": "Herramientas de calidad para los que disfrutan creando. Materiales con reputación que inspiran nuevos proyectos artísticos.",
+      "description": "Inquietudes artísticas/creativas. Valoran proceso y calidad materiales. Priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. Evitar estética 'artista estereotipada'.",
+      "keywords": [
+        "proceso creativo",
+        "calidad material",
+        "artesanía",
+        "diseño herramienta",
+        "sensibilidad"
+      ],
+      "exclusions": [
+        "papelería básica",
+        "estética artista estereotipo",
+        "herramientas juguete",
+        "ornamental sin uso"
+      ],
+      "examples": [
+        "cuadernos papel alto gramaje",
+        "rotuladores técnicos fines",
+        "kit iniciación cerámica",
+        "accesorios foto analógica"
       ]
     },
     "videojugadores": {
@@ -327,25 +394,6 @@
         "cargador multipuerto GaN"
       ]
     },
-    "deportistas": {
-      "title": "PARA DEPORTISTAS",
-      "public_description": "Material de calidad para mejorar su rendimiento sin líos de tallas o suplementos.",
-      "description": "Recuperación, rendimiento o comodidad. Evitar ropa deportiva y suplementos.",
-      "keywords": [
-        "rendimiento",
-        "recuperación",
-        "tecnología deportiva"
-      ],
-      "exclusions": [
-        "ropa deportiva tallaje",
-        "suplementos nutrición"
-      ],
-      "examples": [
-        "masajeador percusión",
-        "botella térmica acero",
-        "foam roller vibrador"
-      ]
-    },
     "vidaconsciente": {
       "title": "VIDA CONSCIENTE",
       "public_description": "Bienestar, productos naturales, sostenibilidad y autocuidado para quienes viven de forma más consciente. Skincare, aromaterapia, mindfulness y cuidado del entorno.",
@@ -373,75 +421,6 @@
         "set de té orgánico"
       ]
     },
-    "viajeros": {
-      "title": "PARA VIAJEROS",
-      "public_description": "Accesorios que hacen que viajar sea más fácil y organizado.",
-      "description": "Organización y comodidad en tránsito. Evitar maletas grandes y guías.",
-      "keywords": [
-        "organización",
-        "tránsito",
-        "universal",
-        "compacto"
-      ],
-      "exclusions": [
-        "maletas grandes",
-        "guías físicas",
-        "objetos pesados"
-      ],
-      "examples": [
-        "cubos compresión",
-        "almohada viaje ergonómica",
-        "adaptador universal USB"
-      ]
-    },
-    "cocinillas": {
-      "title": "PARA COCINILLAS",
-      "public_description": "Herramientas que cualquier chef envidiaría. Regalos para elevar sus platos al siguiente nivel sin que tú tengas que saber cocinar.",
-      "description": "Cocina por placer, le gusta experimentar. Evitar utensilios básicos (sartenes estándar, cuchillos genéricos). Priorizar: ingredientes calidad (especias raras, aceites varietales), utensilios especializados (fermentación, cocina japonesa), libros técnica autor, diseño cuidado. Criterio: ampliar repertorio.",
-      "keywords": [
-        "gastronomía",
-        "técnica",
-        "especializado",
-        "calidad ingrediente",
-        "aficionado entusiasta"
-      ],
-      "exclusions": [
-        "sartén teflón barata",
-        "cuchillos genéricos",
-        "tablas plástico",
-        "utensilios básicos"
-      ],
-      "examples": [
-        "kit fermentación",
-        "especias de origen",
-        "aceite oliva varietal",
-        "rallador especializado Microplane"
-      ]
-    },
-    "creativos": {
-      "title": "PARA CREATIVOS",
-      "public_description": "Herramientas de calidad para los que disfrutan creando. Materiales con reputación que inspiran nuevos proyectos artísticos.",
-      "description": "Inquietudes artísticas/creativas. Valoran proceso y calidad materiales. Priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. Evitar estética 'artista estereotipada'.",
-      "keywords": [
-        "proceso creativo",
-        "calidad material",
-        "artesanía",
-        "diseño herramienta",
-        "sensibilidad"
-      ],
-      "exclusions": [
-        "papelería básica",
-        "estética artista estereotipo",
-        "herramientas juguete",
-        "ornamental sin uso"
-      ],
-      "examples": [
-        "cuadernos papel alto gramaje",
-        "rotuladores técnicos fines",
-        "kit iniciación cerámica",
-        "accesorios foto analógica"
-      ]
-    },
     "amigo_invisible": {
       "title": "PARA AMIGO INVISIBLE",
       "public_description": "El regalo perfecto para cuando conoces poco a la persona. Detalles originales, útiles o divertidos que respetan el presupuesto.",
@@ -464,8 +443,29 @@
         "detalles sensoriales básicos"
       ]
     },
+    "companeros": {
+      "title": "PARA COMPAÑEROS",
+      "public_description": "El detalle perfecto para quedar bien sin pasarse. Simpático y profesional.",
+      "description": "Cordial pero no íntimo. Considerado sin ser personal. Evitar tazas corporativas aburridas.",
+      "keywords": [
+        "cordial",
+        "detalle",
+        "valor percibido",
+        "profesional"
+      ],
+      "exclusions": [
+        "merchandising barato",
+        "perfumes",
+        "ropa interior"
+      ],
+      "examples": [
+        "planta escritorio cuidada",
+        "set snacks gourmet",
+        "agenda diseño marca"
+      ]
+    },
     "celebraciones": {
-      "title": "CELEBRACIONES",
+      "title": "PARA CELEBRACIONES",
       "public_description": "Regalos para celebraciones: cumpleaños, fiestas, Nochevieja y cualquier ocasión que merezca un brindis. Ideas que ponen la guinda al pastel y hacen que el momento sea inolvidable.",
       "description": "Celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o Nochevieja. Alegre, festivo y compartible. Evitar lo demasiado personal, íntimo o serio. Priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta.",
       "keywords": [
@@ -488,6 +488,30 @@
         "karaoke",
         "farolillos voladores",
         "juegos de fiesta"
+      ]
+    },
+    "basicos_utiles": {
+      "title": "BÁSICOS ÚTILES",
+      "public_description": "Cuando te das cuenta de que puedes aportar un detalle útil, algo que resuelve un pequeño problema del día a día y no se olvida en un cajón. Algo que dice «quiero cuidarte, hacerte las cosas más fáciles».",
+      "support_text": "Objetos sencillos que sorprenden por lo prácticos que resultan: fáciles de regalar, agradecidos y con uso real desde el primer día.",
+      "description": "Regalos universalmente útiles para casi cualquier persona. Ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. Evitar lo muy específico o tecnológico de nicho. Priorizar lo cotidiano de calidad.",
+      "keywords": [
+        "práctico",
+        "universal",
+        "cotidiano",
+        "calidad accesible"
+      ],
+      "exclusions": [
+        "gadgets muy específicos",
+        "decoración de gusto personal",
+        "ropa",
+        "alimentos perecederos"
+      ],
+      "examples": [
+        "botella térmica de calidad",
+        "auriculares inalámbricos",
+        "organizadores de bolsa o escritorio",
+        "batería externa"
       ]
     },
     "nueva_etapa": {
@@ -561,55 +585,31 @@
         "experiencias de cata en casa",
         "objetos de diseño de nicho"
       ]
-    },
-    "basicos_utiles": {
-      "title": "BÁSICOS ÚTILES",
-      "public_description": "Cuando te das cuenta de que puedes aportar un detalle útil, algo que resuelve un pequeño problema del día a día y no se olvida en un cajón. Algo que dice «quiero cuidarte, hacerte las cosas más fáciles».",
-      "support_text": "Objetos sencillos que sorprenden por lo prácticos que resultan: fáciles de regalar, agradecidos y con uso real desde el primer día.",
-      "description": "Regalos universalmente útiles para casi cualquier persona. Ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. Evitar lo muy específico o tecnológico de nicho. Priorizar lo cotidiano de calidad.",
-      "keywords": [
-        "práctico",
-        "universal",
-        "cotidiano",
-        "calidad accesible"
-      ],
-      "exclusions": [
-        "gadgets muy específicos",
-        "decoración de gusto personal",
-        "ropa",
-        "alimentos perecederos"
-      ],
-      "examples": [
-        "botella térmica de calidad",
-        "auriculares inalámbricos",
-        "organizadores de bolsa o escritorio",
-        "batería externa"
-      ]
     }
   },
   "profileOrder": [
     "pareja",
     "mama",
     "papa",
-    "mejor_amigo",
-    "abuelos",
     "bebes",
     "ninos",
     "adolescentes",
-    "companeros",
-    "mascotas",
-    "videojugadores",
-    "tecnologicos",
+    "abuelos",
+    "mejor_amigo",
     "deportistas",
-    "vidaconsciente",
     "viajeros",
+    "mascotas",
     "cocinillas",
     "creativos",
+    "videojugadores",
+    "tecnologicos",
+    "vidaconsciente",
     "amigo_invisible",
+    "companeros",
     "celebraciones",
+    "basicos_utiles",
     "nueva_etapa",
     "detalle",
-    "quien_lo_tiene_todo",
-    "basicos_utiles"
+    "quien_lo_tiene_todo"
   ]
 }

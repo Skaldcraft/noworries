@@ -750,8 +750,7 @@
       "aire-libre",
       "tecnologia",
       "practico"
-    ],
-    "fitSnippet": "Enfocado en movilidad y orden."
+    ]
   },
   {
     "id": "for-someone-who-has-everything-15-35-kit-autocultivo",
@@ -793,8 +792,7 @@
       "cocina",
       "sorpresa",
       "creatividad"
-    ],
-    "fitSnippet": "Enfocado en uso real y repetido."
+    ]
   },
   {
     "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-electrico",
@@ -812,7 +810,6 @@
     "justification": "",
     "why_it_works": "",
     "searchable_text": "",
-    "fitSnippet": "",
     "classification": {
       "primary_profile": "para_quien_lo_tiene_todo",
       "gift_type": "accesorio",
@@ -868,8 +865,7 @@
       "hogar",
       "tecnologia",
       "bienestar"
-    ],
-    "fitSnippet": "Pensado para uso cotidiano y útil."
+    ]
   },
   {
     "id": "for-kids-15-35-tienda-campana-infantil",
@@ -915,8 +911,7 @@
       "creatividad",
       "aire-libre",
       "fiesta"
-    ],
-    "fitSnippet": "Pensado para diversión sostenida."
+    ]
   },
   {
     "id": "for-kids-15-35-presas-escalada",
@@ -967,8 +962,7 @@
       "juego",
       "aire-libre",
       "deporte"
-    ],
-    "fitSnippet": "Enfocado en diversión sostenida."
+    ]
   },
   {
     "id": "for-kids-15-35-lego-classic",
@@ -1019,8 +1013,7 @@
     "bannerThemes": [
       "juego",
       "creatividad"
-    ],
-    "fitSnippet": "Enfocado en diversión sostenida."
+    ]
   },
   {
     "id": "for-selfcare-under15-gel-aloe-vera",
@@ -1081,8 +1074,7 @@
       "bienestar",
       "verano",
       "deporte"
-    ],
-    "fitSnippet": "Enfocado en uso real y repetido."
+    ]
   },
   {
     "id": "for-selfcare-under15-spray-refrescante",
@@ -1135,8 +1127,7 @@
     "bannerThemes": [
       "bienestar",
       "verano"
-    ],
-    "fitSnippet": "Ideal para uso real y repetido."
+    ]
   },
   {
     "id": "for-selfcare-under15-pijama-algodon",
@@ -1193,8 +1184,7 @@
       "bienestar",
       "descanso",
       "verano"
-    ],
-    "fitSnippet": "Pensado para uso real y repetido."
+    ]
   },
   {
     "id": "for-selfcare-under15-cuenco-facial",
@@ -1243,8 +1233,7 @@
     "bannerThemes": [
       "bienestar",
       "descanso"
-    ],
-    "fitSnippet": "Pensado para uso real y repetido."
+    ]
   },
   {
     "id": "for-celebration-under15-jammerlappen-coleccionista",
@@ -1301,8 +1290,7 @@
       "party game",
       "coleccionista",
       "jammerlappen"
-    ],
-    "fitSnippet": "Ideal para uso real y repetido."
+    ]
   },
   {
     "id": "small-gift-under15-abanico-original",
@@ -1354,8 +1342,7 @@
     "bannerThemes": [
       "verano",
       "detalle"
-    ],
-    "fitSnippet": "Enfocado en uso real y repetido."
+    ]
   },
   {
     "id": "small-gift-under15-taza-magica",
@@ -1399,8 +1386,7 @@
       "detalle",
       "sorpresa",
       "hogar"
-    ],
-    "fitSnippet": "Ideal para uso real y repetido."
+    ]
   },
   {
     "id": "small-gift-under15-set-te",
@@ -1441,8 +1427,7 @@
     "bannerThemes": [
       "bienestar",
       "detalle"
-    ],
-    "fitSnippet": "Pensado para uso real y repetido."
+    ]
   },
   {
     "id": "for-traveler-0-15-parasol-ventana-trasera",
@@ -1496,7 +1481,7 @@
       "trasera",
       "proteccion uv",
       "sol",
-      "ninos",
+      "niños",
       "mascotas",
       "malla",
       "transpirable",
@@ -1509,8 +1494,7 @@
       "verano",
       "practico",
       "familia"
-    ],
-    "fitSnippet": "Pensado para movilidad y orden."
+    ]
   },
   {
     "id": "for-traveler-under15-panos-microfibra",
@@ -1563,8 +1547,7 @@
       "coche",
       "practico",
       "hogar"
-    ],
-    "fitSnippet": "Pensado para movilidad y orden."
+    ]
   },
   {
     "id": "for-traveler-under15-vasos-plastico-duro",
@@ -1618,8 +1601,7 @@
       "aire-libre",
       "fiesta",
       "verbena"
-    ],
-    "fitSnippet": "Enfocado en movilidad y orden."
+    ]
   },
   {
     "id": "for-traveler-under15-portadocumentos-rfid",
@@ -1673,8 +1655,7 @@
     "bannerThemes": [
       "viaje",
       "practico"
-    ],
-    "fitSnippet": "Ideal para movilidad y orden."
+    ]
   },
   {
     "id": "for-traveler-under15-candado-cable",
@@ -1729,8 +1710,7 @@
     "bannerThemes": [
       "viaje",
       "practico"
-    ],
-    "fitSnippet": "Pensado para movilidad y orden."
+    ]
   },
   {
     "id": "for-traveler-under15-botella-agua",
@@ -1785,7 +1765,6 @@
       "viaje",
       "aire-libre",
       "practico"
-    ],
-    "fitSnippet": "Enfocado en movilidad y orden."
+    ]
   }
 ]

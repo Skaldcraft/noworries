@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styleGuide from '@/config/style-guide-data.js';
 import { useGifts } from '@/hooks/useGifts';
-import { getProfileIdFromGiftId, profileDisplayLabels, hiddenProfiles } from '@/lib/profiles';
+import { getProfileIdFromGiftId, profileDisplayLabels, profileSegmentById, hiddenProfiles, } from '@/lib/profiles';
 
 function FilterBar({ onFilterChange, activeFilters }) {
   const { t } = useTranslation();
@@ -22,34 +22,6 @@ function FilterBar({ onFilterChange, activeFilters }) {
     { label: t('filters.budget_ranges.r35_70_label'), sublabel: t('filters.budget_ranges.r35_70_sub'), value: '35-70' },
     { label: t('filters.budget_ranges.r70_150_label'), sublabel: t('filters.budget_ranges.r70_150_sub'), value: '70-150' }
   ];
-
-  const profileSegmentById = {
-    pareja: 'person',
-    mama: 'person',
-    papa: 'person',
-    bebes: 'person',
-    ninos: 'person',
-    adolescentes: 'person',
-    abuelos: 'person',
-    mejor_amigo: 'person',
-    companeros: 'person',
-    mascotas: 'personality',
-    gente_tecnologica: 'personality',
-    para_videojugadores: 'personality',
-    deportistas: 'personality',
-    vidaconsciente: 'personality',
-    viajeros: 'personality',
-    cocinillas: 'personality',
-    creativos: 'personality',
-    nuevo_hogar: 'occasion',
-    nuevo_trabajo: 'occasion',
-    celebraciones: 'occasion',
-    amigo_invisible: 'occasion',
-    sin_ocasion_especial: 'occasion',
-    nueva_etapa: 'occasion',
-    quien_lo_tiene_todo: 'personality',
-    basicos_utiles: 'occasion'
-  };
 
   const standardProfileOrder = useMemo(
     () => Object.keys(styleGuide.profiles || {}),
@@ -75,18 +47,25 @@ function FilterBar({ onFilterChange, activeFilters }) {
       seen.add(profileId);
     });
 
-    giftsData.forEach((gift) => {
-      const profileId = getProfileIdFromGiftId(gift.id);
-      if (!profileId || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
-      const segment = profileSegmentById[profileId] || gift.tier;
-      if (!grouped[segment]) return;
+   giftsData.forEach((gift) => {
+  const profileId = getProfileIdFromGiftId(gift.id);
 
-      grouped[segment].push({
-        id: profileId,
-        label: profileDisplayLabels[profileId] || gift.recipient || profileId
-      });
-      seen.add(profileId);
-    });
+  if (!profileId || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
+
+  const segment = profileSegmentById[profileId];
+
+  if (!segment) return;
+
+  grouped[segment].push({
+    id: profileId,
+    label:
+      profileDisplayLabels[profileId] ||
+      styleGuide.profiles?.[profileId]?.title ||
+      profileId,
+  });
+
+  seen.add(profileId);
+});
 
     return grouped;
   }, [giftsData, standardProfileOrder]);

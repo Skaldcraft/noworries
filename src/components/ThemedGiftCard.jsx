@@ -36,10 +36,6 @@ export default function ThemedGiftCard({ gift }) {
 
       <h3 className="themed-gift-card__title">{displayTitle}</h3>
 
-      {gift.fitSnippet && (
-        <p className="themed-gift-card__snippet">{gift.fitSnippet}</p>
-      )}
-
       <a
         href={amazonUrl}
         target="_blank"
