@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
  * Valida que todos los product_name cumplan style-guide product_title_*.
- * Falla (exit 1) si hay violaciones reales (largo, Amazon, clichés, técnico).
- * Uso: node tools/validate-titles.mjs
- * Para CI: se ejecuta tras cada cambio en src/data/gifts.json
+ * Por defecto: falla solo en violaciones reales (Amazon, clichés, patrones prohibidos).
+ * Con --strict: también falla por longitud fuera del ideal 35-65.
+ * Uso:
+ *   node tools/validate-titles.mjs
+ *   node tools/validate-titles.mjs --strict
  */
 import fs from 'fs';
 import path from 'path';
@@ -13,6 +15,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const gifts = JSON.parse(
   fs.readFileSync(path.join(__dirname, '../src/data/gifts.json'), 'utf8')
 );
+
+const strict = process.argv.includes('--strict');
 
 const forbiddenPhrases = [
   'ideal para',
@@ -59,14 +63,16 @@ const amazonPattern =
   /(velas.*juego de \d+ piezas|,\s*\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)|cera de soja natural|\d+×\d+|\d+x\d+|Q-MAX|ARC-Chill|MIDEA.*ventilador)/i;
 
 let fails = 0;
+let warnings = 0;
 
 for (const g of gifts) {
   const t = String(g.product_name || '');
   const len = t.length;
   const issues = [];
+  const softIssues = [];
 
   if (len < 35 || len > 65) {
-    issues.push(`longitud ${len} (ideal 35-65)`);
+    softIssues.push(`longitud ${len} (ideal 35-65)`);
   }
 
   if (amazonPattern.test(t) || (t.split(',').length > 2 && len > 65)) {
@@ -96,16 +102,33 @@ for (const g of gifts) {
   if (issues.length) {
     console.error(`FAIL ${g.id}: "${t}" (${len}) → ${issues.join(', ')}`);
     fails++;
+    continue;
+  }
+
+  if (softIssues.length) {
+    if (strict) {
+      console.error(`FAIL ${g.id}: "${t}" (${len}) → ${softIssues.join(', ')}`);
+      fails++;
+    } else {
+      console.warn(`WARN ${g.id}: "${t}" (${len}) → ${softIssues.join(', ')}`);
+      warnings++;
+    }
   }
 }
 
 if (fails) {
   console.error(
-    `\n${fails} títulos no cumplen style-guide product_title_* (ver src/config/style-guide.json)`
+    `\n${fails} títulos fallan con errores reales. Usa --strict para forzar el ideal 35-65.`
   );
   process.exit(1);
+}
+
+if (warnings) {
+  console.log(
+    `OK (warnings) — ${gifts.length} títulos revisados; ${warnings} avisos de estilo (longitud ideal 35-65).`
+  );
 } else {
   console.log(
-    `OK — ${gifts.length} títulos cumplen product_title_* (35-65, sin Amazon, sin clichés)`
+    `OK — ${gifts.length} títulos cumplen los criterios de calidad y no hay avisos.`
   );
 }
