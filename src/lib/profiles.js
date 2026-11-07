@@ -67,6 +67,106 @@ export const profiles = {
     name: 'papa',
     context: 'rutina útil',
     keywords: ['práctico', 'calidad', 'uso real', 'detalle']
+  },
+  bebes: {
+    name: 'bebes',
+    context: 'primeros meses en casa',
+    keywords: ['práctico', 'descanso', 'cuidado', 'rutina nueva']
+  },
+  ninos: {
+    name: 'ninos',
+    context: 'tiempo de juego',
+    keywords: ['curiosidad', 'creatividad', 'jugar de verdad', 'sin pantallas']
+  },
+  adolescentes: {
+    name: 'adolescentes',
+    context: 'su espacio y sus aficiones',
+    keywords: ['autenticidad', 'tecnología', 'accesorios', 'coleccionismo']
+  },
+  abuelos: {
+    name: 'abuelos',
+    context: 'confort diario',
+    keywords: ['sencillez', 'comodidad', 'cariño', 'aficiones']
+  },
+  mejor_amigo: {
+    name: 'mejor_amigo',
+    context: 'complicidad entre amigos',
+    keywords: ['personalidad', 'humor', 'capricho', 'complicidad']
+  },
+  companeros: {
+    name: 'companeros',
+    context: 'entorno de trabajo',
+    keywords: ['profesional', 'discreto', 'escritorio', 'sin pasarse']
+  },
+  deportistas: {
+    name: 'deportistas',
+    context: 'entrenamiento y recuperación',
+    keywords: ['rendimiento', 'recuperación', 'comodidad', 'uso real']
+  },
+  viajeros: {
+    name: 'viajeros',
+    context: 'viajes y escapadas',
+    keywords: ['comodidad', 'organización', 'equipaje', 'detalles útiles']
+  },
+  mascotas: {
+    name: 'mascotas',
+    context: 'día a día con su mascota',
+    keywords: ['cuidado', 'paseos', 'complicidad', 'dueños']
+  },
+  cocinillas: {
+    name: 'cocinillas',
+    context: 'cocina en casa',
+    keywords: ['repertorio', 'técnica', 'utensilios', 'probar cosas nuevas']
+  },
+  creativos: {
+    name: 'creativos',
+    context: 'tiempo de creación y lectura',
+    keywords: ['inspiración', 'materiales', 'lectura', 'personalidad']
+  },
+  videojugadores: {
+    name: 'videojugadores',
+    context: 'su setup',
+    keywords: ['setup', 'periféricos', 'experiencia de juego', 'calidad']
+  },
+  tecnologicos: {
+    name: 'tecnologicos',
+    context: 'su espacio de trabajo y gadgets',
+    keywords: ['gadgets', 'periféricos', 'mejora real', 'criterio']
+  },
+  vidaconsciente: {
+    name: 'vidaconsciente',
+    context: 'rutina de autocuidado',
+    keywords: ['autocuidado', 'bienestar', 'natural', 'consciente']
+  },
+  amigo_invisible: {
+    name: 'amigo_invisible',
+    context: 'sorteo con presupuesto ajustado',
+    keywords: ['presupuesto ajustado', 'intención', 'original', 'utilidad']
+  },
+  celebraciones: {
+    name: 'celebraciones',
+    context: 'fiesta o cumpleaños',
+    keywords: ['celebración', 'ilusión', 'originalidad', 'momento especial']
+  },
+  nueva_etapa: {
+    name: 'nueva_etapa',
+    context: 'cambio de etapa',
+    keywords: ['cambio', 'significado', 'recuerdo', 'nuevo comienzo']
+  },
+  detalle: {
+    name: 'detalle',
+    context: 'sin motivo especial',
+    keywords: ['espontáneo', 'práctico', 'bonito', 'sin compromiso']
+  },
+  basicos_utiles: {
+    name: 'basicos_utiles',
+    context: 'uso diario',
+    keywords: ['práctico', 'acierto fácil', 'organización', 'siempre útil']
+  },
+  quien_lo_tiene_todo: {
+    name: 'quien_lo_tiene_todo',
+    context: 'persona difícil de sorprender',
+    keywords: ['originalidad', 'sorpresa', 'personalidad', 'lo inesperado']
   }
 };
 

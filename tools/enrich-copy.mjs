@@ -28,6 +28,7 @@ const FORBIDDEN_PHRASES = [
   'es una buena elección',
 ];
 
+// MEJORA 1: Agregar más patrones genéricos para detectar variaciones
 const GENERIC_COPY_PATTERNS = [
   /encaja bien/i,
   /porque encaja/i,
@@ -39,6 +40,13 @@ const GENERIC_COPY_PATTERNS = [
   /perfecto para/i,
   /excelente compra/i,
   /gran opción/i,
+  // Nuevos patrones para detectar copy de DEFAULT_FACTS
+  /tiene una propuesta útil/i,
+  /propuesta útil y muy clara/i,
+  /suma confianza por su reputación/i,
+  /experiencia de uso es más cómoda/i,
+  /sin caer en el gasto innecesario/i,
+  /no hace falta más que/i,
 ];
 
 function parseArgs(argv) {
@@ -64,12 +72,22 @@ function normalizeText(value = '') {
     .trim();
 }
 
-function validateCopy(copy = '') {
+// MEJORA 2: Validación mejorada que detecta título repetido y contenido genérico
+function validateCopy(copy = '', productName = '') {
   const text = normalizeText(copy);
   const issues = [];
 
   if (!text || text.length < 40) {
     issues.push('copy demasiado corto');
+  }
+
+  // Detectar si el título completo del producto aparece en el copy
+  if (productName) {
+    const titleNorm = normalizeText(productName).toLowerCase();
+    const copyLower = text.toLowerCase();
+    if (titleNorm.length > 20 && copyLower.includes(titleNorm)) {
+      issues.push('título repetido literalmente en copy');
+    }
   }
 
   for (const phrase of FORBIDDEN_PHRASES) {
@@ -91,82 +109,110 @@ function validateCopy(copy = '') {
   return issues;
 }
 
-function shouldRewrite(copy) {
-  if (!copy) return true;
-  const text = normalizeText(copy);
-  const badPatterns = [
-    /ideal para/i,
-    /sin complicaciones/i,
-    /para cualquier persona/i,
-    /encaja bien/i,
-    /porque encaja/i,
-    /relación calidad-precio/i,
-    /uso prolongado/i,
-    /mejor experiencia/i,
-    /excelente compra/i,
-    /perfecto para/i,
-  ];
-
-  return badPatterns.some((pattern) => pattern.test(text)) || validateCopy(text).length > 0;
-}
-
 function isWeakCopy(gift) {
   const justification = String(gift?.justification || '').trim();
   const whyItWorks = String(gift?.why_it_works || '').trim();
+  const productName = String(gift?.product_name || '').trim();
 
   return (
     !justification ||
     !whyItWorks ||
     justification.length < 100 ||
     whyItWorks.length < 100 ||
-    validateCopy(justification).length > 0 ||
-    validateCopy(whyItWorks).length > 0
+    validateCopy(justification, productName).length > 0 ||
+    validateCopy(whyItWorks, productName).length > 0
   );
 }
 
+// MEJORA 3: Agregar flags --rewrite y --verbose
 const args = parseArgs(process.argv.slice(2));
 const force = Boolean(args.force);
 const dryRun = Boolean(args['dry-run'] || args.dryRun);
+const rewrite = Boolean(args.rewrite);
+const verbose = Boolean(args.verbose || args.v);
 const onlyAsin = args.asin ? String(args.asin).trim() : null;
 
 const gifts = JSON.parse(fs.readFileSync(GIFTS_PATH, 'utf8'));
 let changed = 0;
+const processedItems = [];
 
+(async () => {
 for (const gift of gifts) {
   if (onlyAsin && gift.asin !== onlyAsin) continue;
 
-  const shouldProcess = force || Boolean(onlyAsin) || isWeakCopy(gift);
+  const wasWeakBefore = isWeakCopy(gift);
+  const shouldProcess = force || rewrite || Boolean(onlyAsin) || wasWeakBefore;
 
   if (!shouldProcess) continue;
 
-  const enriched = enrichGiftCopy(gift);
+let enriched = await enrichGiftCopy(gift);
+let candidateJustification = String(enriched.justification || '').trim();
+let candidateWhyItWorks = String(enriched.why_it_works || '').trim();
+let candidateSearchableText = String(enriched.searchable_text || '').trim();
 
-  const candidateJustification = String(enriched.justification || '').trim();
-  const candidateWhyItWorks = String(enriched.why_it_works || '').trim();
-  const candidateSearchableText = String(enriched.searchable_text || '').trim();
+let copyIssues = [
+  ...validateCopy(candidateJustification, gift.product_name),
+  ...validateCopy(candidateWhyItWorks, gift.product_name),
+];
 
-  const copyIssues = [
-    ...validateCopy(candidateJustification),
-    ...validateCopy(candidateWhyItWorks),
+if (copyIssues.length > 0 && !onlyAsin) {
+  if (verbose) console.log(`[enrich-copy] ${gift.asin} - Issues detected, forcing rewrite...`);
+  enriched = await enrichGiftCopy(gift, true);
+  candidateJustification = String(enriched.justification || '').trim();
+  candidateWhyItWorks = String(enriched.why_it_works || '').trim();
+  candidateSearchableText = String(enriched.searchable_text || '').trim();
+  copyIssues = [
+    ...validateCopy(candidateJustification, gift.product_name),
+    ...validateCopy(candidateWhyItWorks, gift.product_name),
   ];
+}
 
-  if (copyIssues.length > 0) {
-    continue;
+if (copyIssues.length > 0) {
+  if (verbose) {
+    console.log(`[enrich-copy] ${gift.asin} - SKIPPED (generated copy has issues): ${copyIssues.join(', ')}`);
   }
+  continue;
+}
 
   const isDifferent =
     candidateJustification !== String(gift.justification || '').trim() ||
     candidateWhyItWorks !== String(gift.why_it_works || '').trim() ||
     candidateSearchableText !== String(gift.searchable_text || '').trim();
 
-  if (isDifferent) {
+  // MEJORA 4: Forzar actualización en estos casos
+  // 1. Si fue débil ANTES pero ahora es mejor (isDifferent)
+  // 2. Si --rewrite está activado y isDifferent
+  // 3. Si --asin específico y fue débil
+  const shouldUpdate = isDifferent || (rewrite && onlyAsin && wasWeakBefore);
+
+  if (shouldUpdate) {
     Object.assign(gift, enriched);
     changed += 1;
+    processedItems.push({
+      asin: gift.asin,
+      id: gift.id,
+      wasWeak: wasWeakBefore,
+      isDifferent,
+    });
+    if (verbose) {
+      console.log(`[enrich-copy] ✓ ${gift.asin} - ${gift.id}`);
+      if (wasWeakBefore && isDifferent) {
+        console.log(`  └─ Copy débil regenerado exitosamente`);
+      }
+    }
+  } else if (verbose && wasWeakBefore) {
+    console.log(`[enrich-copy] ${gift.asin} - No hubo cambio (copy regenerado identico al anterior)`);
   }
 }
 
 if (dryRun) {
   console.log(`[enrich-copy] Dry run: ${changed} regalos se actualizarían.`);
+  if (verbose && processedItems.length > 0) {
+    console.log('[enrich-copy] Items affected:');
+    processedItems.forEach((item) => {
+      console.log(`  - ${item.asin}: ${item.id}`);
+    });
+  }
   process.exit(0);
 }
 
@@ -174,7 +220,20 @@ if (changed > 0) {
   const tmp = GIFTS_PATH + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(gifts, null, 2), 'utf8');
   fs.renameSync(tmp, GIFTS_PATH);
-  console.log(`[enrich-copy] ${changed} regalos actualizados.`);
+  console.log(`[enrich-copy] ✓ ${changed} regalos actualizados.`);
+  if (verbose) {
+    console.log('[enrich-copy] Items updated:');
+    processedItems.forEach((item) => {
+      const weak = item.wasWeak ? ' (was weak)' : '';
+      console.log(`  - ${item.asin}${weak}`);
+    });
+  }
 } else {
-  console.log('[enrich-copy] No hay cambios necesarios.');
-}
+  if (onlyAsin) {
+    console.log('[enrich-copy] El regalo específico no requiere cambios (posible copy óptimo).');
+    console.log('[enrich-copy] Usa --rewrite --asin <ASIN> para forzar regeneración.');
+  } else {
+    console.log('[enrich-copy] No hay cambios necesarios.');
+ }
+  }
+})();

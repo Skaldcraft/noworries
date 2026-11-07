@@ -1,6 +1,6 @@
 import styleGuide from '../config/style-guide-data.js';
-
 import { getProfileIdFromGiftId } from './profiles.js';
+import { generateCopyWithOllama } from './ollama-client.mjs';
 
 const DEFAULT_PROFILE_ID = 'sin_ocasion_especial';
 const HIGH_TICKET_RANGES = ['35-70', '70-150'];
@@ -201,11 +201,13 @@ function getAmazonFeatureSignals(gift) {
   if (!raw || PLACEHOLDER_RE.test(raw)) return [];
 
   return raw
+    .replace(/【[^】]*】/g, ' ')
     .replace(/\[[^\]]*\]/g, '')
     .replace(/https?:\/\/\S+/g, '')
-    .split(/[.;\n]+/)
+    .replace(/[（）()]/g, ' ')
+    .split(/[.;:\n]+/)
     .map((sentence) => normalizeText(sentence).replace(/^[-•*\s]+/, ''))
-    .filter((sentence) => sentence.length > 18)
+    .filter((sentence) => sentence.length > 20 && !/^\d+/.test(sentence))
     .slice(0, 4)
     .map((sentence) => sentence.charAt(0).toUpperCase() + sentence.slice(1));
 }
@@ -221,10 +223,10 @@ const DEFAULT_FACTS = {
     'Se adapta bien a la rutina y mejora la comodidad al usarlo a diario.',
     'Tiene un uso práctico muy claro y una sensación de calidad que acompaña cada salida.',
   ],
-  tech: [
-    'La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina.',
-    'La experiencia de uso es más cómoda y más fluida que la de productos más básicos.',
-    'Tiene una propuesta útil y muy clara para quienes buscan algo práctico y fiable.',
+   tech: [
+    'Funciona de inmediato, sin necesidad de configuraciones complicadas.',
+    'Resuelve un problema real del día a día con un desempeño fiable.',
+    'Gana con el tiempo: se convierte en algo indispensable en la rutina.',
   ],
   generic: [
     'Diseño práctico y cómodo para uso frecuente en la vida diaria.',
@@ -245,14 +247,27 @@ function inferProductDefaultFacts(gift) {
 // Generación del copy (justification / why_it_works)
 // ---------------------------------------------------------------------------
 
-function buildCopy(gift, focus = getProfileFocus(gift)) {
+async function buildCopy(gift, focus = getProfileFocus(gift)) {
   const item = firstNounPhrase(gift?.product_name);
   const { profile, useCase, keywords } = focus;
   const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
   const anchor = getProfileKeywordAnchor(keywords);
 
   const features = getAmazonFeatureSignals(gift);
+  
+  // Intentar generar con Ollama
+  const ollamaResult = await generateCopyWithOllama(gift, profile, useCaseText, features);
+  if (ollamaResult && ollamaResult.justification && ollamaResult.why_it_works) {
+    return {
+      justification: ollamaResult.justification,
+      whyItWorks: ollamaResult.why_it_works,
+      focus,
+    };
+  }
+  
+  // Fallback a templates si Ollama falla
   const defaults = inferProductDefaultFacts(gift);
+
   const [factA, factB, factC] = [0, 1, 2].map((i) => features[i] || defaults[i]);
   const a = lowerFirst(stripFinalPunctuation(factA));
   const b = lowerFirst(stripFinalPunctuation(factB));
@@ -311,27 +326,17 @@ export function rewriteGiftCopy(gift) {
   return { ...gift, justification, why_it_works: whyItWorks };
 }
 
-export function enrichGiftCopy(gift) {
-  // El copy se genera siempre desde los perfiles del style guide; no se reutiliza el copy anterior.
-  const { justification, whyItWorks, focus } = buildCopy(gift);
-
-  const searchableText = [
-    gift.product_name || '',
-    gift.recipient || '',
-    gift.descriptionShort || '',
-    Array.isArray(gift.searchTerms) ? gift.searchTerms.join(' ') : (gift.searchTerms || ''),
-    justification,
-    whyItWorks,
-    buildSearchableTail(gift, focus),
-  ].filter(Boolean).join(' ');
+export async function enrichGiftCopy(gift, forceRewrite = false) {
+  const result = await buildCopy(gift);
+  const searchableTail = buildSearchableTail(gift, result.focus);
 
   return {
-    ...gift,
-    justification,
-    why_it_works: whyItWorks,
-    searchable_text: searchableText,
+    justification: result.justification,
+    why_it_works: result.whyItWorks,
+    searchable_text: result.justification.substring(0, 200) + ' ' + searchableTail,
   };
 }
+
 
 // ---------------------------------------------------------------------------
 // Copy "útil" con perfil explícito (validado contra frases prohibidas)
