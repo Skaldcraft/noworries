@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { enrichGiftCopy } from '../src/lib/giftCopy.js';
+import { enrichGiftCopy } from '../src/lib/giftCopyAI.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GIFTS_PATH = path.join(__dirname, '..', 'src', 'data', 'gifts.json');

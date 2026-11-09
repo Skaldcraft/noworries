@@ -9,18 +9,20 @@
 //
 // "profile" puede ser el id del perfil ('papa'), su nombre visible ('papá'), un objeto { id | name } o, si no
 // se reconoce, un texto libre. Si no se reconoce, se intenta con gift.id (prefijo 'for-dad...').
-// Los perfiles se leen de src/lib/profiles.js (ruta propia con la variable de entorno PROFILES_MODULE).
+// Los perfiles se leen de src/lib/profiles.js (ruta propia: variable de entorno PROFILES_MODULE,
+// con ruta absoluta o URL file://).
 //
 // Devuelve { justification, why_it_works, searchable_text, seo } o null.
 //   seo = { keyword, meta_title, meta_description, summary, faq: [{ question, answer }, ...] } o null
 //   Dos llamadas al modelo: primero el texto, después los metadatos SEO a partir del texto ya validado.
 
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+// Sin imports de Node (node:path, node:url...): Vite empaqueta este archivo para el navegador
+// y esos módulos no existen allí. Las variables de entorno se leen de forma segura.
+const ENV = typeof process !== 'undefined' && process.env ? process.env : {};
 
-const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
-const DEBUG = process.env.OLLAMA_DEBUG === '1';
+const OLLAMA_URL = ENV.OLLAMA_URL || 'http://localhost:11434';
+const OLLAMA_MODEL = ENV.OLLAMA_MODEL || 'qwen2.5:7b';
+const DEBUG = ENV.OLLAMA_DEBUG === '1';
 
 const MAX_ATTEMPTS = 3;
 const REQUEST_TIMEOUT_MS = 180_000;
@@ -158,19 +160,32 @@ const SEGMENT_NOTES = {
   occasion: 'perfil por ocasión: no se conoce al destinatario; el texto habla de la ocasión y de cómo se recibirá el regalo, sin asumir edad ni género.',
 };
 
+// Notas propias para perfiles cuyo segmento en profiles.js no describe bien su situación.
+const PROFILE_NOTES = {
+  quien_lo_tiene_todo:
+    'perfil de persona difícil de sorprender: ya tiene casi todo, así que el texto se centra en la originalidad y en lo que quizá no tenga, sin asumir edad ni género.',
+};
+
 let profilesModule; // undefined = sin intentar; null = no disponible
+
+// Ruta absoluta (C:\\...\\profiles.js o /ruta/profiles.js) o URL file:// -> URL de módulo.
+function toModuleUrl(value) {
+  if (/^(file|https?):/i.test(value)) return new URL(value);
+  const normalized = value.replace(/\\/g, '/');
+  return new URL(encodeURI(/^[a-zA-Z]:/.test(normalized) ? `file:///${normalized}` : `file://${normalized}`));
+}
 
 async function loadProfilesModule() {
   if (profilesModule !== undefined) return profilesModule;
 
-  const candidates = process.env.PROFILES_MODULE
-    ? [pathToFileURL(path.resolve(process.env.PROFILES_MODULE))]
+  const candidates = ENV.PROFILES_MODULE
+    ? [toModuleUrl(ENV.PROFILES_MODULE)]
     : PROFILES_MODULE_CANDIDATES.map((rel) => new URL(rel, import.meta.url));
 
   const errors = [];
   for (const url of candidates) {
     try {
-      profilesModule = await import(url.href);
+      profilesModule = await import(/* @vite-ignore */ url.href);
       return profilesModule;
     } catch (error) {
       errors.push(error.message.split('\n')[0]);
@@ -235,7 +250,7 @@ async function buildProfileContext(profile, gift) {
     label,
     seoTitle,
     segment,
-    segmentNote: SEGMENT_NOTES[segment] || '',
+    segmentNote: PROFILE_NOTES[id] || SEGMENT_NOTES[segment] || '',
     gender: RECIPIENT_GENDER[id],
     context: info?.context || '',
     keywords: Array.isArray(info?.keywords) ? info.keywords : [],
@@ -304,7 +319,7 @@ ${profileLines}
 - Características: ${featuresList}${sourceBlock}
 ${editorialBlock}
 ENFOQUE DE ESTE TEXTO: ${angle}
-APERTURA DE "justification": empieza por ${opening}. No empieces con "Este" ni "Esta".
+APERTURA DE "justification": empieza por ${opening}. No empieces con "Este" ni "Esta" ni con el nombre del producto.
 APERTURA DE "why_it_works": empieza con una idea distinta a la de "justification".
 ${keywordBlock}
 INSTRUCCIONES:
@@ -566,6 +581,7 @@ function validate(raw, ctx) {
     if (words < min) problems.push(`${label} tiene ${words} palabras y necesita al menos ${min}`);
     if (words > max) problems.push(`${label} tiene ${words} palabras y no debe pasar de ${max}`);
     if (STARTS_WITH_DEMONSTRATIVE.test(text)) problems.push(`${label} empieza con "Este/Esta"; debe abrir con otra construcción`);
+    if (ctx.productName && openingKey('x', text) === openingKey('x', ctx.productName)) problems.push(`${label} empieza con el nombre del producto; debe abrir con otra construcción`);
     if (recentOpenings.includes(openingKey(field, text))) problems.push(`${label} abre igual que otro texto reciente; cambia el arranque`);
 
     problems.push(...commonProblems(label, text, knownNumbers));
@@ -729,6 +745,7 @@ export async function generateCopyWithOllama(gift, profile, useCase, features, e
     ],
     (raw) =>
       validate(raw, {
+        productName: gift.product_name,
         sourceCorpus,
         productWords,
         exampleTexts: [

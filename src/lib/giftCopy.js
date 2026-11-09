@@ -1,6 +1,5 @@
 import styleGuide from '../config/style-guide-data.js';
 import { getProfileIdFromGiftId } from './profiles.js';
-import { generateCopyWithOllama } from './ollama-client.mjs';
 
 const DEFAULT_PROFILE_ID = 'sin_ocasion_especial';
 const HIGH_TICKET_RANGES = ['35-70', '70-150'];
@@ -146,6 +145,7 @@ function getProfileFocus(gift) {
     useCase: 'para su rutina concreta',
     context: 'uso real y repetido',
     keywords,
+    fallback: true, // sin regla propia: no hay un "uso" fiable que pasar a un generador externo
   };
 }
 
@@ -247,25 +247,14 @@ function inferProductDefaultFacts(gift) {
 // Generación del copy (justification / why_it_works)
 // ---------------------------------------------------------------------------
 
-async function buildCopy(gift, focus = getProfileFocus(gift)) {
+/** Copy por plantillas: síncrono y sin dependencias de Node, apto para el navegador. */
+export function buildTemplateCopy(gift, focus = getProfileFocus(gift)) {
   const item = firstNounPhrase(gift?.product_name);
   const { profile, useCase, keywords } = focus;
   const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
   const anchor = getProfileKeywordAnchor(keywords);
 
   const features = getAmazonFeatureSignals(gift);
-  
-  // Intentar generar con Ollama
-  const ollamaResult = await generateCopyWithOllama(gift, profile, useCaseText, features);
-  if (ollamaResult && ollamaResult.justification && ollamaResult.why_it_works) {
-    return {
-      justification: ollamaResult.justification,
-      whyItWorks: ollamaResult.why_it_works,
-      focus,
-    };
-  }
-  
-  // Fallback a templates si Ollama falla
   const defaults = inferProductDefaultFacts(gift);
 
   const [factA, factB, factC] = [0, 1, 2].map((i) => features[i] || defaults[i]);
@@ -321,20 +310,44 @@ function buildSearchableTail(gift, focus) {
   ].filter(Boolean).join('. ');
 }
 
+/** Ensambla el resultado final (incluido searchable_text) a partir del copy ya generado. */
+export function finalizeGiftCopy(gift, { justification, whyItWorks, focus }) {
+  const searchableTail = buildSearchableTail(gift, focus);
+
+  return {
+    justification,
+    why_it_works: whyItWorks,
+    searchable_text: justification.substring(0, 200) + ' ' + searchableTail,
+  };
+}
+
+/** Datos que necesita un generador externo (p. ej. Ollama, desde tools/giftCopyAI.mjs). */
+export function getCopyInputs(gift) {
+  const { profileId } = getProfileStyleGuide(gift);
+  const focus = getProfileFocus(gift);
+
+  const raw = String(gift?.amazon_description || gift?.descriptionShort || gift?.description || '');
+  const sourceText = !raw || PLACEHOLDER_RE.test(raw)
+    ? ''
+    : normalizeText(raw.replace(/【[^】]*】/g, ' ').replace(/\[[^\]]*\]/g, '').replace(/https?:\/\/\S+/g, ''));
+
+  return {
+    focus,
+    profileId,
+    // Sin regla propia para el perfil se deja vacío, para que el generador use el contexto de profiles.js.
+    useCase: focus.fallback ? '' : String(focus.useCase || '').replace(/^para\s+/i, ''),
+    features: getAmazonFeatureSignals(gift),
+    sourceText,
+  };
+}
+
 export function rewriteGiftCopy(gift) {
-  const { justification, whyItWorks } = buildCopy(gift);
+  const { justification, whyItWorks } = buildTemplateCopy(gift);
   return { ...gift, justification, why_it_works: whyItWorks };
 }
 
-export async function enrichGiftCopy(gift, forceRewrite = false) {
-  const result = await buildCopy(gift);
-  const searchableTail = buildSearchableTail(gift, result.focus);
-
-  return {
-    justification: result.justification,
-    why_it_works: result.whyItWorks,
-    searchable_text: result.justification.substring(0, 200) + ' ' + searchableTail,
-  };
+export function enrichGiftCopy(gift, forceRewrite = false) {
+  return finalizeGiftCopy(gift, buildTemplateCopy(gift));
 }
 
 

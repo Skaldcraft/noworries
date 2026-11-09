@@ -8,6 +8,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { useGifts } from '@/hooks/useGifts';
 import { getGiftDetailByAsin } from '@/data/market-gifts';
+import { getGiftSeoByAsin } from '@/lib/giftSeo';
 import styleGuide from '@/config/style-guide-data.js';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
@@ -154,6 +155,7 @@ function ProductDetailPage() {
     const { gifts: giftsData, isLoading: giftsLoading } = useGifts();
     const [detailGift, setDetailGift] = useState(null);
     const [detailLoading, setDetailLoading] = useState(Boolean(asin));
+    const [seo, setSeo] = useState(null);
 
     useEffect(() => {
         if (!asin) {
@@ -187,6 +189,21 @@ function ProductDetailPage() {
         };
     }, [asin]);
 
+    useEffect(() => {
+        let active = true;
+        setSeo(null);
+
+        getGiftSeoByAsin(asin).then((entry) => {
+            if (active) {
+                setSeo(entry);
+            }
+        });
+
+        return () => {
+            active = false;
+        };
+    }, [asin]);
+
     const product = useMemo(() => {
         const baseGift = giftsData.find((item) => item.asin === asin);
 
@@ -202,6 +219,13 @@ function ProductDetailPage() {
     const profileId = product ? getProfileIdFromGiftId(product.id) : null;
     const profile = profileId ? styleGuide.profiles[profileId] : null;
     const productDescription = product ? `${product.justification || ''} ${product.why_it_works || ''}`.trim() : '';
+    // Metadatos SEO generados (src/data/gift-seo.json); sin ellos, se mantiene el comportamiento anterior.
+    // Con título SEO no se añade sufijo: ya ocupa hasta 60 caracteres. Para añadirlo, concaténalo aquí.
+    const metaTitle = seo?.meta_title || `${product?.product_name || ''} | noworries.gift`;
+    const metaDescription = seo?.meta_description || productDescription;
+    const ogTitle = seo?.meta_title || `${product?.product_name || ''} | Recomendación`;
+    const schemaDescription = seo?.summary || productDescription;
+    const faq = Array.isArray(seo?.faq) ? seo.faq.filter((item) => item?.question && item?.answer) : [];
     const profilePath = profileId ? `/perfil/${getProfileSlug(profileId)}` : '/';
     const productBadges = useMemo(
         () => getProductBadges(product),
@@ -237,7 +261,7 @@ function ProductDetailPage() {
         '@type': 'Product',
         name: product.product_name,
         sku: product.asin,
-        description: productDescription,
+        description: schemaDescription,
         url: canonicalUrl,
         image: product.image ? getImageUrl(product.image) : undefined,
         category: profile?.title,
@@ -311,11 +335,11 @@ function ProductDetailPage() {
     return (
         <>
             <Helmet>
-                <title>{product.product_name} | noworries.gift</title>
-                <meta name="description" content={productDescription} />
+                <title>{metaTitle}</title>
+                <meta name="description" content={metaDescription} />
                 <link rel="canonical" href={canonicalUrl} />
-                <meta property="og:title" content={`${product.product_name} | Recomendación`} />
-                <meta property="og:description" content={productDescription} />
+                <meta property="og:title" content={ogTitle} />
+                <meta property="og:description" content={metaDescription} />
                 <meta property="og:url" content={canonicalUrl} />
                 {product.image && <meta property="og:image" content={getImageUrl(product.image)} />}
                 <meta name="twitter:card" content="summary_large_image" />
@@ -435,6 +459,22 @@ function ProductDetailPage() {
                                         {(detailLoading || !product.why_it_works) ? 'Cargando explicación...' : product.why_it_works}
                                     </p>
                                 </div>
+
+                                {faq.length > 0 && (
+                                    <section className="bg-white rounded-3xl p-10 border border-[#E7E5E4] shadow-sm" aria-labelledby="faq-heading">
+                                        <h3 id="faq-heading" className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.2em] mb-6">
+                                            Preguntas frecuentes
+                                        </h3>
+                                        <dl className="space-y-6">
+                                            {faq.map((item) => (
+                                                <div key={item.question}>
+                                                    <dt className="text-[16px] font-bold text-[#1C1917] mb-2">{item.question}</dt>
+                                                    <dd className="text-[16px] text-[#57534E] leading-loose font-medium">{item.answer}</dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    </section>
+                                )}
 
                                 <div className="space-y-8 py-4">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">

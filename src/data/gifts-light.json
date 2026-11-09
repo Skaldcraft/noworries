@@ -617,12 +617,12 @@
   },
   {
     "id": "for-dad-15-35-210000-lux-12-modos-de-linterna-frontal-",
-    "recipient": "PAPA",
+    "recipient": "PARA PAPÁ",
     "emoji": "",
     "tier": "person",
     "price_range": "15-35",
     "asin": "B0D44YJBTG",
-    "product_name": "210000 Lux 12 Modos de Linterna Frontal Rojo Advertencia y Sensor",
+    "product_name": "Linterna Frontal con 12 Modos",
     "image": "/images/linterna-frontal-led.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
@@ -645,7 +645,7 @@
   },
   {
     "id": "for-dad-35-70-bosch-laser-de-lineas-cruzadas-quigo-plu",
-    "recipient": "PAPA",
+    "recipient": "PARA PAPÁ",
     "emoji": "",
     "tier": "person",
     "price_range": "35-70",
@@ -1006,7 +1006,7 @@
   },
   {
     "id": "for-grandparents-under15-calentador-manos",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "under15",
@@ -1051,7 +1051,7 @@
   },
   {
     "id": "for-grandparents-15-35-almohadilla-cervical",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "15-35",
@@ -1097,7 +1097,7 @@
   },
   {
     "id": "for-grandparents-15-35-lampara-cuello",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "15-35",
@@ -1142,7 +1142,7 @@
   },
   {
     "id": "for-grandparents-70-150-caja-regalo",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "70-150",
@@ -1458,7 +1458,7 @@
   },
   {
     "id": "for-kids-15-35-devir-codigo-secreto-con-imagenes",
-    "recipient": "NINOS",
+    "recipient": "PARA NIÑOS (5-12 AÑOS)",
     "emoji": "",
     "tier": "person",
     "price_range": "15-35",
@@ -1798,7 +1798,7 @@
   },
   {
     "id": "for-coworker-under15-calientatazas-usb",
-    "recipient": "PARA COMPAÑERO/A",
+    "recipient": "PARA COMPAÑEROS",
     "emoji": "👨‍💼👩‍💼",
     "tier": "person",
     "price_range": "under15",
@@ -1849,7 +1849,7 @@
   },
   {
     "id": "for-coworker-under15-soporte-movil",
-    "recipient": "PARA COMPAÑERO/A",
+    "recipient": "PARA COMPAÑEROS",
     "emoji": "👨‍💼👩‍💼",
     "tier": "person",
     "price_range": "under15",
@@ -1895,7 +1895,7 @@
   },
   {
     "id": "for-coworker-15-35-bialetti-tazas",
-    "recipient": "PARA COMPAÑERO/A",
+    "recipient": "PARA COMPAÑEROS",
     "emoji": "👨‍💼👩‍💼",
     "tier": "person",
     "price_range": "15-35",
@@ -1938,7 +1938,7 @@
   },
   {
     "id": "for-coworker-15-35-juego-3",
-    "recipient": "PARA COMPAÑERO/A",
+    "recipient": "PARA COMPAÑEROS",
     "emoji": "👨‍💼👩‍💼",
     "tier": "person",
     "price_range": "15-35",
@@ -1983,7 +1983,7 @@
   },
   {
     "id": "for-coworker-15-35-lampara-escritorio",
-    "recipient": "PARA COMPAÑERO/A",
+    "recipient": "PARA COMPAÑEROS",
     "emoji": "👨‍💼👩‍💼",
     "tier": "person",
     "price_range": "15-35",
@@ -2029,7 +2029,7 @@
   },
   {
     "id": "for-coworker-15-35-rocketbook-mini",
-    "recipient": "PARA COMPAÑERO/A",
+    "recipient": "PARA COMPAÑEROS",
     "emoji": "👨‍💼👩‍💼",
     "tier": "person",
     "price_range": "15-35",
@@ -2411,14 +2411,14 @@
   },
   {
     "id": "for-grandparents-under15-plantillas-gel",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "under15",
     "asin": "B0121JMG18",
     "product_name": "Impact plantillas de gel de masaje con refrigeración líquida",
     "profiles": [
-      "Para los abuelos"
+      "Para abuelos"
     ],
     "tag": "skaldcraft-21",
     "affiliate_url_format": "https://www.amazon.es/dp/B0121JMG18/?tag=skaldcraft-21",
@@ -4478,8 +4478,8 @@
   },
   {
     "id": "new-home-15-35-velas-aromaticas",
-    "recipient": "NUEVO HOGAR",
-    "emoji": "🏡",
+    "recipient": "NUEVA ETAPA",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0G69384QL",
@@ -4518,8 +4518,8 @@
   },
   {
     "id": "new-home-35-70-mesa-auxiliar",
-    "recipient": "NUEVO HOGAR",
-    "emoji": "🏡",
+    "recipient": "NUEVA ETAPA",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "35-70",
     "asin": "B09D7MPQTR",
@@ -4615,47 +4615,6 @@
       "detalle",
       "celebracion",
       "despedida"
-    ]
-  },
-  {
-    "id": "new-job-15-35-mini-bloc",
-    "recipient": "NUEVA ETAPA",
-    "emoji": "🌟",
-    "tier": "occasion",
-    "price_range": "15-35",
-    "asin": "B0DP3JFY1Q",
-    "product_name": "Mini bloc de notas reutilizable negro",
-    "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0DP3JFY1Q/?tag=skaldcraft-21",
-    "image": "/images/minibloc.webp",
-    "classification": {
-      "primary_profile": "nueva_etapa",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "trabajo",
-        "escritorio"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "bajo",
-      "novelty_level": "medio",
-      "practicality_level": "alto",
-      "perceived_value_level": "medio",
-      "premium_level": "bajo",
-      "editorial_note": "Encaja mejor como regalo práctico y con intención para un arranque profesional o académico."
-    },
-    "derived": {
-      "editorial_slot": "practico"
-    },
-    "searchTerms": [
-      "mini",
-      "bloc",
-      "notas",
-      "reutilizable"
-    ],
-    "bannerThemes": [
-      "practico",
-      "trabajo",
-      "detalle"
     ]
   },
   {
@@ -4756,7 +4715,7 @@
   },
   {
     "id": "for-grandparents-15-35-humidificador-ultrasonico",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "15-35",
@@ -5287,7 +5246,7 @@
   },
   {
     "id": "for-grandparents-70-150-climatizador-evaporativo",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "70-150",
@@ -5342,8 +5301,8 @@
   },
   {
     "id": "new-home-15-35-cortinas-opacas",
-    "recipient": "NUEVO HOGAR",
-    "emoji": "🏡",
+    "recipient": "NUEVA ETAPA",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0BYNK13FN",
@@ -5617,7 +5576,7 @@
   },
   {
     "id": "for-grandparents-35-70-ventilador-camping",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "35-70",
@@ -5866,7 +5825,7 @@
   },
   {
     "id": "for-grandparents-15-35-sombrilla-uv-encaje",
-    "recipient": "PARA LOS ABUELOS",
+    "recipient": "PARA ABUELOS",
     "emoji": "👴👵",
     "tier": "person",
     "price_range": "15-35",
@@ -5936,8 +5895,8 @@
   },
   {
     "id": "new-home-15-35-estores-opacos",
-    "recipient": "NUEVO HOGAR",
-    "emoji": "🏡",
+    "recipient": "NUEVA ETAPA",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0GJQ78V2B",
@@ -6697,7 +6656,7 @@
   },
   {
     "id": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa",
-    "recipient": "BASICOS UTILES",
+    "recipient": "BÁSICOS ÚTILES",
     "emoji": "",
     "tier": "person",
     "price_range": "35-70",
@@ -6720,18 +6679,18 @@
       "practicality_level": "alto",
       "perceived_value_level": "alto",
       "premium_level": "medio",
-      "editorial_note": "Regalo para BASICOS UTILES en rango 35-70"
+      "editorial_note": "Regalo para BÁSICOS ÚTILES en rango 35-70"
     }
   },
   {
     "id": "for-creative-persons-35-70-prensa-para-flores-secas-grande",
     "recipient": "CREATIVOS",
-    "emoji": "",
+    "emoji": "🎨",
     "tier": "person",
     "price_range": "35-70",
     "asin": "B0H9KBM1CD",
     "product_name": "Prensa Para Flores Secas Grande",
-    "image": "/images/",
+    "image": "/images/prensa-flores.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0H9KBM1CD/?tag=skaldcraft-21",
