@@ -67,106 +67,6 @@ export const profiles = {
     name: 'papa',
     context: 'rutina útil',
     keywords: ['práctico', 'calidad', 'uso real', 'detalle']
-  },
-  bebes: {
-    name: 'bebes',
-    context: 'primeros meses en casa',
-    keywords: ['práctico', 'descanso', 'cuidado', 'rutina nueva']
-  },
-  ninos: {
-    name: 'ninos',
-    context: 'tiempo de juego',
-    keywords: ['curiosidad', 'creatividad', 'jugar de verdad', 'sin pantallas']
-  },
-  adolescentes: {
-    name: 'adolescentes',
-    context: 'su espacio y sus aficiones',
-    keywords: ['autenticidad', 'tecnología', 'accesorios', 'coleccionismo']
-  },
-  abuelos: {
-    name: 'abuelos',
-    context: 'confort diario',
-    keywords: ['sencillez', 'comodidad', 'cariño', 'aficiones']
-  },
-  mejor_amigo: {
-    name: 'mejor_amigo',
-    context: 'complicidad entre amigos',
-    keywords: ['personalidad', 'humor', 'capricho', 'complicidad']
-  },
-  companeros: {
-    name: 'companeros',
-    context: 'entorno de trabajo',
-    keywords: ['profesional', 'discreto', 'escritorio', 'sin pasarse']
-  },
-  deportistas: {
-    name: 'deportistas',
-    context: 'entrenamiento y recuperación',
-    keywords: ['rendimiento', 'recuperación', 'comodidad', 'uso real']
-  },
-  viajeros: {
-    name: 'viajeros',
-    context: 'viajes y escapadas',
-    keywords: ['comodidad', 'organización', 'equipaje', 'detalles útiles']
-  },
-  mascotas: {
-    name: 'mascotas',
-    context: 'día a día con su mascota',
-    keywords: ['cuidado', 'paseos', 'complicidad', 'dueños']
-  },
-  cocinillas: {
-    name: 'cocinillas',
-    context: 'cocina en casa',
-    keywords: ['repertorio', 'técnica', 'utensilios', 'probar cosas nuevas']
-  },
-  creativos: {
-    name: 'creativos',
-    context: 'tiempo de creación y lectura',
-    keywords: ['inspiración', 'materiales', 'lectura', 'personalidad']
-  },
-  videojugadores: {
-    name: 'videojugadores',
-    context: 'su setup',
-    keywords: ['setup', 'periféricos', 'experiencia de juego', 'calidad']
-  },
-  tecnologicos: {
-    name: 'tecnologicos',
-    context: 'su espacio de trabajo y gadgets',
-    keywords: ['gadgets', 'periféricos', 'mejora real', 'criterio']
-  },
-  vidaconsciente: {
-    name: 'vidaconsciente',
-    context: 'rutina de autocuidado',
-    keywords: ['autocuidado', 'bienestar', 'natural', 'consciente']
-  },
-  amigo_invisible: {
-    name: 'amigo_invisible',
-    context: 'sorteo con presupuesto ajustado',
-    keywords: ['presupuesto ajustado', 'intención', 'original', 'utilidad']
-  },
-  celebraciones: {
-    name: 'celebraciones',
-    context: 'fiesta o cumpleaños',
-    keywords: ['celebración', 'ilusión', 'originalidad', 'momento especial']
-  },
-  nueva_etapa: {
-    name: 'nueva_etapa',
-    context: 'cambio de etapa',
-    keywords: ['cambio', 'significado', 'recuerdo', 'nuevo comienzo']
-  },
-  detalle: {
-    name: 'detalle',
-    context: 'sin motivo especial',
-    keywords: ['espontáneo', 'práctico', 'bonito', 'sin compromiso']
-  },
-  basicos_utiles: {
-    name: 'basicos_utiles',
-    context: 'uso diario',
-    keywords: ['práctico', 'acierto fácil', 'organización', 'siempre útil']
-  },
-  quien_lo_tiene_todo: {
-    name: 'quien_lo_tiene_todo',
-    context: 'persona difícil de sorprender',
-    keywords: ['originalidad', 'sorpresa', 'personalidad', 'lo inesperado']
   }
 };
 
@@ -180,29 +80,29 @@ export const profileDisplayLabels = Object.fromEntries(
 );
 
 export const profileSEOTitles = {
-  pareja: 'Regalos para tu pareja — ideas originales para sorprender de verdad',
+  pareja: 'Regalos para tu pareja — ideas que sorprenden de verdad',
   mama: 'Regalos para mamá — detalles con cariño que de verdad aciertan',
   papa: 'Regalos para papá — ideas prácticas, herramientas y caprichos',
-  bebes: 'Regalos para bebés y nuevos papás — ideas prácticas para los primeros meses',
-  ninos: 'Regalos para niños de 5 a 12 años — juguetes y experiencias que enganchan',
+  bebes: 'Regalos para bebés y nuevos papás — ideas prácticas',
+  ninos: 'Regalos para niños de 5 a 12 años — juegos que enganchan',
   adolescentes: 'Regalos para adolescentes — ideas que no parecen de mayor',
   abuelos: 'Regalos para abuelos — detalles con cariño y mucho uso',
-  mejor_amigo: 'Regalos para tu mejor amigo o amiga — con personalidad y sin protocolo',
-  companeros: 'Regalos para compañeros de trabajo — sin pasarse ni quedarse corto',
-  deportistas: 'Regalos para deportistas — accesorios que mejoran el rendimiento y la recuperación',
+  mejor_amigo: 'Regalos para tu mejor amigo/a — con personalidad',
+  companeros: 'Regalos para compañeros de trabajo — sin pasarte',
+  deportistas: 'Regalos para deportistas — rendimiento y recuperación',
   viajeros: 'Regalos para viajeros — gadgets y accesorios para viajar mejor',
   tecnologicos: 'Regalos para tecnológicos — gadgets y periféricos de calidad real',
   videojugadores: 'Regalos para gamers — periféricos, setup y coleccionables gaming',
-  cocinillas: 'Regalos para cocinillas — utensilios y accesorios que amplían el repertorio',
-  creativos: 'Regalos para creativos y lectores — materiales, libros y objetos con alma',
+  cocinillas: 'Regalos para cocinillas — utensilios que inspiran',
+  creativos: 'Regalos para creativos y lectores — libros y materiales',
   mascotas: 'Regalos para pet lovers — ideas para perros, gatos y sus dueños',
-  vidaconsciente: 'Regalos de bienestar y autocuidado — ideas para quienes cuidan su cuerpo, su mente y el planeta',
-  quien_lo_tiene_todo: 'Regalos para quien lo tiene todo — ideas originales para personas difíciles de sorprender',
-  amigo_invisible: 'Regalos para amigo invisible — ideas originales con presupuesto ajustado',
-  detalle: 'Regalos sin ocasión especial — un detalle bonito sin necesitar motivo',
-  celebraciones: 'Regalos para celebraciones — ideas para cumpleaños, fiestas y ocasiones especiales',
-  nueva_etapa: 'Regalos para una nueva etapa — para despedidas, ascensos y cambios que se celebran',
-  basicos_utiles: 'Regalos básicos y útiles — cosas que se usan todos los días y siempre se agradecen',
+  vidaconsciente: 'Regalos de bienestar y autocuidado — cuerpo y mente',
+  quien_lo_tiene_todo: 'Regalos para quien lo tiene todo — ideas originales',
+  amigo_invisible: 'Regalos para amigo invisible — con poco presupuesto',
+  detalle: 'Regalos sin ocasión especial — un detalle sin motivo',
+  celebraciones: 'Regalos para celebraciones — fiestas y cumpleaños',
+  nueva_etapa: 'Regalos para una nueva etapa — despedidas y cambios',
+  basicos_utiles: 'Regalos básicos y útiles — lo que se usa cada día',
 };
 
 export const profileMetaDescriptions = {
@@ -359,9 +259,9 @@ export const profileSegmentById = {
 // Mapa de compatibilidad: taxonomía anterior → nueva
 // Registro de cambios para mantener reversibilidad durante la migración.
 export const taxonomyChangeLog = {
-  // Antes 'personality' (Características) → ahora sin segmento (ruta especial)
-  basicos_utiles: { oldSegment: 'personality', newSegment: null, reason: 'ruta especial destacada: "El detalle funcional" / "Ideas que resuelven y muestran atención"' },
-  quien_lo_tiene_todo: { oldSegment: 'personality', newSegment: null, reason: 'acceso destacado: resolver el caso de regalar a alguien difícil de sorprender' },
+  // basicos_utiles pasa de 'personality' (Características) a 'occasion' (ruta especial); quien_lo_tiene_todo mantiene 'personality'
+  basicos_utiles: { oldSegment: 'personality', newSegment: 'occasion', reason: 'ruta especial destacada: "El detalle funcional" / "Ideas que resuelven y muestran atención"' },
+  quien_lo_tiene_todo: { oldSegment: 'personality', newSegment: 'personality', reason: 'acceso destacado: resolver el caso de regalar a alguien difícil de sorprender; mantiene su segmento' },
   // Fusionado en bebes
   nuevos_papis: { oldSegment: 'person', newSegment: 'bebes', reason: 'fusionado en bebes: mismo contexto de compra e intención de búsqueda' },
   // Fusionado en detalle
@@ -412,9 +312,9 @@ export const relatedProfilesMap = {
   quien_lo_tiene_todo: ['basicos_utiles', 'detalle', 'pareja'],
   amigo_invisible: ['companeros', 'celebraciones', 'detalle'],
   celebraciones: ['mejor_amigo', 'nueva_etapa', 'detalle'],
-  detalle: ['creativos', 'mejor_amigo', 'basicos_utiles', 'quien_lo_tiene_todo'],
-  nueva_etapa: ['celebraciones', 'companeros', 'viajeros', 'basicos_utiles'],
-  basicos_utiles: ['detalle', 'quien_lo_tiene_todo', 'papa', 'celebraciones'],
+  detalle: ['mejor_amigo', 'basicos_utiles', 'quien_lo_tiene_todo'],
+  nueva_etapa: ['celebraciones', 'companeros', 'basicos_utiles'],
+  basicos_utiles: ['detalle', 'quien_lo_tiene_todo', 'papa'],
 };
 
 // Perfiles agregados: agrupan productos de varios perfiles internos
@@ -428,7 +328,20 @@ const profileSlugOverrides = {
   mascotas: 'amantes-de-los-animales',
 };
 
-export const getProfileSlug = (profileId) => profileSlugOverrides[profileId] || profileId;
+// Slug de URL: minúsculas y guiones (nunca guiones bajos). Los overrides tienen prioridad.
+export const getProfileSlug = (profileId) =>
+  profileSlugOverrides[profileId]
+  || (typeof profileId === 'string' ? profileId.replace(/_/g, '-') : profileId);
+
+const slugToProfileId = new Map(
+  [...new Set(Object.values(idToProfileMap))].map((profileId) => [getProfileSlug(profileId), profileId])
+);
+
+/** Inverso de getProfileSlug. Acepta también la forma antigua con guion bajo para poder redirigirla. */
+export const getProfileIdFromSlug = (slug) => {
+  const key = String(slug || '').trim().toLowerCase();
+  return slugToProfileId.get(key) || slugToProfileId.get(key.replace(/_/g, '-')) || null;
+};
 
 export const normalizeProfileId = (profileId) =>
   LEGACY_PROFILE_ALIASES[profileId] || profileId;

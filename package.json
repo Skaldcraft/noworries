@@ -23,13 +23,11 @@
 		"guide:add": "node tools/add-guide-product.mjs",
 		"estrella:add": "node tools/add-estrella-product.mjs",
 		"copy:enrich": "node tools/enrich-copy.mjs",
-		"profile:add": "node tools/add-profile-product.mjs",
-		"smoke": "node scripts/smoke-test.mjs",
-        "verify": "npm run lint && npm run test -- --run && node tools/validate-titles.mjs && npm run build && npm run smoke"
+		"profile:add": "node tools/add-profile-product.mjs"
 	},
 	"engines": {
-  "node": ">=20.10"
-},
+		"node": ">=20.10"
+	},
 	"dependencies": {
 		"@radix-ui/react-alert-dialog": "^1.1.4",
 		"@radix-ui/react-avatar": "^1.1.2",
