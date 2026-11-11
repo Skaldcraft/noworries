@@ -1,5 +1,16 @@
 import styleGuide from '../config/style-guide-data.js';
+
 import { getProfileIdFromGiftId } from './profiles.js';
+
+// Prioridad del copy (justification / why_it_works): IA (Ollama) > plantilla.
+// `copy_source` en cada regalo indica quién escribió el texto actual:
+//   'ai' | 'manual' → protegido: la plantilla nunca lo pisa (solo con { force: true }).
+//   'template'      → generado por plantilla: se puede regenerar (p. ej. cuando Ollama escriba uno mejor).
+//   (sin marcar)    → texto anterior: se conserva si es válido; si falta o es inválido, la plantilla lo repone.
+const PROTECTED_COPY_SOURCES = new Set(['ai', 'manual']);
+// Restos de notas internas del style guide ("... . tono íntimo pero no explícito.") o puntuación rota.
+const COPY_LEAK_RE = /\.\s+[a-záéíóúñ]|(?<!\.)\.\.(?!\.)|La propuesta prioriza/;
+const MIN_COPY_LENGTH = 35;
 
 const DEFAULT_PROFILE_ID = 'sin_ocasion_especial';
 const HIGH_TICKET_RANGES = ['35-70', '70-150'];
@@ -145,7 +156,6 @@ function getProfileFocus(gift) {
     useCase: 'para su rutina concreta',
     context: 'uso real y repetido',
     keywords,
-    fallback: true, // sin regla propia: no hay un "uso" fiable que pasar a un generador externo
   };
 }
 
@@ -201,13 +211,11 @@ function getAmazonFeatureSignals(gift) {
   if (!raw || PLACEHOLDER_RE.test(raw)) return [];
 
   return raw
-    .replace(/【[^】]*】/g, ' ')
-    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\[[^\]]*\]|【[^】]*】/g, '')
     .replace(/https?:\/\/\S+/g, '')
-    .replace(/[（）()]/g, ' ')
-    .split(/[.;:\n]+/)
+    .split(/[.;\n]+/)
     .map((sentence) => normalizeText(sentence).replace(/^[-•*\s]+/, ''))
-    .filter((sentence) => sentence.length > 20 && !/^\d+/.test(sentence))
+    .filter((sentence) => sentence.length > 18)
     .slice(0, 4)
     .map((sentence) => sentence.charAt(0).toUpperCase() + sentence.slice(1));
 }
@@ -223,13 +231,13 @@ const DEFAULT_FACTS = {
     'Se adapta bien a la rutina y mejora la comodidad al usarlo a diario.',
     'Tiene un uso práctico muy claro y una sensación de calidad que acompaña cada salida.',
   ],
-   tech: [
-    'Funciona de inmediato, sin necesidad de configuraciones complicadas.',
-    'Resuelve un problema real del día a día con un desempeño fiable.',
-    'Gana con el tiempo: se convierte en algo indispensable en la rutina.',
+  tech: [
+    'La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina.',
+    'La experiencia de uso es más cómoda y más fluida que la de productos más básicos.',
+    'Tiene una propuesta útil y muy clara para quienes buscan algo práctico y fiable.',
   ],
   generic: [
-    'Diseño práctico y cómodo para uso frecuente en la vida diaria.',
+    'Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria.',
     'Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.',
     'Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual.',
   ],
@@ -237,7 +245,7 @@ const DEFAULT_FACTS = {
 
 function inferProductDefaultFacts(gift) {
   const name = plain(gift?.product_name);
-  if (/(thermo|botella|flask|vacuum|bottle)/.test(name)) return DEFAULT_FACTS.bottle;
+  if (/(thermo|termo|botella|flask|vacuum|bottle)/.test(name)) return DEFAULT_FACTS.bottle;
   if (/(organizador|organizer|caja|almohada|bolso|maleta|mochila|estuche)/.test(name)) return DEFAULT_FACTS.storage;
   if (/(auriculares|teclado|monitor|proyector|camara|sensor|wifi|bluetooth|usb)/.test(name)) return DEFAULT_FACTS.tech;
   return DEFAULT_FACTS.generic;
@@ -247,8 +255,7 @@ function inferProductDefaultFacts(gift) {
 // Generación del copy (justification / why_it_works)
 // ---------------------------------------------------------------------------
 
-/** Copy por plantillas: síncrono y sin dependencias de Node, apto para el navegador. */
-export function buildTemplateCopy(gift, focus = getProfileFocus(gift)) {
+function buildCopy(gift, focus = getProfileFocus(gift)) {
   const item = firstNounPhrase(gift?.product_name);
   const { profile, useCase, keywords } = focus;
   const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
@@ -256,7 +263,6 @@ export function buildTemplateCopy(gift, focus = getProfileFocus(gift)) {
 
   const features = getAmazonFeatureSignals(gift);
   const defaults = inferProductDefaultFacts(gift);
-
   const [factA, factB, factC] = [0, 1, 2].map((i) => features[i] || defaults[i]);
   const a = lowerFirst(stripFinalPunctuation(factA));
   const b = lowerFirst(stripFinalPunctuation(factB));
@@ -264,7 +270,7 @@ export function buildTemplateCopy(gift, focus = getProfileFocus(gift)) {
   const intro = pick(`${gift.id}-intro-${item}`, [
     `${item} es una buena opción para ${useCaseText} y ayuda a mantener ${anchor} en el día a día.`,
     `${item} entra muy bien en ${useCaseText} porque aporta utilidad real sin complicar la rutina.`,
-    `${item} destaca por su practicidad en ${useCaseText} y por ese punto de calidad que se nota en el uso diario.`,
+    `${item} destaca por su practicidad en ${useCaseText} y por ese punto de calidad que se nota con el tiempo.`,
     `${item} es una elección con criterio para ${useCaseText}: útil, claro en su propósito y fácil de aprovechar al día siguiente.`,
   ]);
 
@@ -281,7 +287,7 @@ export function buildTemplateCopy(gift, focus = getProfileFocus(gift)) {
   const whyItWorks = pick(`${gift.id}-why-${item}`, [
     `Es una compra con sentido para ${profile} porque ${a} y ${b}.`,
     `Lo que lo hace útil es que ${b} y que ${a}, algo que cuadra con la rutina de ${profile}.`,
-    `No hace falta más que ${b} para que este regalo siga teniendo sentido en la vida real de ${profile}.`,
+    `Lo que cuenta es que ${b}: por eso este regalo tiene sentido en la vida real de ${profile}.`,
   ]);
 
   const justification = [intro, detail, brandSentence, getBudgetFocus(gift.price_range, gift.id)];
@@ -310,46 +316,58 @@ function buildSearchableTail(gift, focus) {
   ].filter(Boolean).join('. ');
 }
 
-/** Ensambla el resultado final (incluido searchable_text) a partir del copy ya generado. */
-export function finalizeGiftCopy(gift, { justification, whyItWorks, focus }) {
-  const searchableTail = buildSearchableTail(gift, focus);
+function buildSearchableText(gift, justification, whyItWorks, focus) {
+  return [
+    gift.product_name || '',
+    gift.recipient || '',
+    gift.descriptionShort || '',
+    Array.isArray(gift.searchTerms) ? gift.searchTerms.join(' ') : (gift.searchTerms || ''),
+    justification,
+    whyItWorks,
+    buildSearchableTail(gift, focus),
+  ].filter(Boolean).join(' ');
+}
 
+/** ¿El copy actual es utilizable? (existe, no es trivial y no tiene restos de notas internas). */
+export function hasUsableCopy(gift) {
+  return [gift?.justification, gift?.why_it_works].every(
+    (text) => typeof text === 'string' && text.trim().length >= MIN_COPY_LENGTH && !COPY_LEAK_RE.test(text)
+  );
+}
+
+/** ¿Hay que conservar el copy actual y no sustituirlo por la plantilla? */
+export function shouldKeepCopy(gift) {
+  const hasText = [gift?.justification, gift?.why_it_works].every((text) => typeof text === 'string' && text.trim());
+  if (!hasText) return false;
+  if (PROTECTED_COPY_SOURCES.has(gift.copy_source)) return true;
+  return gift.copy_source !== 'template' && hasUsableCopy(gift);
+}
+
+/** Copy de plantilla (respaldo). Respeta el copy de IA o manual; `force` lo ignora. */
+export function rewriteGiftCopy(gift, { force = false } = {}) {
+  if (!force && shouldKeepCopy(gift)) return gift;
+  const { justification, whyItWorks } = buildCopy(gift);
+  return { ...gift, justification, why_it_works: whyItWorks, copy_source: 'template' };
+}
+
+export function enrichGiftCopy(gift, { force = false } = {}) {
+  if (!force && shouldKeepCopy(gift)) {
+    if (gift.searchable_text) return gift;
+    return {
+      ...gift,
+      searchable_text: buildSearchableText(gift, gift.justification, gift.why_it_works, getProfileFocus(gift)),
+    };
+  }
+
+  const { justification, whyItWorks, focus } = buildCopy(gift);
   return {
+    ...gift,
     justification,
     why_it_works: whyItWorks,
-    searchable_text: justification.substring(0, 200) + ' ' + searchableTail,
+    copy_source: 'template',
+    searchable_text: buildSearchableText(gift, justification, whyItWorks, focus),
   };
 }
-
-/** Datos que necesita un generador externo (p. ej. Ollama, desde tools/giftCopyAI.mjs). */
-export function getCopyInputs(gift) {
-  const { profileId } = getProfileStyleGuide(gift);
-  const focus = getProfileFocus(gift);
-
-  const raw = String(gift?.amazon_description || gift?.descriptionShort || gift?.description || '');
-  const sourceText = !raw || PLACEHOLDER_RE.test(raw)
-    ? ''
-    : normalizeText(raw.replace(/【[^】]*】/g, ' ').replace(/\[[^\]]*\]/g, '').replace(/https?:\/\/\S+/g, ''));
-
-  return {
-    focus,
-    profileId,
-    // Sin regla propia para el perfil se deja vacío, para que el generador use el contexto de profiles.js.
-    useCase: focus.fallback ? '' : String(focus.useCase || '').replace(/^para\s+/i, ''),
-    features: getAmazonFeatureSignals(gift),
-    sourceText,
-  };
-}
-
-export function rewriteGiftCopy(gift) {
-  const { justification, whyItWorks } = buildTemplateCopy(gift);
-  return { ...gift, justification, why_it_works: whyItWorks };
-}
-
-export function enrichGiftCopy(gift, forceRewrite = false) {
-  return finalizeGiftCopy(gift, buildTemplateCopy(gift));
-}
-
 
 // ---------------------------------------------------------------------------
 // Copy "útil" con perfil explícito (validado contra frases prohibidas)

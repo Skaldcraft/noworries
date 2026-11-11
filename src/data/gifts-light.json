@@ -616,6 +616,222 @@
     ]
   },
   {
+    "id": "for-dad-15-35-210000-lux-12-modos-de-linterna-frontal-",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0D44YJBTG",
+    "product_name": "Linterna Frontal con 12 Modos",
+    "image": "/images/linterna-frontal-led.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D44YJBTG/?tag=skaldcraft-21",
+    "amazon_description": "【Ángulo de Haz Largo y Ancho】Con 210000 Lux brillante led actualización alto lumen chip, la linterna frontal led alta potencia puede irradiar hasta 5085 pies (1550 m); El ángulo de irradiación de la linterna frontal recargable led puede alcanzar los 90 grados en modo de inundación y 30 grados en modo de proyector; La saturación es extremadamente alta, alcanza hasta 8000K y ofrece una sensación visual nítida【12 Modos de Luz y Sensor】La linterna de cabeza tiene 12 modos: Alto, medio y modos de estroboscópico para proyector y foco; Modo sensor,presione el botón superior durante 3 segundos para acceder a este modo y luego encienda y apague la luz frontal cabeza moviendo la mano a 15 cm del sensor derecho; Modo Adjustable Focus, cambiar entre",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo para PAPA en rango 15-35"
+    }
+  },
+  {
+    "id": "for-dad-15-35-kit-cuidado",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0CHDX1X2B",
+    "product_name": "Kit de cuidado para barba y afeitado diario",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CHDX1X2B/?tag=skaldcraft-21",
+    "image": "/images/kit-barba.webp",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "uso_diario",
+        "detalle"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo de cuidado personal que aporta un ángulo menos trillado dentro del perfil de papá."
+    },
+    "searchTerms": [
+      "papa",
+      "padre",
+      "regalo para hombre",
+      "cuidado",
+      "barba",
+      "cusmay"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "bienestar"
+    ],
+    "copy_source": "template"
+  },
+  {
+    "id": "for-dad-15-35-multiherramienta-acampar",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B08ZM2KC49",
+    "product_name": "Multiherramienta de acampar 16 en 1 con hacha",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B08ZM2KC49/?tag=skaldcraft-21",
+    "image": "/images/multiherramienta-acampar.webp",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "bricolaje",
+        "escapada"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo con chispa para perfiles de papá más manitas, campistas o de ir preparado."
+    },
+    "searchTerms": [
+      "multiherramienta 16 en 1",
+      "hacha supervivencia",
+      "alicates martillo",
+      "camping",
+      "regalo padre"
+    ],
+    "bannerThemes": [
+      "bricolaje",
+      "escapada",
+      "aire-libre"
+    ],
+    "copy_source": "template"
+  },
+  {
+    "id": "for-dad-15-35-termo-cafe",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0FGJWK9L6",
+    "product_name": "Termo de café compacto para llevar a todas partes",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FGJWK9L6/?tag=skaldcraft-21",
+    "image": "/images/termo-cafe.webp",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario",
+        "trabajo"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Objeto cotidiano que aporta valor desde el primer día y apenas genera fricción de compra."
+    },
+    "searchTerms": [
+      "papa",
+      "padre",
+      "regalo para hombre",
+      "termo",
+      "cafe",
+      "stanley",
+      "acero"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo"
+    ],
+    "copy_source": "template"
+  },
+  {
+    "id": "for-dad-35-70-bosch-laser-de-lineas-cruzadas-quigo-plu",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0CGXRFF6M",
+    "product_name": "Bosch Láser de Líneas Cruzadas Quigo Plus con trípode",
+    "image": "/images/laser-lineas.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CGXRFF6M/?tag=skaldcraft-21",
+    "amazon_description": "El Láser de Líneas Cruzadas Quigo Plus proyecta simultáneamente una línea láser horizontal y otra vertical e incluye marcadores en las líneas láser. Resultados exactos a una distancia máxima de 7 m, con una precisión de +/- 0,8 mm/m. Rango de nivelado: ± 4°. Ajuste preciso de la altura gracias al trípode incluido. Las líneas láser se enderezan automáticamente incluso cuando Quigo Plus se encuentra sobre superficies ligeramente irregulares. Sostenibilidad: nuestros productos presentan características sostenibles; consulta más detalles abajo. Incluye: Láser de líneas cruzadas Quigo Plus, trípode (1,1 m), 2 pilas AAA, regla de medida, manual de usuario, caja para e-commerce",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo para PAPA en rango 35-70"
+    }
+  },
+  {
+    "id": "for-dad-35-70-mini-compresor",
+    "recipient": "PARA PAPÁ",
+    "emoji": "👨",
+    "tier": "person",
+    "price_range": "35-70",
+    "asin": "B0CBBP8BQX",
+    "product_name": "Mini compresor de aire portátil para coche",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CBBP8BQX/?tag=skaldcraft-21",
+    "image": "/images/mini-compresor.webp",
+    "classification": {
+      "primary_profile": "papa",
+      "gift_type": "practico",
+      "use_contexts": [
+        "coche",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Herramienta con valor percibido fuerte porque evita un problema muy concreto y fácil de entender."
+    },
+    "searchTerms": [
+      "compresor aire",
+      "portatil",
+      "coche",
+      "neumaticos",
+      "papa"
+    ],
+    "bannerThemes": [
+      "practico",
+      "coche"
+    ],
+    "copy_source": "template"
+  },
+  {
     "id": "for-dad-70-150-caja-regalo",
     "recipient": "PARA PAPÁ",
     "emoji": "👨",
@@ -1399,6 +1615,34 @@
       "bebe",
       "practico"
     ]
+  },
+  {
+    "id": "for-kids-15-35-devir-codigo-secreto-con-imagenes",
+    "recipient": "PARA NIÑOS (5-12 AÑOS)",
+    "emoji": "👦👧",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B01N80CFXE",
+    "product_name": "Devir - Código Secreto con Imágenes",
+    "image": "/images/codigo-secreto.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B01N80CFXE/?tag=skaldcraft-21",
+    "amazon_description": "De 2 a 8 jugadores. Duración: 15 minutos. A partir de los 10 años. Idioma principal: español. Dimensiones del producto: 24,13 x 16,51 x 5,08 cm; 520 g. Edad recomendada por el fabricante: a partir de los 10 años. Opiniones de los clientes: 4,7 de 5 estrellas de 859 opiniones.",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Regalo para NINOS en rango 15-35"
+    }
   },
   {
     "id": "for-kids-35-70-kit-completo",
@@ -6549,12 +6793,11 @@
     "tier": "personality",
     "price_range": "15-35",
     "asin": "B07QJ7BTM5",
-    "product_name": "Secador de Zapatos Eléctrico de Alta Eficiencia",
+    "product_name": "Secador de zapatos eléctrico para calzado húmedo",
     "image": "/images/secador-zapatos.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B07QJ7BTM5/?tag=skaldcraft-21",
-    "amazon_description": "Descripción de prueba para validar classification",
     "classification": {
       "primary_profile": "quien_lo_tiene_todo",
       "gift_type": "accesorio",
@@ -6567,8 +6810,16 @@
       "practicality_level": "medio",
       "perceived_value_level": "alto",
       "premium_level": "medio",
-      "editorial_note": "Regalo para QUIEN LO TIENE TODO en rango 15-35"
-    }
+      "editorial_note": "Objeto cotidiano poco habitual que resuelve el calzado mojado y rara vez está ya en casa de quien lo tiene todo."
+    },
+    "searchTerms": [
+      "secador zapatos",
+      "calzado húmedo",
+      "secador eléctrico",
+      "regalo original",
+      "lluvia"
+    ],
+    "copy_source": "manual"
   },
   {
     "id": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa",
@@ -6600,7 +6851,7 @@
   },
   {
     "id": "for-creative-persons-35-70-prensa-para-flores-secas-grande",
-    "recipient": "CREATIVOS",
+    "recipient": "PARA CREATIVOS",
     "emoji": "🎨",
     "tier": "personality",
     "price_range": "35-70",
