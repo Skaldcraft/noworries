@@ -616,62 +616,6 @@
     ]
   },
   {
-    "id": "for-dad-15-35-210000-lux-12-modos-de-linterna-frontal-",
-    "recipient": "PARA PAPÁ",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B0D44YJBTG",
-    "product_name": "Linterna Frontal con 12 Modos",
-    "image": "/images/linterna-frontal-led.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D44YJBTG/?tag=skaldcraft-21",
-    "amazon_description": "【Ángulo de Haz Largo y Ancho】Con 210000 Lux brillante led actualización alto lumen chip, la linterna frontal led alta potencia puede irradiar hasta 5085 pies (1550 m); El ángulo de irradiación de la linterna frontal recargable led puede alcanzar los 90 grados en modo de inundación y 30 grados en modo de proyector; La saturación es extremadamente alta, alcanza hasta 8000K y ofrece una sensación visual nítida【12 Modos de Luz y Sensor】La linterna de cabeza tiene 12 modos: Alto, medio y modos de estroboscópico para proyector y foco; Modo sensor,presione el botón superior durante 3 segundos para acceder a este modo y luego encienda y apague la luz frontal cabeza moviendo la mano a 15 cm del sensor derecho; Modo Adjustable Focus, cambiar entre",
-    "classification": {
-      "primary_profile": "papa",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "medio",
-      "novelty_level": "medio",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para PAPA en rango 15-35"
-    }
-  },
-  {
-    "id": "for-dad-35-70-bosch-laser-de-lineas-cruzadas-quigo-plu",
-    "recipient": "PARA PAPÁ",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "35-70",
-    "asin": "B0CGXRFF6M",
-    "product_name": "Bosch Láser de Líneas Cruzadas Quigo Plus con trípode",
-    "image": "/images/laser-lineas.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0CGXRFF6M/?tag=skaldcraft-21",
-    "amazon_description": "El Láser de Líneas Cruzadas Quigo Plus proyecta simultáneamente una línea láser horizontal y otra vertical e incluye marcadores en las líneas láser. Resultados exactos a una distancia máxima de 7 m, con una precisión de +/- 0,8 mm/m. Rango de nivelado: ± 4°. Ajuste preciso de la altura gracias al trípode incluido. Las líneas láser se enderezan automáticamente incluso cuando Quigo Plus se encuentra sobre superficies ligeramente irregulares. Sostenibilidad: nuestros productos presentan características sostenibles; consulta más detalles abajo. Incluye: Láser de líneas cruzadas Quigo Plus, trípode (1,1 m), 2 pilas AAA, regla de medida, manual de usuario, caja para e-commerce",
-    "classification": {
-      "primary_profile": "papa",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "medio",
-      "novelty_level": "alto",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para PAPA en rango 35-70"
-    }
-  },
-  {
     "id": "for-dad-70-150-caja-regalo",
     "recipient": "PARA PAPÁ",
     "emoji": "👨",
@@ -812,7 +756,7 @@
   {
     "id": "for-best-friend-15-35-encendedor-zippo",
     "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "🔥",
+    "emoji": "👯‍♂️",
     "tier": "person",
     "price_range": "15-35",
     "asin": "B0764N3B64",
@@ -957,7 +901,7 @@
   {
     "id": "for-best-friend-70-150-brasero-exterior",
     "recipient": "PARA TU MEJOR AMIGO/A",
-    "emoji": "🔥",
+    "emoji": "👯‍♂️",
     "tier": "person",
     "price_range": "70-150",
     "asin": "B08MWPBDZ9",
@@ -1274,7 +1218,7 @@
     "id": "for-newparents-15-35-body-mama-bebe",
     "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
     "emoji": "👨‍🍼👩‍🍼",
-    "tier": "occasion",
+    "tier": "person",
     "price_range": "15-35",
     "asin": "B0F3D2D96L",
     "product_name": "Camiseta y body a juego para mamá y bebé",
@@ -1363,12 +1307,12 @@
     "id": "for-fitness-15-35-Barra-dominadas-puerta",
     "recipient": "PARA DEPORTISTAS",
     "emoji": "🏃‍♀️",
-    "tier": "occasion",
+    "tier": "personality",
     "price_range": "15-35",
     "asin": "B0C88MN138",
     "product_name": "Barra de dominadas sin taladrar para entrenar en casa",
     "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0C88MN138/?tag=skaldcraft-21",
     "image": "/images/barra-dominadas.webp",
     "profiles": [
       "Para deportistas"
@@ -1422,7 +1366,7 @@
     "id": "for-newparents-35-70-vigilabebes-audio",
     "recipient": "PARA BEBÉS / NUEVOS PAPÁS",
     "emoji": "👨‍🍼👩‍🍼",
-    "tier": "occasion",
+    "tier": "person",
     "price_range": "35-70",
     "asin": "B0BQ77KZJ8",
     "product_name": "Vigilabebés con audio nítido para noche tranquila",
@@ -1455,34 +1399,6 @@
       "bebe",
       "practico"
     ]
-  },
-  {
-    "id": "for-kids-15-35-devir-codigo-secreto-con-imagenes",
-    "recipient": "PARA NIÑOS (5-12 AÑOS)",
-    "emoji": "",
-    "tier": "person",
-    "price_range": "15-35",
-    "asin": "B01N80CFXE",
-    "product_name": "Devir - Código Secreto con Imágenes",
-    "image": "/images/codigo-secreto.webp",
-    "tag": "skaldcraft-21",
-    "marketplace": "www.amazon.es",
-    "affiliate_url_format": "https://www.amazon.es/dp/B01N80CFXE/?tag=skaldcraft-21",
-    "amazon_description": "De 2 a 8 jugadores. Duración: 15 minutos. A partir de los 10 años. Idioma principal: español. Dimensiones del producto: 24,13 x 16,51 x 5,08 cm; 520 g. Edad recomendada por el fabricante: a partir de los 10 años. Opiniones de los clientes: 4,7 de 5 estrellas de 859 opiniones.",
-    "classification": {
-      "primary_profile": "ninos",
-      "gift_type": "accesorio",
-      "use_contexts": [
-        "uso_diario"
-      ],
-      "effort_level": "pensado",
-      "risk_level": "medio",
-      "novelty_level": "medio",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para NINOS en rango 15-35"
-    }
   },
   {
     "id": "for-kids-35-70-kit-completo",
@@ -4781,7 +4697,7 @@
     "asin": "B0FCYT5P9R",
     "product_name": "Comprobador de pilas para saber cuáles sirven",
     "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FCYT5P9R/?tag=skaldcraft-21",
     "image": "/images/comprobador-pilas.webp",
     "profiles": [
       "Básicos útiles"
@@ -5633,7 +5549,7 @@
   {
     "id": "for-selfcare-35-70-sabana-bajera-bambu",
     "recipient": "VIDA CONSCIENTE",
-    "emoji": "🧘",
+    "emoji": "🧖",
     "tier": "personality",
     "price_range": "35-70",
     "asin": "B07MSD8TJL",
@@ -5697,7 +5613,7 @@
   {
     "id": "for-selfcare-35-70-manta-refrescante",
     "recipient": "VIDA CONSCIENTE",
-    "emoji": "🧘",
+    "emoji": "🧖",
     "tier": "personality",
     "price_range": "35-70",
     "asin": "B0F1C93ZSR",
@@ -6090,7 +6006,7 @@
     "id": "for-sinocasionespecial-15-35-cargador-solar-portatil",
     "recipient": "UN DETALLE SIN MÁS",
     "emoji": "🎁",
-    "tier": "personality",
+    "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0GTKBGLC6",
     "product_name": "Cargador solar portátil con linterna LED",
@@ -6209,7 +6125,7 @@
   {
     "id": "new-home-15-35-red-sombra",
     "recipient": "NUEVO HOGAR",
-    "emoji": "🏡",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0G6L9YSKM",
@@ -6587,7 +6503,7 @@
   {
     "id": "new-home-15-35-tira-led-ambilight",
     "recipient": "NUEVO HOGAR",
-    "emoji": "🏡",
+    "emoji": "🌟",
     "tier": "occasion",
     "price_range": "15-35",
     "asin": "B0DZ6BWJ9Z",
@@ -6629,8 +6545,8 @@
   {
     "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-de-prueba",
     "recipient": "PARA QUIEN LO TIENE TODO",
-    "emoji": "",
-    "tier": "person",
+    "emoji": "🪄",
+    "tier": "personality",
     "price_range": "15-35",
     "asin": "B07QJ7BTM5",
     "product_name": "Secador de Zapatos Eléctrico de Alta Eficiencia",
@@ -6657,8 +6573,8 @@
   {
     "id": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa",
     "recipient": "BÁSICOS ÚTILES",
-    "emoji": "",
-    "tier": "person",
+    "emoji": "🧲",
+    "tier": "occasion",
     "price_range": "35-70",
     "asin": "B0HGQH82M5",
     "product_name": "Glocusent Paquete de 2 luces de libro para leer en la cama",
@@ -6686,7 +6602,7 @@
     "id": "for-creative-persons-35-70-prensa-para-flores-secas-grande",
     "recipient": "CREATIVOS",
     "emoji": "🎨",
-    "tier": "person",
+    "tier": "personality",
     "price_range": "35-70",
     "asin": "B0H9KBM1CD",
     "product_name": "Prensa Para Flores Secas Grande",
