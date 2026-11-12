@@ -113,6 +113,8 @@ for (const [index, gift] of queue.entries()) {
 
   gift.justification = content.justification;
   gift.why_it_works = content.whyItWorks;
+  // Marca el origen para que la plantilla no pise este texto en ejecuciones posteriores.
+  if (content.copySource) gift.copy_source = content.copySource;
 
   if (content.seo) {
     seo[gift.asin] = { ...content.seo, generated_at: new Date().toISOString().slice(0, 10) };

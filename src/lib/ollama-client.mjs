@@ -1,5 +1,7 @@
 // Generación de textos de NoWorries con Ollama + Qwen2.5.
-// Configurable por entorno: OLLAMA_URL, OLLAMA_MODEL, OLLAMA_DEBUG=1 (muestra la respuesta bruta).
+// Configurable por entorno: OLLAMA_URL, OLLAMA_MODELS (lista separada por comas), OLLAMA_MODEL
+// (un único modelo; tiene prioridad sobre OLLAMA_MODELS), OLLAMA_DEBUG=1 (muestra la respuesta bruta).
+// Por defecto se prueban en orden qwen3:8b y, si no está instalado, qwen2.5:14b.
 //
 // generateCopyWithOllama(gift, profile, useCase, features, extra?)
 //   extra.sourceText       descripción de Amazon o artículo ya publicado (opcional)
@@ -21,7 +23,16 @@
 const ENV = typeof process !== 'undefined' && process.env ? process.env : {};
 
 const OLLAMA_URL = ENV.OLLAMA_URL || 'http://localhost:11434';
-const OLLAMA_MODEL = ENV.OLLAMA_MODEL || 'qwen2.5:7b';
+// Orden de preferencia: el primero que responda se usa para toda la ejecución.
+const DEFAULT_MODELS = ['qwen3:8b', 'qwen2.5:14b'];
+const OLLAMA_MODELS = (() => {
+  if (ENV.OLLAMA_MODEL) return [ENV.OLLAMA_MODEL];
+  const fromList = String(ENV.OLLAMA_MODELS || '')
+    .split(',')
+    .map((model) => model.trim())
+    .filter(Boolean);
+  return fromList.length ? fromList : DEFAULT_MODELS;
+})();
 const DEBUG = ENV.OLLAMA_DEBUG === '1';
 
 const MAX_ATTEMPTS = 3;
@@ -395,32 +406,54 @@ Responde solo con este JSON (válido, sin markdown):
 
 // --- Ollama ----------------------------------------------------------------
 
-async function callOllama(messages) {
-  const response = await fetch(`${OLLAMA_URL}/api/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    body: JSON.stringify({
-      model: OLLAMA_MODEL,
-      messages,
-      stream: false,
-      format: 'json',
-      keep_alive: '10m',
-      // En la API de Ollama los parámetros de muestreo van dentro de "options".
-      options: {
-        temperature: 0.5,
-        top_p: 0.9,
-        top_k: 40,
-        repeat_penalty: 1.1,
-        num_predict: 1024,
-        num_ctx: 6144,
-      },
-    }),
-  });
+// Avisos de modelos ausentes: una vez por ejecución, no por cada regalo.
+const missingModels = new Set();
 
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
-  return String(data.message?.content ?? '').trim();
+async function callOllama(messages) {
+  const tried = [];
+
+  // Se prueba la lista en orden y se usa el primer modelo que responda. Un 404 significa que el
+  // modelo no está instalado, así que se pasa al siguiente; el resto de errores (red, timeout,
+  // HTTP 5xx) se propagan porque afectan a cualquier modelo.
+  for (const model of OLLAMA_MODELS) {
+    tried.push(model);
+
+    const response = await fetch(`${OLLAMA_URL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      body: JSON.stringify({
+        model,
+        messages,
+        stream: false,
+        format: 'json',
+        keep_alive: '10m',
+        // En la API de Ollama los parámetros de muestreo van dentro de "options".
+        options: {
+          temperature: 0.5,
+          top_p: 0.9,
+          top_k: 40,
+          repeat_penalty: 1.1,
+          num_predict: 1024,
+          num_ctx: 6144,
+        },
+      }),
+    });
+
+    if (response.status === 404) {
+      if (!missingModels.has(model)) {
+        missingModels.add(model);
+        console.error(`[ollama-client] El modelo "${model}" no está instalado; se prueba el siguiente de la lista.`);
+      }
+      continue;
+    }
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    return String(data.message?.content ?? '').trim();
+  }
+
+  throw new Error(`ningún modelo disponible (probados: ${tried.join(', ')})`);
 }
 
 // Llama al modelo, valida y, si hay problemas, reenvía la lista para que reescriba.
