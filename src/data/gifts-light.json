@@ -1520,6 +1520,116 @@
     ]
   },
   {
+    "id": "for-fitness-15-35-bastones-senderismo",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0DPFQVN3X",
+    "product_name": "Bastones de senderismo plegables Anykuu (par)",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DPFQVN3X/?tag=skaldcraft-21",
+    "image": "/images/bastones-senderismo.webp",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "senderismo",
+        "escapada"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Regalo fácil de defender para senderistas porque mejora una afición concreta y se usa de verdad en ruta."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "searchTerms": [
+      "bastones",
+      "senderismo",
+      "plegables",
+      "anykuu"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "aire-libre",
+      "viaje"
+    ]
+  },
+  {
+    "id": "for-fitness-15-35-botella-acero-inoxidable",
+    "recipient": "PARA DEPORTISTAS",
+    "emoji": "🏃‍♀️",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B01MY09LEL",
+    "product_name": "Botella de acero con pajita para entreno diario",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B01MY09LEL/?tag=skaldcraft-21",
+    "image": "/images/botella-acero-inoxidable.webp",
+    "classification": {
+      "primary_profile": "deportistas",
+      "secondary_profiles": [
+        "viajeros",
+        "vidaconsciente"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "deporte",
+        "viaje",
+        "rutina"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Botella reutilizable de acero inoxidable con diseño funcional para hidratación diaria en deporte, viajes y rutina."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "deportistas",
+      "viajeros",
+      "vidaconsciente"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "entrenar",
+      "viajar",
+      "hidratacion"
+    ],
+    "searchTerms": [
+      "botella",
+      "agua",
+      "acero inoxidable",
+      "deporte",
+      "sport",
+      "hidratacion",
+      "reutilizable",
+      "super sparrow",
+      "pajita"
+    ],
+    "bannerThemes": [
+      "deporte",
+      "viaje",
+      "bienestar",
+      "verano"
+    ]
+  },
+  {
     "id": "for-fitness-15-35-Barra-dominadas-puerta",
     "recipient": "PARA DEPORTISTAS",
     "emoji": "🏃‍♀️",
@@ -1614,6 +1724,148 @@
     "bannerThemes": [
       "bebe",
       "practico"
+    ]
+  },
+  {
+    "id": "for-kids-15-35-lego-classic",
+    "recipient": "PARA NIÑOS (5-12 AÑOS)",
+    "emoji": "👦👧",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B00NVDP3ZU",
+    "product_name": "Caja de ladrillos Lego Classic para crear sin límites",
+    "profiles": [
+      "Para niños (5-12 años)"
+    ],
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00NVDP3ZU/?tag=skaldcraft-21",
+    "image": "/images/lego-classic.webp",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "casa",
+        "creacion"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Apuesta clarísima por recorrido y reuso: casi siempre gusta, casi siempre vuelve a salir y envejece muy bien en casa."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "juguete",
+      "infantil",
+      "nino",
+      "nina",
+      "chiquillo",
+      "colegio",
+      "lego",
+      "classic",
+      "caja",
+      "ladrillos"
+    ],
+    "bannerThemes": [
+      "juego",
+      "creatividad"
+    ]
+  },
+  {
+    "id": "for-kids-15-35-presas-escalada",
+    "recipient": "PARA NIÑOS (5-12 AÑOS)",
+    "emoji": "👦👧",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0D6FGGR79",
+    "product_name": "Presas de escalada de colores para jugar en casa",
+    "profiles": [
+      "Para niños (5-12 años)"
+    ],
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D6FGGR79/?tag=skaldcraft-21",
+    "image": "/images/piezas-escalada.webp",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "movimiento",
+        "juego"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja mejor cuando se quiere regalar actividad física y reto, con una personalidad más marcada que otros juguetes de uso inmediato."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
+    "searchTerms": [
+      "juguete",
+      "infantil",
+      "nino",
+      "nina",
+      "chiquillo",
+      "colegio",
+      "presas",
+      "escalada",
+      "multicolores"
+    ],
+    "bannerThemes": [
+      "juego",
+      "aire-libre",
+      "deporte"
+    ]
+  },
+  {
+    "id": "for-kids-15-35-tienda-campana-infantil",
+    "recipient": "PARA NIÑOS (5-12 AÑOS)",
+    "emoji": "👦👧",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0793RRQNH",
+    "product_name": "Tienda infantil plegable para juego y lectura",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0793RRQNH/?tag=skaldcraft-21",
+    "image": "/images/tienda-campana-infantil.webp",
+    "classification": {
+      "primary_profile": "ninos",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "juego",
+        "casa",
+        "aire_libre",
+        "creacion"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Un refugio portátil que se monta en segundos y convierte cualquier espacio en un mundo aparte. Ideal para días de lluvia o tardes al aire libre."
+    },
+    "searchTerms": [
+      "tienda campaña infantil",
+      "casa juegos niños",
+      "carpa infantil",
+      "tienda plegable niños",
+      "castillo princesa",
+      "zona juegos interior",
+      "tienda pop up infantil"
+    ],
+    "bannerThemes": [
+      "juego",
+      "creatividad",
+      "aire-libre",
+      "fiesta"
     ]
   },
   {
@@ -3527,6 +3779,332 @@
     ]
   },
   {
+    "id": "for-traveler-under15-botella-agua",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0DQ8JRWWM",
+    "product_name": "Botella plegable ligera para viaje y excursión",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DQ8JRWWM/?tag=skaldcraft-21",
+    "image": "/images/botella-plegable.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "ruta",
+        "viajar"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Tiene efecto hallazgo y se recuerda fácil por lo bien que resuelve agua y espacio en salidas o vuelos."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
+    ],
+    "searchTerms": [
+      "botella",
+      "agua",
+      "plegable",
+      "silicona",
+      "reutilizable",
+      "sostenible",
+      "sin plastico"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "aire-libre",
+      "practico"
+    ]
+  },
+  {
+    "id": "for-traveler-under15-candado-cable",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B07KBHNPLP",
+    "product_name": "Candado TSA con cable flexible y combinación",
+    "note": "En los aeropuertos de EE.UU. y en cualquier aeropuerto con destino a este país, la seguridad puede abrir tu maleta sin avisarte. Un candado TSA tiene una cerradura especial que solo ellos pueden abrir. El equipaje quedará protegido y podrán revisarlo sin romperte el candado.",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07KBHNPLP/?tag=skaldcraft-21",
+    "image": "/images/candados-tsa.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "seguridad",
+        "equipaje"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Pequeño, claro y realmente útil para cualquiera que viaje con cierta frecuencia y quiera ir más tranquilo."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
+    ],
+    "searchTerms": [
+      "candado",
+      "cable",
+      "combinacion",
+      "maleta",
+      "viaje",
+      "seguridad",
+      "tsa"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
+    ]
+  },
+  {
+    "id": "for-traveler-under15-portadocumentos-rfid",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0G7GVJ8TD",
+    "product_name": "Portadocumentos de cuello impermeable con RFID",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0G7GVJ8TD/?tag=skaldcraft-21",
+    "image": "/images/portadocumentos.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "seguridad",
+        "viajar"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Muy fácil de defender cuando se busca un regalo de viaje útil desde el primer control o trayecto con aglomeraciones."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "mundial-2026"
+    ],
+    "useCaseTags": [
+      "viajar"
+    ],
+    "searchTerms": [
+      "portadocumentos",
+      "cuello",
+      "rfid",
+      "pasaporte",
+      "viaje",
+      "impermeable",
+      "seguridad"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "practico"
+    ]
+  },
+  {
+    "id": "for-traveler-under15-vasos-plastico-duro",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🪪",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B084HDPNY5",
+    "product_name": "Vasos reutilizables para picnic y viaje",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B084HDPNY5/?tag=skaldcraft-21",
+    "image": "/images/vasos-plastico-duro.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "viaje",
+        "escapada",
+        "aire_libre",
+        "acampada",
+        "fiesta"
+      ],
+      "effort_level": "minimo",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Set de vasos reutilizables irrompibles: ligeros, apilables y perfectos para camping, excursiones o picnics."
+    },
+    "derived": {
+      "editorial_slot": "practicidad_alta"
+    },
+    "searchTerms": [
+      "vasos",
+      "camping",
+      "viaje",
+      "picnic",
+      "excursion",
+      "reutilizable",
+      "plastico duro",
+      "irrompible",
+      "acampada",
+      "aire libre"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "escapada",
+      "aire-libre",
+      "fiesta",
+      "verbena"
+    ]
+  },
+  {
+    "id": "for-traveler-under15-panos-microfibra",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B072HWBSMS",
+    "product_name": "Paños de microfibra para coche y hogar",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B072HWBSMS/?tag=skaldcraft-21",
+    "image": "/images/panos-microfibra.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "coche",
+        "bricolaje"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Paños de microfibra para coche de 40×40 cm, sin pelusas ni rayaduras, ideales para secado, pulido y limpieza del interior."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [],
+    "searchTerms": [
+      "panos microfibra",
+      "coche",
+      "secado",
+      "pulido",
+      "limpieza",
+      "cristales",
+      "cera",
+      "detallado",
+      "auto",
+      "sin pelusas"
+    ],
+    "bannerThemes": [
+      "coche",
+      "practico",
+      "hogar"
+    ]
+  },
+  {
+    "id": "for-traveler-0-15-parasol-ventana-trasera",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0BX6BYX4Z",
+    "product_name": "Parasol para coche con protección solar",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0BX6BYX4Z/?tag=skaldcraft-21",
+    "image": "/images/parasol-ventana-trasera.webp",
+    "date_added": "2026-07-02",
+    "classification": {
+      "primary_profile": "viajeros",
+      "secondary_profiles": [
+        "bebes",
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "coche",
+        "viaje",
+        "verano",
+        "bebe",
+        "mascota"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Parasoles de malla para ventanillas traseras con protección UV, fáciles de instalar, que mantienen el coche fresco y protegen a niños y mascotas."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "eventTags": [
+      "calor-2026"
+    ],
+    "searchTerms": [
+      "parasol",
+      "coche",
+      "ventana",
+      "trasera",
+      "proteccion uv",
+      "sol",
+      "niños",
+      "mascotas",
+      "malla",
+      "transpirable",
+      "viaje",
+      "verano"
+    ],
+    "bannerThemes": [
+      "coche",
+      "viaje",
+      "verano",
+      "practico",
+      "familia"
+    ]
+  },
+  {
     "id": "for-traveler-15-35-almohada-viaje",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚂",
@@ -3668,6 +4246,65 @@
     ]
   },
   {
+    "id": "for-traveler-35-70-ventilador-portatil",
+    "recipient": "PARA GENTE VIAJERA",
+    "emoji": "🚂",
+    "tier": "personality",
+    "price_range": "35-70",
+    "asin": "B0D2HQCPX2",
+    "product_name": "Ventilador portátil plegable para viaje y despacho",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D2HQCPX2/?tag=skaldcraft-21",
+    "image": "/images/ventilador-portatil.webp",
+    "classification": {
+      "primary_profile": "viajeros",
+      "secondary_profiles": [
+        "bebes"
+      ],
+      "gift_type": "gadget",
+      "use_contexts": [
+        "viaje",
+        "verano",
+        "bebe",
+        "escapada"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Ventilador portátil recargable con batería de gran capacidad, trípode flexible y rotación 360° para usar en desplazamientos, viajes y escapadas."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "viajeros"
+    ],
+    "searchTerms": [
+      "ventilador",
+      "portatil",
+      "cochecito",
+      "viaje",
+      "bebe",
+      "momcozy",
+      "bateria",
+      "usb",
+      "verano",
+      "cargable",
+      "tripoide",
+      "luz nocturna"
+    ],
+    "bannerThemes": [
+      "viaje",
+      "escapada",
+      "aire-libre",
+      "tecnologia",
+      "practico"
+    ]
+  },
+  {
     "id": "for-traveler-35-70-termo-stanley",
     "recipient": "PARA GENTE VIAJERA",
     "emoji": "🚂",
@@ -3744,6 +4381,137 @@
     "bannerThemes": [
       "viaje",
       "practico"
+    ]
+  },
+  {
+    "id": "for-cooks-15-35-cinnani-botes-cocina",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0CQCFT71F",
+    "product_name": "12 botes de cocina para guardar comida",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CQCFT71F/?tag=skaldcraft-21",
+    "image": "/images/botes-cocina.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Set práctico y muy agradecido para cocinillas que valoran el orden en la despensa y la conservación de los alimentos."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "searchTerms": [
+      "botes",
+      "cocina",
+      "almacenaje",
+      "hermeticos",
+      "cereales",
+      "pasta",
+      "arroz",
+      "cinnani"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar",
+      "practico"
+    ]
+  },
+  {
+    "id": "for-cooks-15-35-molinillos-sal-pimienta",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0DF7136M6",
+    "product_name": "2 molinillos de sal y pimienta de madera con mecanismo cerámico",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DF7136M6/?tag=skaldcraft-21",
+    "image": "/images/sal-pimienta.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario",
+        "mesa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "medio",
+      "editorial_note": "Par de molinillos que mejoran cualquier comida con especias recién molidas, con materiales de calidad y diseño funcional."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "molinillo",
+      "pimienta",
+      "sal",
+      "especias",
+      "madera",
+      "ceramica",
+      "acacia"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar"
+    ]
+  },
+  {
+    "id": "for-cooks-15-35-rallador-microplane",
+    "recipient": "PARA COCINILLAS",
+    "emoji": "👨‍🍳",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B00151WA06",
+    "product_name": "Rallador fino de cocina con set de sales",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00151WA06/?tag=skaldcraft-21",
+    "image": "/images/rallador.webp",
+    "classification": {
+      "primary_profile": "cocinillas",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "cocina",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Herramienta pequeña pero muy seria para quien cocina a menudo y nota enseguida la diferencia en utensilios."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "rallador",
+      "microplane",
+      "master",
+      "series",
+      "cocina",
+      "sales"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "hogar"
     ]
   },
   {
@@ -4184,6 +4952,61 @@
       "detalle",
       "practico",
       "hogar"
+    ]
+  },
+  {
+    "id": "for-celebration-under15-jammerlappen-coleccionista",
+    "recipient": "PARA CELEBRACIONES",
+    "emoji": "🎉",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0CVKWR81Q",
+    "product_name": "Competir por no llorar — Edición coleccionista",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CVKWR81Q/?tag=skaldcraft-21",
+    "image": "/images/jammerlappen.webp",
+    "staging": {
+      "status": "ready_to_source",
+      "target_profiles": [
+        "amigo_invisible",
+        "mejor_amigo"
+      ],
+      "editorial_slot_candidate": "sorpresa",
+      "promotion_priority": "alta",
+      "blockers": [],
+      "why_here": "Juego de cartas con personalidad, humor y formato coleccionista que encaja en amigo invisible y también como detalle divertido para amigos."
+    },
+    "classification": {
+      "primary_profile": "celebraciones",
+      "gift_type": "juego",
+      "use_contexts": [
+        "fiesta",
+        "juego",
+        "casa",
+        "compartir"
+      ],
+      "effort_level": "minimo",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Juego de cartas para fiestas que activa la risa y el pique sano desde la primera ronda."
+    },
+    "bannerThemes": [
+      "fiesta",
+      "juego",
+      "noche"
+    ],
+    "searchTerms": [
+      "juego de cartas",
+      "fiesta",
+      "reir",
+      "competir",
+      "amigos",
+      "party game",
+      "coleccionista",
+      "jammerlappen"
     ]
   },
   {
@@ -4930,6 +5753,152 @@
       "hogar",
       "bienestar",
       "verano"
+    ]
+  },
+  {
+    "id": "basicos-utiles-under15-set-abridores-ergonomicos",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0FG7JDCJG",
+    "product_name": "Set de abridores ergonómicos para tarros y botellas",
+    "profiles": [
+      "Básicos útiles"
+    ],
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FG7JDCJG/?tag=skaldcraft-21",
+    "image": "/images/abridor-botellas.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "abuelos"
+      ],
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Solución ergonómica de cocina que elimina el esfuerzo al abrir botes y tapas difíciles."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "basicos_utiles",
+      "abuelos"
+    ],
+    "eventTags": [],
+    "useCaseTags": [
+      "cocina",
+      "hogar"
+    ],
+    "searchTerms": [
+      "abridor",
+      "botellas",
+      "tarros",
+      "abrelatas",
+      "tapas",
+      "ergonomico",
+      "artritis"
+    ],
+    "bannerThemes": [
+      "practico",
+      "hogar"
+    ]
+  },
+  {
+    "id": "basicos-utiles-under15-cuadrados-masilla",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B00ABJVBXA",
+    "product_name": "Cuadrados de masilla adhesiva para fijar sin marcas",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B00ABJVBXA/?tag=skaldcraft-21",
+    "image": "/images/cuadrados-masilla.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "casa",
+        "uso_diario"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Solución limpia y reutilizable para colgar sin taladrar."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "searchTerms": [
+      "masilla adhesiva",
+      "cuadrados masilla",
+      "pritt",
+      "multi tack",
+      "adhesivo reutilizable",
+      "fijar sin taladrar"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "practico"
+    ]
+  },
+  {
+    "id": "basicos-utiles-under15-organizador-protector",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B09PG6JYPW",
+    "product_name": "Organizador / protector de cables 3 m",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09PG6JYPW/?tag=skaldcraft-21",
+    "image": "/images/organizador-cables.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "secondary_profiles": [
+        "gente_tecnologica"
+      ],
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Solución pequeña y fácil de acertar para ordenar cables y mejorar visualmente un rincón en segundos."
+    },
+    "derived": {
+      "editorial_slot": "practico"
+    },
+    "profileTags": [
+      "gente_tecnologica"
+    ],
+    "searchTerms": [
+      "organizador",
+      "protector",
+      "cables"
+    ],
+    "bannerThemes": [
+      "practico",
+      "trabajo",
+      "tecnologia"
     ]
   },
   {
@@ -6495,11 +7464,223 @@
     ]
   },
   {
+    "id": "for-selfcare-under15-cuenco-facial",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0FFBCD4YN",
+    "product_name": "Cuenco facial de hielo con cubitera integrada",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FFBCD4YN/?tag=skaldcraft-21",
+    "image": "/images/hielo-facial.webp",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "mama"
+      ],
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "detalle",
+        "autocuidado"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle asequible con gesto de cuidado personal claro y sensación de pequeño hallazgo útil."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "searchTerms": [
+      "cuenco facial",
+      "hielo facial",
+      "mascarilla fria",
+      "desinflamar",
+      "poros",
+      "cuidado de la piel",
+      "silicona",
+      "plegable"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso"
+    ]
+  },
+  {
+    "id": "for-selfcare-under15-pijama-algodon",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B09NDCW91F",
+    "product_name": "Pijama corto de algodón con estampado divertido",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B09NDCW91F/?tag=skaldcraft-21",
+    "image": "/images/pijama-algodon.webp",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "ropa",
+      "use_contexts": [
+        "descanso",
+        "casa",
+        "autocuidado"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Pijama de algodón transpirable ideal para noches de verano, combinando comodidad y estilo relajado."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "vidaconsciente"
+    ],
+    "eventTags": [],
+    "searchTerms": [
+      "pijama",
+      "algodon",
+      "mujer",
+      "verano",
+      "corto",
+      "gato",
+      "estampado",
+      "casa",
+      "descanso",
+      "autocuidado"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "descanso",
+      "verano"
+    ]
+  },
+  {
+    "id": "for-selfcare-under15-spray-refrescante",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B0C5T25JJP",
+    "product_name": "Spray refrescante con aroma suave para bolso",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0C5T25JJP/?tag=skaldcraft-21",
+    "image": "/images/spray-refrescante.webp",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "bienestar",
+        "verano",
+        "cuidado_piel"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Spray facial bifásico que hidrata y refresca con ingredientes premium, ideal para el cuidado personal consciente."
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
+    "profileTags": [
+      "vidaconsciente"
+    ],
+    "eventTags": [],
+    "searchTerms": [
+      "spray",
+      "refrescante",
+      "hidratante",
+      "d'alba",
+      "truferol",
+      "trufa blanca",
+      "vegano",
+      "cuidado de la piel",
+      "facial",
+      "verano"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "verano"
+    ]
+  },
+  {
+    "id": "for-selfcare-under15-gel-aloe-vera",
+    "recipient": "VIDA CONSCIENTE",
+    "emoji": "🧖",
+    "tier": "personality",
+    "price_range": "under15",
+    "asin": "B07CGMS7D8",
+    "product_name": "Gel de aloe vera puro para cuidado diario",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07CGMS7D8/?tag=skaldcraft-21",
+    "image": "/images/gel-aloe-vera.webp",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "secondary_profiles": [
+        "deportistas",
+        "sin_ocasion_especial"
+      ],
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "verano",
+        "bienestar",
+        "cuidado_piel",
+        "deporte"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "bajo",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Gel de aloe vera ecológico, vegano y multipropósito, imprescindible para el cuidado de la piel en verano."
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "vidaconsciente"
+    ],
+    "eventTags": [],
+    "searchTerms": [
+      "aloe vera",
+      "gel",
+      "organico",
+      "ecologico",
+      "post-solar",
+      "hidratante",
+      "vegano",
+      "laboratorio sys",
+      "valencia",
+      "quemaduras solares",
+      "piel sensible",
+      "calor"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "verano",
+      "deporte"
+    ]
+  },
+  {
     "id": "for-selfcare-0-15-parches-gel",
     "recipient": "VIDA CONSCIENTE",
     "emoji": "🧖",
     "tier": "personality",
-    "price_range": "0-15",
+    "price_range": "under15",
     "asin": "B0CD2KPQ8J",
     "product_name": "Parches de gel refrescante para frente y sienes",
     "tag": "skaldcraft-21",
@@ -6564,7 +7745,7 @@
     "recipient": "PARA DEPORTISTAS",
     "emoji": "🏃‍♀️",
     "tier": "personality",
-    "price_range": "0-15",
+    "price_range": "under15",
     "asin": "B0FDNZGKL5",
     "product_name": "Toallas refrescantes para deporte y calor",
     "tag": "skaldcraft-21",
@@ -6626,7 +7807,7 @@
     "recipient": "PARA DEPORTISTAS",
     "emoji": "🏃‍♀️",
     "tier": "personality",
-    "price_range": "0-15",
+    "price_range": "under15",
     "asin": "B0GW6RH9HY",
     "product_name": "Diadema refrescante para entreno y carrera",
     "tag": "skaldcraft-21",
@@ -6687,7 +7868,7 @@
     "recipient": "PARA DEPORTISTAS",
     "emoji": "🏃‍♀️",
     "tier": "personality",
-    "price_range": "0-15",
+    "price_range": "under15",
     "asin": "B0H5KXD9ZL",
     "product_name": "Pulsera refrescante reutilizable para muñeca",
     "tag": "skaldcraft-21",
@@ -6787,6 +7968,74 @@
     ]
   },
   {
+    "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-electrico",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B08MDQD1QG",
+    "product_name": "Snowpea secador eléctrico de zapatos y botas",
+    "image": "/images/secador-zapatos.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B08MDQD1QG/?tag=skaldcraft-21",
+    "amazon_description": "Función: secar, calentar, eliminar el mal olor y desinfectar zapatos. Protege tus zapatos de la humedad. Calienta tus botas en las frías mañanas de invierno. Seca tus zapatillas o zapatos de atletas. Adecuado para todo tipo de zapatos y botas, pantuflas de algodón, zapatos de cuero, zapatos de lona, botas de trabajo, botas de nieve y zapatillas deportivas. Materiales de alta calidad: cable de alta calidad resistente a los tirones para evitar que se desconecte durante el uso. Enchufe estándar de la UE, no necesita adaptador. Carcasa ignífuga ULS94 V0 para mayor seguridad. Calor completo de 360 °: 1532 agujeros de aire a través de la superficie que garantizan una distribución uniforme del calor; emiten calor de manera uniforme, mientras que más tipos de zapatos se acelera y acelera la evaporación de la humedad. Generador de calor PTC: control de temperatura preciso para mantener la temperatura de secado siempre a 55 ℃, para proteger tus queridos zapatos del sobrecalentamiento y secar eficazmente tus botas y zapatillas favoritas sin causar daños. Autoapagado automático temporizado: para zapatos con diferentes materiales y grosores o con diferentes humedades, puedes ajustar el temporizador para 3/6/9 h. Puede correr de forma segura y silenciosa, una necesidad en invierno. Bienvenido a Secador de zapatos Snowpea Eléctrico, un hogar indispensable que no te arrepentirás.",
+    "classification": {
+      "primary_profile": "para_quien_lo_tiene_todo",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        ""
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": ""
+    }
+  },
+  {
+    "id": "for-someone-who-has-everything-15-35-kit-autocultivo",
+    "recipient": "PARA QUIEN LO TIENE TODO",
+    "emoji": "🪄",
+    "tier": "personality",
+    "price_range": "15-35",
+    "asin": "B0154TI9TU",
+    "product_name": "Kit de autocultivo de setas en casa",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0154TI9TU/?tag=skaldcraft-21",
+    "image": "/images/cultivo-setas.webp",
+    "classification": {
+      "primary_profile": "quien_lo_tiene_todo",
+      "gift_type": "hobby",
+      "use_contexts": [
+        "cocina",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Aquí la gracia está en despertar curiosidad con algo que todavía puede sorprender a quien ya lo ha visto casi todo."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "searchTerms": [
+      "autocultivo",
+      "setas",
+      "casa"
+    ],
+    "bannerThemes": [
+      "cocina",
+      "sorpresa",
+      "creatividad"
+    ]
+  },
+  {
     "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-de-prueba",
     "recipient": "PARA QUIEN LO TIENE TODO",
     "emoji": "🪄",
@@ -6820,6 +8069,46 @@
       "lluvia"
     ],
     "copy_source": "manual"
+  },
+  {
+    "id": "basicos-utiles-35-70-monitor-calidad",
+    "recipient": "BÁSICOS ÚTILES",
+    "emoji": "🧲",
+    "tier": "occasion",
+    "price_range": "35-70",
+    "asin": "B0DBVDWB6G",
+    "product_name": "Monitor para calidad del aire interior",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0DBVDWB6G/?tag=skaldcraft-21",
+    "image": "/images/calidad-aire.webp",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "casa",
+        "bienestar"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Objeto útil con punto diferencial para quien disfruta mejorando confort doméstico con señales claras y medibles."
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "searchTerms": [
+      "monitor",
+      "calidad",
+      "aire"
+    ],
+    "bannerThemes": [
+      "hogar",
+      "tecnologia",
+      "bienestar"
+    ]
   },
   {
     "id": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa",
@@ -6876,5 +8165,136 @@
       "premium_level": "medio",
       "editorial_note": "Regalo para CREATIVOS en rango 35-70"
     }
+  },
+  {
+    "id": "small-gift-under15-set-te",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0CCPFDRH5",
+    "product_name": "Set de té de hierbas para pausa relajante",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0CCPFDRH5/?tag=skaldcraft-21",
+    "image": "/images/set-te.webp",
+    "classification": {
+      "primary_profile": "detalle",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "calma",
+        "casa"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "medio",
+      "perceived_value_level": "alto",
+      "premium_level": "bajo",
+      "editorial_note": "Encaja bien cuando se busca un detalle amable y algo más cuidado que lo puramente funcional.",
+      "profile": "detalle"
+    },
+    "derived": {
+      "editorial_slot": "con_personalidad"
+    },
+    "searchTerms": [
+      "hierbas",
+      "organicas"
+    ],
+    "bannerThemes": [
+      "bienestar",
+      "detalle"
+    ]
+  },
+  {
+    "id": "small-gift-under15-taza-magica",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0056ST0XO",
+    "product_name": "Taza mágica que revela dibujo con calor",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0056ST0XO/?tag=skaldcraft-21",
+    "image": "/images/taza-magica.webp",
+    "classification": {
+      "primary_profile": "detalle",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "casa",
+        "oficina"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "medio",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle muy sencillo con pequeño efecto sorpresa y uso real desde el primer café o té.",
+      "profile": "detalle"
+    },
+    "derived": {
+      "editorial_slot": "sorpresa"
+    },
+    "searchTerms": [
+      "taza",
+      "magica",
+      "sensible",
+      "calor"
+    ],
+    "bannerThemes": [
+      "detalle",
+      "sorpresa",
+      "hogar"
+    ]
+  },
+  {
+    "id": "small-gift-under15-abanico-original",
+    "recipient": "UN DETALLE SIN MÁS",
+    "emoji": "🎁",
+    "tier": "occasion",
+    "price_range": "under15",
+    "asin": "B0GQBZ3CBD",
+    "product_name": "Abanico plegable con estuche para bolso",
+    "tag": "skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GQBZ3CBD/?tag=skaldcraft-21",
+    "image": "/images/abanico-original.webp",
+    "classification": {
+      "primary_profile": "detalle",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "verano",
+        "detalle"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Detalle simpático y útil para cualquier ocasión, con un toque de personalidad gracias a sus mensajes.",
+      "profile": "detalle"
+    },
+    "derived": {
+      "editorial_slot": "apuesta_segura"
+    },
+    "profileTags": [
+      "sin_ocasion_especial"
+    ],
+    "eventTags": [],
+    "searchTerms": [
+      "abanico",
+      "abanico original",
+      "abanico con mensaje",
+      "verano",
+      "calor",
+      "fisura",
+      "cuelga abanico",
+      "playa",
+      "chiringuito"
+    ],
+    "bannerThemes": [
+      "verano",
+      "detalle"
+    ]
   }
 ]
