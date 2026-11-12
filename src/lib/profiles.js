@@ -379,7 +379,7 @@ export const PRICE_COLORS = {
 
 export const getPriceRank = (priceRange) => PRICE_ORDER[priceRange] ?? 99;
 export const normalizePriceRange = (priceRange) => {
-  if (priceRange === 'under-15') return 'under15';
+  if (priceRange === 'under-15' || priceRange === '0-15') return 'under15';
   return priceRange;
 };
 

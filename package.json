@@ -8,8 +8,9 @@
 	"license": "UNLICENSED",
 	"scripts": {
 		"start": "node server/static-server.js",
-		"prestart": "vite build && node tools/postbuild-copy-static.mjs",
+		"prestart": "npm run build",
 		"dev": "vite --host --port 5177",
+		"prebuild": "node tools/build-market-data.mjs",
 		"build": "vite build",
 		"postbuild": "node tools/postbuild-copy-static.mjs",
 		"preview": "vite preview --host --port 5178",

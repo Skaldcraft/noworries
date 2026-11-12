@@ -2,8 +2,10 @@
 
 // NOTA IMPORTANTE:
 // Al promover o añadir un regalo con este script, la inserción en gifts.json respeta automáticamente el orden por perfil (según style-guide.json)
-// y por rango de precio (under15, 15-35, 35-70, 70-150). No es necesario ordenar manualmente después de cada inserción.
-// Usa `node manage.js promote [ID/ASIN]` para mantener el catálogo siempre ordenado.
+// y por rango de precio (under15, 15-35, 35-70, 70-150).
+// Los regalos de un mismo perfil+rango se acumulan: la homepage muestra el último (índice más alto)
+// y el resto sigue visible en la página de perfil, filtros y búsqueda. NO se envían al almacén.
+// Usa `node manage.js promote [ID/ASIN]` para promover sin perder los regalos anteriores.
 
 import { buildMarketCatalogSnapshots } from './tools/build-market-data.mjs';
 import fs from 'fs';
@@ -179,23 +181,8 @@ function promote(idOrAsin) {
         return;
     }
     
-    // Check if there's already a product with same profile and price_range
     const productProfile = getProfileFromId(product.id);
     const normalizedTargetRange = normalizePriceRange(product.price_range);
-    
-    // Remove ALL competitors (same profile + price_range) — not just the first,
-    // so the refreshed product gets the highest index and wins the homepage dedup
-    for (let i = gifts.length - 1; i >= 0; i--) {
-        // Skip the product itself if it's already in the showcase
-        if (alreadyInShowcase && i === showcaseIndex) continue;
-        const gProfile = getProfileFromId(gifts[i].id);
-        const gRange = normalizePriceRange(gifts[i].price_range);
-        if (gProfile === productProfile && gRange === normalizedTargetRange) {
-            const existing = gifts.splice(i, 1)[0];
-            secondary.push(existing);
-            console.log(`\n[*] Moviendo producto anterior '${existing.product_name}' al almacén...`);
-        }
-    }
     
     // Check image
     if (product.image && product.image.trim() !== "") {
@@ -223,8 +210,8 @@ function promote(idOrAsin) {
     
         // Remove product from its current location (warehouse or showcase)
     if (alreadyInShowcase) {
-        // Remove from gifts (index may have shifted due to competitor removal)
-        const currentIndex = gifts.findIndex(p => p.asin === product.asin);
+        // Remove from gifts by ASIN or ID (the original index may have shifted)
+        const currentIndex = gifts.findIndex(p => p.asin === product.asin || p.id === product.id);
         if (currentIndex !== -1) {
             gifts.splice(currentIndex, 1);
         }
@@ -232,7 +219,10 @@ function promote(idOrAsin) {
         secondary.splice(index, 1);
     }
 
-        // Determinar posición de inserción según perfil y rango de precio
+        // Determinar posición de inserción según perfil y rango de precio.
+        // Importante: el producto debe quedar DESPUÉS de los regalos existentes
+        // del mismo perfil+rango para que gane el dedup de la homepage (último índice).
+        // Los demás NO se eliminan: siguen visibles en perfil, filtros y búsqueda.
         const order = [
             'under15',
             '15-35',
@@ -240,54 +230,43 @@ function promote(idOrAsin) {
             '70-150'
         ];
 
-        const productProfile2 = getProfileFromId(product.id);
-        const productTier2 = product.tier || '';
-        let insertIndex = gifts.findIndex(g => {
-            const gProfile = getProfileFromId(g.id);
-            if (productTier2 === 'occasion') {
-                if (g.tier === 'occasion' && gProfile === productProfile2) {
-                    return order.indexOf(normalizePriceRange(g.price_range)) > order.indexOf(normalizePriceRange(product.price_range));
-                }
-            } else {
-                if (g.tier === productTier2 && gProfile === productProfile2) {
-                    return order.indexOf(normalizePriceRange(g.price_range)) > order.indexOf(normalizePriceRange(product.price_range));
-                }
-            }
-            return false;
-        });
-        if (insertIndex === -1) {
-            for (let i = gifts.length - 1; i >= 0; i--) {
-                const g = gifts[i];
-                const gProfile = getProfileFromId(g.id);
-                const gPrice = normalizePriceRange(g.price_range);
-                const productPrice = normalizePriceRange(product.price_range);
-                if (productTier2 === 'occasion') {
-                    if (g.tier === 'occasion' && gProfile === productProfile2 && gPrice === productPrice) {
-                        insertIndex = i;
-                        break;
-                    }
-                } else {
-                    if (g.tier === productTier2 && gProfile === productProfile2 && gPrice === productPrice) {
-                        insertIndex = i;
-                        break;
-                    }
-                }
-            }
-            if (insertIndex === -1) {
-                insertIndex = gifts.findIndex(g => {
-                    if (productTier2 === 'occasion') {
-                        return g.tier === 'occasion' && order.indexOf(normalizePriceRange(g.price_range)) > order.indexOf(normalizePriceRange(product.price_range));
-                    } else {
-                        return g.tier === productTier2 && order.indexOf(getProfileFromId(g.id)) > order.indexOf(productProfile2);
-                    }
-                });
-                if (insertIndex === -1) insertIndex = gifts.length;
+        const productRangeRank = order.indexOf(normalizedTargetRange);
+        let insertIndex = -1;
+
+        // 1) Insertar justo después del último producto del mismo perfil+rango.
+        for (let i = gifts.length - 1; i >= 0; i--) {
+            const gProfile = getProfileFromId(gifts[i].id);
+            const gRange = normalizePriceRange(gifts[i].price_range);
+            if (gProfile === productProfile && gRange === normalizedTargetRange) {
+                insertIndex = i + 1;
+                break;
             }
         }
+
+        // 2) Si es el primer producto de ese perfil+rango, colocarlo antes del
+        //    primer producto del mismo perfil con un rango superior.
+        if (insertIndex === -1) {
+            insertIndex = gifts.findIndex(g => {
+                if (getProfileFromId(g.id) !== productProfile) return false;
+                return order.indexOf(normalizePriceRange(g.price_range)) > productRangeRank;
+            });
+        }
+
+        // 3) Si no hay rango superior, colocarlo después del último del mismo perfil.
+        if (insertIndex === -1) {
+            for (let i = gifts.length - 1; i >= 0; i--) {
+                if (getProfileFromId(gifts[i].id) === productProfile) {
+                    insertIndex = i + 1;
+                    break;
+                }
+            }
+        }
+
+        if (insertIndex === -1) insertIndex = gifts.length;
         gifts.splice(insertIndex, 0, product);
 
         saveData(gifts, secondary);
-        console.log(`\n[+] PROMOVIDO: '${product.product_name}' movido al Escaparate en la posición ${insertIndex}.`);
+        console.log(`\n[+] PROMOVIDO: '${product.product_name}' añadido al Escaparate en la posición ${insertIndex}.`);
 }
 
 function demote(idOrAsin) {

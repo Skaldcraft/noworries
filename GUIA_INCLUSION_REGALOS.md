@@ -20,6 +20,8 @@ Esto:
 2. La promueve al escaparate (`manage.js promote`).
 3. Genera el copy automáticamente solo para ese producto (`copy:enrich`).
 
+> **Importante:** promover un regalo **no elimina** los regalos anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último promovido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. Solo se mueven al almacén los productos retirados explícitamente con `node manage.js demote`.
+
 ### Campos clave
 - `--profile`: id de perfil (ej. `cocinillas`, `viajeros`, `mama`).
 - `--range`: `under15`, `15-35`, `35-70`, `70-150`.
