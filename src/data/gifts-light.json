@@ -622,7 +622,7 @@
     "tier": "person",
     "price_range": "15-35",
     "asin": "B0D44YJBTG",
-    "product_name": "Linterna Frontal con 12 Modos",
+    "product_name": "Linterna Frontal con 12 Modos y sensor",
     "image": "/images/linterna-frontal-led.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
@@ -6876,7 +6876,8 @@
       "perceived_value_level": "alto",
       "premium_level": "medio",
       "editorial_note": "Regalo para BÁSICOS ÚTILES en rango 35-70"
-    }
+    },
+    "copy_source": "template"
   },
   {
     "id": "for-creative-persons-35-70-prensa-para-flores-secas-grande",
