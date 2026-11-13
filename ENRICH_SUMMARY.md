@@ -26,12 +26,9 @@ Se modificó para que cuando se especifica `--asin`, siempre procese y actualice
 - `classification` se establece correctamente a `viajeros`
 - `searchable_text` incluye elementos del perfil (gente viajera, escapada, uso repetido)
 
-### Nuevo producto: Snowpea Secador Eléctrico (B08MDQD1QG)
-- **Eliminado**: "Secador de Zapatos de Prueba" (B07QJ7BTM5)
-- **Añadido**: "Snowpea Secador Eléctrico de Zapatos y Botas para Botas de Trabajo" (B08MDQD1QG)
+### Secador de zapatos eléctrico (B08MDQD1QG)
+- **Producto**: "Secador de zapatos eléctrico para calzado húmedo" (B08MDQD1QG)
 - **Precio**: 15-35
-- **Clasificación**: `basicos_utiles`
-- **Copy generado** con contexto de perfil apropiado
 
 ## Flujo actual
 
