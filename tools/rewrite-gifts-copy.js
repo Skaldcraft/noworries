@@ -12,7 +12,12 @@
  *   node tools/rewrite-gifts-copy.js --force        rehace todos, también los que ya tienen SEO
  *   node tools/rewrite-gifts-copy.js --dry-run      no escribe nada
  *
- * Si la IA falla con un regalo, se conserva su texto actual y no se crea su entrada SEO:
+ * Prioridad del copy: IA (Ollama) > plantilla. Cada regalo lleva `copy_source` en gifts.json:
+ *   'ai'      → escrito por esta IA.
+ *   'manual'  → editado a mano: no se sobrescribe salvo con --force.
+ *   'template'→ respaldo de plantilla: la IA lo reemplaza en cuanto puede.
+ * Si la IA falla con un regalo: se conserva su texto actual si es utilizable; si falta o tiene
+ * restos de notas internas, se usa la plantilla de respaldo. En ambos casos no se crea su entrada SEO:
  * la siguiente ejecución lo reintenta. Los archivos se guardan cada pocos regalos y al pulsar Ctrl+C.
  *
  * La web lee el texto de gifts-detail.json, que se genera a partir de gifts.json
@@ -23,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateGiftContent } from '../src/lib/giftCopyAI.mjs';
+import { hasUsableCopy, rewriteGiftCopy } from '../src/lib/giftCopy.js';
 import { buildMarketCatalogSnapshots } from './build-market-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -107,14 +113,21 @@ for (const [index, gift] of queue.entries()) {
 
   if (!content) {
     failed += 1;
-    console.warn('  ✗ La IA no devolvió un resultado válido; se conserva el texto actual.');
+    if (hasUsableCopy(gift)) {
+      console.warn('  ✗ La IA no devolvió un resultado válido; se conserva el texto actual.');
+    } else {
+      Object.assign(gift, rewriteGiftCopy(gift)); // respaldo: plantilla (respeta 'ai' y 'manual')
+      dirty = true;
+      console.warn('  ✗ La IA no devolvió un resultado válido y el texto actual no es utilizable; se usa la plantilla.');
+    }
     continue;
   }
 
-  gift.justification = content.justification;
-  gift.why_it_works = content.whyItWorks;
-  // Marca el origen para que la plantilla no pise este texto en ejecuciones posteriores.
-  if (content.copySource) gift.copy_source = content.copySource;
+  if (gift.copy_source !== 'manual' || force) {
+    gift.justification = content.justification;
+    gift.why_it_works = content.whyItWorks;
+    gift.copy_source = 'ai';
+  }
 
   if (content.seo) {
     seo[gift.asin] = { ...content.seo, generated_at: new Date().toISOString().slice(0, 10) };

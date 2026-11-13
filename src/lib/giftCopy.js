@@ -5,8 +5,7 @@ import { getProfileIdFromGiftId } from './profiles.js';
 // Prioridad del copy (justification / why_it_works): IA (Ollama) > plantilla.
 // `copy_source` en cada regalo indica quién escribió el texto actual:
 //   'ai' | 'manual' → protegido: la plantilla nunca lo pisa (solo con { force: true }).
-//   'template'      → generado por plantilla: se puede regenerar (p. ej. cuando Ollama escriba uno mejor).
-//   (sin marcar)    → texto anterior: se conserva si es válido; si falta o es inválido, la plantilla lo repone.
+//   'template' o sin marcar → se puede regenerar (comportamiento de siempre).
 const PROTECTED_COPY_SOURCES = new Set(['ai', 'manual']);
 // Restos de notas internas del style guide ("... . tono íntimo pero no explícito.") o puntuación rota.
 const COPY_LEAK_RE = /\.\s+[a-záéíóúñ]|(?<!\.)\.\.(?!\.)|La propuesta prioriza/;
@@ -54,6 +53,24 @@ function firstNounPhrase(productName = '') {
   // Corta en " - ", "|" o ",", pero no en guiones internos (Wi-Fi, anti-caídas...).
   const raw = String(productName).split(/\s[-–—]\s|[|,]/)[0].trim();
   return raw || 'este producto';
+}
+
+// Medidas y cantidades técnicas: no deben aparecer en el copy.
+const SPEC_RE = /\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)/i;
+
+const TRAILING_STOPWORDS = new Set(['de', 'del', 'para', 'con', 'y', 'en', 'a', 'por', 'la', 'el', 'las', 'los', 'un', 'una']);
+
+/** Cómo nombrar el producto en el copy sin repetir su título completo. */
+function getItemReference(gift) {
+  const full = normalizeText(gift?.product_name || '');
+  const phrase = firstNounPhrase(full);
+  const hasSpecs = SPEC_RE.test(phrase);
+  if (!hasSpecs && (phrase.length <= 20 || phrase.toLowerCase() !== full.toLowerCase())) return phrase;
+
+  const words = phrase.split(' ').filter((word) => !/\d/.test(word)).slice(0, 3);
+  while (words.length > 1 && TRAILING_STOPWORDS.has(words[words.length - 1].toLowerCase())) words.pop();
+  const short = words.join(' ');
+  return !short || short.toLowerCase() === full.toLowerCase() ? 'este regalo' : short;
 }
 
 function toKey(seed = '') {
@@ -177,7 +194,7 @@ const BUDGET_SENTENCES = {
   ],
   '15-35': [
     'Mantiene una relación muy buena entre precio y uso real.',
-    'Es una compra útil sin caer en el gasto innecesario.',
+    'Es una compra útil y proporcionada a lo que ofrece.',
   ],
   '35-70': [
     'La calidad y la resistencia compensan muy bien el precio.',
@@ -215,7 +232,7 @@ function getAmazonFeatureSignals(gift) {
     .replace(/https?:\/\/\S+/g, '')
     .split(/[.;\n]+/)
     .map((sentence) => normalizeText(sentence).replace(/^[-•*\s]+/, ''))
-    .filter((sentence) => sentence.length > 18)
+    .filter((sentence) => sentence.length > 18 && !SPEC_RE.test(sentence) && !/fácil de usar/i.test(sentence))
     .slice(0, 4)
     .map((sentence) => sentence.charAt(0).toUpperCase() + sentence.slice(1));
 }
@@ -233,8 +250,8 @@ const DEFAULT_FACTS = {
   ],
   tech: [
     'La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina.',
-    'La experiencia de uso es más cómoda y más fluida que la de productos más básicos.',
-    'Tiene una propuesta útil y muy clara para quienes buscan algo práctico y fiable.',
+    'Se usa con comodidad y fluidez desde el primer momento.',
+    'Resuelve una necesidad concreta de quien busca algo práctico y fiable.',
   ],
   generic: [
     'Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria.',
@@ -256,7 +273,7 @@ function inferProductDefaultFacts(gift) {
 // ---------------------------------------------------------------------------
 
 function buildCopy(gift, focus = getProfileFocus(gift)) {
-  const item = firstNounPhrase(gift?.product_name);
+  const item = getItemReference(gift);
   const { profile, useCase, keywords } = focus;
   const useCaseText = String(useCase || '').replace(/^para\s+/i, '');
   const anchor = getProfileKeywordAnchor(keywords);
@@ -281,7 +298,7 @@ function buildCopy(gift, focus = getProfileFocus(gift)) {
 
   const brand = extractBrand(gift);
   const brandSentence = brand && isBrandRelevant(gift)
-    ? `La marca ${brand} suma confianza por su reputación y por la calidad general del producto.`
+    ? `La marca ${brand} añade un respaldo extra a la calidad general del producto.`
     : '';
 
   const whyItWorks = pick(`${gift.id}-why-${item}`, [
@@ -290,11 +307,15 @@ function buildCopy(gift, focus = getProfileFocus(gift)) {
     `Lo que cuenta es que ${b}: por eso este regalo tiene sentido en la vida real de ${profile}.`,
   ]);
 
+  const whyText = whyItWorks.length < 110
+    ? `${whyItWorks} Es un regalo pensado para el día a día de ${profile}.`
+    : whyItWorks;
+
   const justification = [intro, detail, brandSentence, getBudgetFocus(gift.price_range, gift.id)];
 
   return {
     justification: normalizeText(justification.filter(Boolean).join(' ')),
-    whyItWorks: normalizeText(whyItWorks),
+    whyItWorks: normalizeText(whyText),
     focus,
   };
 }
@@ -339,8 +360,7 @@ export function hasUsableCopy(gift) {
 export function shouldKeepCopy(gift) {
   const hasText = [gift?.justification, gift?.why_it_works].every((text) => typeof text === 'string' && text.trim());
   if (!hasText) return false;
-  if (PROTECTED_COPY_SOURCES.has(gift.copy_source)) return true;
-  return gift.copy_source !== 'template' && hasUsableCopy(gift);
+  return PROTECTED_COPY_SOURCES.has(gift.copy_source);
 }
 
 /** Copy de plantilla (respaldo). Respeta el copy de IA o manual; `force` lo ignora. */
