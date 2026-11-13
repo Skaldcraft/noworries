@@ -11,7 +11,6 @@ Modificar el flujo de `enrichGiftCopy` en `src/lib/giftCopy.js` para que siempre
 
 **Después**: Siempre aplica `buildAutoJustification` y `buildAutoWhyItWorks` usando perfiles de `style-guide.json`. La lógica ahora es:
 - Siempre genera copy mejorado con contexto de perfil, caso de uso, contexto
-- Siempre actualiza `searchable_text` con elementos del perfil
 - Siempre establece `classification` al perfil correspondiente
 - Elimina la condición de longitud mínima para aplicar la mejora
 
@@ -24,7 +23,6 @@ Se modificó para que cuando se especifica `--asin`, siempre procese y actualice
 ### Stanley (B07P6D2F69)
 - El comando `npm run copy:enrich -- --asin B07P6D2F69` ahora actualiza el regalo
 - `classification` se establece correctamente a `viajeros`
-- `searchable_text` incluye elementos del perfil (gente viajera, escapada, uso repetido)
 
 ### Secador de zapatos eléctrico (B08MDQD1QG)
 - **Producto**: "Secador de zapatos eléctrico para calzado húmedo" (B08MDQD1QG)

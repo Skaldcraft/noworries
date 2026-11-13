@@ -148,7 +148,6 @@ for (const gift of gifts) {
 let enriched = await enrichGiftCopy(gift);
 let candidateJustification = String(enriched.justification || '').trim();
 let candidateWhyItWorks = String(enriched.why_it_works || '').trim();
-let candidateSearchableText = String(enriched.searchable_text || '').trim();
 
 let copyIssues = [
   ...validateCopy(candidateJustification, gift.product_name),
@@ -160,7 +159,6 @@ if (copyIssues.length > 0 && !onlyAsin) {
   enriched = await enrichGiftCopy(gift, true);
   candidateJustification = String(enriched.justification || '').trim();
   candidateWhyItWorks = String(enriched.why_it_works || '').trim();
-  candidateSearchableText = String(enriched.searchable_text || '').trim();
   copyIssues = [
     ...validateCopy(candidateJustification, gift.product_name),
     ...validateCopy(candidateWhyItWorks, gift.product_name),
@@ -176,8 +174,7 @@ if (copyIssues.length > 0) {
 
   const isDifferent =
     candidateJustification !== String(gift.justification || '').trim() ||
-    candidateWhyItWorks !== String(gift.why_it_works || '').trim() ||
-    candidateSearchableText !== String(gift.searchable_text || '').trim();
+    candidateWhyItWorks !== String(gift.why_it_works || '').trim();
 
   // MEJORA 4: Forzar actualización en estos casos
   // 1. Si fue débil ANTES pero ahora es mejor (isDifferent)

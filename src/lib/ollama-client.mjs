@@ -14,7 +14,7 @@
 // Los perfiles se leen de src/lib/profiles.js (ruta propia: variable de entorno PROFILES_MODULE,
 // con ruta absoluta o URL file://).
 //
-// Devuelve { justification, why_it_works, searchable_text, seo } o null.
+// Devuelve { justification, why_it_works, seo } o null.
 //   seo = { keyword, meta_title, meta_description, summary, faq: [{ question, answer }, ...] } o null
 //   Dos llamadas al modelo: primero el texto, después los metadatos SEO a partir del texto ya validado.
 
@@ -826,7 +826,6 @@ export async function generateCopyWithOllama(gift, profile, useCase, features, e
   return {
     justification: copy.justification,
     why_it_works: copy.why_it_works,
-    searchable_text: `${copy.justification} ${copy.why_it_works}`.substring(0, 200),
     seo,
   };
 }

@@ -13,7 +13,6 @@ function sanitizeLightGift(gift = {}) {
   const {
     justification,
     why_it_works,
-    searchable_text,
     ...rest
   } = gift;
 

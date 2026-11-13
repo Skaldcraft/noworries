@@ -20,7 +20,6 @@ const baseGift = {
 const AI_COPY = {
   justification: 'Copy generado por la IA para el termo.',
   why_it_works: 'Motivo generado por la IA para el termo.',
-  searchable_text: 'texto que no debe usarse tal cual',
   seo: { keyword: 'termo para papá' },
 };
 
@@ -57,17 +56,15 @@ describe('giftCopyAI', () => {
     });
   });
 
-  it('recalcula searchable_text con el copy de IA al enriquecer', async () => {
+  it('aplica el copy de IA al enriquecer', async () => {
     generateCopyWithOllama.mockResolvedValue(AI_COPY);
-    const gift = { ...baseGift, justification: 'Copy anterior', why_it_works: 'Motivo anterior', searchable_text: 'viejo' };
+    const gift = { ...baseGift, justification: 'Copy anterior', why_it_works: 'Motivo anterior' };
 
     const enriched = await enrichGiftCopy(gift);
 
     expect(enriched.justification).toBe(AI_COPY.justification);
     expect(enriched.why_it_works).toBe(AI_COPY.why_it_works);
     expect(enriched.copy_source).toBe('ai');
-    expect(enriched.searchable_text).not.toBe('viejo');
-    expect(enriched.searchable_text).toContain(AI_COPY.justification);
   });
 
   it('usa la plantilla como respaldo y la marca como "template"', async () => {
@@ -79,7 +76,6 @@ describe('giftCopyAI', () => {
     expect(enriched.copy_source).toBe('template');
     expect(enriched.justification.length).toBeGreaterThan(35);
     expect(enriched.why_it_works.length).toBeGreaterThan(35);
-    expect(enriched.searchable_text).toContain(enriched.justification);
   });
 
   it('no pisa el copy protegido cuando la IA falla', async () => {
@@ -89,7 +85,6 @@ describe('giftCopyAI', () => {
       justification: 'Texto de IA válido y suficientemente largo para conservarse sin cambios.',
       why_it_works: 'Motivo de IA válido y suficientemente largo para conservarse sin cambios.',
       copy_source: 'ai',
-      searchable_text: 'viejo',
     };
 
     const enriched = await enrichGiftCopy(gift);
@@ -97,7 +92,6 @@ describe('giftCopyAI', () => {
     expect(enriched.justification).toBe(gift.justification);
     expect(enriched.why_it_works).toBe(gift.why_it_works);
     expect(enriched.copy_source).toBe('ai');
-    expect(enriched.searchable_text).not.toBe('viejo');
   });
 
   it('devuelve null sin fallback si la IA no da un resultado válido', async () => {

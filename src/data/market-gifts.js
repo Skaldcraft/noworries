@@ -22,10 +22,7 @@ export async function getGiftDetailByAsin(asin) {
 
   if (!match) return null;
 
-  return {
-    ...match,
-    searchable_text: undefined,
-  };
+  return { ...match };
 }
 
 export async function getMarketGifts() {

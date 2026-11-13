@@ -6,7 +6,6 @@ describe('giftCopy', () => {
     const gift = { id: 'for-mom-001', product_name: 'Vela aromática', recipient: 'mamá', price_range: '15-35', tier: 'personality' };
     const enriched = enrichGiftCopy(gift);
     expect(enriched.justification.length).toBeGreaterThan(20);
-    expect(enriched.searchable_text).toContain('Vela');
   });
 
   it('uses the configured profile tone from style-guide.json', () => {
@@ -20,7 +19,6 @@ describe('giftCopy', () => {
 
     const enriched = enrichGiftCopy(gift);
     expect(enriched.justification.toLowerCase()).toMatch(/organización|tránsito|compacto|universal/);
-    expect(enriched.searchable_text.toLowerCase()).toContain('organización');
   });
 
   it('handles missing fields gracefully', () => {

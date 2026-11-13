@@ -211,16 +211,6 @@ function getBudgetFocus(priceRange, seed = '') {
   return pick(seed + priceRange, options);
 }
 
-const EXPERIENCE_RE = /\b(?:smartbox|escapadas?|experiencias?|spa|masajes?|cluebox|entradas?|hoteles?|conduccion)\b/;
-const SOLUTION_RE = /\b(?:organizador|kit|monitor|comprobador|barra|humidificador|lavadora|tester|masajeador|filtro|germinador|set|vigilabebes|difusor)/;
-
-function detectProductType(productName = '') {
-  const name = plain(productName);
-  if (EXPERIENCE_RE.test(name)) return 'experience';
-  if (SOLUTION_RE.test(name)) return 'solution';
-  return 'object';
-}
-
 const PLACEHOLDER_RE = /descripci[oó]n de prueba|validar classification|lorem ipsum|placeholder|example/i;
 
 function getAmazonFeatureSignals(gift) {
@@ -320,35 +310,6 @@ function buildCopy(gift, focus = getProfileFocus(gift)) {
   };
 }
 
-function buildSearchableTail(gift, focus) {
-  const { profile, useCase, context, keywords } = focus;
-  const productType = detectProductType(gift.product_name);
-  const styleKeyword = pick(`${gift.id}_search`, keywords.length ? keywords : ['utilidad', 'calidad']);
-
-  return [
-    firstNounPhrase(gift.product_name).toLowerCase(),
-    `para ${profile}`,
-    useCase,
-    context,
-    styleKeyword,
-    productType === 'experience' ? 'plan para dos experiencia compartida escapada spa' : '',
-    productType === 'solution' ? 'solucion practica uso diario mejora concreta' : '',
-    'detalle practico original resulton',
-  ].filter(Boolean).join('. ');
-}
-
-function buildSearchableText(gift, justification, whyItWorks, focus) {
-  return [
-    gift.product_name || '',
-    gift.recipient || '',
-    gift.descriptionShort || '',
-    Array.isArray(gift.searchTerms) ? gift.searchTerms.join(' ') : (gift.searchTerms || ''),
-    justification,
-    whyItWorks,
-    buildSearchableTail(gift, focus),
-  ].filter(Boolean).join(' ');
-}
-
 /** ¿El copy actual es utilizable? (existe, no es trivial y no tiene restos de notas internas). */
 export function hasUsableCopy(gift) {
   return [gift?.justification, gift?.why_it_works].every(
@@ -371,21 +332,14 @@ export function rewriteGiftCopy(gift, { force = false } = {}) {
 }
 
 export function enrichGiftCopy(gift, { force = false } = {}) {
-  if (!force && shouldKeepCopy(gift)) {
-    if (gift.searchable_text) return gift;
-    return {
-      ...gift,
-      searchable_text: buildSearchableText(gift, gift.justification, gift.why_it_works, getProfileFocus(gift)),
-    };
-  }
+  if (!force && shouldKeepCopy(gift)) return gift;
 
-  const { justification, whyItWorks, focus } = buildCopy(gift);
+  const { justification, whyItWorks } = buildCopy(gift);
   return {
     ...gift,
     justification,
     why_it_works: whyItWorks,
     copy_source: 'template',
-    searchable_text: buildSearchableText(gift, justification, whyItWorks, focus),
   };
 }
 
@@ -452,17 +406,6 @@ function makeNaturalWhyItWorks(gift, profile) {
   ]));
 }
 
-function makeSearchableText(gift, profile) {
-  return normalizeText([
-    gift?.product_name,
-    gift?.category,
-    profile.context,
-    ...profile.keywords,
-    gift?.recipient,
-    gift?.price_range,
-  ].filter(Boolean).map(normalizeText).join(' ').toLowerCase());
-}
-
 function validateUsefulCopy(text = '') {
   const normalized = normalizeText(text);
   const lower = normalized.toLowerCase();
@@ -497,7 +440,6 @@ export function buildUsefulGiftCopy(gift = {}, profile = {}) {
     product_name: title,
     justification,
     why_it_works: whyItWorks,
-    searchable_text: makeSearchableText(gift, profileData),
     copy_issues: copyIssues,
     valid: copyIssues.length === 0,
   };

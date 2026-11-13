@@ -142,14 +142,10 @@ export async function enrichGiftCopy(gift, forceOrOptions = false, options = {})
   const content = await generateGiftContent(gift, { withSeo: false, templateFallback: true, ...opts });
   if (!content) return gift;
 
-  // Se quita searchable_text para que giftCopy.js lo recalcule con el copy definitivo: su
-  // enrichGiftCopy solo lo rellena cuando falta y, al estar el copy marcado como 'ai', lo conserva.
-  const { searchable_text: _previousSearchableText, ...withoutSearchableText } = {
+  return enrichGiftCopyWithTemplate({
     ...gift,
     justification: content.justification,
     why_it_works: content.whyItWorks,
     copy_source: content.copySource ?? gift.copy_source,
-  };
-
-  return enrichGiftCopyWithTemplate(withoutSearchableText);
+  });
 }

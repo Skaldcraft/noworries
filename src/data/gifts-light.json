@@ -4995,8 +4995,8 @@
   {
     "id": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico",
     "recipient": "BASICOS UTILES",
-    "emoji": "",
-    "tier": "person",
+    "emoji": "🧲",
+    "tier": "occasion",
     "price_range": "under15",
     "asin": "B017HAJ1M8",
     "product_name": "BRIX Abretapas B-2121-G de plástico",
@@ -5018,7 +5018,8 @@
       "perceived_value_level": "medio",
       "premium_level": "bajo",
       "editorial_note": "Regalo para BASICOS UTILES en rango under15"
-    }
+    },
+    "copy_source": "template"
   },
   {
     "id": "basicos-utiles-15-35-comprobador-enchufes",
