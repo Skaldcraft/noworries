@@ -36,8 +36,15 @@ const OLLAMA_MODELS = (() => {
 const DEBUG = ENV.OLLAMA_DEBUG === '1';
 
 const MAX_ATTEMPTS = 3;
-const REQUEST_TIMEOUT_MS = 180_000;
+// En CPU un prompt real (guía de estilo + descripción) tarda 2-5 min; 180 s no alcanza.
+// Ajustable con OLLAMA_TIMEOUT_MS.
+const REQUEST_TIMEOUT_MS = Number(ENV.OLLAMA_TIMEOUT_MS) || 600_000;
 const SOURCE_MAX_CHARS = 3000;
+
+// qwen3 y similares razonan antes de responder. Ese razonamiento consume tokens del
+// presupuesto de num_predict y dispara el tiempo por petición hasta agotar el timeout.
+// En modelos sin capacidad de thinking el parámetro no aplica y se omite.
+const THINKING_MODEL_RE = /qwen3|deepseek-r1|qwq|magistral/i;
 
 // Objetivo en el prompt: justification 130-160 palabras, why_it_works 75-90.
 // La validación admite un margen porque el modelo no cuenta con exactitud.
@@ -409,6 +416,42 @@ Responde solo con este JSON (válido, sin markdown):
 // Avisos de modelos ausentes: una vez por ejecución, no por cada regalo.
 const missingModels = new Set();
 
+// Con stream:false Ollama no envía ni las cabeceras hasta terminar, y el fetch de Node corta a los
+// 300 s por defecto (UND_ERR_HEADERS_TIMEOUT) antes de que llegue nada. Pidiendo la respuesta en
+// streaming (NDJSON) las cabeceras llegan al instante y el único límite real es nuestro timeout.
+async function readStreamedContent(body) {
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let content = '';
+  let stats = null;
+
+  for await (const chunk of body) {
+    buffer += decoder.decode(chunk, { stream: true });
+
+    let newline;
+    while ((newline = buffer.indexOf('\n')) !== -1) {
+      const line = buffer.slice(0, newline).trim();
+      buffer = buffer.slice(newline + 1);
+      if (!line) continue;
+
+      const event = JSON.parse(line);
+      if (event.error) throw new Error(event.error);
+      content += event.message?.content ?? '';
+      if (event.done) stats = event;
+    }
+  }
+
+  if (DEBUG && stats) {
+    console.error(
+      `[ollama-client] ${stats.model}: prompt ${stats.prompt_eval_count ?? '?'} tok en ` +
+        `${((stats.prompt_eval_duration ?? 0) / 1e9).toFixed(1)} s, ` +
+        `salida ${stats.eval_count ?? '?'} tok en ${((stats.eval_duration ?? 0) / 1e9).toFixed(1)} s`,
+    );
+  }
+
+  return content.trim();
+}
+
 async function callOllama(messages) {
   const tried = [];
 
@@ -425,8 +468,9 @@ async function callOllama(messages) {
       body: JSON.stringify({
         model,
         messages,
-        stream: false,
+        stream: true,
         format: 'json',
+        ...(THINKING_MODEL_RE.test(model) ? { think: false } : {}),
         keep_alive: '10m',
         // En la API de Ollama los parámetros de muestreo van dentro de "options".
         options: {
@@ -449,8 +493,8 @@ async function callOllama(messages) {
     }
 
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    return String(data.message?.content ?? '').trim();
+    if (!response.body) throw new Error('respuesta sin cuerpo');
+    return await readStreamedContent(response.body);
   }
 
   throw new Error(`ningún modelo disponible (probados: ${tried.join(', ')})`);
