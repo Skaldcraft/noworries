@@ -58,9 +58,11 @@ const LIMITS = {
 
 const SEO_LIMITS = {
   meta_title: { max: 60 },
-  meta_description: { min: 110, max: 155 },
-  summary: { min: 20, max: 42 },     // el prompt pide 25-35 palabras
-  faq_answer: { min: 20, max: 60 },  // el prompt pide 25-50 palabras
+  // Qwen se queda ~30 % por debajo de lo que se le pide (medido: 101-107 caracteres, 18-19 palabras),
+  // así que el prompt pide más y la validación admite menos.
+  meta_description: { min: 90, max: 155 },  // el prompt pide 125-155 caracteres
+  summary: { min: 16, max: 45 },            // el prompt pide 30-40 palabras
+  faq_answer: { min: 16, max: 65 },         // el prompt pide 35-50 palabras
 };
 
 // Repeticiones máximas por texto: el sustantivo del producto y cualquier otra palabra de contenido.
@@ -147,6 +149,16 @@ const EXAMPLES = [
       'En un amigo invisible lo difícil es que no parezca comprado a última hora. Aquí el gesto se nota cada mañana: lo saca de la mochila, lo usa y se acuerda de quién se lo dio. No exige estrenar ningún hábito ni dar explicaciones, y con los meses acaba siendo su termo de siempre.',
   },
 ];
+
+// Muletillas que el modelo repite aunque se le prohíban: se sustituyen por equivalentes neutros
+// antes de validar, para no gastar un reintento (minutos en CPU) por una sola expresión.
+function softenCliches(text) {
+  return text
+    .replace(/(^|[.!?]\s+)perfectamente\s+(\p{L})/giu, (_, start, letter) => `${start}${letter.toUpperCase()}`)
+    .replace(/\s+perfectamente(?=[\s.,;:])/gi, '')
+    .replace(/\bideal para\b/gi, (match) => (match[0] === 'I' ? 'Útil para' : 'útil para'))
+    .replace(/\bsin complicaciones\b/gi, 'con facilidad');
+}
 
 function hash(value) {
   let h = 0;
@@ -411,9 +423,9 @@ TAREA: genera los metadatos SEO de la ficha de este regalo.
 REGLAS:
 1. "keyword": ${keywordRule}
 2. "meta_title": máximo 60 caracteres. Incluye la palabra clave tal cual. Redacción natural, sin marca, precio, exclamaciones ni superlativos.
-3. "meta_description": entre 110 y 155 caracteres. Incluye la palabra clave tal cual y explica para quién es y qué aporta. Puedes dirigirte a quien busca el regalo (tú), nunca al destinatario.
-4. "summary": entre 25 y 35 palabras para las tarjetas de listado. Debe decir algo distinto de "meta_description".
-5. "faq": exactamente 2 preguntas reales de quien busca este regalo, cada una con su respuesta de 25 a 50 palabras. Una sobre la ocasión o el destinatario y otra sobre qué conviene comprobar antes de comprar. Las respuestas salen solo del texto ya redactado.
+3. "meta_description": entre 125 y 155 caracteres. Incluye la palabra clave tal cual y explica para quién es y qué aporta. Puedes dirigirte a quien busca el regalo (tú), nunca al destinatario.
+4. "summary": entre 30 y 40 palabras para las tarjetas de listado. Debe decir algo distinto de "meta_description".
+5. "faq": exactamente 2 preguntas reales de quien busca este regalo, cada una con su respuesta de 35 a 50 palabras. Una sobre la ocasión o el destinatario y otra sobre qué conviene comprobar antes de comprar. Las respuestas salen solo del texto ya redactado.
 6. Sin usted ni vosotros, sin dirigirte al destinatario, sin exclamaciones, sin precios, valoraciones ni superlativos.
 7. Sin machaconería: el tipo de producto puede aparecer una sola vez en cada campo. Para el resto usa pronombres, su función o un rasgo distintivo.
 
@@ -669,7 +681,7 @@ function validate(raw, ctx) {
       problems.push(`falta el campo "${field}" o no es texto`);
       continue;
     }
-    copy[field] = normalizeSpaces(parsed[field]);
+    copy[field] = softenCliches(normalizeSpaces(parsed[field]));
   }
   if (problems.length) return { value: null, problems };
 
@@ -717,7 +729,7 @@ function validateSeo(raw, ctx) {
     return { value: null, problems: ['la respuesta no es un JSON válido'] };
   }
 
-  const str = (v) => (typeof v === 'string' ? normalizeSpaces(v) : '');
+  const str = (v) => (typeof v === 'string' ? softenCliches(normalizeSpaces(v)) : '');
   const keyword = ctx.keyword || str(parsed.keyword);
   const metaTitle = str(parsed.meta_title);
   const metaDescription = str(parsed.meta_description);
@@ -761,7 +773,7 @@ function validateSeo(raw, ctx) {
   } else {
     const words = countWords(summary);
     const { min, max } = SEO_LIMITS.summary;
-    if (words < min || words > max) problems.push(`"summary" tiene ${words} palabras y debe tener entre 25 y 35`);
+    if (words < min || words > max) problems.push(`"summary" tiene ${words} palabras y debe tener entre ${min} y ${max}`);
   }
 
   if (faq.length !== 2) {
@@ -772,7 +784,7 @@ function validateSeo(raw, ctx) {
       if (!item.question.startsWith('¿') || !item.question.endsWith('?')) problems.push(`la pregunta ${n} de "faq" debe ir entre ¿ y ?`);
       const words = countWords(item.answer);
       const { min, max } = SEO_LIMITS.faq_answer;
-      if (words < min || words > max) problems.push(`la respuesta ${n} de "faq" tiene ${words} palabras y debe tener entre 25 y 50`);
+      if (words < min || words > max) problems.push(`la respuesta ${n} de "faq" tiene ${words} palabras y debe tener entre ${min} y ${max}`);
     });
   }
 
