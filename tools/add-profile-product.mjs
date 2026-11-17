@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { spawnSync } from 'node:child_process';
+import { PROFILE_EMOJI_MAP, getProfileIdFromGiftId, profileSegmentById } from '../src/lib/profiles.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -45,7 +46,7 @@ const PROFILE_DISPLAY_LABELS = {
   abuelos: 'PARA ABUELOS',
   mejor_amigo: 'PARA TU MEJOR AMIGO/A',
   deportistas: 'PARA DEPORTISTAS',
-  viajeros: 'PARA VIAJEROS',
+  viajeros: 'PARA GENTE VIAJERA',
   mascotas: 'PARA AMANTES DE LOS ANIMALES',
   cocinillas: 'PARA COCINILLAS',
   creativos: 'PARA CREATIVOS',
@@ -97,6 +98,22 @@ const finalTitle = String(args.title || '').trim();
 const amazonDesc = String(args['amazon-desc'] || args.amazonDesc || '').trim();
 const emoji = String(args.emoji || '').trim();
 
+// Clasificación editorial opcional. Sin estas opciones la ficha queda con valores por defecto
+// y una nota "Sin revisar", que `npm run validate:data` señala como aviso.
+//   --type practico|hobby|accesorio|...  --contexts viaje,maleta  --effort facil|pensado|sorprendente|potente
+//   --risk bajo|medio|alto  --novelty ...  --practicality ...  --value ...  --premium ...  --note "texto"
+const classificationOverrides = {
+  gift_type: args.type,
+  use_contexts: typeof args.contexts === 'string' ? args.contexts.split(',').map((item) => item.trim()).filter(Boolean) : undefined,
+  effort_level: args.effort,
+  risk_level: args.risk,
+  novelty_level: args.novelty,
+  practicality_level: args.practicality,
+  perceived_value_level: args.value,
+  premium_level: args.premium,
+  editorial_note: args.note,
+};
+
 if (!asin) fail('Falta --asin');
 if (!profile || !PREFIX_MAP[profile]) fail(`Perfil inválido. Usa: ${Object.keys(PREFIX_MAP).join(', ')}`);
 if (!range) fail('Falta --range (under15, 15-35, 35-70, 70-150)');
@@ -108,6 +125,7 @@ if (!title) fail('Falta --title o --amazon-title');
 const secondary = JSON.parse(fs.readFileSync(SECONDARY_PATH, 'utf8'));
 const id = args.id || `${PREFIX_MAP[profile]}-${range}-${slugify(title)}`;
 if (secondary.some((p) => p.id === id || p.asin === asin)) fail('Ya existe un producto con ese id o ASIN');
+if (getProfileIdFromGiftId(id) !== profile) fail(`El id "${id}" no se reconoce como del perfil ${profile} en src/lib/profiles.js`);
 
 const imageName = image.replace('/images/', '').split('?')[0];
 const imageExists = fs.existsSync(path.join(IMAGES_DIR, imageName)) ||
@@ -158,7 +176,7 @@ function getClassification(profile, priceRange) {
     '70-150': 'alto'
   };
 
-  return {
+  const defaults = {
     primary_profile: profile,
     gift_type: giftTypes[priceRange] || 'accesorio',
     use_contexts: ['uso_diario'],
@@ -168,15 +186,17 @@ function getClassification(profile, priceRange) {
     practicality_level: practicalityLevels[priceRange] || 'medio',
     perceived_value_level: perceivedValueLevels[priceRange] || 'alto',
     premium_level: premiumLevels[priceRange] || 'medio',
-    editorial_note: `Regalo para ${profile.toUpperCase().replace(/_/g, ' ')} en rango ${priceRange}`
+    editorial_note: `Sin revisar: ${PROFILE_DISPLAY_LABELS[profile]} en rango ${priceRange}`,
   };
+  const overrides = Object.fromEntries(Object.entries(classificationOverrides).filter(([, value]) => value !== undefined && value !== true));
+  return { ...defaults, ...overrides };
 }
 
 const entry = {
   id,
-  recipient: profile.toUpperCase().replace(/_/g, ' '),
-  emoji: emoji || '',
-  tier: 'person',
+  recipient: PROFILE_DISPLAY_LABELS[profile],
+  emoji: emoji || PROFILE_EMOJI_MAP[profile] || '',
+  tier: profileSegmentById[profile] || 'person',
   price_range: range,
   asin,
   product_name: title,

@@ -630,17 +630,19 @@
     "amazon_description": "【Ángulo de Haz Largo y Ancho】Con 210000 Lux brillante led actualización alto lumen chip, la linterna frontal led alta potencia puede irradiar hasta 5085 pies (1550 m); El ángulo de irradiación de la linterna frontal recargable led puede alcanzar los 90 grados en modo de inundación y 30 grados en modo de proyector; La saturación es extremadamente alta, alcanza hasta 8000K y ofrece una sensación visual nítida【12 Modos de Luz y Sensor】La linterna de cabeza tiene 12 modos: Alto, medio y modos de estroboscópico para proyector y foco; Modo sensor,presione el botón superior durante 3 segundos para acceder a este modo y luego encienda y apague la luz frontal cabeza moviendo la mano a 15 cm del sensor derecho; Modo Adjustable Focus, cambiar entre",
     "classification": {
       "primary_profile": "papa",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
-        "uso_diario"
+        "bricolaje",
+        "aire_libre",
+        "coche"
       ],
       "effort_level": "pensado",
-      "risk_level": "medio",
+      "risk_level": "bajo",
       "novelty_level": "medio",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para PAPA en rango 15-35"
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Luz manos libres para arreglos, garaje o salidas al monte: resuelve un problema concreto sin dudas de compra."
     }
   },
   {
@@ -779,17 +781,18 @@
     "amazon_description": "El Láser de Líneas Cruzadas Quigo Plus proyecta simultáneamente una línea láser horizontal y otra vertical e incluye marcadores en las líneas láser. Resultados exactos a una distancia máxima de 7 m, con una precisión de +/- 0,8 mm/m. Rango de nivelado: ± 4°. Ajuste preciso de la altura gracias al trípode incluido. Las líneas láser se enderezan automáticamente incluso cuando Quigo Plus se encuentra sobre superficies ligeramente irregulares. Sostenibilidad: nuestros productos presentan características sostenibles; consulta más detalles abajo. Incluye: Láser de líneas cruzadas Quigo Plus, trípode (1,1 m), 2 pilas AAA, regla de medida, manual de usuario, caja para e-commerce",
     "classification": {
       "primary_profile": "papa",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
-        "uso_diario"
+        "bricolaje",
+        "casa"
       ],
       "effort_level": "pensado",
       "risk_level": "medio",
-      "novelty_level": "alto",
+      "novelty_level": "medio",
       "practicality_level": "alto",
       "perceived_value_level": "alto",
       "premium_level": "medio",
-      "editorial_note": "Regalo para PAPA en rango 35-70"
+      "editorial_note": "Herramienta de marca conocida para quien hace bricolaje en casa: evita medir a ojo y se nota en el acabado."
     }
   },
   {
@@ -1631,17 +1634,19 @@
     "amazon_description": "De 2 a 8 jugadores. Duración: 15 minutos. A partir de los 10 años. Idioma principal: español. Dimensiones del producto: 24,13 x 16,51 x 5,08 cm; 520 g. Edad recomendada por el fabricante: a partir de los 10 años. Opiniones de los clientes: 4,7 de 5 estrellas de 859 opiniones.",
     "classification": {
       "primary_profile": "ninos",
-      "gift_type": "accesorio",
+      "gift_type": "hobby",
       "use_contexts": [
-        "uso_diario"
+        "juego",
+        "compartir",
+        "familia"
       ],
-      "effort_level": "pensado",
-      "risk_level": "medio",
+      "effort_level": "facil",
+      "risk_level": "bajo",
       "novelty_level": "medio",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para NINOS en rango 15-35"
+      "practicality_level": "bajo",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Juego de equipos con imágenes en lugar de palabras, fácil de explicar y pensado para partidas en grupo."
     }
   },
   {
@@ -4287,7 +4292,8 @@
       "celebracion",
       "noche",
       "sorpresa"
-    ]
+    ],
+    "copy_source": "manual"
   },
   {
     "id": "for-celebration-15-35-japan-box",
@@ -4994,7 +5000,7 @@
   },
   {
     "id": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico",
-    "recipient": "BASICOS UTILES",
+    "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
     "tier": "occasion",
     "price_range": "under15",
@@ -5007,8 +5013,9 @@
     "amazon_description": "Abretapas más sencillo del mundo: ¡el original! Coloque JarKey en la tapa del tarro de conserva, levante ligeramente, el vacío se escape y ahora la tapa se puede abrir fácilmente.  JarKey no tiene esquinas ni bordes afilados, sin partes móviles y es extremadamente duradero. Acabado de alta calidad. En amarillo, naranja, azul y verde transparentes.",
     "classification": {
       "primary_profile": "basicos_utiles",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
+        "cocina",
         "uso_diario"
       ],
       "effort_level": "facil",
@@ -5017,7 +5024,7 @@
       "practicality_level": "alto",
       "perceived_value_level": "medio",
       "premium_level": "bajo",
-      "editorial_note": "Regalo para BASICOS UTILES en rango under15"
+      "editorial_note": "Pequeño detalle de cocina que resuelve el tarro que no se abre."
     },
     "copy_source": "template"
   },
@@ -6816,7 +6823,7 @@
     ]
   },
   {
-    "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-de-prueba",
+    "id": "for-someone-who-has-everything-15-35-secador-de-zapatos",
     "recipient": "PARA QUIEN LO TIENE TODO",
     "emoji": "🪄",
     "tier": "personality",
@@ -6865,17 +6872,19 @@
     "amazon_description": "[Iluminación más amplia y sin sombras: 125% más brillante] A diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila...",
     "classification": {
       "primary_profile": "basicos_utiles",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
-        "uso_diario"
+        "lectura",
+        "descanso",
+        "viaje"
       ],
       "effort_level": "pensado",
-      "risk_level": "medio",
-      "novelty_level": "alto",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
       "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para BÁSICOS ÚTILES en rango 35-70"
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Dos luces de lectura con clip para leer en la cama sin molestar y llevar en la maleta."
     },
     "copy_source": "template"
   },
@@ -6894,17 +6903,19 @@
     "amazon_description": "Juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas. Es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños. Kit de prensa de flores fácil de usar: este juego de prensador de flores permite un montaje seguro en casa. El apilamiento multicapa y el botón giratorio simple aseguran una presión uniforme para que las flores se aplanen y se mantienen sus colores brillantes. Ideal para álbumes de recortes y proyectos florales. Prensa de marcapáginas a granel eficiente: este juego de prensa de flores utiliza un sistema de capas expandible con capacidad de planta ajustable y placas resistentes no deformables para un prensado eficiente y de ahorro de tiempo, ideal para hacer marcadores de flores prensadas. Kit de prensa de flores listo para regalar: este kit de prensa de flores contiene las herramientas básicas para secar flores, lo que le permite crear fácilmente artículos creativos hechos a mano como marcadores, tarjetas y hazañas florales, ideal para decorar el hogar y ideas de regalos especiales. Fidelidad de color y decoración: esta prensa de flores conserva los colores naturales para una conservación a largo plazo y convierte las flores en una mesa o decoración de pared. Ideal como regalo hecho a mano y herramienta de diario de plantas, cada flor prensada está lista para su presentación.",
     "classification": {
       "primary_profile": "creativos",
-      "gift_type": "accesorio",
+      "gift_type": "hobby",
       "use_contexts": [
-        "uso_diario"
+        "creacion",
+        "casa",
+        "detalle"
       ],
-      "effort_level": "pensado",
+      "effort_level": "sorprendente",
       "risk_level": "medio",
       "novelty_level": "alto",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para CREATIVOS en rango 35-70"
+      "practicality_level": "bajo",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Afición tranquila para quien disfruta de manualidades y naturaleza, con un resultado decorativo que se queda en casa."
     }
   }
 ]

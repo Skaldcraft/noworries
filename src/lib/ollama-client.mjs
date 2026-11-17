@@ -1,7 +1,8 @@
-// Generación de textos de NoWorries con Ollama + Qwen2.5.
+// Generación de textos de NoWorries con Ollama (qwen3:8b por defecto, qwen2.5:14b de respaldo).
 // Configurable por entorno: OLLAMA_URL, OLLAMA_MODELS (lista separada por comas), OLLAMA_MODEL
 // (un único modelo; tiene prioridad sobre OLLAMA_MODELS), OLLAMA_DEBUG=1 (muestra la respuesta bruta).
-// Por defecto se prueban en orden qwen3:8b y, si no está instalado, qwen2.5:14b.
+// Orden por defecto: qwen3:8b y, si no está instalado o no da un resultado válido para ese regalo,
+// qwen2.5:14b. Los errores de red o de tiempo no cambian de modelo (afectarían a cualquiera).
 //
 // generateCopyWithOllama(gift, profile, useCase, features, extra?)
 //   extra.sourceText       descripción de Amazon o artículo ya publicado (opcional)
@@ -35,7 +36,8 @@ const OLLAMA_MODELS = (() => {
 })();
 const DEBUG = ENV.OLLAMA_DEBUG === '1';
 
-const MAX_ATTEMPTS = 3;
+// Intentos por modelo: el primero (el preferido) tiene más margen; los de respaldo, menos.
+const ATTEMPTS_PER_MODEL = [3, 2];
 // En CPU un prompt real (guía de estilo + descripción) tarda 2-5 min; 180 s no alcanza.
 // Ajustable con OLLAMA_TIMEOUT_MS.
 const REQUEST_TIMEOUT_MS = Number(ENV.OLLAMA_TIMEOUT_MS) || 600_000;
@@ -46,11 +48,12 @@ const SOURCE_MAX_CHARS = 3000;
 // En modelos sin capacidad de thinking el parámetro no aplica y se omite.
 const THINKING_MODEL_RE = /qwen3|deepseek-r1|qwq|magistral/i;
 
-// Objetivo en el prompt: justification 130-160 palabras, why_it_works 75-90.
-// La validación admite un margen porque el modelo no cuenta con exactitud.
+// Objetivo en el prompt: justification 75-90 palabras, why_it_works 55-70.
+// Qwen escribe ~30 % menos de lo que se le pide y no cuenta con exactitud (medido en tu ejecución:
+// pedidas 130-160 palabras salieron 87-111), así que la validación es más ancha que el objetivo.
 const LIMITS = {
-  justification: { min: 125, max: 200 },
-  why_it_works: { min: 70, max: 100 },
+  justification: { min: 45, max: 115 },
+  why_it_works: { min: 32, max: 90 },
 };
 
 const SEO_LIMITS = {
@@ -66,13 +69,14 @@ const REPEAT_MAIN_COMBINED = { maxProduct: 3, maxAny: Infinity };
 const REPEAT_SEO = { maxProduct: 1, maxAny: 2 };
 
 // Longitud de secuencia de palabras idéntica que se considera copia.
-const COPY_SOURCE_WORDS = 7;     // frente a la fuente (Amazon / artículo previo)
+const COPY_SOURCE_WORDS = 12;    // frente a la fuente (Amazon / artículo previo); permite nombres de características
 const COPY_OTHER_WORDS = 8;      // frente a otros artículos de la misma ejecución y a los ejemplos del prompt
 const COPY_FIELDS_WORDS = 5;     // entre justification y why_it_works
 
 const FORBIDDEN_PHRASES = [
-  'ideal para', 'sin complicaciones', 'perfectamente', 'encaja bien',
-  'propuesta útil', 'suma confianza',
+  'ideal para', 'regalo ideal', 'regalo perfecto', 'imprescindible', 'indispensable', 'increíble',
+  'sin complicaciones', 'perfectamente', 'encaja bien', 'propuesta útil', 'suma confianza',
+  'te encantará', 'no podrás',
 ];
 
 // Afirmaciones que no se pueden verificar o que cambian con el tiempo.
@@ -82,7 +86,8 @@ const UNVERIFIABLE_CLAIMS = [
   '€', 'euros', 'estrellas', 'valoraciones', 'reseñas',
 ];
 
-const SECOND_PERSON = /(?<![\p{L}])(?:te|ti|tú|tu|tus|contigo|tuyo|tuya|tuyos|tuyas|usted|ustedes|vosotros|vosotras|vuestro|vuestra|vuestros|vuestras)(?![\p{L}])/iu;
+// El texto puede tutear a quien busca el regalo (tú, te, tu); no se admite usted ni vosotros.
+const FORMAL_OR_PLURAL_ADDRESS = /(?<![\p{L}])(?:usted|ustedes|vosotros|vosotras|vuestro|vuestra|vuestros|vuestras)(?![\p{L}])/iu;
 const EXCLAMATION = /[¡!]/;
 // Qwen a veces mezcla caracteres chinos, japoneses o coreanos en mitad del español.
 const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
@@ -125,20 +130,21 @@ const OPENINGS = [
 // Solo ilustran el registro; el prompt indica que no se copien (y se rechaza la copia).
 const EXAMPLES = [
   {
-    product: 'Set de dos cuencos de cerámica esmaltada para ramen, con cucharas y palillos de bambú',
-    recipient: 'una amiga aficionada a la cocina asiática (cumpleaños)',
+    asin: 'B0HGQH82M5',
+    product: 'Pack de dos luces de lectura recargables con clip, cuello flexible y brillo regulable',
+    recipient: 'una persona lectora (regalo sin ocasión concreta)',
     justification:
-      'Quien cocina ramen en casa suele echar en falta un buen recipiente donde servirlo, y ahí es donde este conjunto de cuencos de cerámica esmaltada cobra sentido para ella. El tamaño amplio admite caldo, fideos y acompañamientos sin que todo quede apretado, y el esmalte interior facilita la limpieza cuando se sirve algo graso o con mucho aceite. Las cucharas y los palillos de bambú incluidos evitan completar la mesa con piezas sueltas, de modo que el set sirve tanto para una cena de diario como para una comida con invitados. Al ser dos unidades, además, permite compartir mesa con otra persona en lugar de comer por separado. Como contrapartida, la cerámica pide cuidado: conviene comprobar si admite lavavajillas y microondas antes de comprar, porque no todos los acabados lo toleran.',
+      'Un capítulo más en la cama o en el sofá, antes de dormir. También para quien siempre lleva un libro en la maleta. Iluminan las páginas de forma uniforme y permiten ajustar el tono y la intensidad para leer sin molestar a quien duerme al lado. Con cuello de cisne flexible de 360° y clip antideslizante resistente. Se sujetan al libro y se pliegan para llevarlas de viaje, con batería para muchas noches de lectura.',
     why_it_works:
-      'Regalar algo ligado a una afición concreta transmite que se ha prestado atención a lo que le gusta, y eso pesa más que el valor del objeto. Cada vez que prepare un caldo largo un domingo, el juego estará ahí recordando el detalle. Con el tiempo pasará de ser un obsequio a formar parte de su ritual en la cocina, de esos utensilios que se sacan sin pensar y que se asocian a quien los regaló. Un gesto discreto, pero que se nota cada semana.',
+      'Un detalle que demuestra que conoces su afición, sin tener que acertar con su próxima novela. Vienen dos: puede dejar una en la mesilla y otra en la mochila, o compartirla. Tanto el color como el brillo admiten un ajuste continuo. Se recargan por USB-C y acompañan muchas lecturas, en casa o de escapada.',
   },
   {
     product: 'Termo de acero inoxidable con doble pared aislante, cierre hermético y tapa que funciona como taza',
     recipient: 'un compañero de trabajo que madruga (amigo invisible)',
     justification:
-      'A primera hora, con la jornada aún sin arrancar, disponer de un café caliente que no se enfríe antes de llegar a la oficina marca la diferencia para quien madruga. La doble pared aislante ayuda a conservar la temperatura durante buena parte de la mañana, de manera que no hace falta recalentar nada ni depender de la máquina del trabajo. El cierre hermético permite llevarlo en la mochila junto a papeles o el portátil sin preocuparse por los goteos, y la tapa que hace de taza evita cargar con un vaso adicional. Para un amigo invisible resulta además un detalle útil sin entrar en gustos demasiado personales. La limitación está en la capacidad: quien suele beber varias tazas seguidas puede quedarse corto, así que conviene fijarse en el volumen indicado antes de elegir.',
+      'El café de primera hora se enfría antes de llegar a la mesa, y un termo bien aislado evita justo eso: la doble pared mantiene la temperatura durante la mañana y la tapa hace de taza. Cierra con hermeticidad, así que cabe en la mochila junto al portátil sin miedo a goteos. Es un regalo fácil de acertar con alguien a quien no conoces a fondo, porque se integra en una rutina que ya tiene.',
     why_it_works:
-      'Un regalo de amigo invisible acierta cuando parece pensado y no comprado a última hora, y este detalle lo consigue porque acompaña un hábito que el otro ya tiene. Cada mañana, al sacarlo de la mochila, recordará de dónde viene. No exige explicaciones ni estrena una costumbre nueva: se integra en la rutina y se queda. Con los meses pasará a ser su termo de siempre, y quien lo regaló tendrá un pequeño lugar en esa rutina diaria.',
+      'En un amigo invisible lo difícil es que no parezca comprado a última hora. Aquí el gesto se nota cada mañana: lo saca de la mochila, lo usa y se acuerda de quién se lo dio. No exige estrenar ningún hábito ni dar explicaciones, y con los meses acaba siendo su termo de siempre.',
   },
 ];
 
@@ -293,6 +299,7 @@ const remember = (list, item) => {
 const SYSTEM_PROMPT =
   'Eres redactor de contenidos de NoWorries, un sitio en español de recomendaciones de regalos. ' +
   'Escribes siempre en español de España, con un tono cercano, sobrio y creíble, como lo haría una persona con criterio. ' +
+  'Escribes para quien busca un regalo, como alguien de confianza que se lo recomienda, sin tono publicitario ni de teletienda. ' +
   'Respondes únicamente con un objeto JSON válido, sin texto antes ni después.';
 
 const SEO_SYSTEM_PROMPT =
@@ -314,7 +321,7 @@ function buildUserPrompt({ productName, profile, profileCtx, useCase, featuresLi
     : [];
 
   const editorialBlock = editorialLines.length
-    ? `\nCRITERIO EDITORIAL DE ESTE PERFIL (orienta prioridades y vocabulario; estas líneas pueden estar redactadas en segunda persona, el texto final no; no copies sus frases):\n${editorialLines.join('\n')}\n`
+    ? `\nCRITERIO EDITORIAL DE ESTE PERFIL (orienta prioridades y vocabulario; estas líneas pueden estar redactadas en segunda persona; no copies sus frases ni te dirijas al destinatario):\n${editorialLines.join('\n')}\n`
     : '';
 
   const sourceBlock = sourceText
@@ -341,11 +348,12 @@ APERTURA DE "justification": empieza por ${opening}. No empieces con "Este" ni "
 APERTURA DE "why_it_works": empieza con una idea distinta a la de "justification".
 ${keywordBlock}
 INSTRUCCIONES:
-1. TERCERA PERSONA. Habla DEL destinatario para un lector que busca un regalo. No uses nunca tú, te, ti, tu, tus, usted ni vosotros, ni para el destinatario ni para el lector. Usa construcciones impersonales o con sujeto propio.
+1. VOZ. Hablas con la persona que busca el regalo, que es quien lo regala. Puedes tutearla (tú, te, tu) solo cuando suene natural y siempre desde su punto de vista (lo que consigue o demuestra al regalarlo); en la mayoría de los casos basta con hablar del perfil y de por qué este regalo le va bien. Nunca te dirijas al destinatario ni escribas como si él leyera el texto. No uses usted ni vosotros.
    ${genderNote}
-   ✓ CORRECTO: "La propuesta resulta útil porque le facilita su día a día."
-   ✗ INCORRECTO: "La propuesta es para ti."
-   ✗ INCORRECTO: "Te ayudará a ganar comodidad."
+   ✓ CORRECTO: "Un detalle que demuestra que conoces su afición."
+   ✓ CORRECTO: "Resulta útil porque le facilita su día a día."
+   ✗ INCORRECTO: "Te va a encantar tener luz para leer." (habla al destinatario)
+   ✗ INCORRECTO: "Un regalo para ti."
 
 2. SIN EXCLAMACIONES. No uses "¡" ni "!".
 
@@ -356,14 +364,16 @@ INSTRUCCIONES:
    - No menciones precios, valoraciones, reseñas, ofertas ni disponibilidad. Evita superlativos como "el mejor" o "número 1".
    - No hagas promesas médicas, de seguridad ni de resultados garantizados. Prefiere verbos prudentes: puede, permite, facilita.
    - No copies frases de la descripción: reformula con palabras propias.
+   - Convierte las afirmaciones comerciales en efectos concretos (qué permite hacer o evitar) y deja fuera porcentajes, lúmenes, mAh, certificados, garantías y frases como "regalo ideal".
 
 5. CONTENIDO (dos campos con funciones distintas):
-   - "justification": entre 130 y 160 palabras. Es el razonamiento: por qué funciona para este perfil concreto, conectando cada característica con un beneficio en una situación real. Termina con una consideración honesta: algo que conviene comprobar antes de comprar o un tipo de uso para el que queda corto, deducido de los datos. Si los datos no permiten deducir nada concreto, indica una comprobación general (tamaño, compatibilidad o uso previsto).
-   - "why_it_works": entre 75 y 90 palabras. Es el plano emocional: qué transmite el gesto de regalarlo y cómo se vivirá con el paso del tiempo. No repitas datos técnicos ni frases de "justification".
+   - "justification": entre 75 y 90 palabras, en 4 o 5 frases cortas. Es el razonamiento: abre con una situación concreta de uso, di para quién funciona y conecta las características del producto con lo que permiten hacer. Si el producto tiene una limitación real que se deduzca de los datos (tamaño, compatibilidad, uso previsto), menciónala en una frase breve; si no, no inventes ninguna.
+   - "why_it_works": entre 55 y 70 palabras. Explica por qué acierta con este perfil: el riesgo que evita al regalar, cómo se usará o se compartirá y un dato concreto del producto. Sin repetir frases de "justification".
 
-6. PROHIBIDO: "ideal para", "sin complicaciones", "perfectamente", "encaja bien", "propuesta útil", "suma confianza".
+6. PROHIBIDO: "ideal para", "regalo ideal", "regalo perfecto", "imprescindible", "indispensable", "increíble", "sin complicaciones", "perfectamente", "encaja bien", "propuesta útil", "suma confianza", "te encantará", "no podrás".
 
 ESTILO:
+- Tono de persona de confianza que recomienda algo a quien tiene que elegir regalo: realista, cercano, sin anuncio ni teletienda, sin urgencias ni tópicos.
 - Voz de alguien que conoce el producto y lo recomienda con criterio: concreta, serena y cercana.
 - Alterna frases cortas y de longitud media; cada frase aporta un dato, un beneficio o una situación concreta.
 - Prefiere verbos y sustantivos concretos a adjetivos genéricos.
@@ -401,10 +411,10 @@ TAREA: genera los metadatos SEO de la ficha de este regalo.
 REGLAS:
 1. "keyword": ${keywordRule}
 2. "meta_title": máximo 60 caracteres. Incluye la palabra clave tal cual. Redacción natural, sin marca, precio, exclamaciones ni superlativos.
-3. "meta_description": entre 110 y 155 caracteres. Incluye la palabra clave tal cual y explica para quién es y qué aporta, en tercera persona o forma impersonal.
+3. "meta_description": entre 110 y 155 caracteres. Incluye la palabra clave tal cual y explica para quién es y qué aporta. Puedes dirigirte a quien busca el regalo (tú), nunca al destinatario.
 4. "summary": entre 25 y 35 palabras para las tarjetas de listado. Debe decir algo distinto de "meta_description".
 5. "faq": exactamente 2 preguntas reales de quien busca este regalo, cada una con su respuesta de 25 a 50 palabras. Una sobre la ocasión o el destinatario y otra sobre qué conviene comprobar antes de comprar. Las respuestas salen solo del texto ya redactado.
-6. Sin segunda persona (tú, te, ti, tu, usted, vosotros), sin exclamaciones, sin precios, valoraciones ni superlativos.
+6. Sin usted ni vosotros, sin dirigirte al destinatario, sin exclamaciones, sin precios, valoraciones ni superlativos.
 7. Sin machaconería: el tipo de producto puede aparecer una sola vez en cada campo. Para el resto usa pronombres, su función o un rasgo distintivo.
 
 Responde solo con este JSON (válido, sin markdown):
@@ -452,86 +462,101 @@ async function readStreamedContent(body) {
   return content.trim();
 }
 
-async function callOllama(messages) {
-  const tried = [];
+class ModelMissingError extends Error {}
 
-  // Se prueba la lista en orden y se usa el primer modelo que responda. Un 404 significa que el
-  // modelo no está instalado, así que se pasa al siguiente; el resto de errores (red, timeout,
-  // HTTP 5xx) se propagan porque afectan a cualquier modelo.
-  for (const model of OLLAMA_MODELS) {
-    tried.push(model);
+async function callOllama(messages, model) {
+  const response = await fetch(`${OLLAMA_URL}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    body: JSON.stringify({
+      model,
+      messages,
+      stream: true,
+      format: 'json',
+      ...(THINKING_MODEL_RE.test(model) ? { think: false } : {}),
+      keep_alive: '10m',
+      // En la API de Ollama los parámetros de muestreo van dentro de "options".
+      options: {
+        temperature: 0.5,
+        top_p: 0.9,
+        top_k: 40,
+        repeat_penalty: 1.1,
+        num_predict: 1024,
+        num_ctx: 6144,
+      },
+    }),
+  });
 
-    const response = await fetch(`${OLLAMA_URL}/api/chat`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      body: JSON.stringify({
-        model,
-        messages,
-        stream: true,
-        format: 'json',
-        ...(THINKING_MODEL_RE.test(model) ? { think: false } : {}),
-        keep_alive: '10m',
-        // En la API de Ollama los parámetros de muestreo van dentro de "options".
-        options: {
-          temperature: 0.5,
-          top_p: 0.9,
-          top_k: 40,
-          repeat_penalty: 1.1,
-          num_predict: 1024,
-          num_ctx: 6144,
-        },
-      }),
-    });
-
-    if (response.status === 404) {
-      if (!missingModels.has(model)) {
-        missingModels.add(model);
-        console.error(`[ollama-client] El modelo "${model}" no está instalado; se prueba el siguiente de la lista.`);
-      }
-      continue;
+  if (response.status === 404) {
+    if (!missingModels.has(model)) {
+      missingModels.add(model);
+      console.error(`[ollama-client] El modelo "${model}" no está instalado; se prueba el siguiente de la lista.`);
     }
-
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    if (!response.body) throw new Error('respuesta sin cuerpo');
-    return await readStreamedContent(response.body);
+    throw new ModelMissingError(model);
   }
 
-  throw new Error(`ningún modelo disponible (probados: ${tried.join(', ')})`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  if (!response.body) throw new Error('respuesta sin cuerpo');
+  return readStreamedContent(response.body);
 }
 
-// Llama al modelo, valida y, si hay problemas, reenvía la lista para que reescriba.
-// Devuelve el valor validado o null (error de red o intentos agotados).
-async function generateValidated(gift, label, messages, validateFn) {
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    let raw;
-    try {
-      raw = await callOllama(messages);
-    } catch (error) {
-      console.error(`[ollama-client] ${gift.asin} (${label}): ${error.message}`);
-      return null;
+const describeError = (error) => `${error.message}${error.cause?.code ? ` (${error.cause.code})` : ''}`;
+
+// Prueba los modelos en orden. Con cada uno: llama, valida y, si hay problemas, reenvía la lista
+// para que reescriba. Cuando se agotan sus intentos pasa al siguiente modelo.
+// Devuelve el valor validado o null (error de red/tiempo o ningún modelo válido).
+async function generateValidated(gift, label, baseMessages, validateFn) {
+  const tried = [];
+  let position = 0; // posición entre los modelos instalados (no cuenta los ausentes)
+
+  for (const model of OLLAMA_MODELS) {
+    if (missingModels.has(model)) continue;
+
+    tried.push(model);
+    const attempts = ATTEMPTS_PER_MODEL[Math.min(position, ATTEMPTS_PER_MODEL.length - 1)];
+    const messages = baseMessages.map((message) => ({ ...message })); // cada modelo parte del prompt original
+
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      let raw;
+      try {
+        raw = await callOllama(messages, model);
+      } catch (error) {
+        if (error instanceof ModelMissingError) break;
+        console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): ${describeError(error)}`);
+        return null;
+      }
+
+      if (DEBUG) console.error(`[ollama-client] Raw response for ${gift.asin} (${label}, ${model}, intento ${attempt}):\n${raw.substring(0, 800)}`);
+
+      const { value, problems } = validateFn(raw);
+      if (problems.length === 0) {
+        if (position > 0) console.error(`[ollama-client] ${gift.asin} (${label}): resuelto con ${model}.`);
+        return value;
+      }
+
+      console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): intento ${attempt}/${attempts} rechazado: ${problems.join('; ')}`);
+
+      messages.push(
+        { role: 'assistant', content: raw },
+        {
+          role: 'user',
+          content:
+            'El resultado no es válido por estos motivos:\n' +
+            problems.map((p) => `- ${p}`).join('\n') +
+            '\nReescribe el JSON completo corrigiendo esos problemas y manteniendo todas las instrucciones anteriores.',
+        },
+      );
     }
 
-    if (DEBUG) console.error(`[ollama-client] Raw response for ${gift.asin} (${label}, intento ${attempt}):\n${raw.substring(0, 800)}`);
-
-    const { value, problems } = validateFn(raw);
-    if (problems.length === 0) return value;
-
-    console.error(`[ollama-client] ${gift.asin} (${label}): intento ${attempt}/${MAX_ATTEMPTS} rechazado: ${problems.join('; ')}`);
-
-    messages.push(
-      { role: 'assistant', content: raw },
-      {
-        role: 'user',
-        content:
-          'El resultado no es válido por estos motivos:\n' +
-          problems.map((p) => `- ${p}`).join('\n') +
-          '\nReescribe el JSON completo corrigiendo esos problemas y manteniendo todas las instrucciones anteriores.',
-      },
-    );
+    if (!missingModels.has(model)) position += 1;
   }
 
-  console.error(`[ollama-client] ${gift.asin} (${label}): sin resultado válido tras ${MAX_ATTEMPTS} intentos`);
+  console.error(
+    tried.length
+      ? `[ollama-client] ${gift.asin} (${label}): sin resultado válido (probados: ${tried.join(', ')})`
+      : `[ollama-client] ${gift.asin} (${label}): ningún modelo disponible (${OLLAMA_MODELS.join(', ')})`,
+  );
   return null;
 }
 
@@ -613,7 +638,7 @@ function commonProblems(label, text, knownNumbers) {
   const problems = [];
   const lower = text.toLowerCase();
 
-  if (SECOND_PERSON.test(text)) problems.push(`${label} usa segunda persona (tú, te, ti, tu, usted, vosotros); debe ir en tercera persona`);
+  if (FORMAL_OR_PLURAL_ADDRESS.test(text)) problems.push(`${label} usa usted o vosotros; si te diriges al lector, tutéalo (tú) y solo a quien regala`);
   if (EXCLAMATION.test(text)) problems.push(`${label} contiene exclamaciones`);
   if (CJK.test(text)) problems.push(`${label} contiene caracteres no españoles; debe estar solo en español`);
 
@@ -795,7 +820,9 @@ export async function generateCopyWithOllama(gift, profile, useCase, features, e
   const seed = hash(gift.asin ?? gift.product_name);
   const angle = ANGLES[seed % ANGLES.length];
   const opening = OPENINGS[Math.floor(seed / ANGLES.length) % OPENINGS.length];
-  const example = EXAMPLES[Math.floor(seed / 16) % EXAMPLES.length];
+  // El ejemplo nunca es el propio producto: el modelo vería su respuesta y la copia se rechazaría.
+  const examplePool = EXAMPLES.filter((item) => !item.asin || item.asin !== gift.asin);
+  const example = examplePool[Math.floor(seed / 16) % examplePool.length];
 
   // 1) Texto principal.
   const copy = await generateValidated(

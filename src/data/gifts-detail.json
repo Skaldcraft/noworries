@@ -658,17 +658,19 @@
     "amazon_description": "【Ángulo de Haz Largo y Ancho】Con 210000 Lux brillante led actualización alto lumen chip, la linterna frontal led alta potencia puede irradiar hasta 5085 pies (1550 m); El ángulo de irradiación de la linterna frontal recargable led puede alcanzar los 90 grados en modo de inundación y 30 grados en modo de proyector; La saturación es extremadamente alta, alcanza hasta 8000K y ofrece una sensación visual nítida【12 Modos de Luz y Sensor】La linterna de cabeza tiene 12 modos: Alto, medio y modos de estroboscópico para proyector y foco; Modo sensor,presione el botón superior durante 3 segundos para acceder a este modo y luego encienda y apague la luz frontal cabeza moviendo la mano a 15 cm del sensor derecho; Modo Adjustable Focus, cambiar entre",
     "classification": {
       "primary_profile": "papa",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
-        "uso_diario"
+        "bricolaje",
+        "aire_libre",
+        "coche"
       ],
       "effort_level": "pensado",
-      "risk_level": "medio",
+      "risk_level": "bajo",
       "novelty_level": "medio",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para PAPA en rango 15-35"
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Luz manos libres para arreglos, garaje o salidas al monte: resuelve un problema concreto sin dudas de compra."
     },
     "justification": "Esta linterna frontal recargable deja las manos libres y permite ampliar el haz o concentrarlo en un punto. Se orienta hacia la tarea y se enciende con un gesto, útil con las manos sucias. Con 12 Modos de Luz y Sensor, cabeza de 125° de ángulo y foco ajustable. Aporta entre 6 y 8 horas de luz intensa y muestra el porcentaje de carga que queda.",
     "why_it_works": "Para un padre que disfruta del bricolaje, la pesca o las escapadas, esta linterna frontal reúne detalles útiles: resistencia al polvo y la lluvia, cinta ajustable y apoyo acolchado en la frente. Se carga por USB-C y permite dirigir la luz sin tener que sostenerla ni pedir ayuda."
@@ -815,17 +817,18 @@
     "amazon_description": "El Láser de Líneas Cruzadas Quigo Plus proyecta simultáneamente una línea láser horizontal y otra vertical e incluye marcadores en las líneas láser. Resultados exactos a una distancia máxima de 7 m, con una precisión de +/- 0,8 mm/m. Rango de nivelado: ± 4°. Ajuste preciso de la altura gracias al trípode incluido. Las líneas láser se enderezan automáticamente incluso cuando Quigo Plus se encuentra sobre superficies ligeramente irregulares. Sostenibilidad: nuestros productos presentan características sostenibles; consulta más detalles abajo. Incluye: Láser de líneas cruzadas Quigo Plus, trípode (1,1 m), 2 pilas AAA, regla de medida, manual de usuario, caja para e-commerce",
     "classification": {
       "primary_profile": "papa",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
-        "uso_diario"
+        "bricolaje",
+        "casa"
       ],
       "effort_level": "pensado",
       "risk_level": "medio",
-      "novelty_level": "alto",
+      "novelty_level": "medio",
       "practicality_level": "alto",
       "perceived_value_level": "alto",
       "premium_level": "medio",
-      "editorial_note": "Regalo para PAPA en rango 35-70"
+      "editorial_note": "Herramienta de marca conocida para quien hace bricolaje en casa: evita medir a ojo y se nota en el acabado."
     },
     "justification": "Bosch Láser de Líneas Cruzadas Quigo Plus con trípode entra muy bien en trabajo, ocio o uso diario porque aporta utilidad real sin complicar la rutina. El Láser de Líneas Cruzadas Quigo Plus proyecta simultáneamente una línea láser horizontal y otra vertical e incluye marcadores en las líneas láser. Resultados exactos a una distancia máxima de 7 m, con una precisión de +/- 0,8 mm/m La marca Bosch suma confianza por su reputación y por la calidad general del producto. Se nota que está pensado para uso frecuente y duradero.",
     "why_it_works": "Lo que funciona aquí es que resultados exactos a una distancia máxima de 7 m, con una precisión de +/- 0,8 mm/m y además el láser de líneas cruzadas quigo plus proyecta simultáneamente una línea láser horizontal y otra vertical e incluye marcadores en las líneas láser encaja bien en la rutina de papá. La marca Bosch suma confianza por su reputación y por la calidad general del producto."
@@ -1705,17 +1708,19 @@
     "amazon_description": "De 2 a 8 jugadores. Duración: 15 minutos. A partir de los 10 años. Idioma principal: español. Dimensiones del producto: 24,13 x 16,51 x 5,08 cm; 520 g. Edad recomendada por el fabricante: a partir de los 10 años. Opiniones de los clientes: 4,7 de 5 estrellas de 859 opiniones.",
     "classification": {
       "primary_profile": "ninos",
-      "gift_type": "accesorio",
+      "gift_type": "hobby",
       "use_contexts": [
-        "uso_diario"
+        "juego",
+        "compartir",
+        "familia"
       ],
-      "effort_level": "pensado",
-      "risk_level": "medio",
+      "effort_level": "facil",
+      "risk_level": "bajo",
       "novelty_level": "medio",
-      "practicality_level": "medio",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para NINOS en rango 15-35"
+      "practicality_level": "bajo",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Juego de equipos con imágenes en lugar de palabras, fácil de explicar y pensado para partidas en grupo."
     },
     "justification": "Devir se siente bien elegido para juego activo o creativo: útil, claro en su propósito y fácil de aprovechar al día siguiente. Duración: 15 minutos. Idioma principal: español Mantiene una relación muy buena entre precio y uso real.",
     "why_it_works": "Es una compra con sentido para niños porque duración: 15 minutos y a partir de los 10 años."
@@ -4426,8 +4431,8 @@
     "price_range": "15-35",
     "asin": "B09CGYSHM3",
     "product_name": "Farolillos voladores de papel para celebraciones",
-    "justification": "Farolillos voladores de papel para celebraciones funciona bien para celebraciones porque fiesta y un uso real se combinan sin complicaciones. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de fiesta y celebración. Queda en un punto equilibrado de coste y percepción de calidad.",
-    "why_it_works": "Farolillos voladores de papel para celebraciones funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
+    "justification": "Soltar farolillos al final de una cena o de una fiesta crea un momento que todos miran a la vez: luz cálida subiendo despacio, sin pantallas ni ruido y sin nada que instalar. Sirven para cumpleaños, aniversarios o una noche de verano con amigos. Eso sí, comprueba antes si están permitidos donde vayas a soltarlos: en muchos municipios están prohibidos o restringidos, sobre todo en época de riesgo de incendio, y conviene evitar zonas secas y con vegetación.",
+    "why_it_works": "Funciona para quien quiere regalar un momento más que un objeto: se estrena en la propia celebración y deja un recuerdo compartido, difícil de conseguir con un regalo corriente. Va bien con grupos y con parejas, siempre que el lugar lo permita; si no estás seguro, es mejor elegir otro regalo para esa ocasión.",
     "tag": "skaldcraft-21",
     "affiliate_url_format": "https://www.amazon.es/dp/B09CGYSHM3/?tag=skaldcraft-21",
     "image": "/images/farolillos-voladores.webp",
@@ -4469,7 +4474,8 @@
       "celebracion",
       "noche",
       "sorpresa"
-    ]
+    ],
+    "copy_source": "manual"
   },
   {
     "id": "for-celebration-15-35-japan-box",
@@ -5204,7 +5210,7 @@
   },
   {
     "id": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico",
-    "recipient": "BASICOS UTILES",
+    "recipient": "BÁSICOS ÚTILES",
     "emoji": "🧲",
     "tier": "occasion",
     "price_range": "under15",
@@ -5217,8 +5223,9 @@
     "amazon_description": "Abretapas más sencillo del mundo: ¡el original! Coloque JarKey en la tapa del tarro de conserva, levante ligeramente, el vacío se escape y ahora la tapa se puede abrir fácilmente.  JarKey no tiene esquinas ni bordes afilados, sin partes móviles y es extremadamente duradero. Acabado de alta calidad. En amarillo, naranja, azul y verde transparentes.",
     "classification": {
       "primary_profile": "basicos_utiles",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
+        "cocina",
         "uso_diario"
       ],
       "effort_level": "facil",
@@ -5227,7 +5234,7 @@
       "practicality_level": "alto",
       "perceived_value_level": "medio",
       "premium_level": "bajo",
-      "editorial_note": "Regalo para BASICOS UTILES en rango under15"
+      "editorial_note": "Pequeño detalle de cocina que resuelve el tarro que no se abre."
     },
     "justification": "BRIX Abretapas destaca por su practicidad en el día a día y detalles prácticos y por ese punto de calidad que se nota con el tiempo. Abretapas más sencillo del mundo: ¡el original! Coloque JarKey en la tapa del tarro de conserva, levante ligeramente, el vacío se escape y ahora la tapa se puede abrir fácilmente. Acabado de alta calidad Es una compra práctica y fácil de justificar por su uso diario.",
     "why_it_works": "Es una compra con sentido para básicos útiles porque abretapas más sencillo del mundo: ¡el original! Coloque JarKey en la tapa del tarro de conserva, levante ligeramente, el vacío se escape y ahora la tapa se puede abrir fácilmente y JarKey no tiene esquinas ni bordes afilados, sin partes móviles y es extremadamente duradero.",
@@ -7090,7 +7097,7 @@
     "why_it_works": "Tira led para tv con luz ambiental y música funciona porque tiene utilidad y encaja en contextos reales de nuevo hogar. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de factores de uso real y repetido."
   },
   {
-    "id": "for-someone-who-has-everything-15-35-secador-de-zapatos-de-prueba",
+    "id": "for-someone-who-has-everything-15-35-secador-de-zapatos",
     "recipient": "PARA QUIEN LO TIENE TODO",
     "emoji": "🪄",
     "tier": "personality",
@@ -7141,17 +7148,19 @@
     "amazon_description": "[Iluminación más amplia y sin sombras: 125% más brillante] A diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila...",
     "classification": {
       "primary_profile": "basicos_utiles",
-      "gift_type": "accesorio",
+      "gift_type": "practico",
       "use_contexts": [
-        "uso_diario"
+        "lectura",
+        "descanso",
+        "viaje"
       ],
       "effort_level": "pensado",
-      "risk_level": "medio",
-      "novelty_level": "alto",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
       "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para BÁSICOS ÚTILES en rango 35-70"
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Dos luces de lectura con clip para leer en la cama sin molestar y llevar en la maleta."
     },
     "justification": "Glocusent Paquete entra muy bien en el día a día y detalles prácticos porque aporta utilidad real sin complicar la rutina. A diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila. Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio. La marca Glocusent añade un respaldo extra a la calidad general del producto. La calidad y la resistencia compensan muy bien el precio.",
     "why_it_works": "Es una compra con sentido para básicos útiles porque a diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila y se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.",
@@ -7172,17 +7181,19 @@
     "amazon_description": "Juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas. Es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños. Kit de prensa de flores fácil de usar: este juego de prensador de flores permite un montaje seguro en casa. El apilamiento multicapa y el botón giratorio simple aseguran una presión uniforme para que las flores se aplanen y se mantienen sus colores brillantes. Ideal para álbumes de recortes y proyectos florales. Prensa de marcapáginas a granel eficiente: este juego de prensa de flores utiliza un sistema de capas expandible con capacidad de planta ajustable y placas resistentes no deformables para un prensado eficiente y de ahorro de tiempo, ideal para hacer marcadores de flores prensadas. Kit de prensa de flores listo para regalar: este kit de prensa de flores contiene las herramientas básicas para secar flores, lo que le permite crear fácilmente artículos creativos hechos a mano como marcadores, tarjetas y hazañas florales, ideal para decorar el hogar y ideas de regalos especiales. Fidelidad de color y decoración: esta prensa de flores conserva los colores naturales para una conservación a largo plazo y convierte las flores en una mesa o decoración de pared. Ideal como regalo hecho a mano y herramienta de diario de plantas, cada flor prensada está lista para su presentación.",
     "classification": {
       "primary_profile": "creativos",
-      "gift_type": "accesorio",
+      "gift_type": "hobby",
       "use_contexts": [
-        "uso_diario"
+        "creacion",
+        "casa",
+        "detalle"
       ],
-      "effort_level": "pensado",
+      "effort_level": "sorprendente",
       "risk_level": "medio",
       "novelty_level": "alto",
-      "practicality_level": "alto",
-      "perceived_value_level": "alto",
-      "premium_level": "medio",
-      "editorial_note": "Regalo para CREATIVOS en rango 35-70"
+      "practicality_level": "bajo",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Afición tranquila para quien disfruta de manualidades y naturaleza, con un resultado decorativo que se queda en casa."
     },
     "justification": "Prensa Para Flores Secas Grande destaca por su practicidad en proyectos, dibujo o trabajo manual y por ese punto de calidad que se nota en el uso diario. Juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas. Es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños La marca Prensa Para suma confianza por su reputación y por la calidad general del producto. La calidad y la resistencia compensan muy bien el precio.",
     "why_it_works": "Lo que funciona aquí es que es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños y además juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas encaja bien en la rutina de creativos. La marca Prensa Para suma confianza por su reputación y por la calidad general del producto."

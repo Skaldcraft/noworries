@@ -58,6 +58,10 @@ for (const profileId of profileIds.filter((id) => !PROFILE_DISPLAY_ORDER.include
 const badCopy = gifts.filter((gift) => !hasUsableCopy(gift));
 if (badCopy.length) warnings.push(`${badCopy.length} regalos con copy ausente o con restos de notas internas (rewrite-gifts-copy.js / copy:enrich)`);
 
+// Aviso: clasificación sin revisar (la deja add-profile-product con valores por defecto)
+const unreviewed = gifts.filter((gift) => /^(Sin revisar:|Regalo para .+ en rango )/.test(gift.classification?.editorial_note || ''));
+if (unreviewed.length) warnings.push(`${unreviewed.length} regalos con clasificación sin revisar: ${unreviewed.slice(0, 4).map((gift) => gift.id).join(', ')}${unreviewed.length > 4 ? '…' : ''}`);
+
 console.log(`[validate-data] ${gifts.length} regalos, ${secondary.length} en almacén secundario.`);
 warnings.forEach((warning) => console.warn(`  aviso: ${warning}`));
 errors.forEach((error) => console.error(`  ERROR: ${error}`));

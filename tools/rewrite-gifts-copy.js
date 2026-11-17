@@ -138,9 +138,14 @@ for (const [index, gift] of queue.entries()) {
   }
 
   dirty = true;
-  done += 1;
-  if (dryRun) console.log(`  → ${content.justification.slice(0, 110)}…`);
-  if (done % CHECKPOINT_EVERY === 0) save();
+done += 1;
+
+if (dryRun) {
+  console.log(`  → ${content.justification}`);
+  console.log(`     ${content.whyItWorks}`);
+}
+
+if (done % CHECKPOINT_EVERY === 0) save();
 }
 
 finish();
