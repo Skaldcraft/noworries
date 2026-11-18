@@ -15,10 +15,10 @@ const PoliticaPrivacidadPage = lazy(() => import('./pages/PoliticaPrivacidadPage
 const PoliticaCookiesPage = lazy(() => import('./pages/PoliticaCookiesPage'));
 const EclipseAgosto2026Page = lazy(() => import('./pages/EclipseAgosto2026Page'));
 const MundialFutbol2026Page = lazy(() => import('./pages/MundialFutbol2026Page'));
-const RegalosContraElCalorPage = lazy(() => import('./pages/RegalosContraElCalorPage'));
 const DisfrutarDelOtonoPage = lazy(() => import('./pages/DisfrutarDelOtonoPage'));
 const NuevaEtapaPage = lazy(() => import('./pages/NuevaEtapaPage'));
 const EditorialPage = lazy(() => import('./pages/EditorialPage'));
+const GuideRoute = lazy(() => import('./pages/GuideRoute'));
 
 function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -65,7 +65,6 @@ function App() {
           <Route path="/regalos-sin-estres" element={<PromotionPage />} />
           <Route path="/eclipse-agosto-2026" element={<EclipseAgosto2026Page />} />
           <Route path="/mundial-futbol-2026" element={<MundialFutbol2026Page />} />
-          <Route path="/regalos-contra-el-calor" element={<RegalosContraElCalorPage />} />
           <Route path="/disfrutar-del-otono" element={<DisfrutarDelOtonoPage />} />
           <Route path="/ocasion/nueva-etapa" element={<NuevaEtapaPage />} />
           <Route path="/editorial/:editorialSlug" element={<EditorialPage />} />
@@ -73,6 +72,7 @@ function App() {
           <Route path="/como-funciona" element={<ComoFuncionaPage />} />
           <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
           <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
+          <Route path="/:guideSlug" element={<GuideRoute />} />
         </Routes>
       </Suspense>
       </Router>
