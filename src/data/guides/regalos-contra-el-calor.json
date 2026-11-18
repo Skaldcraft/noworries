@@ -13,7 +13,8 @@
   "seo": {
     "title": "Regalos para combatir el calor · {count} ideas frescas y sostenibles",
     "description": "Ideas de regalo para aguantar el calor: dormir mejor, moverse sin sufrir y refrescar la casa sin disparar la factura de la luz.",
-    "keywords": "regalos verano, combatir calor, regalos sostenibles calor, ideas refrescantes, cortinas térmicas, sábanas bambú, regalos prácticos verano"
+    "keywords": "regalos verano, combatir calor, regalos sostenibles calor, ideas refrescantes, cortinas térmicas, sábanas bambú, regalos prácticos verano",
+    "socialImage": "/images/chaleco-refrescante-perros.webp"
   },
   "hero": {
     "tagline": "Guía contra el calor",
@@ -30,32 +31,38 @@
       "introHtml": "Hay regalos que resuelven el calor en cualquier lugar y en cualquier momento. Son los que se usan sin pensar, los que se agradecen sin explicación.",
       "items": [
         {
-          "id": "guide-calor-abanico-original",
-          "context": "cualquier situación y uso diario"
-        },
+  	"id": "guide-calor-abanico-original",
+  	"context": "cualquier situación y uso diario",
+  	"note": "Un clásico que siempre funciona para darse aire en cualquier momento, fácil de llevar en el bolso o tener a mano en casa."
+	},
         {
           "id": "for-grandparents-15-35-sombrilla-uv-encaje",
           "context": "protección solar y paseos con calor"
         },
         {
-          "id": "guide-calor-botella-acero",
-          "context": "hidratación diaria y desplazamientos"
-        },
+  	"id": "guide-calor-botella-acero",
+  	"context": "hidratación diaria y desplazamientos",
+  	"note": "Mantiene la bebida fría durante más tiempo y facilita beber agua a sorbos a lo largo del día, en casa o fuera."
+	},
         {
-          "id": "guide-calor-spray-refrescante",
-          "context": "frescor inmediato en la piel"
-        },
-        {
-          "id": "guide-calor-gel-aloe",
-          "context": "alivio y frescor tras el sol"
-        },
+  	"id": "guide-calor-spray-refrescante",
+  	"context": "frescor inmediato en la piel",
+  	"note": "Aporta un alivio rápido cuando aprieta el calor; cómodo para llevar encima y usar en cualquier momento."
+	},
+
+       {
+  	"id": "guide-calor-gel-aloe",
+  	"context": "alivio y frescor tras el sol",
+  	"note": "Calma e hidrata la piel después de la exposición al sol, un básico refrescante para tener en casa en verano."
+	},
         {
           "id": "for-fitness-under15-calcetines-transpirables",
           "context": "pies frescos y secos en verano"
         },
         {
           "id": "guide-calor-pijama-algodon",
-          "context": "noches calurosas y descanso"
+          "context": "noches calurosas y descanso",
+          "note": "Tejido ligero y transpirable que ayuda a descansar mejor cuando las noches son especialmente cálidas."
         },
         {
           "id": "for-grandparents-under15-plantillas-gel",
@@ -106,7 +113,8 @@
           "id": "for-traveler-15-35-funda-volante"
         },
         {
-          "id": "guide-parasol-para-ventana-de-coche-con-proteccion-uv-2-unidad"
+          "id": "guide-parasol-para-ventana-de-coche-con-proteccion-uv-2-unidad",
+          "note": "Reduce el sol directo y el calor en las ventanillas, haciendo los trayectos en coche más llevaderos para los acompañantes."
         },
         {
           "id": "for-sinocasionespecial-15-35-cargador-solar-portatil"
@@ -147,7 +155,8 @@
           "id": "for-selfcare-15-35-gafas-sol-polarizadas"
         },
         {
-          "id": "guide-ventilador-portatil-recargable-con-bateria-de-larga-dura"
+          "id": "guide-ventilador-portatil-recargable-con-bateria-de-larga-dura",
+          "note": "Ofrece aire personal allá donde vayas gracias a su batería recargable, útil en paseos, terrazas o transporte."
         },
         {
           "id": "for-sinocasionespecial-under15-sombrero-uv"
@@ -217,7 +226,8 @@
           "id": "for-grandparents-70-150-climatizador-evaporativo"
         },
         {
-          "id": "guide-ventilador-nebulizador-de-pie-industrial-71-cm-con-depos"
+          "id": "guide-ventilador-nebulizador-de-pie-industrial-71-cm-con-depos",
+          "note": "Combina ventilación y nebulización para refrescar espacios amplios como terrazas o zonas exteriores en los días más duros."
         }
       ]
     }
