@@ -100,7 +100,8 @@
     "bannerThemes": [
       "romance",
       "escapada"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-couple-70-150-caja-regalo",
@@ -193,7 +194,8 @@
     "bannerThemes": [
       "romance",
       "hogar"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-mom-under15-corazon-ganchillo",
@@ -277,7 +279,8 @@
     "bannerThemes": [
       "detalle",
       "bienestar"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-mom-15-35-colgante-personalizado",
@@ -484,7 +487,8 @@
       "detalle",
       "bienestar",
       "hogar"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-mom-35-70-manta-bedsure",
@@ -570,7 +574,8 @@
     "bannerThemes": [
       "celebracion",
       "romance"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-mom-70-150-foto-cristal",
@@ -613,7 +618,8 @@
     "bannerThemes": [
       "familia",
       "celebracion"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-dad-15-35-210000-lux-12-modos-de-linterna-frontal-",

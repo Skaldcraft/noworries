@@ -1,26 +1,28 @@
-{
-  "slug": "disfrutar-del-otono",
-  "kind": "season",
-  "status": "archived",
-  "card": {
-    "tag": "TEMPORADA · OTOÑO 2026",
-    "emoji": "🍂",
-    "title": "Regalos para disfrutar del otoño",
-    "desc": "Ideas para cocinar, leer, salir y compartir cuando llega el fresco.",
-    "bg": "#5a3e2b",
-    "text": "#FFFFFF"
+import { defineGuide } from '@/lib/guides';
+
+const raw = {
+  slug: 'disfrutar-del-otono',
+  kind: 'season',
+  status: 'archived',
+  card: {
+    tag: 'TEMPORADA · OTOÑO 2026',
+    emoji: '🍂',
+    title: 'Regalos para disfrutar del otoño',
+    desc: 'Ideas para cocinar, leer, salir y compartir cuando llega el fresco.',
+    bg: '#5a3e2b',
+    text: '#FFFFFF',
   },
-  "seo": {
-    "title": "Regalos para disfrutar del otoño",
-    "description": "Ideas de regalo para vivir el otoño: cocinar sin prisas, tardes de lectura y juegos, días de lluvia, paseos y nuevas aficiones.",
-    "keywords": "regalos otoño, ideas otoño, regalos temporada"
+  seo: {
+    title: 'Regalos para disfrutar del otoño',
+    description: 'Ideas de regalo para vivir el otoño: cocinar sin prisas, tardes de lectura y juegos, días de lluvia, paseos y nuevas aficiones.',
+    keywords: 'regalos otoño, ideas otoño, regalos temporada',
   },
-  "hero": {
-    "tagline": "Guía de otoño",
-    "title": "Ideas para regalar un otoño que apetezca vivir",
-    "introHtml": "El otoño no es solo quedarse en casa cuando empieza a refrescar. Es volver a cocinar sin prisas, recuperar libros y juegos, salir a caminar sin el calor del verano y encontrar pequeños planes para los días de lluvia. La lógica de esta guía es sencilla: regalar según cómo disfruta cada persona de la temporada —en casa, alrededor de la mesa, al aire libre, empezando una afición o compartiendo el sofá con su mascota."
+  hero: {
+    tagline: 'Guía de otoño',
+    title: 'Ideas para regalar un otoño que apetezca vivir',
+    introHtml: 'El otoño no es solo quedarse en casa cuando empieza a refrescar. Es volver a cocinar sin prisas, recuperar libros y juegos, salir a caminar sin el calor del verano y encontrar pequeños planes para los días de lluvia. La lógica de esta guía es sencilla: regalar según cómo disfruta cada persona de la temporada —en casa, alrededor de la mesa, al aire libre, empezando una afición o compartiendo el sofá con su mascota.',
   },
-  "sections": [
+  sections: [
     {
       "id": "basicos",
       "type": "products",
@@ -240,6 +242,18 @@
       "label": "CRITERIO DE SELECCIÓN",
       "title": "Lo que sí tiene sentido regalar aquí",
       "html": "<p>Elige según cómo disfruta cada persona del otoño: en casa, cocinando, saliendo o compartiendo con su mascota.</p>"
-    }
-  ]
-}
+    },
+  ],
+};
+
+export const disfrutarDelOtonoGuide = {
+  ...defineGuide(raw),
+  guideCard: {
+    url: `/${raw.slug}`,
+    tag: raw.card.tag,
+    emoji: raw.card.emoji,
+    title: raw.card.title,
+    desc: raw.card.desc,
+    highlight: false,
+  },
+};
