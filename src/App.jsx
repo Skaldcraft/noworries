@@ -13,8 +13,7 @@ const ComoFuncionaPage = lazy(() => import('./pages/ComoFuncionaPage'));
 const AvisoLegalPage = lazy(() => import('./pages/AvisoLegalPage'));
 const PoliticaPrivacidadPage = lazy(() => import('./pages/PoliticaPrivacidadPage'));
 const PoliticaCookiesPage = lazy(() => import('./pages/PoliticaCookiesPage'));
-const EclipseAgosto2026Page = lazy(() => import('./pages/EclipseAgosto2026Page'));
-const MundialFutbol2026Page = lazy(() => import('./pages/MundialFutbol2026Page'));
+
 const DisfrutarDelOtonoPage = lazy(() => import('./pages/DisfrutarDelOtonoPage'));
 const NuevaEtapaPage = lazy(() => import('./pages/NuevaEtapaPage'));
 const EditorialPage = lazy(() => import('./pages/EditorialPage'));
@@ -63,8 +62,7 @@ function App() {
           <Route path="/producto/:asin" element={<ProductDetailPage />} />
           <Route path="/regalos-sin-estrés" element={<PromotionPage />} />
           <Route path="/regalos-sin-estres" element={<PromotionPage />} />
-          <Route path="/eclipse-agosto-2026" element={<EclipseAgosto2026Page />} />
-          <Route path="/mundial-futbol-2026" element={<MundialFutbol2026Page />} />
+
           <Route path="/disfrutar-del-otono" element={<DisfrutarDelOtonoPage />} />
           <Route path="/ocasion/nueva-etapa" element={<NuevaEtapaPage />} />
           <Route path="/editorial/:editorialSlug" element={<EditorialPage />} />

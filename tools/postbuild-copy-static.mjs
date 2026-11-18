@@ -25,7 +25,7 @@ if (fs.existsSync(htaccessSource)) {
 
 // Copy static HTML files from public/ to dist/ (flat files, no directories)
 const publicDir = path.join(root, 'public');
-const staticFiles = ['eclipse-agosto-2026.html'];
+const staticFiles = [];
 for (const file of staticFiles) {
   const srcFile = path.join(publicDir, file);
   const dstFile = path.join(targetDir, file);

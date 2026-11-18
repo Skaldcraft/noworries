@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import eclipseHtml from '@/../public/eclipse-agosto-2026.html?raw';
+import eclipseHtml from '@/templates/eclipse-agosto-2026.html?raw';
 
 function extractBody(html) {
   const headStyles = (html.match(/<style>[\s\S]*?<\/style>/gi) || []).join('\n');

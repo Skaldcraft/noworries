@@ -1,7 +1,6 @@
 const GUIDE_VISIBILITY = {
   // Guías temáticas publicadas actualmente.
   '/mundial-futbol-2026': false,
-  '/eclipse-agosto-2026': false,
   '/regalos-contra-el-calor': false,
   '/disfrutar-del-otono': false,
 

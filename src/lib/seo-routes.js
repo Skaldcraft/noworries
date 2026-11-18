@@ -10,7 +10,6 @@ export const STATIC_SEO_PATHS = [
   '/editorial/regalos-nuevo-trabajo',
   '/editorial/regalos-para-gamers',
   '/mundial-futbol-2026',
-  '/eclipse-agosto-2026',
   '/aviso-legal',
   '/politica-privacidad',
   '/politica-cookies',

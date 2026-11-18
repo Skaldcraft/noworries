@@ -54,5 +54,135 @@
     "image": "/images/ventilador-nebulizador.webp",
     "pending_catalog": true,
     "asin": "B0H1WJT8CJ"
+  },
+  {
+    "id": "guide-mundial-bufanda-aficion",
+    "product_name": "Bufanda de afición",
+    "image": "/images/bufandas.webp",
+    "amazon_url": "https://www.amazon.es/dp/B0GX4QPS89/?tag=skaldcraft-21"
+  },
+  {
+    "id": "guide-mundial-bandera-aficion",
+    "product_name": "Bandera para partido",
+    "image": "/images/bandera-espana.webp",
+    "amazon_url": "https://amzn.to/43AQWYA"
+  },
+  {
+    "id": "guide-mundial-maquillaje-aficion",
+    "product_name": "Maquillaje de colores para animar",
+    "image": "/images/pintura-facial.webp",
+    "amazon_url": "https://www.amazon.es/dp/B0B4VZYZWR/?tag=skaldcraft-21"
+  },
+  {
+    "id": "estrella-tv-hisense",
+    "product_name": "Televisor Hisense de 98\"",
+    "image": "/images/tv-hisense.webp",
+    "amazon_url": "https://amzn.to/4ydadO7",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-proyector-mogo",
+    "product_name": "Partidos y películas a lo grande",
+    "image": "/images/proyector-altavoces-620x400.webp",
+    "amazon_url": "https://amzn.to/4dYJnAY",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-karaoke-portatil",
+    "product_name": "Karaoke portátil con pantalla",
+    "image": "/images/karaoke-mundial-620x400.webp",
+    "amazon_url": "https://amzn.to/4wIF5oC",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-futbolin-acero",
+    "product_name": "Futbolín de acero",
+    "image": "/images/futbolin-620x400.webp",
+    "amazon_url": "https://amzn.to/43nKx2N",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-mochila-compresion-cabina",
+    "product_name": "Mochila de viaje de cabina con compresión al vacío EASYSPEED",
+    "image": "/images/mochila-compresion.webp",
+    "amazon_url": "https://amzn.to/43xyzDT",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-camara-digital-loum",
+    "product_name": "Cámara Digital 4K 64MP para viajes, vlogs y recuerdos del Mundial",
+    "image": "/images/camara-digital-loum.webp",
+    "amazon_url": "https://amzn.to/4wgM4nV",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-tv-hisense--grupo",
+    "product_name": "Televisor Hisense de 98\"",
+    "image": "/images/tv-hisense.webp",
+    "amazon_url": "https://amzn.to/4ydadO7",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-tv-hisense--especial",
+    "product_name": "Televisor Hisense de 98\"",
+    "image": "/images/tv-hisense.webp",
+    "amazon_url": "https://amzn.to/4ydadO7",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-proyector-mogo--grupo",
+    "product_name": "Partidos y películas a lo grande",
+    "image": "/images/proyector-altavoces-620x400.webp",
+    "amazon_url": "https://amzn.to/4dYJnAY",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-proyector-mogo--especial",
+    "product_name": "Partidos y películas a lo grande",
+    "image": "/images/proyector-altavoces-620x400.webp",
+    "amazon_url": "https://amzn.to/4dYJnAY",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-futbolin-acero--grupo",
+    "product_name": "Futbolín de acero",
+    "image": "/images/futbolin-620x400.webp",
+    "amazon_url": "https://amzn.to/43nKx2N",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-futbolin-acero--especial",
+    "product_name": "Futbolín de acero",
+    "image": "/images/futbolin-620x400.webp",
+    "amazon_url": "https://amzn.to/43nKx2N",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-mochila-compresion-cabina--grupo",
+    "product_name": "Mochila de viaje de cabina con compresión al vacío EASYSPEED",
+    "image": "/images/mochila-compresion.webp",
+    "amazon_url": "https://amzn.to/43xyzDT",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-mochila-compresion-cabina--especial",
+    "product_name": "Mochila de viaje de cabina con compresión al vacío EASYSPEED",
+    "image": "/images/mochila-compresion.webp",
+    "amazon_url": "https://amzn.to/43xyzDT",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-camara-digital-loum--grupo",
+    "product_name": "Cámara Digital 4K 64MP para viajes, vlogs y recuerdos del Mundial",
+    "image": "/images/camara-digital-loum.webp",
+    "amazon_url": "https://amzn.to/4wgM4nV",
+    "pending_catalog": true
+  },
+  {
+    "id": "estrella-camara-digital-loum--especial",
+    "product_name": "Cámara Digital 4K 64MP para viajes, vlogs y recuerdos del Mundial",
+    "image": "/images/camara-digital-loum.webp",
+    "amazon_url": "https://amzn.to/4wgM4nV",
+    "pending_catalog": true
   }
 ]
