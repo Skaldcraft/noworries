@@ -1,19 +1,16 @@
 import { Link, useLocation } from 'react-router-dom';
 import './GuidesSection.css';
-import { guideCards } from '@/data/themed-guides';
+import { guideCards } from '@/data/guides';
 import { isGuideVisible } from '@/config/guide-visibility';
 
 const GuidesSection = ({ excludeUrl }) => {
   const { pathname } = useLocation();
   const pathToExclude = excludeUrl || pathname;
   const normalizePath = (path) => path.replace(/\/$/, '');
-  const visibleGuides = guideCards.filter((guide) => (
+  const visibleGuides = guideCards().filter((guide) => (
     normalizePath(guide.url) !== normalizePath(pathToExclude)
     && isGuideVisible(guide.url)
   ));
-
-  const Tag = (guide) => guide.direct ? 'a' : Link;
-  const extraProps = (guide) => guide.direct ? { href: guide.url } : { to: guide.url };
 
   return (
   <section className="guided-section">
@@ -24,14 +21,13 @@ const GuidesSection = ({ excludeUrl }) => {
       </div>
       <div className="guided-section__grid">
         {visibleGuides.map((guide) => {
-          const El = Tag(guide);
           const hasDarkCustomBg = Boolean(guide.cardBg);
           const titleStyle = hasDarkCustomBg ? { color: '#fdffea' } : undefined;
           const bodyStyle = hasDarkCustomBg ? { color: '#fdffea' } : undefined;
           return (
-          <El
+          <Link
             key={guide.url}
-            {...extraProps(guide)}
+            to={guide.url}
             className={`guide-card${guide.highlight ? ' guide-card--highlight' : ''}`}
             style={guide.cardBg ? {
               backgroundColor: guide.cardBg,
@@ -44,7 +40,7 @@ const GuidesSection = ({ excludeUrl }) => {
             <h3 className="guide-card__title" style={titleStyle}>{guide.title}</h3>
             <p className="guide-card__desc" style={bodyStyle}>{guide.desc}</p>
             <span className="guide-card__cta" style={bodyStyle}>Ver la guía →</span>
-          </El>
+          </Link>
           );
         })}
       </div>
