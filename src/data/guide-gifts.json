@@ -1,0 +1,58 @@
+[
+  {
+    "id": "guide-calor-abanico-original",
+    "product_name": "Abanico original con diseño",
+    "image": "/images/abanico-original.webp",
+    "pending_catalog": true,
+    "asin": "B0GQBZ3CBD"
+  },
+  {
+    "id": "guide-calor-botella-acero",
+    "product_name": "Botella de agua acero inoxidable con pajita",
+    "image": "/images/botella-acero-inoxidable.webp",
+    "pending_catalog": true,
+    "asin": "B01MY09LEL"
+  },
+  {
+    "id": "guide-calor-spray-refrescante",
+    "product_name": "Spray refrescante facial",
+    "image": "/images/spray-refrescante.webp",
+    "pending_catalog": true,
+    "asin": "B0C5T25JJP"
+  },
+  {
+    "id": "guide-calor-gel-aloe",
+    "product_name": "Gel de aloe vera orgánico",
+    "image": "/images/gel-aloe-vera.webp",
+    "pending_catalog": true,
+    "asin": "B07CGMS7D8"
+  },
+  {
+    "id": "guide-calor-pijama-algodon",
+    "product_name": "Pijama de algodón",
+    "image": "/images/pijama-algodon.webp",
+    "pending_catalog": true,
+    "asin": "B09NDCW91F"
+  },
+  {
+    "id": "guide-parasol-para-ventana-de-coche-con-proteccion-uv-2-unidad",
+    "product_name": "Parasol para ventana de coche con protección UV, 2 unidades",
+    "image": "/images/parasol-ventana-trasera.webp",
+    "pending_catalog": true,
+    "asin": "B0BX6BYX4Z"
+  },
+  {
+    "id": "guide-ventilador-portatil-recargable-con-bateria-de-larga-dura",
+    "product_name": "Ventilador portátil recargable con batería de larga duración",
+    "image": "/images/ventilador-portatil.webp",
+    "pending_catalog": true,
+    "asin": "B0D2HQCPX2"
+  },
+  {
+    "id": "guide-ventilador-nebulizador-de-pie-industrial-71-cm-con-depos",
+    "product_name": "Ventilador nebulizador de pie industrial 71 cm, con depósito de 42L y ruedas",
+    "image": "/images/ventilador-nebulizador.webp",
+    "pending_catalog": true,
+    "asin": "B0H1WJT8CJ"
+  }
+]

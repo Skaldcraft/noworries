@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images');
-const CATALOGS = ['gifts.json', 'secondary-gifts-es.json']
+const CATALOGS = ['gifts.json', 'secondary-gifts-es.json', 'guide-gifts.json']
   .map((file) => path.join(ROOT, 'src', 'data', file))
   .filter((file) => fs.existsSync(file));
 

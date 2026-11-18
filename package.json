@@ -25,6 +25,8 @@
 		"estrella:add": "node tools/add-estrella-product.mjs",
 		"copy:enrich": "node tools/enrich-copy.mjs",
 		"profile:add": "node tools/add-profile-product.mjs"
+                "check:links": "node tools/check-affiliate-links.mjs" 
+		"validate:data": "node tools/validate-data.mjs"
 	},
 	"engines": {
 		"node": ">=20.10"
