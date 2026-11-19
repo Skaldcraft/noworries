@@ -18,6 +18,7 @@ import {
 } from '../src/lib/profiles.js';
 import { hasUsableCopy } from '../src/lib/giftCopy.js';
 import { guideProblems } from '../src/lib/guides.js';
+import { LINK_STATUSES, dueGifts, isLinkUsable } from '../src/lib/linkCheck.js';
 
 const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const readCatalog = (file) => {
@@ -93,13 +94,32 @@ for (const file of guideFiles) {
 }
 
 const usedByGuides = new Set();
+const retiredIds = new Set(gifts.filter((gift) => !isLinkUsable(gift)).map((gift) => gift.id));
 for (const file of guideFiles) {
   try {
     const guide = JSON.parse(fs.readFileSync(path.join(GUIDES_DIR, file), 'utf8'));
-    (guide.sections || []).flatMap((section) => section.items || []).forEach((item) => usedByGuides.add(item.id));
+    (guide.sections || []).flatMap((section) => section.items || []).forEach((item) => {
+      usedByGuides.add(item.id);
+      if (retiredIds.has(item.id)) warnings.push(`guía ${guide.slug}: usa un producto retirado (ya no está en Amazon): ${item.id}`);
+    });
   } catch { /* ya se informó arriba */ }
 }
 for (const gift of guideGifts.filter((item) => !usedByGuides.has(item.id))) warnings.push(`guide-gifts: ninguna guía usa ${gift.id}`);
+
+// Estado de los enlaces de Amazon (revisión mensual: node tools/review-links.mjs)
+for (const gift of gifts.filter((item) => item.link_check)) {
+  const check = gift.link_check;
+  if (!LINK_STATUSES.includes(check.status)) errors.push(`link_check.status no válido en ${gift.id}: ${check.status}`);
+  if (check.replaced_by) {
+    const replacement = gifts.find((item) => item.id === check.replaced_by);
+    if (!replacement) errors.push(`${gift.id}: su sustituto no existe en el catálogo: ${check.replaced_by}`);
+    else if (!isLinkUsable(replacement)) warnings.push(`${gift.id}: su sustituto ${replacement.id} también está retirado`);
+  }
+}
+const retiredWithoutReplacement = gifts.filter((gift) => !isLinkUsable(gift) && !gift.link_check.replaced_by);
+if (retiredWithoutReplacement.length) warnings.push(`${retiredWithoutReplacement.length} regalos retirados sin sustituto (ocultos en la web): ${retiredWithoutReplacement.slice(0, 3).map((gift) => gift.id).join(', ')}${retiredWithoutReplacement.length > 3 ? '…' : ''}`);
+const dueForReview = dueGifts(gifts).length;
+if (dueForReview) warnings.push(`${dueForReview} regalos sin revisar su enlace en 35 días o más: ejecuta node tools/review-links.mjs`);
 
 // Aviso: clasificación sin revisar (la deja add-profile-product con valores por defecto)
 const unreviewed = gifts.filter((gift) => /^(Sin revisar:|Regalo para .+ en rango )/.test(gift.classification?.editorial_note || ''));
