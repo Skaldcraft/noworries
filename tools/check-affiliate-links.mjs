@@ -2,8 +2,12 @@
 /**
  * Comprueba que todo enlace a Amazon del proyecto lleva la etiqueta de afiliado (y por tanto da comisión).
  *
- *   node tools/check-affiliate-links.mjs              revisa el código y los datos (sin red)
- *   node tools/check-affiliate-links.mjs --resolve    además sigue los enlaces cortos amzn.to y comprueba su etiqueta
+ *   node tools/check-affiliate-links.mjs     revisa el código y los datos, sin hacer ninguna petición a Amazon
+ *
+ * Por diseño NO abre ni sigue enlaces de Amazon: las condiciones de uso de Amazon prohíben los robots y la
+ * extracción automática de datos, y las normas del programa de afiliados prohíben abrir páginas de Amazon de
+ * forma artificial. Los enlaces cortos (amzn.to) se comprueban una vez a mano: se abren en el navegador y se
+ * mira que la URL final lleve tag=skaldcraft-21.
  *
  * Etiqueta esperada: skaldcraft-21 (se cambia con la variable de entorno AMAZON_TAG).
  * Sale con código 1 si hay enlaces sin etiqueta, con otra etiqueta o un PARTNER_TAG distinto.
@@ -75,29 +79,6 @@ export function scanText(text, file, tag = EXPECTED_TAG) {
   return { issues, shortLinks, checked };
 }
 
-/** Sigue un enlace corto y comprueba la etiqueta del destino. `fetchImpl` permite probarlo sin red. */
-export async function resolveShortLink(url, { tag = EXPECTED_TAG, fetchImpl = fetch, maxHops = 4 } = {}) {
-  let current = url;
-  for (let hop = 0; hop < maxHops; hop += 1) {
-    const response = await fetchImpl(current, {
-      redirect: 'manual',
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; noworries-link-check)' },
-      signal: AbortSignal.timeout(10_000),
-    });
-    const location = response.headers.get('location');
-    if (!location) return { ok: false, reason: `sin redirección (HTTP ${response.status})` };
-
-    current = new URL(location, current).toString();
-    if (!SHORT_LINK.test(current)) {
-      const found = current.match(/[?&]tag=([^&#]*)/);
-      if (!found) return { ok: false, reason: `el destino no lleva etiqueta: ${current}` };
-      if (found[1] !== tag) return { ok: false, reason: `etiqueta "${found[1]}" en vez de "${tag}"` };
-      return { ok: true, destination: current };
-    }
-  }
-  return { ok: false, reason: 'demasiadas redirecciones' };
-}
-
 async function main() {
   const files = [
     ...SCAN_DIRS.flatMap((dir) => walk(path.join(ROOT, dir))),
@@ -115,19 +96,9 @@ async function main() {
   }
 
   const unique = [...new Map(shortLinks.map((link) => [link.url, link])).values()];
-  const warnings = [];
-  if (process.argv.includes('--resolve')) {
-    for (const link of unique) {
-      try {
-        const result = await resolveShortLink(link.url);
-        if (!result.ok) issues.push(`${link.where}  enlace corto ${link.url}: ${result.reason}`);
-      } catch (error) {
-        warnings.push(`${link.where}  no se pudo comprobar ${link.url} (${error.message})`);
-      }
-    }
-  } else if (unique.length) {
-    warnings.push(`${unique.length} enlaces cortos (amzn.to) no verificables sin red; ejecuta con --resolve para comprobarlos`);
-  }
+  const warnings = unique.length
+    ? [`${unique.length} enlaces cortos (amzn.to) que no se pueden verificar aquí; compruébalos a mano en el navegador: ${unique.slice(0, 3).map((link) => link.where).join(', ')}${unique.length > 3 ? '…' : ''}`]
+    : [];
 
   console.log(`[check-affiliate-links] ${files.length} archivos, ${checked} enlaces a Amazon revisados, etiqueta esperada: ${EXPECTED_TAG}.`);
   warnings.forEach((warning) => console.warn(`  aviso: ${warning}`));

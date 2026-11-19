@@ -1,5 +1,6 @@
 /**
  * Página de guía: pinta `guide.sections` en el orden en que están definidas.
+ * Sustituye a ThemedPageTemplate + ThemedProductGroups + EstrellaCard.
  * Reutiliza las clases CSS de ThemedPageTemplate.css.
  */
 import { useMemo } from 'react';
