@@ -16,7 +16,7 @@
 		"preview": "vite preview --host --port 5178",
 		"lint": "eslint . --quiet",
 		"lint:warn": "eslint .",
-		"links:review": "node tools/review-links",
+		"links:review": "node tools/review-links.mjs",
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
@@ -29,10 +29,9 @@
 		"profile:add": "node tools/add-profile-product.mjs",
 		"check:links": "node tools/check-affiliate-links.mjs",
 		"validate:data": "node tools/validate-data.mjs"
-		
 	},
 	"engines": {
-		"node": ">=20.10"
+		"node": ">=20.19"
 	},
 	"dependencies": {
 		"@radix-ui/react-alert-dialog": "^1.1.4",
