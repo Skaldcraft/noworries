@@ -4,6 +4,7 @@
  *
  *   node tools/review-links.mjs                       lista los regalos pendientes de revisar (sesión mensual)
  *   node tools/review-links.mjs ok <id|asin> ...      marca como correctos (varios a la vez)
+ *   node tools/review-links.mjs ok --batch            marca como correctos los que quedan de la última lista
  *   node tools/review-links.mjs gone <id|asin> [--note "..."] [--replaced-by <id>]
  *                                                     ya no está en Amazon: se oculta en la web
  *   node tools/review-links.mjs changed <id|asin> [--note "..."] [--replaced-by <id>]
@@ -16,7 +17,9 @@
  *   1. Ejecuta el comando sin argumentos. Los enlaces que imprime NO llevan etiqueta de afiliado: así
  *      comprobar la disponibilidad no genera clics tuyos.
  *   2. Ábrelos tú (Ctrl+clic) y mira que la página exista, esté disponible y sea el mismo producto.
- *   3. Marca el resultado con ok / gone / changed.
+ *   3. Marca primero los problemáticos (gone / changed) y después `ok --batch`, que da por buenos solo los
+ *      de la última lista que sigan pendientes (no marca nada que no hayas visto listado). También puedes
+ *      marcar uno a uno con ok <id> ...
  *   4. Para sustituir uno retirado: añade el equivalente con `npm run profile:add` (mismo perfil y rango) y
  *      anótalo con `gone <id-viejo> --replaced-by <id-nuevo>`.
  *
@@ -24,6 +27,7 @@
  * comprobador automático solo tendrá que llamar a applyLinkCheck({ source: 'api' }) de src/lib/linkCheck.js.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildMarketCatalogSnapshots } from './build-market-data.mjs';
@@ -40,6 +44,9 @@ import {
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GIFTS_PATH = path.join(ROOT, 'src', 'data', 'gifts.json');
+// Última lista mostrada (fuera del repositorio): `ok --batch` solo marca lo que esa lista contenía.
+const BATCH_PATH = path.join(os.tmpdir(), 'noworries-review-links-batch.json');
+const BATCH_MAX_AGE_MS = 48 * 60 * 60 * 1000;
 
 function parseArgs(argv) {
   const positional = [];
@@ -86,9 +93,12 @@ function list(gifts, flags) {
   const due = dueGifts(gifts, { days }).slice(0, limit);
 
   if (!due.length) {
+    fs.rmSync(BATCH_PATH, { force: true });
     console.log(`✔ Nada pendiente: todos los enlaces se han revisado en los últimos ${days} días.`);
     return;
   }
+
+  fs.writeFileSync(BATCH_PATH, JSON.stringify({ created_at: new Date().toISOString(), days, ids: due.map((gift) => gift.id) }));
 
   console.log(`${due.length} regalos por revisar (sin comprobar en ${days} días o más). Enlaces sin etiqueta de afiliado:\n`);
   due.forEach((gift, index) => {
@@ -97,10 +107,32 @@ function list(gifts, flags) {
     console.log(`     ${plainProductUrl(gift)}   ${last}`);
     console.log(`     id: ${gift.id}`);
   });
-  console.log('\nMarca el resultado:  node tools/review-links.mjs ok <id> <id> ...   |   gone <id> --note "..."   |   changed <id> --note "..."');
+  console.log('\nCuando los hayas abierto: marca primero los problemáticos  gone <id> --note "..."  |  changed <id> --note "..."');
+  console.log('y después da por buenos los demás de esta lista:  node tools/review-links.mjs ok --batch');
+}
+
+/** Ids de la última lista que siguen pendientes y utilizables. */
+function readBatch(gifts, days) {
+  if (!fs.existsSync(BATCH_PATH)) return { error: 'No hay una lista reciente: ejecuta primero `node tools/review-links.mjs`.' };
+  const batch = JSON.parse(fs.readFileSync(BATCH_PATH, 'utf8'));
+  if (Date.now() - new Date(batch.created_at).getTime() > BATCH_MAX_AGE_MS) {
+    return { error: 'La última lista tiene más de 48 horas: vuelve a ejecutar `node tools/review-links.mjs` para generar una nueva.' };
+  }
+  const pending = new Set(dueGifts(gifts, { days: days || batch.days }).map((gift) => gift.id));
+  const ids = batch.ids.filter((id) => pending.has(id));
+  return { ids, skipped: batch.ids.length - ids.length };
 }
 
 function mark(gifts, status, keys, flags) {
+  if (flags.batch) {
+    if (status !== 'ok') return fail('--batch solo se usa con "ok"');
+    if (keys.length) return fail('Usa --batch sin ids: marca los de la última lista que sigan pendientes');
+    const { ids, skipped, error } = readBatch(gifts, Number(flags.days) || undefined);
+    if (error) return fail(error);
+    if (!ids.length) return fail('Nada que marcar: todos los de la última lista ya están revisados o retirados.');
+    keys = ids;
+    console.log(`Se marcan como correctos ${ids.length} de la última lista (omitidos por estar ya marcados o retirados: ${skipped}).`);
+  }
   if (!keys.length) return fail(`Indica al menos un id o ASIN: node tools/review-links.mjs ${status} <id> ...`);
   if (status === 'ok' && (flags['replaced-by'] || flags.note)) return fail('"ok" no admite --note ni --replaced-by');
 
@@ -126,6 +158,7 @@ function mark(gifts, status, keys, flags) {
   }
 
   saveGifts(updated);
+  if (flags.batch) fs.rmSync(BATCH_PATH, { force: true }); // la lista queda consumida
   changes.forEach((gift) => console.log(`✔ ${status.padEnd(7)} ${describe(gift)}`));
 
   if (status !== 'ok' && !replacedBy) {

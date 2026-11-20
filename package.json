@@ -16,10 +16,12 @@
 		"preview": "vite preview --host --port 5178",
 		"lint": "eslint . --quiet",
 		"lint:warn": "eslint .",
+		"links:review": "node tools/review-links",
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
 		"check:health": "node tools/check-health.mjs",
+		"check:images": "node tools/check-images.mjs",
 		"validate:titles": "node tools/validate-titles.mjs",
 		"guide:add": "node tools/add-guide-product.mjs",
 		"estrella:add": "node tools/add-estrella-product.mjs",
@@ -27,6 +29,7 @@
 		"profile:add": "node tools/add-profile-product.mjs",
 		"check:links": "node tools/check-affiliate-links.mjs",
 		"validate:data": "node tools/validate-data.mjs"
+		
 	},
 	"engines": {
 		"node": ">=20.10"

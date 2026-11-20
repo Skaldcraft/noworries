@@ -1,34 +1,5 @@
 [
-  {
-    "id": "invisible-friend-under15-Pajitas-reutilizables",
-    "recipient": "PARA AMIGO INVISIBLE",
-    "emoji": "🕵️‍♂️",
-    "tier": "occasion",
-    "price_range": "under15",
-    "asin": "",
-    "product_name": "Pajitas reutilizables plegables para bolso y viaje",
-    "justification": "Candidato claro para amigo invisible cuando hace falta algo pequeño, útil y menos visto que el detalle de relleno típico.",
-    "why_it_works": "Cabe bien en ticket bajo y sigue teniendo sentido como comodín pequeño para intercambio o detalle sin demasiada vuelta.",
-    "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/ASIN/?tag=skaldcraft-21",
-    "image": "",
-    "staging": {
-      "status": "ready_to_source",
-      "target_profiles": [
-        "amigo_invisible",
-        "sin_ocasion_especial"
-      ],
-      "editorial_slot_candidate": "practico",
-      "promotion_priority": "alta",
-      "blockers": [
-        "asin_missing",
-        "image_missing",
-        "copy_needs_upgrade"
-      ],
-      "why_here": "Low-ticket fácil de explicar y con recorrido real en regalos pequeños."
-    }
-  },
-  {
+    {
     "id": "invisible-friend-15-35-Tijeras-hierbas",
     "recipient": "PARA AMIGO INVISIBLE",
     "emoji": "🕵️‍♂️",
