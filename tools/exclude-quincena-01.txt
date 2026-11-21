@@ -1,9 +1,0 @@
-# Excluye aquí IDs concretos (1 por línea)
-# Ejemplo:
-# detalle-under15-Calcetines-divertidos
-#
-# Nota: las exclusiones por X de "Rangos de regalos.xlsx"
-# ya se aplican automáticamente por perfil+rango desde:
-# tools/rangos-regalos-exclusions.json
-#
-# Este archivo queda para excepciones puntuales por ID.
