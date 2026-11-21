@@ -59,12 +59,18 @@ npm run build
 
 ## 3. Copy: cómo funciona
 
-- **No se reescribe globalmente** (`rewrite-gifts-copy.js` no se usa en el flujo normal).
-- `copy:enrich` genera copy **solo si falta o es débil**:
+- `copy:enrich` genera copy **solo si falta o es débil**. Es el flujo normal y es lo que llama `profile:add` al dar de alta un regalo:
   ```bash
-  npm run copy:enrich            # todos los que falten
+  npm run copy:enrich                   # todos los que falten
   npm run copy:enrich -- --asin B0XXXX  # uno concreto
   ```
+- Si quieres **reescribir el copy de un regalo concreto** (y generar su entrada SEO), usa `rewrite-gifts-copy.js` filtrando por ASIN:
+  ```bash
+  node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX  # ver el texto propuesto sin escribir
+  node tools/rewrite-gifts-copy.js --asin=B0XXXX            # aplicar copy + SEO de ese regalo
+  ```
+  Requiere Ollama local (`http://localhost:11434`, configurable con `OLLAMA_URL`); si la IA falla, se usa la plantilla de respaldo. Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Es además el único generador de `src/data/gift-seo.json`.
+- **No ejecutar `rewrite-gifts-copy.js` sin filtros**: por defecto procesa todos los regalos sin entrada SEO (hoy, los 140). `--force` rehace también los que ya tienen SEO y sobrescribe el copy `manual`. La regeneración global se hace solo de forma intencional.
 - Si aportas `amazon_description`, el copy será más concreto y variado.
 - Si no la aportas, se usa `product_name` + perfil + rango (más genérico).
 
@@ -98,7 +104,7 @@ npm run build
   npm run check:health
   npm run build
   ```
-- **No ejecutar `rewrite-gifts-copy.js`** salvo que quieras regenerar todo intencionalmente.
+- **No ejecutar `rewrite-gifts-copy.js` sin `--asin`** salvo que quieras regenerar todo el catálogo de forma intencional.
 
 ---
 
@@ -108,9 +114,13 @@ npm run build
 # Regalo de perfil/catálogo
 node tools/add-profile-product.mjs --asin B0XXXX --profile cocinillas --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..."
 
-# Copy
+# Copy (flujo normal)
 npm run copy:enrich
 npm run copy:enrich -- --asin B0XXXX
+
+# Reescribir el copy y el SEO de un regalo puntual
+node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX
+node tools/rewrite-gifts-copy.js --asin=B0XXXX
 
 # Validación
 npm run validate:titles

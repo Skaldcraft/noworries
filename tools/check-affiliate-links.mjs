@@ -6,11 +6,13 @@
  *
  * Por diseño NO abre ni sigue enlaces de Amazon: las condiciones de uso de Amazon prohíben los robots y la
  * extracción automática de datos, y las normas del programa de afiliados prohíben abrir páginas de Amazon de
- * forma artificial. Los enlaces cortos (amzn.to) se comprueban una vez a mano: se abren en el navegador y se
- * mira que la URL final lleve tag=skaldcraft-21.
+ * forma artificial. Los enlaces cortos (amzn.to) en código o documentación se comprueban una vez a mano: se
+ * abren en el navegador y se mira que la URL final lleve tag=skaldcraft-21. En los datos de producto
+ * (gifts.json, guide-gifts.json, secondary-gifts-es.json) se rechazan directamente.
  *
  * Etiqueta esperada: skaldcraft-21 (se cambia con la variable de entorno AMAZON_TAG).
- * Sale con código 1 si hay enlaces sin etiqueta, con otra etiqueta o un PARTNER_TAG distinto.
+ * Sale con código 1 si hay enlaces sin etiqueta, con otra etiqueta, un PARTNER_TAG distinto o un enlace corto
+ * en datos de producto.
  *
  * Qué revisa, en src/, public/, tools/ y los .js de la raíz:
  *   - Cualquier URL de amazon.* o amzn.to/amzn.eu escrita en código, JSON, HTML o Markdown.
@@ -60,7 +62,11 @@ export function scanText(text, file, tag = EXPECTED_TAG) {
     const url = match[0].replace(/[.,;]+$/, '');
     const where = `${file}:${lineOf(text, match.index)}`;
     if (SHORT_LINK.test(url)) {
-      shortLinks.push({ url, where });
+      if (PRODUCT_DATA_FILES.has(path.basename(file))) {
+        issues.push(`${where}  enlace corto en datos de producto: usa https://www.amazon.es/dp/{ASIN}/?tag=${tag}`);
+      } else {
+        shortLinks.push({ url, where });
+      }
       continue;
     }
     checked += 1;
@@ -97,7 +103,7 @@ async function main() {
 
   const unique = [...new Map(shortLinks.map((link) => [link.url, link])).values()];
   const warnings = unique.length
-    ? [`${unique.length} enlaces cortos (amzn.to) que no se pueden verificar aquí; compruébalos a mano en el navegador: ${unique.slice(0, 3).map((link) => link.where).join(', ')}${unique.length > 3 ? '…' : ''}`]
+    ? [`${unique.length} enlaces cortos (amzn.to) en código/documentación que no se pueden verificar aquí; compruébalos a mano en el navegador: ${unique.slice(0, 3).map((link) => link.where).join(', ')}${unique.length > 3 ? '…' : ''}`]
     : [];
 
   console.log(`[check-affiliate-links] ${files.length} archivos, ${checked} enlaces a Amazon revisados, etiqueta esperada: ${EXPECTED_TAG}.`);
