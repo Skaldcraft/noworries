@@ -23,8 +23,6 @@
 		"check:health": "node tools/check-health.mjs",
 		"check:images": "node tools/check-images.mjs",
 		"validate:titles": "node tools/validate-titles.mjs",
-		"guide:add": "node tools/add-guide-product.mjs",
-		"estrella:add": "node tools/add-estrella-product.mjs",
 		"copy:enrich": "node tools/enrich-copy.mjs",
 		"profile:add": "node tools/add-profile-product.mjs",
 		"check:links": "node tools/check-affiliate-links.mjs",

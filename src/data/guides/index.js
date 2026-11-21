@@ -16,7 +16,7 @@ export const getGuide = (slug) => guides[slug] || null;
 
 export const liveGuides = (now = new Date()) => Object.values(guides).filter((guide) => isGuideLive(guide, now));
 
-/** Tarjetas para GuidesSection (mismo formato que el antiguo guideCards de themed-guides). */
+/** Tarjetas para GuidesSection a partir de las guías vivas. */
 export const guideCards = (now = new Date()) =>
   liveGuides(now).map(({ slug, card = {} }) => ({
     url: `/${slug}`,

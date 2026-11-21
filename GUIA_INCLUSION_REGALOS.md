@@ -35,7 +35,7 @@ npm run check:health
 Las guías viven como JSON en `src/data/guides/<slug>.json` (cargadas por `src/data/guides/index.js`, definidas/validadas por `src/lib/guides.js` y renderizadas por `src/pages/GuideRoute.jsx` + `src/components/GuidePage.jsx`).
 
 ### Estructura mínima
-1. Crear `src/data/guides/<slug>.json` (usa como referencia una guía existente, p. ej. `regalos-contra-el-calor.json` o `mundial-futbol-2026.json`).
+1. Crear `src/data/guides/<slug>.json` con la estructura que se describe a continuación (no hay guías de ejemplo en el repo).
 2. Campos principales: `slug`, `kind` (`event` | `season` | `evergreen`), `status` (`draft` | `published` | `archived`), `card`, `seo`, `hero`, `sections`.
 3. Opcional: `window` con `{ "from": "YYYY-MM-DD", "to": "YYYY-MM-DD" }` para limitar la vigencia.
 4. La ruta pública es `/:guideSlug` (fallback en `src/App.jsx`); no hace falta crear página ni ruta concreta salvo casos especiales.
@@ -54,8 +54,6 @@ Las guías viven como JSON en `src/data/guides/<slug>.json` (cargadas por `src/d
 npm run validate:data
 npm run build
 ```
-
-> Nota: `tools/add-guide-product.mjs` y `tools/add-estrella-product.mjs` corresponden al flujo antiguo de `guide-products/` y no reflejan el sistema actual de guías JSON.
 
 ---
 

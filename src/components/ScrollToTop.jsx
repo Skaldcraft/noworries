@@ -7,7 +7,6 @@ const HOME_SCROLL_ROUTES = [
     '/perfil/', '/producto/', '/como-funciona', '/aviso-legal',
     '/politica-privacidad', '/politica-cookies',
     '/regalos-sin-estres', '/regalos-sin-estrés',
-    '/mundial-futbol-2026', '/regalos-contra-el-calor',
     '/ocasion/', '/editorial/',
 ];
 

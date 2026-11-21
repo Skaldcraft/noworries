@@ -1,7 +1,6 @@
 /**
  * Página de guía: pinta `guide.sections` en el orden en que están definidas.
- * Sustituye a ThemedPageTemplate + ThemedProductGroups + EstrellaCard.
- * Reutiliza las clases CSS de ThemedPageTemplate.css.
+ * Estilos en GuidePage.css.
  */
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
@@ -11,7 +10,7 @@ import GuidesSection from '@/components/GuidesSection';
 import GuideProductCard from '@/components/GuideProductCard';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import { resolveGuide } from '@/lib/guides';
-import './ThemedPageTemplate.css';
+import './GuidePage.css';
 
 function HtmlBlock({ as: Tag = 'p', className, html }) {
   if (!html) return null;

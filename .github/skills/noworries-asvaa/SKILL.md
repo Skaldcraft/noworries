@@ -29,7 +29,7 @@ Assume these repo facts unless the current code contradicts them:
 - Frontend: Vite + React CSR
 - Metadata layer: `react-helmet`
 - App/domain resolution: `app-config.js`, `src/config.js`, `server/static-server.js`
-- Key page surfaces: `src/pages/HomePage.jsx`, `src/pages/ProfilePage.jsx`, `src/pages/ProductDetailPage.jsx`, `src/pages/EditorialPage.jsx`, `src/pages/NuevaEtapaPage.jsx`, `src/pages/PromotionPage.jsx`, `src/components/ThemedPageTemplate.jsx`
+- Key page surfaces: `src/pages/HomePage.jsx`, `src/pages/ProfilePage.jsx`, `src/pages/ProductDetailPage.jsx`, `src/pages/EditorialPage.jsx`, `src/pages/NuevaEtapaPage.jsx`, `src/pages/PromotionPage.jsx`, `src/components/GuidePage.jsx`
 - HTML shell: `index.html`
 - Deployment/runtime notes: `DEPLOYMENT.md`
 
@@ -61,7 +61,7 @@ When the user asks for an SEO or AI visibility audit of this project, inspect th
 - `src/pages/EditorialPage.jsx`
 - `src/pages/NuevaEtapaPage.jsx`
 - `src/pages/PromotionPage.jsx`
-- `src/components/ThemedPageTemplate.jsx`
+- `src/components/GuidePage.jsx`
 - `src/components/LegalPageLayout.jsx`
 
 ### 3. Entity And Trust Signals

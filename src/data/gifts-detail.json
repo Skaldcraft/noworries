@@ -36,9 +36,6 @@
     "profileTags": [
       "pareja"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "recuerdos",
       "animacion"
@@ -1004,9 +1001,6 @@
     "derived": {
       "editorial_slot": "con_personalidad"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa"
     ],
@@ -1110,9 +1104,6 @@
     },
     "profileTags": [
       "mejor_amigo"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ],
     "useCaseTags": [
       "entre-partidos",
@@ -1869,9 +1860,6 @@
     "profileTags": [
       "niños"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos",
       "aficionado-experto"
@@ -1930,9 +1918,6 @@
       "adolescentes",
       "gente_tecnologica"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "animacion",
       "recuerdos"
@@ -1985,9 +1970,6 @@
     },
     "profileTags": [
       "gente_tecnologica"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ],
     "useCaseTags": [
       "ver-en-casa",
@@ -2044,9 +2026,6 @@
       "editorial_slot": "apuesta_segura"
     },
     "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos"
     ],
@@ -2799,9 +2778,6 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos",
       "aficionado-experto"
@@ -2860,9 +2836,6 @@
     "derived": {
       "editorial_slot": "valor_percibido"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "animacion",
       "recuerdos"
@@ -2921,9 +2894,6 @@
     "derived": {
       "editorial_slot": "apuesta_segura"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "animacion"
     ],
@@ -3021,9 +2991,6 @@
     "profileTags": [
       "gente_tecnologica"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa",
       "ambiente"
@@ -3081,9 +3048,6 @@
     "profileTags": [
       "gente_tecnologica"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "animacion",
       "recuerdos"
@@ -3136,9 +3100,6 @@
       "editorial_slot": "premium"
     },
     "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa",
       "ambiente"
@@ -3194,9 +3155,6 @@
     },
     "profileTags": [
       "deportistas"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ],
     "useCaseTags": [
       "viajar"
@@ -3254,9 +3212,6 @@
     "profileTags": [
       "mejor_amigo"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos"
     ],
@@ -3305,9 +3260,6 @@
     },
     "profileTags": [
       "deportistas"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ],
     "useCaseTags": [
       "animacion",
@@ -3408,9 +3360,6 @@
     "derived": {
       "editorial_slot": "premium"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "viajar"
     ],
@@ -3665,9 +3614,6 @@
     "derived": {
       "editorial_slot": "practico"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa"
     ],
@@ -3767,9 +3713,6 @@
     "profileTags": [
       "viajeros"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "viajar"
     ],
@@ -3816,9 +3759,6 @@
     },
     "profileTags": [
       "viajeros"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ],
     "useCaseTags": [
       "viajar"
@@ -3895,9 +3835,6 @@
     "profileTags": [
       "viajeros"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "viajar"
     ],
@@ -3949,9 +3886,6 @@
     "derived": {
       "editorial_slot": "valor_percibido"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos"
     ],
@@ -4224,9 +4158,6 @@
     "profileTags": [
       "creativos"
     ],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "viajar"
     ],
@@ -4409,9 +4340,6 @@
     "derived": {
       "editorial_slot": "con_personalidad"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "entre-partidos"
     ],
@@ -4517,9 +4445,6 @@
     "derived": {
       "editorial_slot": "sorpresa"
     },
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa"
     ],
@@ -4590,9 +4515,6 @@
     "bannerThemes": [
       "juego",
       "noche"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ]
   },
   {
@@ -4691,9 +4613,6 @@
     "bannerThemes": [
       "cocina",
       "hogar"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ]
   },
   {
@@ -4741,9 +4660,6 @@
     "bannerThemes": [
       "juego",
       "compartir"
-    ],
-    "eventTags": [
-      "mundial-2026"
     ]
   },
   {
@@ -4921,9 +4837,6 @@
       "editorial_slot": "valor_percibido"
     },
     "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa"
     ],
@@ -5335,9 +5248,6 @@
       "editorial_slot": "valor_percibido"
     },
     "profileTags": [],
-    "eventTags": [
-      "mundial-2026"
-    ],
     "useCaseTags": [
       "ver-en-casa"
     ],

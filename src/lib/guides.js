@@ -5,7 +5,7 @@
  * Una guía es un archivo JSON en src/data/guides/<slug>.json:
  *
  *   {
- *     "slug": "regalos-contra-el-calor",
+ *     "slug": "mi-guia",
  *     "kind": "season",                // event | season | evergreen
  *     "status": "archived",            // draft | published | archived
  *     "window": { "from": "2027-06-01", "to": "2027-09-15" },   // opcional

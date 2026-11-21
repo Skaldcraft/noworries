@@ -1,9 +1,4 @@
 const GUIDE_VISIBILITY = {
-  // Guías temáticas publicadas actualmente.
-  '/mundial-futbol-2026': false,
-  '/regalos-contra-el-calor': false,
-  '/disfrutar-del-otono': false,
-
   // Nuevas guías: añádelas aquí y activa/desactiva con true/false.
   // '/mi-nueva-guia': false,
 };

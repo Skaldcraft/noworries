@@ -9,7 +9,6 @@ export const STATIC_SEO_PATHS = [
   '/editorial/regalos-despedida',
   '/editorial/regalos-nuevo-trabajo',
   '/editorial/regalos-para-gamers',
-  '/mundial-futbol-2026',
   '/aviso-legal',
   '/politica-privacidad',
   '/politica-cookies',
