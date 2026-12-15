@@ -68,7 +68,28 @@
 		</script>
 	</head>
 	<body>
-		<div id="root"></div>
+		<div id="root">
+			<!-- Contenido inicial: se ve aunque el JS tarde o no se ejecute; React lo sustituye al renderizar -->
+			<div style="font-family: system-ui, sans-serif; max-width: 42rem; margin: 12vh auto 0; padding: 0 1.25rem; text-align: center; color: #1c1917">
+				<p style="font-size: 1.75rem; font-weight: 700; margin: 0 0 0.75rem">El regalo perfecto en dos pasos</p>
+				<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>
+				<p id="carga-inicial" style="margin: 0; color: #78716c">Cargando ideas de regalo…</p>
+			</div>
+		</div>
+		<noscript>
+			<div style="font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; text-align: center; color: #1c1917">
+				<p>Esta web necesita JavaScript para mostrar las ideas de regalo. Actívalo en tu navegador o prueba con otro navegador para continuar.</p>
+			</div>
+		</noscript>
+		<script>
+			// Si el bundle no llega a renderizar, avisa en vez de dejar la página en blanco
+			window.setTimeout(function () {
+				var aviso = document.getElementById('carga-inicial');
+				if (aviso) {
+					aviso.textContent = 'Está tardando más de lo normal. Comprueba tu conexión y recarga la página; si abriste el enlace dentro de otra app, ábrelo en tu navegador.';
+				}
+			}, 12000);
+		</script>
 		<script type="module" src="/src/main.jsx"></script>
 		<script>
 			window.addEventListener('load', function () {
