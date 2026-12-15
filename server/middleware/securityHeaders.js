@@ -13,12 +13,12 @@ export function securityHeaders(req, res, next) {
     'Content-Security-Policy',
     [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://consent.cookiebot.com https://consentcdn.cookiebot.com https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com",
       "img-src 'self' data: https: blob:",
-      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://consent.cookiebot.com https://consentcdn.cookiebot.com https://cloudflareinsights.com",
-      "frame-src https://consent.cookiebot.com https://consentcdn.cookiebot.com",
+      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://cloudflareinsights.com",
+      "frame-src 'none'",
       "object-src 'none'",
       "base-uri 'self'",
     ].join('; ')
