@@ -8,8 +8,6 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<!-- Preconnect (max 4 — critical origins only) -->
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="preconnect" href="https://consent.cookiebot.com" />
-		<link rel="preconnect" href="https://consentcdn.cookiebot.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Outfit:wght@600..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 		<link rel="preconnect" href="https://m.media-amazon.com" />
 
@@ -91,18 +89,561 @@
 			}, 12000);
 		</script>
 		<script type="module" src="/src/main.jsx"></script>
-		<script>
-			window.addEventListener('load', function () {
-				(window.requestIdleCallback || setTimeout)(function () {
-					var s = document.createElement('script');
-					s.src = 'https://consent.cookiebot.com/uc.js';
-					s.id = 'Cookiebot';
-					s.setAttribute('data-cbid', '265836c9-99e5-42a5-bd7f-123a57fe714a');
-					s.setAttribute('data-blockingmode', 'auto');
-					s.async = true;
-					document.body.appendChild(s);
-				}, { timeout: 2000 });
-			});
-		</script>
+<!-- CookieAlert cookie consent widget. Paste this block immediately before </body>. -->
+<div id="cookiealert-root"></div>
+<style>#cookiealert-root, #cookiealert-root * { margin: 0; padding: 0; box-sizing: border-box; }
+#cookiealert-root { position: absolute; top: 0; left: 0; width: 0; height: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #ffffff; -webkit-font-smoothing: antialiased; }
+#cookiealert-root .cookiealert-hidden { display: none !important; }
+
+#cookiealert-root .cookiealert-notice { position: fixed; z-index: 2147483000; background-color: #1c1917; color: #ffffff; overflow: auto; }
+#cookiealert-root .cookiealert-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2147482999; }
+
+#cookiealert-root.cookiealert-layout-bottom-bar .cookiealert-notice { left: 0; right: 0; bottom: 0; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.1); }
+#cookiealert-root.cookiealert-layout-bottom-bar .cookiealert-notice-inner { max-width: 1100px; margin: 0 auto; padding: 16px 24px; }
+
+#cookiealert-root.cookiealert-layout-floating-card .cookiealert-notice { width: 380px; max-width: calc(100vw - 24px); bottom: 20px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18); }
+#cookiealert-root.cookiealert-layout-floating-card .cookiealert-notice-inner { padding: 22px; }
+#cookiealert-root.cookiealert-layout-floating-card.cookiealert-position-bottom-left .cookiealert-notice { left: 20px; }
+#cookiealert-root.cookiealert-layout-floating-card.cookiealert-position-bottom-right .cookiealert-notice { right: 20px; }
+
+#cookiealert-root.cookiealert-layout-centered-modal .cookiealert-overlay { background-color: rgba(15, 23, 42, 0.55); animation: cookiealert-fade-in 0.2s ease-out; }
+#cookiealert-root.cookiealert-layout-centered-modal .cookiealert-notice { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 480px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28); }
+#cookiealert-root.cookiealert-layout-centered-modal .cookiealert-notice-inner { padding: 26px; }
+
+#cookiealert-root .cookiealert-notice-inner { padding: 22px 24px; }
+#cookiealert-root .cookiealert-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #ffffff; }
+#cookiealert-root .cookiealert-description { font-size: 14px; opacity: 0.9; }
+#cookiealert-root .cookiealert-policy-link { display: inline-block; font-size: 14px; margin-top: 8px; color: #f59e0b; text-decoration: underline; }
+#cookiealert-root .cookiealert-policy-link:hover { text-decoration-thickness: 2px; }
+
+#cookiealert-root .cookiealert-actions { margin-top: 18px; display: flex; flex-wrap: wrap; }
+#cookiealert-root .cookiealert-btn { display: inline-block; flex: 1 1 auto; padding: 11px 18px; margin: 0 10px 10px 0; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; border: 1px solid #f59e0b; border-radius: 8px; background-color: #f59e0b; color: #111827; cursor: pointer; }
+#cookiealert-root .cookiealert-btn:last-child { margin-right: 0; }
+#cookiealert-root .cookiealert-btn:hover { filter: brightness(0.94); }
+#cookiealert-root .cookiealert-btn:active { filter: brightness(0.88); transform: translateY(1px); }
+#cookiealert-root .cookiealert-btn:focus { outline: 3px solid rgba(245, 158, 11, 0.45); outline-offset: 2px; }
+#cookiealert-root .cookiealert-btn-secondary { background-color: transparent; color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
+
+#cookiealert-root .cookiealert-category { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+#cookiealert-root .cookiealert-category:last-of-type { border-bottom: 0; }
+#cookiealert-root .cookiealert-category-label { display: flex; align-items: center; font-size: 14px; font-weight: 600; cursor: pointer; }
+#cookiealert-root .cookiealert-category-label input { -webkit-appearance: none; appearance: none; flex: none; width: 20px; height: 20px; margin: 0 10px 0 0; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 6px; background-color: #1c1917; cursor: pointer; }
+#cookiealert-root .cookiealert-category-label input:hover { border-color: #f59e0b; }
+#cookiealert-root .cookiealert-category-label input:checked { background-color: #f59e0b; border-color: #f59e0b; box-shadow: inset 0 0 0 2px #1c1917; }
+#cookiealert-root .cookiealert-category-label input:disabled { opacity: 0.55; cursor: not-allowed; }
+#cookiealert-root .cookiealert-category-label input:focus { outline: 3px solid rgba(245, 158, 11, 0.45); outline-offset: 2px; }
+#cookiealert-root .cookiealert-category-text { font-size: 13px; opacity: 0.85; margin: 6px 0 0 27px; }
+
+#cookiealert-root .cookiealert-reload-note { margin-top: 14px; padding: 10px 12px; font-size: 13px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.06); }
+
+#cookiealert-root .cookiealert-manage-tab { position: fixed; bottom: 0; z-index: 2147483000; padding: 9px 18px; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; color: #f59e0b; background-color: #1c1917; border: 1px solid rgba(255, 255, 255, 0.15); cursor: pointer; }
+#cookiealert-root .cookiealert-manage-tab:focus { outline: 3px solid rgba(245, 158, 11, 0.45); outline-offset: -1px; }
+#cookiealert-root .cookiealert-manage-tab.cookiealert-position-bottom-left { left: 0; border-left: 0; border-radius: 0 12px 0 0; }
+#cookiealert-root .cookiealert-manage-tab.cookiealert-position-bottom-right { right: 0; border-right: 0; border-radius: 12px 0 0 0; }
+
+#cookiealert-root .cookiealert-notice:not(.cookiealert-hidden) { animation: cookiealert-fade-in 0.25s ease-out; }
+@keyframes cookiealert-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  #cookiealert-root * { animation: none !important; transition: none !important; }
+}</style>
+<script>
+(function (window, document) {
+  'use strict';
+
+  var CONFIG = {"displayType":"bottom-bar","position":"bottom-right","manageTabPosition":"bottom-left","cookieName":"cookiealert_consent","cookieMaxAge":7776000,"consentVersion":1,"showManageTab":true,"texts":{"title":"Tus preferencias de cookies","description":"Utilizamos cookies necesarias para el funcionamiento del sitio y, con tu permiso, cookies analíticas y de marketing. Puedes aceptar, rechazar o configurar tus preferencias.","accept":"Aceptar","reject":"Rechazar","configure":"Configurar","savePreferences":"Guardar preferencias","manageCookies":"Gestionar cookies","necessaryTitle":"Necesarias","necessaryDescription":"Estas cookies son necesarias para el funcionamiento básico del sitio y permanecen activas.","analyticsTitle":"Analíticas","analyticsDescription":"Nos ayudan a entender cómo se utiliza el sitio y a mejorar su funcionamiento.","marketingTitle":"Marketing","marketingDescription":"Se utilizan para mostrar contenido o publicidad más relevante.","back":"Volver","reloadMessage":"Es posible que sea necesario recargar la página para que todos los cambios se apliquen."},"policy":{"text":"Política de cookies","url":"https://noworries.gift/politica-cookies"}};
+  var DEBUG = 0;
+
+  var root = null;
+  var notice = null;
+  var overlay = null;
+  var manageTab = null;
+  var categoryCheckboxes = null;
+  var madeDecision = false;
+  var openedFromManage = false;
+  var lastTrigger = null;
+  var priorOverflow = '';
+  var uiVisible = false;
+  var sessionLoaded = {};
+
+  function previewLanguage() {
+    return null;
+  }
+
+  function detectLanguage() {
+    return 'es';
+  }
+
+  var detectedLanguage = 'es';
+  var consent = readConsent();
+
+  function currentLanguage() {
+    return 'es';
+  }
+
+  function texts() {
+    return CONFIG.texts;
+  }
+
+  function policyLink() {
+    return CONFIG.policy;
+  }
+
+  function now() {
+    try { return new Date().toISOString(); } catch (e) { return ''; }
+  }
+
+  function readConsent() {
+    try {
+      var parts = String(document.cookie).split(';');
+      var i;
+      for (i = 0; i < parts.length; i++) {
+        var part = parts[i].replace(/^\s+|\s+$/g, '');
+        if (part.indexOf(CONFIG.cookieName + '=') === 0) {
+          var value = decodeURIComponent(part.substring(CONFIG.cookieName.length + 1));
+          var parsed = JSON.parse(value);
+          if (parsed && parsed.necessary === true &&
+              typeof parsed.analytics === 'boolean' &&
+              typeof parsed.marketing === 'boolean' &&
+              parsed.version === CONFIG.consentVersion) {
+            return parsed;
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function writeConsent(data) {
+    var payload = '';
+    try { payload = encodeURIComponent(JSON.stringify(data)); } catch (e) { return; }
+    var secure = '';
+    try { if (window.location.protocol === 'https:') { secure = '; Secure'; } } catch (e) {}
+    var cookie = CONFIG.cookieName + '=' + payload + '; Max-Age=' + CONFIG.cookieMaxAge + '; Path=/; SameSite=Lax' + secure;
+    try { document.cookie = cookie; } catch (e) {}
+    consent = data;
+  }
+
+  function dispatchUpdate(state) {
+    var detail = state;
+    try { detail = JSON.parse(JSON.stringify(state)); } catch (e) {}
+    try {
+      if (window.CustomEvent && typeof window.CustomEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('cookiealert:updated', { detail: detail }));
+      } else {
+        window['cookiealert:updated'] = detail;
+        var evt = document.createEvent('Event');
+        evt.initEvent('cookiealert:updated', false, false);
+        window.dispatchEvent(evt);
+      }
+    } catch (e) {}
+  }
+
+  function allowedFromState(st) {
+    var cats = [];
+    if (st && st.analytics === true) { cats.push('analytics'); }
+    if (st && st.marketing === true) { cats.push('marketing'); }
+    return cats;
+  }
+
+  function loadGuardedScripts(categories) {
+    try {
+      var placeholders = document.querySelectorAll('script[type="text/plain"][data-cookiealert-category]');
+      var i;
+      for (i = 0; i < placeholders.length; i++) {
+        var ph = placeholders[i];
+        var cat = ph.getAttribute('data-cookiealert-category');
+        if (cat !== 'analytics' && cat !== 'marketing') { continue; }
+        if (ph.getAttribute('data-cookiealert-loaded') === 'true') { continue; }
+        if (categories.indexOf(cat) === -1) { continue; }
+        createRealScript(ph, cat);
+      }
+    } catch (e) {}
+  }
+
+  function createRealScript(ph, cat) {
+    try {
+      var src = ph.getAttribute('data-cookiealert-src');
+      var s = document.createElement('script');
+      if (src) {
+        s.src = src;
+        if (ph.getAttribute('data-cookiealert-async') === 'true') { s.async = true; }
+      } else {
+        s.text = ph.textContent || '';
+      }
+      ph.setAttribute('data-cookiealert-loaded', 'true');
+      sessionLoaded[cat] = true;
+      var target = document.head || document.body;
+      try { target.appendChild(s); } catch (e) {}
+    } catch (e) {}
+  }
+
+  function el(tag, className) {
+    var e = document.createElement(tag);
+    if (className) { e.className = className; }
+    return e;
+  }
+
+  function clearChildren(node) {
+    while (node.firstChild) { node.removeChild(node.firstChild); }
+  }
+
+  function toggleHidden(elem, hidden) {
+    if (!elem) { return; }
+    if (!elem.getAttribute('data-cookiealert-base')) {
+      elem.setAttribute('data-cookiealert-base', elem.className || '');
+    }
+    var base = elem.getAttribute('data-cookiealert-base') || '';
+    elem.className = base + (hidden ? ' cookiealert-hidden' : '');
+  }
+
+  function functionBtn(action, label) {
+    var b = el('button', 'cookiealert-btn');
+    b.type = 'button';
+    b.setAttribute('data-cookiealert-action', action);
+    b.textContent = label;
+    return b;
+  }
+
+  function buildNotice() {
+    clearChildren(notice);
+    var t = texts();
+    var inner = el('div', 'cookiealert-notice-inner');
+    var h = el('h2', 'cookiealert-title');
+    h.id = 'cookiealert-title';
+    h.textContent = t.title;
+    var p = el('p', 'cookiealert-description');
+    p.textContent = t.description;
+    var a = el('a', 'cookiealert-policy-link');
+    a.href = policyLink().url;
+    a.textContent = policyLink().text;
+    var actions = el('div', 'cookiealert-actions');
+    actions.appendChild(functionBtn('accept', t.accept));
+    actions.appendChild(functionBtn('reject', t.reject));
+    actions.appendChild(functionBtn('configure', t.configure));
+    inner.appendChild(h);
+    inner.appendChild(p);
+    inner.appendChild(a);
+    inner.appendChild(actions);
+    notice.appendChild(inner);
+  }
+
+  function buildCategory(id, title, desc, locked, checked) {
+    var box = el('div', 'cookiealert-category');
+    var label = el('label', 'cookiealert-category-label');
+    var input = el('input');
+    input.type = 'checkbox';
+    input.setAttribute('data-cookiealert-category', id);
+    input.checked = !!checked;
+    if (locked) { input.disabled = true; }
+    var name = el('span', 'cookiealert-category-name');
+    name.textContent = title;
+    label.appendChild(input);
+    label.appendChild(name);
+    var text = el('p', 'cookiealert-category-text');
+    text.textContent = desc;
+    box.appendChild(label);
+    box.appendChild(text);
+    return box;
+  }
+
+  function buildPreferences() {
+    clearChildren(notice);
+    var t = texts();
+    var inner = el('div', 'cookiealert-notice-inner');
+    var h = el('h2', 'cookiealert-title');
+    h.id = 'cookiealert-title';
+    h.textContent = t.title;
+    inner.appendChild(h);
+
+    inner.appendChild(buildCategory('necessary', t.necessaryTitle, t.necessaryDescription, true, true));
+    inner.appendChild(buildCategory('analytics', t.analyticsTitle, t.analyticsDescription, false, consent ? consent.analytics === true : false));
+    inner.appendChild(buildCategory('marketing', t.marketingTitle, t.marketingDescription, false, consent ? consent.marketing === true : false));
+
+    var actions = el('div', 'cookiealert-actions');
+    var save = functionBtn('save', t.savePreferences);
+    var back = functionBtn('back', t.back);
+    back.className += ' cookiealert-btn-secondary';
+    actions.appendChild(save);
+    actions.appendChild(back);
+    inner.appendChild(actions);
+    notice.appendChild(inner);
+    categoryCheckboxes = notice.querySelectorAll('input[type="checkbox"]');
+  }
+
+  function focusFirst() {
+    try {
+      var focusables = notice.querySelectorAll('button, a[href], input');
+      if (focusables.length) { focusables[0].focus(); }
+    } catch (e) {}
+  }
+
+  function lockScroll() {
+    try {
+      if (document.body) {
+        priorOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+      }
+    } catch (e) {}
+  }
+
+  function unlockScroll() {
+    try {
+      if (document.body) { document.body.style.overflow = priorOverflow; }
+    } catch (e) {}
+  }
+
+  function setUiVisible(visible) {
+    uiVisible = visible;
+    toggleHidden(notice, !visible);
+    if (overlay) { toggleHidden(overlay, !visible); }
+    if (manageTab) {
+      toggleHidden(manageTab, !(!visible && !!consent && CONFIG.showManageTab));
+    }
+  }
+
+  function present() {
+    setUiVisible(true);
+    if (CONFIG.displayType === 'centered-modal') { lockScroll(); }
+    setTimeout(focusFirst, 0);
+  }
+
+  function closeAfterDecision() {
+    if (CONFIG.displayType === 'centered-modal') { unlockScroll(); }
+    setUiVisible(false);
+    if (openedFromManage && lastTrigger) {
+      try { lastTrigger.focus(); } catch (e) {}
+    }
+    lastTrigger = null;
+    openedFromManage = false;
+  }
+
+  function createConsentState(analytics, marketing) {
+    return {
+      necessary: true,
+      analytics: analytics,
+      marketing: marketing,
+      timestamp: now(),
+      language: currentLanguage(),
+      version: CONFIG.consentVersion
+    };
+  }
+
+  function actionAccept() {
+    madeDecision = true;
+    var data = createConsentState(true, true);
+    writeConsent(data);
+    loadGuardedScripts(allowedFromState(data));
+    dispatchUpdate(data);
+    closeAfterDecision();
+  }
+
+  function actionReject() {
+    madeDecision = true;
+    var data = createConsentState(false, false);
+    writeConsent(data);
+    loadGuardedScripts([]);
+    dispatchUpdate(data);
+    closeAfterDecision();
+  }
+
+  function openPreferences(fromManage) {
+    openedFromManage = !!fromManage;
+    if (fromManage) { lastTrigger = document.activeElement; }
+    buildPreferences();
+    present();
+  }
+
+  function openFromManage() {
+    openPreferences(true);
+  }
+
+  function actionConfigure() {
+    openPreferences(false);
+  }
+
+  function showReloadNote() {
+    var note = el('p', 'cookiealert-reload-note');
+    note.textContent = texts().reloadMessage;
+    notice.appendChild(note);
+  }
+
+  function actionSave() {
+    var analytics = false;
+    var marketing = false;
+    var cb, cat, i;
+    for (i = 0; i < categoryCheckboxes.length; i++) {
+      cb = categoryCheckboxes[i];
+      if (!cb.checked) { continue; }
+      cat = cb.getAttribute('data-cookiealert-category');
+      if (cat === 'analytics') { analytics = true; }
+      else if (cat === 'marketing') { marketing = true; }
+    }
+    var prev = consent;
+    var needsReload = false;
+    if (prev) {
+      if (prev.analytics === true && analytics !== true && sessionLoaded.analytics) { needsReload = true; }
+      if (prev.marketing === true && marketing !== true && sessionLoaded.marketing) { needsReload = true; }
+    }
+    var data = createConsentState(analytics, marketing);
+    writeConsent(data);
+    loadGuardedScripts(allowedFromState(data));
+    madeDecision = true;
+    dispatchUpdate(data);
+    if (needsReload) {
+      showReloadNote();
+    } else {
+      closeAfterDecision();
+    }
+  }
+
+  function actionBack() {
+    if (consent) { closeAfterDecision(); return; }
+    buildNotice();
+    present();
+  }
+
+  function buildDOM() {
+    root = document.getElementById('cookiealert-root');
+    if (!root) { return; }
+    root.className = 'cookiealert-layout-' + CONFIG.displayType +
+      (CONFIG.displayType === 'floating-card' ? ' cookiealert-position-' + CONFIG.position : '');
+
+    notice = el('div', 'cookiealert-notice');
+    notice.id = 'cookiealert-notice';
+    if (CONFIG.displayType === 'centered-modal') {
+      overlay = el('div', 'cookiealert-overlay');
+      overlay.id = 'cookiealert-overlay';
+      root.appendChild(overlay);
+      notice.setAttribute('role', 'dialog');
+      notice.setAttribute('aria-modal', 'true');
+      notice.setAttribute('aria-labelledby', 'cookiealert-title');
+    }
+    root.appendChild(notice);
+
+    if (CONFIG.showManageTab) {
+      manageTab = el('button', 'cookiealert-manage-tab cookiealert-position-' + CONFIG.manageTabPosition);
+      manageTab.type = 'button';
+      manageTab.id = 'cookiealert-manage-tab';
+      manageTab.textContent = texts().manageCookies;
+      manageTab.setAttribute('aria-label', texts().manageCookies);
+      manageTab.addEventListener('click', openFromManage, false);
+      root.appendChild(manageTab);
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target !== overlay) { return; }
+        if (consent && openedFromManage && uiVisible) { closeAfterDecision(); }
+      }, false);
+    }
+
+    notice.addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = null;
+      while (t && t !== notice) {
+        if (t.getAttribute && t.getAttribute('data-cookiealert-action')) { btn = t; break; }
+        t = t.parentNode;
+      }
+      if (!btn) { return; }
+      var action = btn.getAttribute('data-cookiealert-action');
+      if (action === 'accept') { actionAccept(); }
+      else if (action === 'reject') { actionReject(); }
+      else if (action === 'configure') { openPreferences(false); }
+      else if (action === 'save') { actionSave(); }
+      else if (action === 'back') { actionBack(); }
+    }, false);
+
+    notice.addEventListener('keydown', function (e) {
+      if (CONFIG.displayType !== 'centered-modal') { return; }
+      if (e.key !== 'Tab' && e.keyCode !== 9) { return; }
+      var focusables = notice.querySelectorAll('button, a[href], input');
+      if (!focusables.length) { return; }
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !notice.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last || !notice.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }, false);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.keyCode === 27) {
+        if (consent && openedFromManage && uiVisible) { closeAfterDecision(); }
+      }
+    }, false);
+  }
+
+  function exposeDebug() {
+    if (!DEBUG) { return; }
+    var dbg = {
+      showNotice: function () {
+        consent = null;
+        madeDecision = false;
+        openedFromManage = false;
+        if (CONFIG.displayType === 'centered-modal') { unlockScroll(); }
+        buildNotice();
+        present();
+      },
+      openPreferences: function () {
+        openPreferences(false);
+      },
+      reset: function () {
+        consent = null;
+        madeDecision = false;
+        openedFromManage = false;
+        if (CONFIG.displayType === 'centered-modal') { unlockScroll(); }
+        buildNotice();
+        setUiVisible(false);
+        setTimeout(function () { present(); }, 300);
+      }
+    };
+    window.__cookieAlertDebug = dbg;
+    window.addEventListener('message', function (evt) {
+      var d = evt.data;
+      if (!d || d.type !== 'cookiealert-preview') { return; }
+      if (d.action === 'showNotice' && dbg.showNotice) { dbg.showNotice(); }
+      else if (d.action === 'openPreferences' && dbg.openPreferences) { dbg.openPreferences(); }
+      else if (d.action === 'reset' && dbg.reset) { dbg.reset(); }
+    }, false);
+  }
+
+  function init() {
+    buildDOM();
+    if (!root) { return; }
+    buildNotice();
+    exposeDebug();
+    setUiVisible(false);
+
+    if (consent) {
+      loadGuardedScripts(allowedFromState(consent));
+      dispatchUpdate(consent);
+      return;
+    }
+
+    dispatchUpdate({ necessary: true, analytics: false, marketing: false, timestamp: now(), language: detectedLanguage });
+    setTimeout(function () {
+      if (consent) { return; }
+      if (!uiVisible) { buildNotice(); present(); }
+    }, 300);
+  }
+
+  function boot() {
+    init();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, false);
+  } else {
+    boot();
+  }
+})(window, document);
+</script>
 </body>
 </html>
