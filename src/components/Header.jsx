@@ -8,12 +8,12 @@ function Header() {
       <div className="relative max-w-[1100px] mx-auto">
         <div className="flex items-center justify-between gap-3 rounded-[1.2rem] bg-white px-3 sm:px-4 py-2.5 sm:py-3 shadow-[0_6px_18px_rgba(0,0,0,0.03)] lg:rounded-[1.5rem]">
           <div className="min-w-0">
-            <h1
+            <p
               className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.03em] text-[#1a7431] leading-none"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               {t('site.name')}
-            </h1>
+            </p>
             <p
               className="hidden sm:block text-[12px] text-[#666] mt-1 truncate max-w-[600px] font-medium"
               style={{ fontFamily: "'Inter', 'Lato', sans-serif" }}
