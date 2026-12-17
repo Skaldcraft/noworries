@@ -72,7 +72,7 @@
 		"@vitest/coverage-v8": "^4.1.11",
 		"autoprefixer": "^10.4.20",
 		"dotenv": "^17.3.1",
-		"eslint": "^8.57.1",
+		"eslint": "^9.39.5",
 		"eslint-import-resolver-alias": "^1.1.2",
 		"eslint-plugin-import": "^2.31.0",
 		"eslint-plugin-react": "^7.37.5",
@@ -82,7 +82,7 @@
 		"postcss": "^8.4.49",
 		"rollup-plugin-visualizer": "^5.14.0",
 		"tailwindcss": "^3.4.17",
-		"terser": "^5.37.0",
+		"terser": "^5.51.4",
 		"vite": "^7.3.7",
 		"vitest": "^4.1.8"
 	}
