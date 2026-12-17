@@ -1,4 +1,5 @@
 import { getProfileIdFromGiftId, getProfileSlug } from './profiles.js';
+import { getProfilePilotContent } from './profilePilotContent.js';
 
 export const STATIC_SEO_PATHS = [
   '/',
@@ -26,7 +27,7 @@ export function getProfileSlugForSeo(profileId) {
 
 export function buildProfilePath(profileId) {
   if (!profileId) return null;
-  return `/perfil/${getProfileSlugForSeo(profileId)}`;
+  return getProfilePilotContent(getProfileSlugForSeo(profileId))?.canonicalPath || `/perfil/${getProfileSlugForSeo(profileId)}`;
 }
 
 export function buildProfilePathFromGiftId(giftId) {

@@ -20,6 +20,7 @@ import * as Sentry from '@sentry/node';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit, apiKeyAuth } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
+import { getProfilePilotContent } from '../src/lib/profilePilotContent.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
   expandQueryTokens,
@@ -933,6 +934,39 @@ app.use(SUBPATH, express.static(DIST, {
 }));
 
 // 3. SPA Fallback for the app (root and all routes)
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+}
+
+// Pilot profile pages: serve their own title, description, canonical
+// and intro in the initial HTML so crawlers read them without running
+// the app. The anti-blank loading block stays untouched.
+function injectProfilePilotHtml(html, pathName) {
+    const match = pathName.match(/^\/perfil\/([^/]+)\/?$/);
+    if (!match) return html;
+    const pilot = getProfilePilotContent(match[1]);
+    if (!pilot) return html;
+    const canonical = `https://noworries.gift${pilot.canonicalPath}`;
+    const intro = pilot.introParagraphs
+        .map((paragraph) => `<p style="margin: 0 0 1rem; color: #57534e">${escapeHtml(paragraph)}</p>`)
+        .join('');
+    return html
+        .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(pilot.metaTitle)}</title>`)
+        .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(pilot.metaDescription)}" />`)
+        .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonical}" />`)
+        .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(pilot.metaTitle)}" />`)
+        .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeHtml(pilot.metaDescription)}" />`)
+        .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
+        .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(pilot.metaTitle)}" />`)
+        .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(pilot.metaDescription)}" />`)
+        .replace('>El regalo perfecto en dos pasos</h1>', `>${escapeHtml(pilot.heading)}</h1>`)
+        .replace('<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>', intro);
+}
+
 app.get('*', (req, res) => {
   const pathName = req.path || '/';
 
@@ -952,7 +986,7 @@ app.get('*', (req, res) => {
     const content = `${text} [${campaign.path}]`;
     html = html.replace('</head>', `<meta name="noworries:campaign" content="${content.replace(/"/g, '&quot;')}"></head>`);
   }
-  res.send(html);
+  res.send(injectProfilePilotHtml(html, pathName));
 });
 
 // Sentry error reporting — only active if SENTRY_DSN env var is set
