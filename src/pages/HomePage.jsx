@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/purity, react-hooks/set-state-in-effect */
 import { useEffect, useCallback, useMemo, useState, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { getProfilePilotContent } from '@/lib/profilePilotContent';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { Activity, ChevronUp, ChevronDown, RefreshCw, Trash2 } from 'lucide-react';
@@ -672,14 +673,17 @@ function HomePageContent({ giftsData }) {
               selectedTier={tier}
               onSelectTier={handleSelectTier}
               profileContent={(
+                    <>
                 <ProfilesSelector
                   selectedTier={tier}
                   onSelectTier={handleSelectTier}
                   selectedProfileId={profileId}
                   onSelectProfile={handleSelectProfile}
                   hideTabs
-                />
-              )}
+                        />
+                        <div className="flex justify-end mt-3"><Link to={getProfilePilotContent('mama').canonicalPath} className="text-sm font-bold text-[#1C1917] underline underline-offset-4 hover:text-[#57534E]">{getProfilePilotContent('mama').homeLinkLabel} →</Link></div>
+                    </>
+                    )}
               results={(
                 <ResultsGrid
                   gifts={gifts}
