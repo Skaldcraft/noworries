@@ -1,23 +1,28 @@
 # Analytics status
 
-Last checked: 2026-12-17.
+Last updated: 2026-12-17.
 
-## Diagnosis
+## Current setup
 
-The initial HTML for noworries.gift contains no Google Tag Manager container and no Google Analytics tag. That is expected with the current configuration: there is no measurement setup to load.
+Google Tag Manager container `GTM-PLFGPH3F` is installed in `index.html`, consent-gated by the site's own CookieAlert banner:
 
-Checked on 2026-12-17:
+- The inline `dataLayer` initialization and the external GTM loader are both marked `type="text/plain"` with `data-cookiealert-category="analytics"`; the external loader uses `data-cookiealert-src="https://www.googletagmanager.com/gtm.js?id=GTM-PLFGPH3F"` and `data-cookiealert-async="true"`.
+- The initial HTML therefore contains the guarded `GTM-PLFGPH3F` reference, but `gtm.js` does not load until the visitor accepts the Analytics category. There is no GTM `noscript` fallback, so nothing loads without consent.
+- CookieAlert `consentVersion` was bumped from 1 to 2 when the container was added, so consent given while no analytics tool was active is asked for again.
+- No GA4 Measurement ID is recorded in this repository. The tags inside the container are managed in Google Tag Manager, not here; do not claim a specific GA4 property from this codebase.
+- The banner copy, cookie policy and privacy policy state that GTM loads only after Analytics consent and that no marketing tool is active.
 
-- Repository code search for `gtag`, `googletagmanager`, `GTM-`, `measurement`, `Google Analytics` and a GA4 Measurement ID pattern (`G-` followed by 8 or more uppercase letters or digits): no Measurement ID and no GTM container ID found. The only `gtag` reference is a guarded event call in `src/components/SeasonalBanner.jsx`; it does nothing while `window.gtag` is undefined.
-- `.env.example`, `VITE_` / `import.meta.env` / `process.env` references, and the names of the repository Actions variables and secrets: no analytics variable.
-- Cookie policy and privacy policy: both named Google Analytics, but neither contained a Measurement ID. Their copy has been corrected to state that no analytics or marketing tool is currently active.
-- The Content Security Policy in `server/middleware/securityHeaders.js` already allows the Google Analytics and Google Tag Manager domains. Allowing a domain in the CSP does not load anything by itself.
+## Consent mechanism
 
-Do not invent a Measurement ID, and do not reintroduce Cookiebot. CookieAlert is the consent manager for this site.
+CookieAlert exposes three categories: necessary, analytics and marketing. Guarded scripts stay inert as `text/plain` placeholders and are only turned into real scripts when their category is accepted, following the same pattern used on ecochance.net. Revoking a category prevents future loads; a script already loaded in the current page view needs a reload to stop, which the banner copy explains.
 
-## What is needed to enable Google Analytics
+## Security headers
 
-1. Create (or locate) a Google Analytics 4 property for `noworries.gift` and provide its Measurement ID (`G-...`).
-2. Add the tag to `index.html` behind CookieAlert consent, following the ecochance.net pattern: both the external script and the inline snippet use `type="text/plain"` and `data-cookiealert-category="analytics"`, so nothing loads until the visitor accepts the Analytics category. Do not add Google Tag Manager unless a container owned by this site already exists.
-3. Update the consent banner copy, the cookie policy and the privacy policy in the same change so they name the active tool again, and make sure returning visitors are asked again if their stored consent predates the tool.
-4. Verify in production: the initial HTML contains the consent-gated reference; rejecting loads no Google Analytics request; accepting the Analytics category loads it; filters and cards still work.
+The Content-Security-Policy in `server/middleware/securityHeaders.js` already allows the Google Tag Manager and Google Analytics domains needed once consent is given.
+
+## Verification
+
+- Initial HTML contains the guarded `GTM-PLFGPH3F` reference.
+- Without accepting Analytics, no `gtm.js` request is made.
+- After accepting Analytics, `gtm.js?id=GTM-PLFGPH3F` loads.
+- Filters, product cards and the CookieAlert banner keep working.

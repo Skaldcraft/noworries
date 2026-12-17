@@ -16,15 +16,15 @@ const sections = [
   {
     title: '2. Datos que se recogen',
     body: [
-      'Como cualquier sitio web, el servidor de alojamiento puede registrar datos técnicos de acceso, como la dirección IP, el tipo de dispositivo o el navegador, para el funcionamiento y la seguridad del sitio. Actualmente no hay ninguna herramienta de análisis activa que recoja datos de navegación con fines estadísticos.',
-      'Tus preferencias de uso, como favoritos o filtros, pueden guardarse en tu propio navegador y no se envían a ninguna herramienta de análisis.',
+      'Como cualquier sitio web, el servidor de alojamiento puede registrar datos técnicos de acceso, como la dirección IP, el tipo de dispositivo o el navegador, para el funcionamiento y la seguridad del sitio. Solo si aceptas la categoría Analíticas, Google Tag Manager (GTM-PLFGPH3F) podrá recoger datos de navegación con fines estadísticos a través de las herramientas de medición configuradas en su contenedor.',
+      'Tus preferencias de uso, como favoritos o filtros, pueden guardarse en tu propio navegador.',
       'Esta web no dispone de formularios de contacto ni sistemas de suscripción, por lo que no se recaban nombres, correos electrónicos ni teléfonos de forma directa.'
     ]
   },
   {
     title: '3. Finalidad del tratamiento',
     body: [
-      'Actualmente no se recogen métricas de navegación con herramientas de análisis ni de marketing.',
+      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) para recoger métricas de navegación mediante las herramientas de medición configuradas en su contenedor. Actualmente no se recogen métricas con herramientas de marketing.',
       'Los datos técnicos de acceso se tratan solo para el funcionamiento y la seguridad del sitio.',
       'También se usa para garantizar el correcto funcionamiento de los enlaces de afiliados de Amazon y el seguimiento de las compras adscritas.'
     ]
@@ -32,7 +32,7 @@ const sections = [
   {
     title: '4. Base legal',
     body: [
-      'La cookie técnica que guarda tu elección de consentimiento es necesaria para recordar tus preferencias. Si en el futuro se activa alguna herramienta de análisis o de marketing, solo se cargará con tu consentimiento previo.'
+      'La cookie técnica que guarda tu elección de consentimiento es necesaria para recordar tus preferencias. La carga de Google Tag Manager y de las herramientas de medición de su contenedor solo se realiza con tu consentimiento previo para la categoría Analíticas. Si en el futuro se activa alguna herramienta de marketing, solo se cargará con tu consentimiento previo.'
     ]
   },
   {
@@ -40,7 +40,7 @@ const sections = [
     body: [
       'Amazon Services Europe: al hacer clic en un enlace de afiliado, Amazon utiliza cookies propias para rastrear la venta y atribuir la comisión correspondiente.',
       'Hosting: Hostinger, que proporciona el espacio para el funcionamiento de la web.',
-      'Herramientas de análisis y marketing: actualmente ninguna. No se comparten datos de navegación con Google Analytics ni con ninguna otra herramienta de análisis o marketing.'
+      'Herramientas de análisis: Google Tag Manager (GTM-PLFGPH3F, Google), solo tras aceptar la categoría Analíticas; las herramientas de medición configuradas en su contenedor podrán tratar datos de navegación. Herramientas de marketing: actualmente ninguna.'
     ]
   },
   {
