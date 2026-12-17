@@ -5,7 +5,7 @@ const sections = [
   {
     title: '1. Responsable y alcance',
     body: [
-      'El responsable de esta web es Ángel Luis Pérez Castaño, titular de noworries.gift. Puedes consultar sus datos de identificación y contacto en el aviso legal y en la política de privacidad.',
+      'El responsable de esta web es Ángel González Palenzuela, titular de noworries.gift. Puedes consultar sus datos de identificación y contacto en el aviso legal y en la política de privacidad.',
       'Esta política explica qué cookies y tecnologías parecidas se usan en noworries.gift, para qué sirven, cuánto duran y cómo puedes aceptarlas, rechazarlas o cambiar tu elección en cualquier momento.'
     ]
   },
