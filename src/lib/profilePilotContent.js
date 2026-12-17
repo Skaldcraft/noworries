@@ -16,7 +16,7 @@ export const profilePilotContent = {
     ],
     relatedLinks: [
       { href: '/perfil/abuelos', label: 'Regalos para los abuelos' },
-      { href: '/perfil/mejor-amigo', label: 'Regalos para una amiga' },
+      { href: '/?profile=mejor_amigo', label: 'Regalos para una amiga' },
     ],
     homeLinkLabel: 'Ver más para mamá',
   },
