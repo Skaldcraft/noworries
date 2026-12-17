@@ -24,6 +24,8 @@ import {
   profileEmojis,
 } from '@/lib/profiles';
 import { buildProductPath } from '@/lib/seo-routes';
+import { MemoGiftCard } from '@/components/GiftCard';
+import { getProfilePilotContent } from '@/lib/profilePilotContent';
 
 const PRICE_COPY = {
   under15: 'Hasta 15€',
@@ -113,6 +115,8 @@ function ProfilePage() {
     'basicos-utiles': 'basicos_utiles',
   };
   const profileId = profileSlugMap[slug] || slug;
+	const pilotContent = getProfilePilotContent(slug);
+	const [budgetRange, setBudgetRange] = useState('all');
   const [searchParams] = useSearchParams();
   const selectedId = searchParams.get('id');
   const [copied, setCopied] = useState(false);
@@ -178,12 +182,12 @@ function ProfilePage() {
 
   const isQuickPick = profileId === 'basicos_utiles';
   const isToughPick = profileId === 'quien_lo_tiene_todo';
-  const pageTitle = isQuickPick ? 'El detalle funcional' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title;
+  const pageTitle = pilotContent?.heading || (isQuickPick ? 'El detalle funcional' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title);
   const pageSubtitle = isQuickPick ? 'Ideas que resuelven y muestran atención' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
   const profileAudience = getProfileAudienceText(profileInfo?.title || pageTitle);
-  const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
+  const canonicalUrl = pilotContent ? `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${pilotContent.canonicalPath}` : `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
   const getGiftDetailPath = (gift) => buildProductPath(gift?.asin) || `/perfil/${getProfileSlug(profileId)}?id=${gift?.id}`;
-  const profileDescription = profileMetaDescriptions[profileId] || profileInfo.public_description;
+  const profileDescription = pilotContent?.metaDescription || profileMetaDescriptions[profileId] || profileInfo.public_description;
   const profileCollectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -244,10 +248,10 @@ function ProfilePage() {
   return (
     <>
       <Helmet>
-        <title>{profileSEOTitles[profileId] || profileInfo.title} | noworries.gift</title>
+        <title>{pilotContent?.metaTitle || `${profileSEOTitles[profileId] || profileInfo.title} | noworries.gift`}</title>
         <link rel="canonical" href={canonicalUrl} />
         <meta name="description" content={profileDescription} />
-        <meta property="og:title" content={`${profileSEOTitles[profileId] || profileInfo.title} | Ideas de Regalo`} />
+        <meta property="og:title" content={pilotContent?.metaTitle || `${profileSEOTitles[profileId] || profileInfo.title} | noworries.gift`} />
         <meta property="og:description" content={profileDescription} />
         <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">{JSON.stringify(profileCollectionSchema)}</script>
@@ -296,16 +300,16 @@ function ProfilePage() {
                         )}
                       </div>
 
-                      <h1 className="text-[34px] sm:text-[42px] font-black text-[#1C1917] leading-tight tracking-tight uppercase">
+                      <h1 className="text-[34px] sm:text-[42px] font-black text-[#1C1917] leading-tight tracking-tight ${pilotContent ? '' : 'uppercase'}">
                         {pageTitle}
                       </h1>
                     </div>
 
                     <p className="text-[16px] text-[#57534E] leading-loose max-w-[760px] font-medium">
-                      {profileInfo.public_description}
+                      {pilotContent ? pilotContent.introParagraphs.map((paragraph) => (<span key={paragraph} className="mb-4 last:mb-0">{paragraph}</span>)) : profileInfo.public_description}
                     </p>
 
-                    {profileInfo.support_text && (
+                    {!pilotContent && profileInfo.support_text && (
                       <p className="text-[15px] text-[#78716C] leading-loose max-w-[760px]">
                         {profileInfo.support_text}
                       </p>
@@ -326,7 +330,36 @@ function ProfilePage() {
               </div>
             </section>
 
-            {currentGift && (
+                        {pilotContent && (
+                <section aria-label="Ideas por presupuesto" className="space-y-6">
+                    <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por presupuesto">
+                        <span className="text-sm font-bold text-[#57534E] mr-1">Presupuesto:</span>
+                        {[['all', 'Todos'], ['under15', 'Menos de 15 €'], ['15-35', '15–35 €'], ['35-70', '35–70 €'], ['70-150', '70–150 €'], ['over150', 'Más de 150 €']].map(([value, label]) => (
+                            <button key={value} type="button" onClick={() => setBudgetRange(value)} aria-pressed={budgetRange === value} className={`px-4 py-2 rounded-full text-sm font-bold border transition-colors ${budgetRange === value ? 'bg-[#1C1917] text-white border-[#1C1917]' : 'bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]'}`}>{label}</button>
+                        ))}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {[...primary, ...displaced].filter((gift) => budgetRange === 'all' || gift.price_range === budgetRange).map((gift) => (
+                            <MemoGiftCard key={gift.id} gift={gift} />
+                        ))}
+                    </div>
+                    {budgetRange !== 'all' && [...primary, ...displaced].every((gift) => gift.price_range !== budgetRange) && (
+                        <p className="text-[#57534E]">En esta franja no hay ideas ahora mismo. Prueba con otro presupuesto.</p>
+                    )}
+                    <nav aria-label="Perfiles cercanos" className="pt-6 border-t border-[#E7E5E4]">
+                        <h2 className="text-xl font-extrabold text-[#1C1917]">¿Buscas para otra persona?</h2>
+                        <ul className="flex flex-wrap gap-3 mt-4">
+                            {pilotContent.relatedLinks.map((link) => (
+                                <li key={link.href}>
+                                    <Link to={link.href} className="inline-flex px-5 py-2.5 rounded-full bg-white border border-[#E7E5E4] font-bold text-[#1C1917] hover:border-[#1C1917] transition-colors">{link.label}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </section>
+            )}
+
+	{!pilotContent && currentGift && (
               <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:items-start">
                 <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 flex items-center justify-center min-h-[300px] sm:min-h-[400px] border border-[#E7E5E4]">
                   {currentGift.image && (
@@ -441,7 +474,7 @@ function ProfilePage() {
               </section>
             )}
 
-            {curatedAlternatives.length > 0 && (
+            {!pilotContent && curatedAlternatives.length > 0 && (
               <section className="space-y-5">
                 <div>
                   <h2 className="text-[13px] font-black text-[#78716C] uppercase tracking-[0.25em] flex items-center gap-2 mb-2">

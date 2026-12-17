@@ -9,7 +9,8 @@ describe('seo-routes', () => {
   });
 
   it('builds paths', () => {
-    expect(buildProfilePath('mama')).toBe('/perfil/mama');
+    expect(buildProfilePath('mama')).toBe('/perfil/mama/');
+        expect(buildProfilePath('abuelos')).toBe('/perfil/abuelos');
     expect(buildProductPath('B0FG7JDCJG')).toBe('/producto/B0FG7JDCJG');
     expect(buildProductPath('bad')).toBe(null);
   });
