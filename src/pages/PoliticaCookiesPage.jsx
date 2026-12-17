@@ -3,61 +3,64 @@ import LegalPageLayout from '@/components/LegalPageLayout';
 
 const sections = [
   {
-    title: '1. Qué es una cookie',
+    title: '1. Responsable y alcance',
     body: [
-      'Una cookie es una pequeña cantidad de texto que se almacena en tu navegador cuando navegas por la mayoría de los sitios web.',
-      'En esta web, la cookie técnica propia guarda tu elección de consentimiento. Las cookies analíticas solo pueden instalarse si aceptas esa categoría, a través de Google Tag Manager (GTM-PLFGPH3F); no se instalan cookies de marketing.'
+      'El responsable de esta web es Ángel González Palenzuela, titular de noworries.gift. Puedes consultar sus datos de identificación y contacto en el aviso legal y en la política de privacidad.',
+      'Esta política explica qué cookies y tecnologías parecidas se usan en noworries.gift, para qué sirven, cuánto duran y cómo puedes aceptarlas, rechazarlas o cambiar tu elección en cualquier momento.'
     ]
   },
   {
-    title: '2. Aceptación de cookies',
+    title: '2. Qué es una cookie',
     body: [
-      'Al acceder a noworries.gift por primera vez verás una advertencia informativa donde se solicita el consentimiento para la instalación de cookies.',
-      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor, que podrá instalar cookies analíticas. Actualmente no hay ninguna herramienta de marketing activa, por lo que aceptar esa categoría no instala ninguna cookie de marketing.',
-      'El usuario puede aceptar, rechazar o configurar las cookies de forma granular.',
-      'El simple hecho de seguir navegando no se considera consentimiento válido por sí solo.'
+      'Una cookie es un pequeño archivo de texto que una web guarda en tu navegador. Puede servir para recordar una elección tuya, mantener el funcionamiento de la web o medir visitas.',
+      'En noworries.gift hay una cookie técnica propia que guarda tu elección de consentimiento. Las cookies analíticas de Google solo pueden instalarse si aceptas esa categoría. No hay ninguna herramienta de marketing activa.'
     ]
   },
   {
-    title: '3. Tipos de cookies que utiliza esta web',
+    title: '3. Categorías y consentimiento',
     body: [
-      'noworries.gift utiliza una cookie técnica propia para guardar tu elección de consentimiento. Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor, que podrá utilizar cookies analíticas; sin tu consentimiento no se carga Google Tag Manager. No se utilizan cookies de marketing. Los enlaces de afiliación llevan a sitios de terceros, como Amazon, que pueden utilizar sus propias cookies.'
+      'Necesarias: siempre activas. Guardan tu elección de consentimiento y permiten que la web funcione con normalidad. Están exentas de consentimiento conforme al artículo 22.2 de la Ley 34/2002, de servicios de la sociedad de la información (LSSI).',
+      'Analíticas: solo se activan si las aceptas. En ese caso se carga Google Tag Manager (GTM-PLFGPH3F) y, a través de su contenedor, Google Analytics 4 (G-NTXV4LLQK8). Sin tu consentimiento, Google Tag Manager no se carga y no se instalan cookies analíticas.',
+      'Marketing: la categoría aparece en el panel de configuración, pero actualmente no hay ninguna herramienta de marketing activa, así que aceptar esa categoría no instala ninguna cookie de marketing. Si en el futuro se activa alguna herramienta de este tipo, esta política se actualizará y se pedirá tu consentimiento antes de instalarla.',
+      'Puedes aceptar todas las categorías, rechazar las que no son necesarias o configurarlas una a una. Seguir navegando no cuenta como consentimiento. La base jurídica de las cookies analíticas es tu consentimiento (artículo 6.1.a del Reglamento General de Protección de Datos, RGPD, y artículo 22.2 de la LSSI).'
     ]
   },
   {
-    title: 'A. Cookies técnicas',
+    title: '4. Cookies que utiliza esta web',
     body: [
-      'La cookie técnica propia guarda tu elección de consentimiento para que no tengas que repetirla en cada visita.',
-      'Estas cookies están exentas de consentimiento.'
+      'cookiealert_consent — Cookie técnica propia de noworries.gift. Guarda las categorías que has aceptado o rechazado para no volver a preguntarte en cada visita. Duración: 90 días. Base jurídica: exenta de consentimiento por ser técnica.',
+      '_ga — Cookie analítica de Google (Google Analytics 4). Distingue visitantes mediante un identificador para elaborar estadísticas de uso de la web. Duración: hasta 2 años. Solo se instala si aceptas la categoría Analíticas.',
+      '_ga_* (con el sufijo de la propiedad de medición) — Cookie analítica de Google (Google Analytics 4). Mantiene el estado de la sesión de medición. Duración: hasta 2 años. Solo se instala si aceptas la categoría Analíticas.',
+      'Marketing — No se instala ninguna cookie de marketing, porque no hay ninguna herramienta de marketing activa.'
     ]
   },
   {
-    title: 'B. Cookies de afiliación',
+    title: '5. Terceros: Google y Amazon',
     body: [
-      'Al ser una web de afiliados, los enlaces de producto llevan a Amazon Services Europe.',
-      'Estas cookies se instalan en tu navegador cuando haces clic en un enlace de producto para rastrear si finalmente realizas una compra y así poder atribuirnos la comisión correspondiente.',
-      'Finalidad: gestión y seguimiento del programa de afiliados de Amazon.'
+      'Si aceptas las cookies analíticas, Google actúa como proveedor de la medición (Google Tag Manager y Google Analytics 4) y puede tratar datos de uso de la web, como páginas visitadas o identificadores de cookie, conforme a su propia política de privacidad: https://policies.google.com/privacy.',
+      'noworries.gift participa en el programa de afiliados de Amazon. Los enlaces de afiliación llevan a amazon.es u otros sitios de Amazon, que son webs de terceros: al salir de noworries.gift, Amazon puede instalar sus propias cookies en su dominio, conforme a su política de cookies. Esas cookies no las instala ni las controla noworries.gift.'
     ]
   },
   {
-    title: 'C. Cookies de análisis y marketing',
+    title: '6. Cómo cambiar o retirar tu consentimiento',
     body: [
-      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor, que podrá instalar cookies analíticas. Actualmente no hay ninguna herramienta de marketing activa en esta web y no se instalan cookies de marketing.',
-      'Google Analytics 4 puede instalar cookies propias como _ga y _ga_* para distinguir visitas y medir el uso del sitio, con una duración de hasta 2 años. El banner mantiene las categorías «Analíticas» y «Marketing» para registrar tu preferencia; sin tu consentimiento para Analíticas no se carga Google Tag Manager.',
-      'Si en el futuro se activa alguna herramienta de marketing, solo se cargará con tu consentimiento y esta política se actualizará para identificarla.'
+      'Puedes cambiar tu elección en cualquier momento con el botón «Gestionar cookies», visible en la web. Al pulsarlo se abre de nuevo el panel de configuración, donde puedes activar o desactivar las categorías Analíticas y Marketing y guardar la nueva elección.',
+      'Retirar el consentimiento es tan fácil como darlo y no afecta a la licitud del tratamiento realizado antes de retirarlo. Si desactivas las cookies analíticas, dejarán de cargarse en tus siguientes visitas; las cookies ya guardadas en tu navegador puedes borrarlas desde los ajustes de tu navegador.',
+      'Tu elección se guarda durante 90 días. Pasado ese plazo, la cookie cookiealert_consent caduca y la web te volverá a preguntar.',
+      'También puedes bloquear o borrar cookies desde la configuración de tu navegador (Chrome, Firefox, Safari, Edge, etc.). Si bloqueas la cookie técnica de consentimiento, la web te pedirá tu elección en cada visita.'
     ]
   },
   {
-    title: '4. ¿Se pueden eliminar las cookies?',
+    title: '7. Tus derechos',
     body: [
-      <>Sí. No solo eliminar, también bloquear, de forma general o particular para un dominio específico. Para eliminar las cookies de un sitio web, debes ir a la configuración de tu navegador: <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noreferrer noopener" className="text-[#1C1917] underline decoration-[#C8E63A] underline-offset-4 hover:text-[#228B22]">Google Chrome</a>, <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noreferrer noopener" className="text-[#1C1917] underline decoration-[#C8E63A] underline-offset-4 hover:text-[#228B22]">Apple Safari</a> o <a href="https://support.mozilla.org/es/kb/Deshabilitar%20cookies%20de%20terceros" target="_blank" rel="noreferrer noopener" className="text-[#1C1917] underline decoration-[#C8E63A] underline-offset-4 hover:text-[#228B22]">Mozilla Firefox</a>.</>,
+      'Sobre los datos personales tratados mediante cookies puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, así como retirar tu consentimiento, tal como se explica en la política de privacidad de esta web.',
+      'Si consideras que tu derecho a la protección de datos no ha quedado atendido, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).'
     ]
   },
   {
-    title: '5. Más información',
+    title: '8. Actualización de esta política',
     body: [
-      <>Puedes consultar el reglamento sobre cookies publicado por la Agencia Española de Protección de Datos en su <a href="https://www.aepd.es/guias/guia-cookies.pdf" target="_blank" rel="noreferrer noopener" className="text-[#1C1917] underline decoration-[#C8E63A] underline-offset-4 hover:text-[#228B22]">Guía sobre el uso de las cookies</a>.</>,
-      'Última actualización: 17 de diciembre de 2026.'
+      'Esta política se actualizará cuando cambien las cookies o las herramientas utilizadas en la web. La fecha de la última actualización figura al principio de esta página.'
     ]
   }
 ];
@@ -66,8 +69,8 @@ function PoliticaCookiesPage() {
   return (
     <LegalPageLayout
       title="Política de cookies | noworries.gift"
-      description="Política de cookies de noworries.gift con información sobre tipos de cookies, aceptación y eliminación."
-      intro="Aquí explicamos qué cookies usamos, para qué sirven y cómo puedes gestionarlas."
+      description="Política de cookies de noworries.gift: cookie técnica de consentimiento, cookies analíticas de Google Analytics 4 solo con tu consentimiento, sin cookies de marketing y cómo cambiar tu elección."
+      intro="Última actualización: 17 de diciembre de 2026."
       sections={sections}
     />
   );
