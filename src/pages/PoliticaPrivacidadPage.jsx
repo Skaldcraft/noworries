@@ -32,7 +32,7 @@ const sections = [
   {
     title: '4. Base legal',
     body: [
-      'La cookie técnica que guarda tu elección de consentimiento es necesaria para recordar tus preferencias. Si en el futuro se activa alguna herramienta de análisis o de marketing, solo se cargará con tu consentimiento previo.'
+      'La cookie técnica que guarda tu elección de consentimiento es necesaria para recordar tus preferencias. La carga de Google Tag Manager y de las herramientas de medición de su contenedor solo se realiza con tu consentimiento previo para la categoría Analíticas. Si en el futuro se activa alguna herramienta de marketing, solo se cargará con tu consentimiento previo.'
     ]
   },
   {
