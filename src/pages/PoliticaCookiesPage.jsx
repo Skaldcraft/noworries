@@ -13,7 +13,7 @@ const sections = [
     title: '2. Aceptación de cookies',
     body: [
       'Al acceder a noworries.gift por primera vez verás una advertencia informativa donde se solicita el consentimiento para la instalación de cookies.',
-      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y las herramientas de medición configuradas en su contenedor, que podrán instalar cookies analíticas. Actualmente no hay ninguna herramienta de marketing activa, por lo que aceptar esa categoría no instala ninguna cookie de marketing.',
+      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor, que podrá instalar cookies analíticas. Actualmente no hay ninguna herramienta de marketing activa, por lo que aceptar esa categoría no instala ninguna cookie de marketing.',
       'El usuario puede aceptar, rechazar o configurar las cookies de forma granular.',
       'El simple hecho de seguir navegando no se considera consentimiento válido por sí solo.'
     ]
@@ -21,7 +21,7 @@ const sections = [
   {
     title: '3. Tipos de cookies que utiliza esta web',
     body: [
-      'noworries.gift utiliza una cookie técnica propia para guardar tu elección de consentimiento. Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y las herramientas de medición configuradas en su contenedor, que podrán utilizar cookies analíticas; sin tu consentimiento no se carga Google Tag Manager. No se utilizan cookies de marketing. Los enlaces de afiliación llevan a sitios de terceros, como Amazon, que pueden utilizar sus propias cookies.'
+      'noworries.gift utiliza una cookie técnica propia para guardar tu elección de consentimiento. Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor, que podrá utilizar cookies analíticas; sin tu consentimiento no se carga Google Tag Manager. No se utilizan cookies de marketing. Los enlaces de afiliación llevan a sitios de terceros, como Amazon, que pueden utilizar sus propias cookies.'
     ]
   },
   {
@@ -42,8 +42,8 @@ const sections = [
   {
     title: 'C. Cookies de análisis y marketing',
     body: [
-      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y las herramientas de medición configuradas en su contenedor, que podrán instalar cookies analíticas. Actualmente no hay ninguna herramienta de marketing activa en esta web y no se instalan cookies de marketing.',
-      'El banner mantiene las categorías «Analíticas» y «Marketing» para registrar tu preferencia; sin tu consentimiento para Analíticas no se carga Google Tag Manager.',
+      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor, que podrá instalar cookies analíticas. Actualmente no hay ninguna herramienta de marketing activa en esta web y no se instalan cookies de marketing.',
+      'Google Analytics 4 puede instalar cookies propias como _ga y _ga_* para distinguir visitas y medir el uso del sitio, con una duración de hasta 2 años. El banner mantiene las categorías «Analíticas» y «Marketing» para registrar tu preferencia; sin tu consentimiento para Analíticas no se carga Google Tag Manager.',
       'Si en el futuro se activa alguna herramienta de marketing, solo se cargará con tu consentimiento y esta política se actualizará para identificarla.'
     ]
   },

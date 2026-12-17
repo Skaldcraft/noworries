@@ -9,8 +9,9 @@ Google Tag Manager container `GTM-PLFGPH3F` is installed in `index.html`, consen
 - The inline `dataLayer` initialization and the external GTM loader are both marked `type="text/plain"` with `data-cookiealert-category="analytics"`; the external loader uses `data-cookiealert-src="https://www.googletagmanager.com/gtm.js?id=GTM-PLFGPH3F"` and `data-cookiealert-async="true"`.
 - The initial HTML therefore contains the guarded `GTM-PLFGPH3F` reference, but `gtm.js` does not load until the visitor accepts the Analytics category. There is no GTM `noscript` fallback, so nothing loads without consent.
 - CookieAlert `consentVersion` was bumped from 1 to 2 when the container was added, so consent given while no analytics tool was active is asked for again.
-- No GA4 Measurement ID is recorded in this repository. The tags inside the container are managed in Google Tag Manager, not here; do not claim a specific GA4 property from this codebase.
-- The banner copy, cookie policy and privacy policy state that GTM loads only after Analytics consent and that no marketing tool is active.
+- Google Analytics 4 property `noworries.gift` (property ID `570858435`) in Analytics account `Skaldcraft` (`51596008`), web data stream `https://noworries.gift` (stream ID `16573209855`), timezone `Europe/Madrid`, currency `EUR`.
+- GA4 Measurement ID `G-NTXV4LLQK8`: tag `GA4 - noworries.gift` (Google Analytics tag) in `GTM-PLFGPH3F` fires on All Pages with no additional consent check in GTM (CookieAlert loads GTM only after Analytics consent), published as container version 3 on 2026-12-17.
+- The banner copy, cookie policy and privacy policy name Google Analytics 4 (`G-NTXV4LLQK8`) and state that GTM loads only after Analytics consent and that no marketing tool is active.
 
 ## Consent mechanism
 
