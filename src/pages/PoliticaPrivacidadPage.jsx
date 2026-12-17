@@ -5,7 +5,7 @@ const sections = [
   {
     title: '1. Responsable del tratamiento',
     body: [
-      'Identidad del Responsable: Ángel González Palenzuela',
+      'Identidad del responsable: Ángel González Palenzuela',
       'Nombre comercial: noworries.gift',
       'NIF/CIF: 38078911L',
       'Dirección: Avenida de los telares, 30, 33401, Avilés, Asturias',
@@ -16,55 +16,73 @@ const sections = [
   {
     title: '2. Datos que se recogen',
     body: [
-      'Como cualquier sitio web, el servidor de alojamiento puede registrar datos técnicos de acceso, como la dirección IP, el tipo de dispositivo o el navegador, para el funcionamiento y la seguridad del sitio. Solo si aceptas la categoría Analíticas, Google Tag Manager (GTM-PLFGPH3F) podrá recoger datos de navegación con fines estadísticos a través de Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor.',
+      'Datos técnicos de acceso: como cualquier sitio web, el servidor de alojamiento puede registrar la dirección IP, la fecha y hora de acceso, el tipo de dispositivo o el navegador, para el funcionamiento y la seguridad del sitio.',
+      'Tu elección de cookies: la cookie técnica cookiealert_consent guarda en tu navegador las categorías que has aceptado o rechazado (Necesarias, Analíticas y Marketing).',
+      'Datos de navegación con fines estadísticos: solo si aceptas la categoría Analíticas se carga Google Tag Manager (GTM-PLFGPH3F) y, a través de su contenedor, Google Analytics 4 (G-NTXV4LLQK8), que puede recoger datos de uso de la web e identificadores de cookie (_ga y _ga_*). Sin tu consentimiento, Google Tag Manager no se carga. No hay ninguna herramienta de marketing activa.',
       'Tus preferencias de uso, como favoritos o filtros, pueden guardarse en tu propio navegador.',
-      'Esta web no dispone de formularios de contacto ni sistemas de suscripción, por lo que no se recaban nombres, correos electrónicos ni teléfonos de forma directa.'
+      'Esta web no dispone de formularios de contacto ni sistemas de suscripción, por lo que no se recaban nombres, correos electrónicos ni teléfonos de forma directa. Si escribes al correo de contacto, se tratarán los datos que incluyas en tu mensaje para atender tu consulta.',
+      'Si haces clic en un enlace de afiliación, saldrás de noworries.gift hacia Amazon, que tratará tus datos en su propia web conforme a su política de privacidad.'
     ]
   },
   {
     title: '3. Finalidad del tratamiento',
     body: [
-      'Solo si aceptas la categoría Analíticas se cargará Google Tag Manager (GTM-PLFGPH3F) para recoger métricas de navegación mediante Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor. Actualmente no se recogen métricas con herramientas de marketing.',
-      'Los datos técnicos de acceso se tratan solo para el funcionamiento y la seguridad del sitio.',
-      'También se usa para garantizar el correcto funcionamiento de los enlaces de afiliados de Amazon y el seguimiento de las compras adscritas.'
+      'Mantener el funcionamiento y la seguridad de la web a partir de los datos técnicos de acceso.',
+      'Recordar tu elección de consentimiento de cookies durante 90 días.',
+      'Medir el uso de la web con fines estadísticos mediante Google Analytics 4, solo si aceptas la categoría Analíticas.',
+      'Mostrar recomendaciones y enlaces de afiliación de Amazon y permitir la atribución de las compras adscritas al programa de afiliados.',
+      'Atender las consultas que lleguen al correo de contacto y las solicitudes de ejercicio de derechos.'
     ]
   },
   {
-    title: '4. Base legal',
+    title: '4. Base jurídica',
     body: [
-      'La cookie técnica que guarda tu elección de consentimiento es necesaria para recordar tus preferencias. La carga de Google Tag Manager y de Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición de su contenedor solo se realiza con tu consentimiento previo para la categoría Analíticas. Si en el futuro se activa alguna herramienta de marketing, solo se cargará con tu consentimiento previo.'
+      'Interés legítimo (artículo 6.1.f del RGPD): funcionamiento y seguridad de la web, prevención de abusos y mantenimiento de los enlaces de afiliación.',
+      'Consentimiento (artículo 6.1.a del RGPD y artículo 22.2 de la LSSI): cookies analíticas de Google Analytics 4 y, si en el futuro se activa alguna, herramientas de marketing. Solo se cargan tras tu aceptación previa en el panel de cookies.',
+      'La cookie técnica cookiealert_consent está exenta de consentimiento conforme al artículo 22.2 de la LSSI, porque solo guarda tu elección.',
+      'Puedes retirar tu consentimiento en cualquier momento con el botón «Gestionar cookies», sin que ello afecte a la licitud del tratamiento anterior a la retirada.'
     ]
   },
   {
-    title: '5. Destinatarios',
+    title: '5. Plazos de conservación',
     body: [
-      'Amazon Services Europe: al hacer clic en un enlace de afiliado, Amazon utiliza cookies propias para rastrear la venta y atribuir la comisión correspondiente.',
-      'Hosting: Hostinger, que proporciona el espacio para el funcionamiento de la web.',
-      'Herramientas de análisis: Google Tag Manager (GTM-PLFGPH3F, Google), solo tras aceptar la categoría Analíticas; Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor podrá tratar datos de navegación. Herramientas de marketing: actualmente ninguna.'
+      'La cookie de consentimiento cookiealert_consent dura 90 días; después caduca y la web te vuelve a preguntar.',
+      'Las cookies analíticas de Google (_ga y _ga_*) duran hasta 2 años en tu navegador. Los datos estadísticos recogidos en Google Analytics 4 se conservan según los plazos configurados en esa herramienta y se suprimen o anonimizan al vencer dichos plazos.',
+      'Los datos técnicos de acceso se conservan solo durante el tiempo imprescindible para el funcionamiento y la seguridad de la web.',
+      'Los correos de contacto y de ejercicio de derechos se conservan el tiempo que haga falta para atenderlos y, en su caso, acreditar que se atendieron.'
     ]
   },
   {
-    title: '6. Derechos sobre tus datos',
+    title: '6. Destinatarios y encargados del tratamiento',
     body: [
-      'Cualquier persona tiene derecho a obtener confirmación sobre si en noworries.gift estamos tratando datos personales que le conciernen.',
-      'Puedes solicitar el acceso, rectificación, supresión, limitación u oposición al tratamiento.',
-      'Para ejercer estos derechos, escribe a skald@skaldcraft.com adjuntando una fotocopia de tu DNI para acreditar tu identidad.',
-      'También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).'
+      'Hostinger: proveedor de alojamiento de la web, que trata los datos técnicos de acceso como encargado del tratamiento.',
+      'Google: proveedor de Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), solo tras aceptar la categoría Analíticas. Herramientas de marketing: actualmente ninguna.',
+      'Amazon: al hacer clic en un enlace de afiliado, Amazon actúa como responsable independiente en su propia web y puede usar cookies propias para atribuir la comisión correspondiente.',
+      'No se venden datos personales a terceros. Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo; en ese caso, la transferencia se ampara en las garantías previstas en el RGPD, como decisiones de adecuación o cláusulas contractuales tipo, según el proveedor.'
     ]
   },
   {
-    title: '7. Secreto y seguridad',
+    title: '7. Derechos sobre tus datos',
     body: [
-      'noworries.gift se compromete al uso y tratamiento de los datos respetando su confidencialidad.',
-      'La web incluye un certificado SSL que garantiza que la transmisión de datos entre el servidor y el usuario sea cifrada y segura.'
+      'Puedes ejercer los derechos de acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad, así como retirar tu consentimiento para las cookies analíticas con el botón «Gestionar cookies».',
+      'Para ejercerlos, escribe a skald@skaldcraft.com indicando el derecho que quieres ejercer. Solo se te pedirá acreditar tu identidad si existen dudas razonables sobre quién hace la solicitud; no hace falta adjuntar copia del DNI por defecto.',
+      'Se responderá en el plazo de un mes desde la recepción de la solicitud, salvo que la complejidad del caso exija ampliarlo conforme al RGPD.',
+      'También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es) si consideras que el tratamiento no se ajusta a la normativa.'
     ]
   },
   {
-    title: '8. Afiliados y terceros',
+    title: '8. Secreto y seguridad',
     body: [
-      'La web ofrece contenidos patrocinados y enlaces de afiliados de Amazon.',
-      'La información que aparece en esos enlaces es facilitada por los propios anunciantes, por lo que no se asume responsabilidad por posibles inexactitudes.',
-      'Toda relación contractual que el usuario formalice con Amazon se entiende realizada única y exclusivamente entre el usuario y Amazon.'
+      'noworries.gift se compromete al uso y tratamiento de los datos respetando su confidencialidad y aplicando medidas técnicas y organizativas acordes con el riesgo.',
+      'La comunicación entre tu navegador y la web usa un canal cifrado mediante HTTPS.'
+    ]
+  },
+  {
+    title: '9. Afiliados y terceros',
+    body: [
+      'La web muestra enlaces de afiliado de Amazon, identificados como tales. Si compras a través de ellos, noworries.gift puede ganar una pequeña comisión y tú pagas exactamente lo mismo.',
+      'La información de productos y precios la facilita Amazon y puede variar; prevalece la que figure en Amazon en el momento de la compra.',
+      'Toda relación contractual que formalices con Amazon se entiende realizada única y exclusivamente entre tú y Amazon.'
     ]
   }
 ];
@@ -73,15 +91,9 @@ function PoliticaPrivacidadPage() {
   return (
     <LegalPageLayout
       title="Política de privacidad | noworries.gift"
-      description="Política de privacidad de noworries.gift sobre datos, finalidad, base legal, derechos y seguridad."
-      intro="Aquí se explica qué datos se recogen, para qué se usan y cómo puedes ejercer tus derechos."
-      sections={[
-        ...sections,
-        {
-          title: '9. Última actualización',
-          body: ['17 de diciembre de 2026.']
-        }
-      ]}
+      description="Política de privacidad de noworries.gift: responsable, datos recogidos, finalidades, base jurídica, conservación, destinatarios y derechos RGPD."
+      intro="Última actualización: 17 de diciembre de 2026."
+      sections={sections}
     />
   );
 }
