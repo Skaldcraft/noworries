@@ -306,7 +306,7 @@ function ProfilePage() {
                     </div>
 
                     <p className="text-[16px] text-[#57534E] leading-loose max-w-[760px] font-medium">
-                      {pilotContent ? pilotContent.introParagraphs.map((paragraph) => (<span key={paragraph} className="mb-4 last:mb-0">{paragraph}</span>)) : profileInfo.public_description}
+                      {pilotContent ? pilotContent.introParagraphs.map((paragraph) => (<span key={paragraph} className="mb-4 block last:mb-0">{paragraph}</span>)) : profileInfo.public_description}
                     </p>
 
                     {!pilotContent && profileInfo.support_text && (
@@ -317,7 +317,7 @@ function ProfilePage() {
 
                     <div className="flex flex-wrap gap-3 pt-1">
                       <span className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-[#78716C]">
-                        Recomendación principal + alternativas curadas
+                        {pilotContent ? 'Ideas por presupuesto' : 'Recomendación principal + alternativas curadas'}
                       </span>
                       {relatedProfiles.length > 0 && (
                         <span className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2 text-[12px] font-bold uppercase tracking-wide text-[#78716C]">
