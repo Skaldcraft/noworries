@@ -9,10 +9,11 @@ import Footer from '@/components/Footer';
 import { useGifts } from '@/hooks/useGifts';
 import { getGiftDetailByAsin } from '@/data/market-gifts';
 import { getGiftSeoByAsin } from '@/lib/giftSeo';
+import { buildProfilePath } from '@/lib/seo-routes';
 import styleGuide from '@/config/style-guide-data.js';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
-import { getPriceColor, getPriceLabel, getPriceRank, getProfileIdFromGiftId, getProfileSlug, normalizePriceRange } from '@/lib/profiles';
+import { getPriceColor, getPriceLabel, getPriceRank, getProfileIdFromGiftId, normalizePriceRange } from '@/lib/profiles';
 
 const GIFT_TYPE_LABELS = {
     accesorio: 'Accesorio útil',
@@ -226,7 +227,7 @@ function ProductDetailPage() {
     const ogTitle = seo?.meta_title || `${product?.product_name || ''} | Recomendación`;
     const schemaDescription = seo?.summary || productDescription;
     const faq = Array.isArray(seo?.faq) ? seo.faq.filter((item) => item?.question && item?.answer) : [];
-    const profilePath = profileId ? `/perfil/${getProfileSlug(profileId)}` : '/';
+    const profilePath = profileId ? buildProfilePath(profileId) : '/';
     const productBadges = useMemo(
         () => getProductBadges(product),
         [product]
@@ -511,8 +512,8 @@ function ProductDetailPage() {
                                 {profileId && (
                                     <div className="flex items-stretch gap-3">
                                         <Link
-                                            to={`/?profile=${encodeURIComponent(profileId)}`}
-                                            state={{ skipHomeScrollRestore: true }}
+                                            to={profilePath}
+                                
                                             className="flex flex-1 items-center justify-center gap-2 min-h-[52px] px-5 py-3 rounded-2xl border border-[#E7E5E4] bg-white hover:bg-[#FAFAF9] text-[#1C1917] text-[14px] font-bold text-center leading-snug transition-colors"
                                             style={{ textDecoration: 'none' }}
                                         >
