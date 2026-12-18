@@ -1,0 +1,24 @@
+# noworries.gift
+
+> NoWorries ayuda a elegir regalos por perfil de la persona, ocasión y presupuesto. Es un sitio editorial con enlaces de afiliación a Amazon: no vende directamente ni procesa pedidos, pagos o envíos.
+
+Los precios y la disponibilidad pueden cambiar en Amazon; verifica siempre el precio final en la ficha de Amazon antes de comprar. Como afiliado, NoWorries puede ganar una comisión por compras que cumplan los requisitos, sin coste adicional para quien compra.
+
+## Páginas principales
+
+- [Inicio](https://noworries.gift/): buscador y recomendaciones de regalos por perfil y presupuesto.
+- [Cómo funciona](https://noworries.gift/como-funciona): método de selección, afiliación y preguntas frecuentes.
+- [Sitemap](https://noworries.gift/sitemap.xml): todas las URL canónicas de perfiles, productos y páginas editoriales.
+
+## Información legal y contacto
+
+- [Aviso legal](https://noworries.gift/aviso-legal)
+- [Política de privacidad](https://noworries.gift/politica-privacidad)
+- [Política de cookies](https://noworries.gift/politica-cookies)
+- Contacto: skald@skaldcraft.com
+
+## Notas para agentes
+
+- El contenido principal está en español; la interfaz también ofrece otros idiomas.
+- Las fichas de producto enlazan a Amazon para precio, disponibilidad y compra.
+- No hay una API pública ni un servidor MCP de noworries.gift.
