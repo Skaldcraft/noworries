@@ -16,6 +16,8 @@ describe('seo-routes', () => {
     expect(buildProfilePath('abuelos')).toBe('/perfil/abuelos/');
     expect(buildProfilePath('mascotas')).toBe('/perfil/amantes-de-los-animales/');
     expect(buildProfilePath('vidaconsciente')).toBe('/perfil/regalos-bienestar-autocuidado/');
+    expect(buildProfilePath('basicos_utiles')).toBe('/perfil/basicos-utiles/');
+    expect(buildProfilePath('quien_lo_tiene_todo')).toBe('/perfil/quien-lo-tiene-todo/');
     expect(buildProductPath('B0FG7JDCJG')).toBe('/producto/B0FG7JDCJG');
     expect(buildProductPath('bad')).toBe(null);
   });

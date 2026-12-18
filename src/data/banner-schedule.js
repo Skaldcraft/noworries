@@ -6,7 +6,7 @@ export const BANNER_SCHEDULE = [
     filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
   { month: 0,  from: 4,  to: 6,  text: "👑 Reyes Magos: encárgalo ahora con entrega urgente",                                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
     filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
-  { month: 0,  from: 7,  to: 15, text: "💰 Rebajas de enero: renueva lo esencial con los mejores precios del año",                  path: "/perfil/basicos_utiles",  query: "rebajas prácticos esenciales hogar",
+  { month: 0,  from: 7,  to: 15, text: "💰 Rebajas de enero: renueva lo esencial con los mejores precios del año",                  path: "/perfil/basicos-utiles/",  query: "rebajas prácticos esenciales hogar",
     filter: { profiles: ['basicos_utiles', 'cocinillas', 'nuevo_hogar', 'gente_tecnologica'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['uso_diario', 'casa', 'rutina'] } },
   { month: 0,  from: 16, to: 23, text: "🏃 Enero es empezar: orden, rutina y bienestar para todo el año",                           path: "/perfil/deportistas", query: "deporte bienestar salud rutina",
     filter: { profiles: ['deportistas', 'vidaconsciente', 'sin_ocasion_especial'], priceRanges: ['under15', '15-35', '35-70'], excludeGiftTypes: ['comida', 'decorativo'], useContexts: ['deporte', 'bienestar', 'entreno'] } },
@@ -57,7 +57,7 @@ export const BANNER_SCHEDULE = [
   // Fin de curso, San Juan (23 jun), verano
   { month: 5,  from: 1,  to: 15, text: "🎓 Fin de curso: el detalle perfecto para profesores y compañeros",                         path: "/perfil/companeros",  query: "fin de curso profesores compañeros",
     filter: { profiles: ['companeros', 'mejor_amigo', 'sin_ocasion_especial'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia', 'comida'], excludeAsins: ['B0D8L7CRVK'], useContexts: ['detalle', 'oficina', 'despedida'], themes: ['despedida', 'detalle', 'oficina'] } },
-  { month: 5,  from: 16, to: 23, text: "🔥 San Juan (23 jun): prepara la noche más mágica con los tuyos",                           path: "/perfil/quien_lo_tiene_todo",   query: "san juan original sorpresa divertido",
+  { month: 5,  from: 16, to: 23, text: "🔥 San Juan (23 jun): prepara la noche más mágica con los tuyos",                           path: "/perfil/quien-lo-tiene-todo/",   query: "san juan original sorpresa divertido",
     filter: { profiles: ['quien_lo_tiene_todo', 'mejor_amigo'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['fiesta', 'noche', 'compartir'], themes: ['verbena', 'noche-magica', 'fiesta'] } },
   { month: 5,  from: 24, to: 30, text: "🏖️ Verano a la vista: prepara las escapadas sin agobios de última hora",                   path: "/perfil/viajeros",    query: "verano viajes escapadas vacaciones",
     filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'], themes: ['viaje', 'escapada', 'aire-libre'] } },
@@ -66,7 +66,7 @@ export const BANNER_SCHEDULE = [
   // Vacaciones de verano
   { month: 6,  from: 1,  to: 15, text: "☀️ Verano: viajes, piscina y planes para disfrutar del calor con los que quieres",          path: "/perfil/viajeros",    query: "verano viajes vacaciones piscina",
     filter: { profiles: ['viajeros', 'deportistas'], priceRanges: ['15-35', '35-70'], excludeGiftTypes: ['decorativo'], useContexts: ['viaje', 'escapada', 'equipaje'], themes: ['viaje', 'escapada', 'aire-libre', 'playa'] } },
-  { month: 6,  from: 16, to: 31, text: "🌊 Verano en la playa o la montaña: lo necesario para unos días libres perfectos",          path: "/perfil/basicos_utiles",  query: "verano playa montaña prácticos",
+  { month: 6,  from: 16, to: 31, text: "🌊 Verano en la playa o la montaña: lo necesario para unos días libres perfectos",          path: "/perfil/basicos-utiles/",  query: "verano playa montaña prácticos",
     filter: { profiles: ['basicos_utiles', 'deportistas'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['decorativo'], useContexts: ['aire_libre', 'deporte', 'uso_diario'], themes: ['aire-libre', 'viaje', 'deporte', 'playa'] } },
 
   // ─── AGOSTO ──────────────────────────────────────────────────────

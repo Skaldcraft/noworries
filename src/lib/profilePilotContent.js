@@ -121,6 +121,40 @@ export const profilePilotContent = {
       { href: '/perfil/mama/', label: 'Regalos para mamá' },
     ],
   },
+  'basicos-utiles': {
+    slug: 'basicos-utiles',
+    canonicalPath: '/perfil/basicos-utiles/',
+    heading: 'Regalos básicos y útiles',
+    metaTitle: 'Regalos básicos y útiles: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos básicos y útiles: comprobador de pilas, abretapas, tester de enchufes, quitapelusas y luces de lectura, con filtro por presupuesto.',
+    introParagraphs: [
+      'Los regalos que más se agradecen suelen ser los que nadie compraría por su cuenta pero resuelven un momento concreto: saber qué pilas sirven, abrir una botella sin pelear con el tapón, comprobar que una toma tiene corriente o quitar pelusas del abrigo antes de salir. No buscan sorprender con una novedad, sino hacer más llevadera una rutina que ya existe.',
+      'Conviene dejar a un lado los gadgets con app, los utensilios que hacen lo mismo que los que ya están en el cajón y la ropa de talla dudosa. Un básico útil se reconoce porque se usa sin leer instrucciones y porque no exige comprar recambios caros; si hace falta explicar cómo funciona, probablemente no es un buen detalle.',
+      'Por menos de 15 € están el comprobador de pilas y el abretapas; entre 15 € y 35 € se mueven el tester de enchufes, el organizador de reposabrazos con portavasos, el quitapelusas y el parasol para el coche. A partir de 35 € aparecen las luces de lectura para leer en la cama sin molestar a nadie. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/papa/', label: 'Herramientas y ideas para papá' },
+      { href: '/perfil/quien-lo-tiene-todo/', label: 'Para quien lo tiene todo' },
+    ],
+  },
+  'quien-lo-tiene-todo': {
+    slug: 'quien-lo-tiene-todo',
+    canonicalPath: '/perfil/quien-lo-tiene-todo/',
+    heading: 'Regalos para quien lo tiene todo',
+    metaTitle: 'Regalos para quien lo tiene todo: ideas con ASIN | noworries.gift',
+    metaDescription:
+      'Ideas para quien lo tiene todo con ASIN real: organizador plegable de armario (B0GRVMNN5P) y secador de zapatos (B08MDQD1QG), con filtro por presupuesto.',
+    introParagraphs: [
+      'Cuando alguien ya tiene de todo, añadir otra cosa al montón casi nunca acierta. Lo que se agradece es un detalle que resuelva una molestia pequeña que nadie ha pensado en regalar: ordenar camisetas sin comprar estanterías, secar los zapatos después de un día de lluvia o ganar espacio donde antes había un montón. El criterio no es el precio, sino que sirva desde el primer día.',
+      'Evita los kits genéricos, los objetos decorativos que no encajan con su casa y los dispositivos que prometen cambiar la rutina con una app. Tampoco funciona regalar algo que obligue a seguir un método o a comprar consumibles: se convierte en una tarea. Si no sabes qué le falta, una idea funcional y discreta es mejor que un gran gesto que acabará guardado en un armario.',
+      'Dos ideas concretas del catálogo, con ASIN verificable en Amazon: el organizador plegable de armario para camisetas (ASIN B0GRVMNN5P), por menos de 15 €, y el secador eléctrico de zapatos para calzado húmedo (ASIN B08MDQD1QG), entre 15 € y 35 €. El primero pone orden sin montaje; el segundo evita el olor y la espera al día siguiente. Comprueba siempre el precio final en la ficha de Amazon antes de decidirte.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/basicos-utiles/', label: 'Básicos y útiles' },
+      { href: '/perfil/sin-ocasion-especial', label: 'Detalles sin ocasión' },
+    ],
+  },
 };
 
 export function getProfilePilotContent(slug) {

@@ -296,7 +296,7 @@ function getDynamicCampaigns(year) {
       end: cyberMonday,
       banner: {
         text: '🛍️ Días de ofertas: aprovecha para adelantar regalos y ahorrar preocupaciones de diciembre',
-        path: '/perfil/basicos_utiles',
+        path: '/perfil/basicos-utiles/',
         query: 'ofertas regalos prácticos esenciales',
         filter: { profiles: ['basicos_utiles', 'gente_tecnologica'], priceRanges: ['15-35', '35-70'], useContexts: ['uso_diario', 'entretenimiento'] }
       }

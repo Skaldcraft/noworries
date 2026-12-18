@@ -79,6 +79,33 @@ describe('profilePilotContent', () => {
         expect(pilot.introParagraphs.join(' ')).toMatch(/bambú|germinador|descanso/i);
         expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
     });
+    it('defines the basicos-utiles pilot page', () => {
+        const pilot = getProfilePilotContent('basicos-utiles');
+        expect(pilot.heading).toBe('Regalos básicos y útiles');
+        expect(pilot.canonicalPath).toBe('/perfil/basicos-utiles/');
+        expect(pilot.metaDescription).toMatch(/comprobador de pilas|quitapelusas/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/papa/',
+            '/perfil/quien-lo-tiene-todo/',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/enchufes|abretapas|parasol/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the quien-lo-tiene-todo pilot page with real Amazon ASINs', () => {
+        const pilot = getProfilePilotContent('quien-lo-tiene-todo');
+        expect(pilot.heading).toBe('Regalos para quien lo tiene todo');
+        expect(pilot.canonicalPath).toBe('/perfil/quien-lo-tiene-todo/');
+        expect(pilot.metaDescription).toMatch(/B0GRVMNN5P/);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/basicos-utiles/',
+            '/perfil/sin-ocasion-especial',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/B0GRVMNN5P/);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/B08MDQD1QG/);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
     it('does not define home teaser labels', () => {
         Object.values(profilePilotContent).forEach((pilot) => {
             expect(pilot).not.toHaveProperty('homeLinkLabel');
