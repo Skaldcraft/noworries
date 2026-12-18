@@ -8,6 +8,7 @@ Los precios y la disponibilidad pueden cambiar en Amazon; verifica siempre el pr
 
 - [Inicio](https://noworries.gift/): buscador y recomendaciones de regalos por perfil y presupuesto.
 - [Cómo funciona](https://noworries.gift/como-funciona): método de selección, afiliación y preguntas frecuentes.
+- [Sobre nosotros y contacto](https://noworries.gift/sobre-nosotros): qué es noworries.gift, quién está detrás, cómo se financia y cómo contactar.
 - [Sitemap](https://noworries.gift/sitemap.xml): todas las URL canónicas de perfiles, productos y páginas editoriales.
 
 ## Información legal y contacto
