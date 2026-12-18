@@ -106,6 +106,34 @@ describe('profilePilotContent', () => {
         expect(pilot.introParagraphs.join(' ')).toMatch(/B08MDQD1QG/);
         expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
     });
+    it('defines the amigo-invisible pilot page with real Amazon ASINs', () => {
+        const pilot = getProfilePilotContent('amigo-invisible');
+        expect(pilot.heading).toBe('Regalos para amigo invisible');
+        expect(pilot.canonicalPath).toBe('/perfil/amigo-invisible/');
+        expect(pilot.metaDescription).toMatch(/menos de 15/);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/companeros',
+            '/perfil/sin-ocasion-especial',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/B0FT8FC81K/);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/B0CMPXSH34/);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the cocinillas pilot page with a real Amazon ASIN', () => {
+        const pilot = getProfilePilotContent('cocinillas');
+        expect(pilot.heading).toBe('Regalos para cocinillas');
+        expect(pilot.canonicalPath).toBe('/perfil/cocinillas/');
+        expect(pilot.metaDescription).toMatch(/B08CHGF5MD/);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/creativos',
+            '/perfil/basicos-utiles/',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/B08CHGF5MD/);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/raclette/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
     it('does not define home teaser labels', () => {
         Object.values(profilePilotContent).forEach((pilot) => {
             expect(pilot).not.toHaveProperty('homeLinkLabel');

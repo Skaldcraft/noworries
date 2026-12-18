@@ -155,6 +155,40 @@ export const profilePilotContent = {
       { href: '/perfil/sin-ocasion-especial', label: 'Detalles sin ocasión' },
     ],
   },
+  'amigo-invisible': {
+    slug: 'amigo-invisible',
+    canonicalPath: '/perfil/amigo-invisible/',
+    heading: 'Regalos para amigo invisible',
+    metaTitle: 'Regalos para amigo invisible: ideas por presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para amigo invisible por menos de 15 €: calcetines artísticos y esponja de doble cara, con ASIN real de Amazon.',
+    introParagraphs: [
+      'En el amigo invisible manda el presupuesto, no la lista de deseos: conviene pensar en algo que se use sin conocer demasiado a la persona. Un pack de calcetines con diseño y una esponja de doble cara para cocina y baño son ejemplos de lo que funciona en esta franja: barato, fácil de envolver y con una razón de uso clara.',
+      'Evita los tópicos que se repiten en cada intercambio —tazas genéricas, velas sin olor definido, dulces que nadie sabe si son adecuados— y los chistes que solo entiende quien ya conoce al receptor. Tampoco apuestes por algo que dependa de una talla o de un gusto muy concreto: sin pista sobre la persona, un detalle práctico con un punto de humor acierta más.',
+      'Dos ideas reales del catálogo, las dos por menos de 15 € y con ASIN verificable en Amazon: calcetines artísticos en pack (ASIN B0FT8FC81K) y esponja de doble cara para cocina y baño (ASIN B0CMPXSH34). Revisa el plazo de entrega antes de elegir y comprueba el precio final en la ficha de Amazon; el presupuesto del sorteo no suele admitir sorpresas.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/companeros', label: 'Regalos para compañeros' },
+      { href: '/perfil/sin-ocasion-especial', label: 'Detalles sin ocasión' },
+    ],
+  },
+  cocinillas: {
+    slug: 'cocinillas',
+    canonicalPath: '/perfil/cocinillas/',
+    heading: 'Regalos para cocinillas',
+    metaTitle: 'Regalos para cocinillas: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para cocinillas: raclette compacta para cenas en casa (ASIN B08CHGF5MD), con ASIN real y filtro por presupuesto.',
+    introParagraphs: [
+      'A quien cocina por gusto le hace más ilusión ampliar su repertorio que recibir otro utensilio que ya tiene en el cajón. Una raclette compacta es un buen ejemplo: permite cocinar y servir en la misma mesa, convierte una cena normal en un plan y no exige dominar una técnica nueva para sacarle partido desde el primer día.',
+      'Descarta sartenes estándar, cuchillos genéricos y sets de especias elegidos al azar: son exactamente lo que cualquier cocinilla ya tiene. Tampoco conviene un aparato que ocupe media encimera ni un recetario tan general que no aporte nada nuevo. Busca algo que amplíe lo que ya sabe hacer, no que intente sustituir su cocina habitual.',
+      'En esta selección hay una idea concreta con ASIN real de Amazon: el grill raclette compacto para cenas en casa (ASIN B08CHGF5MD), en la franja de 35–70 €. Si buscas algo por debajo de 35 €, ahora mismo no hay opciones en este perfil: ajusta el filtro o mira otras ideas. Verifica siempre el precio final en Amazon antes de comprar.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/creativos', label: 'Regalos para creativos' },
+      { href: '/perfil/basicos-utiles/', label: 'Básicos y útiles para casa' },
+    ],
+  },
 };
 
 export function getProfilePilotContent(slug) {

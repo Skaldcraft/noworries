@@ -96,14 +96,14 @@ export const BANNER_SCHEDULE = [
   // Otoño avanzado, Navidad (25 dic)
   { month: 10, from: 1,  to: 14, text: "🍂 Noviembre es tiempo de cuidar a los tuyos antes de que llegue el ajetreo navideño",      path: "/perfil/nuevo_hogar", query: "hogar cuidado personal confort",
     filter: { profiles: ['nuevo_hogar', 'vidaconsciente', 'cocinillas'], priceRanges: ['15-35', '35-70'], useContexts: ['casa', 'autocuidado', 'calma'], themes: ['hogar', 'bienestar', 'descanso'] } },
-  { month: 10, from: 15, to: 30, text: "🎄 Navidad (25 dic): adelántate y vive diciembre con calma, acierto y sin estrés",          path: "/perfil/amigo_invisible", query: "navidad regalos amigo invisible",
+  { month: 10, from: 15, to: 30, text: "🎄 Navidad (25 dic): adelántate y vive diciembre con calma, acierto y sin estrés",          path: "/perfil/amigo-invisible/", query: "navidad regalos amigo invisible",
     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['detalle', 'celebracion', 'compartir'], themes: ['navidad', 'celebracion', 'detalle', 'familia'] } },
 
   // ─── DICIEMBRE ───────────────────────────────────────────────────
   // Navidad (25 dic), Reyes (6 ene)
-  { month: 11, from: 1,  to: 15, text: "🎄 Navidad: elige ahora desde el sofá y ahorra colas, envíos y estrés",                     path: "/perfil/amigo_invisible", query: "navidad regalos amigo invisible",
+  { month: 11, from: 1,  to: 15, text: "🎄 Navidad: elige ahora desde el sofá y ahorra colas, envíos y estrés",                     path: "/perfil/amigo-invisible/", query: "navidad regalos amigo invisible",
     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['detalle', 'celebracion', 'compartir'] } },
-  { month: 11, from: 16, to: 23, text: "🎅 Navidad: última llamada para pedir con envío estándar (revisa plazos)",                  path: "/perfil/amigo_invisible", query: "navidad regalos",
+  { month: 11, from: 16, to: 23, text: "🎅 Navidad: última llamada para pedir con envío estándar (revisa plazos)",                  path: "/perfil/amigo-invisible/", query: "navidad regalos",
     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['detalle', 'celebracion'] } },
   { month: 11, from: 24, to: 31, text: "👑 Reyes Magos (6 ene): encarga hoy sin prisas ni compras impulsivas",                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
     filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },

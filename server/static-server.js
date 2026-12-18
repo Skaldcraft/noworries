@@ -237,6 +237,7 @@ const PROFILE_301_REDIRECTS = {
   '/perfil/para-gente-casera': '/perfil/basicos-utiles/',
   '/perfil/basicos_utiles': '/perfil/basicos-utiles/',
   '/perfil/quien_lo_tiene_todo': '/perfil/quien-lo-tiene-todo/',
+  '/perfil/amigo_invisible': '/perfil/amigo-invisible/',
   '/perfil/cuidarse': '/perfil/regalos-bienestar-autocuidado/',
   '/perfil/para-cuidarse': '/perfil/regalos-bienestar-autocuidado/',
   '/perfil/ecologistas': '/perfil/regalos-bienestar-autocuidado/',
