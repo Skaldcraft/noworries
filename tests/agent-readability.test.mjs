@@ -11,10 +11,11 @@ describe('agent readability', () => {
     expect(llms).toMatch(/No hay una API pública ni un servidor MCP/);
   });
 
-  it('keeps one h1 and machine-readable contact in the initial HTML', () => {
+  it('keeps one h1, the about-page link and machine-readable contact in the initial HTML', () => {
     const html = read('index.html');
     expect((html.match(/<h1[\s>]/g) || []).length).toBe(1);
-    expect(html).toMatch(/mailto:skald@skaldcraft\.com/);
+    expect(html).toMatch(/href="\/sobre-nosotros"/);
+    expect(html).not.toMatch(/mailto:skald@skaldcraft\.com/);
     expect(html).toMatch(/href="\/aviso-legal"/);
     expect(html).toMatch(/href="\/llms\.txt"/);
     expect(html).toMatch(/"@type": "Organization"/);

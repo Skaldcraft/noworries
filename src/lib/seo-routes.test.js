@@ -12,7 +12,8 @@ describe('seo-routes', () => {
     expect(buildProfilePath('mama')).toBe('/perfil/mama/');
     expect(buildProfilePath('papa')).toBe('/perfil/papa/');
     expect(buildProfilePath('pareja')).toBe('/perfil/pareja/');
-        expect(buildProfilePath('abuelos')).toBe('/perfil/abuelos');
+    expect(buildProfilePath('bebes')).toBe('/perfil/bebes/');
+    expect(buildProfilePath('abuelos')).toBe('/perfil/abuelos/');
     expect(buildProductPath('B0FG7JDCJG')).toBe('/producto/B0FG7JDCJG');
     expect(buildProductPath('bad')).toBe(null);
   });

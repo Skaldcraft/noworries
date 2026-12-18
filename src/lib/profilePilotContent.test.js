@@ -33,12 +33,35 @@ describe('profilePilotContent', () => {
         expect(pilot.introParagraphs.join(' ')).toMatch(/escapada|experiencia/i);
         expect(pilot.introParagraphs.join(' ')).not.toMatch(/detalle perfecto|sorprende sin/i);
     });
+    it('defines the bebes pilot page', () => {
+        const pilot = getProfilePilotContent('bebes');
+        expect(pilot.heading).toBe('Regalos para bebés y nuevos papás');
+        expect(pilot.canonicalPath).toBe('/perfil/bebes/');
+        expect(pilot.metaDescription).toMatch(/nuevos papás/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual(['/perfil/mama/', '/perfil/papa/']);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/muselinas|vigilabebés/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the abuelos pilot page', () => {
+        const pilot = getProfilePilotContent('abuelos');
+        expect(pilot.heading).toBe('Regalos para abuelos');
+        expect(pilot.canonicalPath).toBe('/perfil/abuelos/');
+        expect(pilot.metaDescription).toMatch(/sin tecnología complicada/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/mama/',
+            '/perfil/regalos-bienestar-autocuidado',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/calor|lámpara|sombrilla/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
     it('does not define home teaser labels', () => {
         Object.values(profilePilotContent).forEach((pilot) => {
             expect(pilot).not.toHaveProperty('homeLinkLabel');
         });
     });
     it('returns null for profiles without pilot content', () => {
-        expect(getProfilePilotContent('abuelos')).toBeNull();
+        expect(getProfilePilotContent('ninos')).toBeNull();
     });
 });

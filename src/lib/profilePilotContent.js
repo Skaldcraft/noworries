@@ -53,6 +53,40 @@ export const profilePilotContent = {
       { href: '/?profile=viajeros', label: 'Escapadas y planes para dos' },
     ],
   },
+  bebes: {
+    slug: 'bebes',
+    canonicalPath: '/perfil/bebes/',
+    heading: 'Regalos para bebés y nuevos papás',
+    metaTitle: 'Regalos para bebés y nuevos papás: ideas por presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para bebés y nuevos papás: muselinas, juegos evolutivos y detalles que facilitan el día a día, con filtro por presupuesto.',
+    introParagraphs: [
+      'En un nacimiento lo que más se agradece no es otra prenda bonita, sino algo que quite trabajo en el día a día: muselinas para el paseo, una alfombra donde poner al bebé o un toldo que evita salir corriendo a buscar sombra. Busca algo que los padres vayan a usar sin pensar, no una cosa que se quede guardada hasta que el bebé tenga otra edad.',
+      'Descarta la ropa de talla dudosa —crecen en semanas— y los conjuntos que solo sirven para una foto. Tampoco aciertan los juguetes que hacen ruido sin más ni los dispositivos que obligan a configurar una app: si el regalo añade una tarea, deja de ser un regalo. La excepción clara es el vigilabebés, que se usa cada noche y no exige aprendizaje.',
+      'Por menos de 15 € las muselinas son un acierto seguro; entre 15 € y 35 € se mueven los básicos del paseo y el juego —toldo, alfombra, sonajero— y una prenda compartida. A partir de 35 € tienen sentido el gimnasio evolutivo y el vigilabebés. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/mama/', label: 'Regalos para mamá' },
+      { href: '/perfil/papa/', label: 'Regalos para papá' },
+    ],
+  },
+  abuelos: {
+    slug: 'abuelos',
+    canonicalPath: '/perfil/abuelos/',
+    heading: 'Regalos para abuelos',
+    metaTitle: 'Regalos para abuelos: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para abuelos: confort en casa, lectura, terraza y escapadas para dos, con filtro por presupuesto y sin tecnología complicada.',
+    introParagraphs: [
+      'Con los abuelos acierta más lo que resuelve una molestia concreta que un objeto “típico de abuelos”: calor para el cuello y los hombros, una lámpara ligera para leer sin despertar a nadie, un calentador de manos en invierno o una sombrilla para la terraza. Piensa en qué echan de menos en su rutina, no en lo que encaja con una imagen.',
+      'Evita aparatos con demasiadas opciones, pantallas que haya que configurar y accesorios que dependan de una app. Tampoco conviene regalar ropa o calzado de talla incierta, ni entretenimiento que nadie ha pedido: si conoces sus aficiones, un detalle ligado a ellas funciona mejor que un kit genérico. Si eliges una experiencia, revisa que se pueda cambiar de fecha sin complicaciones.',
+      'Por menos de 15 € hay alivio inmediato para las manos o los pies; entre 15 € y 35 € está la franja más cómoda para calor, lectura o ambiente en casa. A partir de 35 € aparecen opciones con más presencia para la terraza y, en la franja alta, un climatizador o una escapada rural para dos. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/mama/', label: 'Regalos para mamá' },
+      { href: '/perfil/regalos-bienestar-autocuidado', label: 'Bienestar y autocuidado' },
+    ],
+  },
 };
 
 export function getProfilePilotContent(slug) {

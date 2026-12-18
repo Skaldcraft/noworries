@@ -28,10 +28,6 @@ function Footer() {
           <Link to="/politica-cookies" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
             Política de cookies
           </Link>
-          <span className="text-[#fdffea]/55">·</span>
-          <a href="mailto:skald@skaldcraft.com" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
-            Contacto
-          </a>
         </div>
         <div className="pt-2.5 flex justify-center">
           <p className="text-[12px] font-semibold text-[#fdffea] uppercase tracking-widest">

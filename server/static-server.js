@@ -1011,7 +1011,7 @@ app.get('*', (req, res) => {
   }
   if (!isKnownRoute(pathName)) {
     if (pathName.startsWith('/api/')) return res.status(404).json({ error: 'not_found' });
-    return res.status(404).type('html').send('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/sobre-nosotros">Sobre nosotros</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="mailto:skald@skaldcraft.com">Contacto</a></nav></main></body></html>');
+    return res.status(404).type('html').send('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/sobre-nosotros">Sobre nosotros</a> · <a href="/aviso-legal">Aviso legal</a></nav></main></body></html>');
   }
   let html = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
   const campaign = getActiveCampaign(new Date());
