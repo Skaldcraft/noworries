@@ -20,6 +20,24 @@ export const profilePilotContent = {
     ],
     homeLinkLabel: 'Ver más para mamá',
   },
+  papa: {
+    slug: 'papa',
+    canonicalPath: '/perfil/papa/',
+    heading: 'Regalos para papá',
+    metaTitle: 'Regalos para papá: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para papá para su cumpleaños, el Día del Padre o Navidad: mejoras para lo que usa cada día, herramientas y detalles útiles, con filtro por presupuesto.',
+    introParagraphs: [
+      'Cuando buscas un regalo para un padre que dice que no necesita nada, lo que suele funcionar es mejorar algo que ya usa: una linterna que alumbra de verdad, un termo que aguanta el día entero, una herramienta robusta o un accesorio ligado a su afición. No hace falta que encaje en un estereotipo; basta con que resuelva algo que él ya nota y pueda usar desde el primer día.',
+      'Descarta corbatas, colonias genéricas y sets de herramientas baratos que fallan al primer uso. Tampoco es buena idea acertar con ropa ni con aparatos que exigen configuración, app o aprendizaje. Si dudas entre dos opciones, elige la que no necesite instrucciones y no le deje una tarea pendiente.',
+      'Por menos de 15 € hay detalles pequeños con criterio; entre 15 € y 35 € es la franja más cómoda para mejorar un objeto de uso diario sin gastar de más. De 35 € a 70 € empiezan a tener sentido las herramientas y accesorios de calidad, y por encima de ahí conviene reservarlo para algo duradero que no se compraría por su cuenta. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/bebes', label: 'Regalos para nuevos papás' },
+      { href: '/?profile=deportistas', label: 'Ideas para un papá que hace deporte' },
+    ],
+    homeLinkLabel: 'Ver más para papá',
+  },
 };
 
 export function getProfilePilotContent(slug) {

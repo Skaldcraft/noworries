@@ -226,8 +226,8 @@ app.use((req, res, next) => {
 
 // 301 redirects for merged profiles
 const PROFILE_301_REDIRECTS = {
-  '/perfil/manitas': '/perfil/para-papa',
-  '/perfil/para-manitas': '/perfil/para-papa',
+  '/perfil/manitas': '/perfil/papa/',
+  '/perfil/para-manitas': '/perfil/papa/',
   '/perfil/para-lectores': '/perfil/para-creativos',
   '/perfil/para-gente-casera': '/perfil/basicos-utiles',
   '/perfil/cuidarse': '/perfil/vidaconsciente',

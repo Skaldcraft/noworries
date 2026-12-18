@@ -107,7 +107,8 @@ After deployment, verify these URLs return the expected responses:
 | `https://noworries.gift/api/health` | 200 — liveness JSON, `healthy` o `degraded` |
 | `https://noworries.gift/api/ready` | 200 — `{"status":"ready"}` |
 | `https://noworries.gift/api/gifts/search?q=papa` | 200 — JSON with gifts array |
-| `https://noworries.gift/perfil/para-papa` | 200 — React SPA (profile page) |
+| `https://noworries.gift/perfil/papa/` | 200 — React SPA (pilot profile page) |
+| `https://noworries.gift/perfil/manitas` | 301 → `/perfil/papa/` |
 | `https://noworries.gift/perfil/cuidarse` | 301 → `/perfil/vidaconsciente` |
 
 `en.noworries.gift` remains a future host and should not be exposed publicly until its DNS, SSL, content, and smoke checks are ready.

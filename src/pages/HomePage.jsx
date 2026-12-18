@@ -681,7 +681,10 @@ function HomePageContent({ giftsData }) {
                   onSelectProfile={handleSelectProfile}
                   hideTabs
                         />
-                        <div className="flex justify-end mt-3"><Link to={getProfilePilotContent('mama').canonicalPath} className="text-sm font-bold text-[#1C1917] underline underline-offset-4 hover:text-[#57534E]">{getProfilePilotContent('mama').homeLinkLabel} →</Link></div>
+                        <div className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-2">
+                          <Link to={getProfilePilotContent('mama').canonicalPath} className="text-sm font-bold text-[#1C1917] underline underline-offset-4 hover:text-[#57534E]">{getProfilePilotContent('mama').homeLinkLabel} →</Link>
+                          <Link to={getProfilePilotContent('papa').canonicalPath} className="text-sm font-bold text-[#1C1917] underline underline-offset-4 hover:text-[#57534E]">{getProfilePilotContent('papa').homeLinkLabel} →</Link>
+                        </div>
                     </>
                     )}
               results={(
