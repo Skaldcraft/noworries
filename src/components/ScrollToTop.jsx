@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 const scrollStore = new Map();
 
 const HOME_SCROLL_ROUTES = [
-    '/perfil/', '/producto/', '/como-funciona', '/aviso-legal',
+    '/perfil/', '/producto/', '/como-funciona', '/sobre-nosotros', '/aviso-legal',
     '/politica-privacidad', '/politica-cookies',
     '/regalos-sin-estres', '/regalos-sin-estrés',
     '/ocasion/', '/editorial/',

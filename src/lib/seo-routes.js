@@ -4,6 +4,7 @@ import { getProfilePilotContent } from './profilePilotContent.js';
 export const STATIC_SEO_PATHS = [
   '/',
   '/como-funciona',
+  '/sobre-nosotros',
   '/regalos-sin-estres',
   '/regalos-sin-estrés',
   '/ocasion/nueva-etapa',

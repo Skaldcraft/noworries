@@ -10,6 +10,7 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const PromotionPage = lazy(() => import('./pages/PromotionPage'));
 const ComoFuncionaPage = lazy(() => import('./pages/ComoFuncionaPage'));
+const SobreNosotrosPage = lazy(() => import('./pages/SobreNosotrosPage'));
 const AvisoLegalPage = lazy(() => import('./pages/AvisoLegalPage'));
 const PoliticaPrivacidadPage = lazy(() => import('./pages/PoliticaPrivacidadPage'));
 const PoliticaCookiesPage = lazy(() => import('./pages/PoliticaCookiesPage'));
@@ -68,6 +69,7 @@ function App() {
           <Route path="/editorial/:editorialSlug" element={<EditorialPage />} />
           <Route path="/aviso-legal" element={<AvisoLegalPage />} />
           <Route path="/como-funciona" element={<ComoFuncionaPage />} />
+          <Route path="/sobre-nosotros" element={<SobreNosotrosPage />} />
           <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
           <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
           <Route path="/:guideSlug" element={<GuideRoute />} />
