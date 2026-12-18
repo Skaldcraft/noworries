@@ -16,6 +16,7 @@ import {
   getProfileGiftCollections,
   getProfileIdFromGiftId,
   getProfileSlug,
+  getProfileIdFromSlug,
   profileDisplayLabels,
   relatedProfilesMap,
   profileSEOTitles,
@@ -98,11 +99,11 @@ function getProductBadges(gift, profileInfo) {
 
 function ProfilePage() {
   const { profileId: slug } = useParams();
-  const profileSlugMap = {
+  const legacyProfileSlugMap = {
     'regalos-autocuidado': 'vidaconsciente',
-    'sin-ocasion-especial': 'sin_ocasion_especial',
-    detalle: 'sin_ocasion_especial',
-    solo_porque_si: 'sin_ocasion_especial',
+    'sin-ocasion-especial': 'detalle',
+    detalle: 'detalle',
+    solo_porque_si: 'detalle',
     'nueva-etapa': 'nueva_etapa',
     despedida: 'nueva_etapa',
     'nuevo-trabajo': 'nueva_etapa',
@@ -114,7 +115,7 @@ function ProfilePage() {
     'gente-casera': 'basicos_utiles',
     'basicos-utiles': 'basicos_utiles',
   };
-  const profileId = profileSlugMap[slug] || slug;
+  const profileId = getProfileIdFromSlug(slug) || legacyProfileSlugMap[slug] || slug;
 	const pilotContent = getProfilePilotContent(slug);
 	const [budgetRange, setBudgetRange] = useState('all');
   const [searchParams] = useSearchParams();
