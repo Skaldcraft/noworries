@@ -18,7 +18,6 @@ export const profilePilotContent = {
       { href: '/perfil/abuelos', label: 'Regalos para los abuelos' },
       { href: '/?profile=mejor_amigo', label: 'Regalos para una amiga' },
     ],
-    homeLinkLabel: 'Ver más para mamá',
   },
   papa: {
     slug: 'papa',
@@ -36,7 +35,23 @@ export const profilePilotContent = {
       { href: '/perfil/bebes', label: 'Regalos para nuevos papás' },
       { href: '/?profile=deportistas', label: 'Ideas para un papá que hace deporte' },
     ],
-    homeLinkLabel: 'Ver más para papá',
+  },
+  pareja: {
+    slug: 'pareja',
+    canonicalPath: '/perfil/pareja/',
+    heading: 'Regalos para tu pareja',
+    metaTitle: 'Regalos para tu pareja: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para tu pareja para aniversarios, San Valentín o Navidad: experiencias para dos, escapadas y detalles personales, con filtro por presupuesto.',
+    introParagraphs: [
+      'En esta selección conviven planes para compartir y detalles personales: una escapada corta, una experiencia para dos o un objeto que acompañe lo que ya hacéis juntos. Lo útil no es buscar el regalo “de pareja” ideal, sino elegir según vuestro momento: si os falta tiempo fuera, un plan acierta más que otra cosa para casa; si ya tenéis rutina, un detalle personal tiene más peso.',
+      'Descarta electrodomésticos, menaje, ropa y perfumes genéricos: son salidas cómodas, pero casi nunca cuentan algo sobre vuestra relación. Si eliges una experiencia, revisa antes las condiciones y que se pueda disfrutar con flexibilidad, sin convertir el regalo en una agenda que organizar.',
+      'Por debajo de 35 € las opciones son limitadas y conviene que el detalle tenga un significado claro; entre 35 € y 70 € está la franja más equilibrada para una experiencia compartida o un objeto con presencia. A partir de 70 € tiene sentido una escapada o estancia para dos, siempre que encaje con vuestros planes. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/regalos-bienestar-autocuidado', label: 'Bienestar para compartir en casa' },
+      { href: '/?profile=viajeros', label: 'Escapadas y planes para dos' },
+    ],
   },
 };
 

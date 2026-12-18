@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/purity, react-hooks/set-state-in-effect */
 import { useEffect, useCallback, useMemo, useState, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { getProfilePilotContent } from '@/lib/profilePilotContent';
+import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { Activity, ChevronUp, ChevronDown, RefreshCw, Trash2 } from 'lucide-react';
@@ -681,10 +680,6 @@ function HomePageContent({ giftsData }) {
                   onSelectProfile={handleSelectProfile}
                   hideTabs
                         />
-                        <div className="mt-3 flex flex-wrap justify-end gap-x-5 gap-y-2">
-                          <Link to={getProfilePilotContent('mama').canonicalPath} className="text-sm font-bold text-[#1C1917] underline underline-offset-4 hover:text-[#57534E]">{getProfilePilotContent('mama').homeLinkLabel} →</Link>
-                          <Link to={getProfilePilotContent('papa').canonicalPath} className="text-sm font-bold text-[#1C1917] underline underline-offset-4 hover:text-[#57534E]">{getProfilePilotContent('papa').homeLinkLabel} →</Link>
-                        </div>
                     </>
                     )}
               results={(
