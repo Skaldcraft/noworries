@@ -1,5 +1,4 @@
-import { describe, it } from 'node:test';
-import assert from 'node:assert/strict';
+import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 
 const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -7,29 +6,29 @@ const read = (path) => fs.readFileSync(new URL('../' + path, import.meta.url), '
 describe('agent readability', () => {
   it('publishes a truthful llms.txt', () => {
     const llms = read('public/llms.txt');
-    assert.match(llms, /noworries\.gift/);
-    assert.match(llms, /skald@skaldcraft\.com/);
-    assert.match(llms, /No hay una API pública ni un servidor MCP/);
+    expect(llms).toMatch(/noworries\.gift/);
+    expect(llms).toMatch(/skald@skaldcraft\.com/);
+    expect(llms).toMatch(/No hay una API pública ni un servidor MCP/);
   });
 
   it('keeps one h1 and machine-readable contact in the initial HTML', () => {
     const html = read('index.html');
-    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
-    assert.match(html, /mailto:skald@skaldcraft\.com/);
-    assert.match(html, /href="\/aviso-legal"/);
-    assert.match(html, /href="\/llms\.txt"/);
-    assert.match(html, /"@type": "Organization"/);
-    assert.match(html, /"email": "skald@skaldcraft\.com"/);
-    assert.doesNotMatch(html, /"telephone"/);
-    assert.doesNotMatch(html, /"sameAs"/);
+    expect((html.match(/<h1[\s>]/g) || []).length).toBe(1);
+    expect(html).toMatch(/mailto:skald@skaldcraft\.com/);
+    expect(html).toMatch(/href="\/aviso-legal"/);
+    expect(html).toMatch(/href="\/llms\.txt"/);
+    expect(html).toMatch(/"@type": "Organization"/);
+    expect(html).toMatch(/"email": "skald@skaldcraft\.com"/);
+    expect(html).not.toMatch(/"telephone"/);
+    expect(html).not.toMatch(/"sameAs"/);
   });
 
   it('serves sitemap lastmod, real 404 and Markdown negotiation', () => {
     const server = read('server/static-server.js');
-    assert.match(server, /<lastmod>/);
-    assert.match(server, /isKnownRoute/);
-    assert.match(server, /status\(404\)/);
-    assert.match(server, /text\/markdown/);
-    assert.match(server, /rel="alternate"/);
+    expect(server).toMatch(/<lastmod>/);
+    expect(server).toMatch(/isKnownRoute/);
+    expect(server).toMatch(/status\(404\)/);
+    expect(server).toMatch(/text\/markdown/);
+    expect(server).toMatch(/rel="alternate"/);
   });
 });
