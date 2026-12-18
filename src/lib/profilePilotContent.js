@@ -87,6 +87,40 @@ export const profilePilotContent = {
       { href: '/perfil/regalos-bienestar-autocuidado', label: 'Bienestar y autocuidado' },
     ],
   },
+  'amantes-de-los-animales': {
+    slug: 'amantes-de-los-animales',
+    canonicalPath: '/perfil/amantes-de-los-animales/',
+    heading: 'Regalos para amantes de los animales',
+    metaTitle: 'Regalos para amantes de los animales: ideas por presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para amantes de los animales: cepillos, camas, alfombrillas y accesorios para pasear con perros y gatos, con filtro por presupuesto.',
+    introParagraphs: [
+      'A quien comparte casa con un perro o un gato le aciertan más los objetos que entran en su rutina que los accesorios decorativos: un cepillo que hace llevadera la muda, una cama que se limpia de un golpe, una alfombrilla para los días de calor o unos cuencos que caben en el bolsillo durante el paseo. Piensa en el animal, pero también en la persona que lo cuida cada día.',
+      'Descarta juguetes que se rompen al primer mordisco, ropa para mascotas de talla incierta y accesorios que exigen cargar baterías o instalar una app. Tampoco funciona comprar para “un perro genérico”: el tamaño y el tipo de pelo cambian por completo qué resulta útil. Si no conoces al animal, un detalle de cuidado o de paseo es la apuesta segura.',
+      'Por menos de 15 € hay cepillos y cuencos plegables que resuelven un momento concreto; entre 15 € y 35 € están la cama, las opciones para el calor y la piscina, la franja con más donde elegir. En esta selección no hay ideas por encima de 35 €. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/basicos-utiles', label: 'Básicos útiles para casa' },
+      { href: '/perfil/sin-ocasion-especial', label: 'Detalles sin ocasión' },
+    ],
+  },
+  'regalos-bienestar-autocuidado': {
+    slug: 'regalos-bienestar-autocuidado',
+    canonicalPath: '/perfil/regalos-bienestar-autocuidado/',
+    heading: 'Regalos de bienestar y vida consciente',
+    metaTitle: 'Regalos de bienestar y vida consciente: ideas por presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para quien valora el bienestar y el autocuidado: descanso, frescura natural, té y hábitos sostenibles, con filtro por presupuesto.',
+    introParagraphs: [
+      'El bienestar no se regala en forma de promesa, sino en objetos que se usan cada día. Aquí funcionan las cosas simples —un filtro para el té, un germinador para tener brotes frescos, una sábana de bambú que se agradece en verano o una almohada que cuida el cuello— más que los kits de “rutina perfecta” que acaban guardados.',
+      'Desconfía de las etiquetas verdes sin una razón concreta, de los suplementos sin respaldo y de los aparatos que prometen cambiar tu vida con una app. Si el regalo exige comprar consumibles caros o seguir un método, deja de ser un detalle y se convierte en una tarea. La sostenibilidad creíble se nota en el uso, no en el envoltorio.',
+      'Por menos de 15 € hay alivio inmediato; entre 15 € y 35 € están los hábitos pequeños que se mantienen —infusiones, brotes, frescura— y a partir de 35 € aparece lo que más se nota: descanso, lectura y textiles de uso diario. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/deportistas', label: 'Regalos para deportistas' },
+      { href: '/perfil/mama/', label: 'Regalos para mamá' },
+    ],
+  },
 };
 
 export function getProfilePilotContent(slug) {

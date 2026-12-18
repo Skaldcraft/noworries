@@ -131,8 +131,13 @@
             <p>Estamos preparando algo increíble para ayudarte a encontrar el regalo perfecto en un solo clic.</p>
         </div>
         <div class="footer">
-            &copy; 2026 Noworries.gift. Todos los derechos reservados.
+            &copy; <span data-copyright-year>2026</span> Noworries.gift. Todos los derechos reservados.
         </div>
     </div>
+    <script>
+        document.querySelectorAll('[data-copyright-year]').forEach((element) => {
+            element.textContent = new Date().getFullYear();
+        });
+    </script>
 </body>
 </html>

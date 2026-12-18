@@ -14,6 +14,8 @@ describe('seo-routes', () => {
     expect(buildProfilePath('pareja')).toBe('/perfil/pareja/');
     expect(buildProfilePath('bebes')).toBe('/perfil/bebes/');
     expect(buildProfilePath('abuelos')).toBe('/perfil/abuelos/');
+    expect(buildProfilePath('mascotas')).toBe('/perfil/amantes-de-los-animales/');
+    expect(buildProfilePath('vidaconsciente')).toBe('/perfil/regalos-bienestar-autocuidado/');
     expect(buildProductPath('B0FG7JDCJG')).toBe('/producto/B0FG7JDCJG');
     expect(buildProductPath('bad')).toBe(null);
   });

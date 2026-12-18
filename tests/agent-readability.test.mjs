@@ -24,6 +24,19 @@ describe('agent readability', () => {
     expect(html).not.toMatch(/"sameAs"/);
   });
 
+  it('uses the current year for copyright instead of a hardcoded one', () => {
+    const footer = read('src/components/Footer.jsx');
+    expect(footer).toMatch(/new Date\(\)\.getFullYear\(\)/);
+    expect(footer).not.toMatch(/©\s*20\d{2}/);
+
+    for (const file of ['regalos_sin_estres.html', 'server/under-construction.html']) {
+      const html = read(file);
+      expect(html).toMatch(/data-copyright-year/);
+      expect(html).toMatch(/new Date\(\)\.getFullYear\(\)/);
+      expect(html).not.toMatch(/©\s*20\d{2}/);
+    }
+  });
+
   it('serves sitemap lastmod, real 404 and Markdown negotiation', () => {
     const server = read('server/static-server.js');
     expect(server).toMatch(/<lastmod>/);

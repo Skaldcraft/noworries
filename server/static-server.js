@@ -235,10 +235,10 @@ const PROFILE_301_REDIRECTS = {
   '/perfil/para-manitas': '/perfil/papa/',
   '/perfil/para-lectores': '/perfil/para-creativos',
   '/perfil/para-gente-casera': '/perfil/basicos-utiles',
-  '/perfil/cuidarse': '/perfil/vidaconsciente',
-  '/perfil/para-cuidarse': '/perfil/vidaconsciente',
-  '/perfil/ecologistas': '/perfil/vidaconsciente',
-  '/perfil/para-ecologistas': '/perfil/vidaconsciente',
+  '/perfil/cuidarse': '/perfil/regalos-bienestar-autocuidado/',
+  '/perfil/para-cuidarse': '/perfil/regalos-bienestar-autocuidado/',
+  '/perfil/ecologistas': '/perfil/regalos-bienestar-autocuidado/',
+  '/perfil/para-ecologistas': '/perfil/regalos-bienestar-autocuidado/',
 };
 app.use((req, res, next) => {
   const target = PROFILE_301_REDIRECTS[req.path];

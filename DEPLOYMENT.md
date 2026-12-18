@@ -110,8 +110,10 @@ After deployment, verify these URLs return the expected responses:
 | `https://noworries.gift/perfil/papa/` | 200 — React SPA (pilot profile page) |
 | `https://noworries.gift/perfil/bebes/` | 200 — React SPA (pilot profile page) |
 | `https://noworries.gift/perfil/abuelos/` | 200 — React SPA (pilot profile page) |
+| `https://noworries.gift/perfil/amantes-de-los-animales/` | 200 — React SPA (pilot profile page) |
+| `https://noworries.gift/perfil/regalos-bienestar-autocuidado/` | 200 — React SPA (pilot profile page) |
 | `https://noworries.gift/perfil/manitas` | 301 → `/perfil/papa/` |
-| `https://noworries.gift/perfil/cuidarse` | 301 → `/perfil/vidaconsciente` |
+| `https://noworries.gift/perfil/cuidarse` | 301 → `/perfil/regalos-bienestar-autocuidado/` |
 
 `en.noworries.gift` remains a future host and should not be exposed publicly until its DNS, SSL, content, and smoke checks are ready.
 

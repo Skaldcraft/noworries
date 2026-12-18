@@ -31,7 +31,7 @@ function Footer() {
         </div>
         <div className="pt-2.5 flex justify-center">
           <p className="text-[12px] font-semibold text-[#fdffea] uppercase tracking-widest">
-            © 2026 Skaldcraft
+            © {new Date().getFullYear()} Skaldcraft
           </p>
         </div>
       </div>

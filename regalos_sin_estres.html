@@ -374,7 +374,7 @@
         <div class="container">
             <div class="footer-logo">noworries.gift</div>
             <p class="footer-tag">Haz que cada detalle cuente.</p>
-            <p style="font-size: 0.75rem; opacity: 0.5;">© 2026 noworries.gift / Skaldcraft. Todos los derechos reservados.</p>
+            <p style="font-size: 0.75rem; opacity: 0.5;">© <span data-copyright-year>2026</span> noworries.gift / Skaldcraft. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -605,6 +605,10 @@
                 observer.observe(element);
             });
         })();
+
+        document.querySelectorAll('[data-copyright-year]').forEach((element) => {
+            element.textContent = new Date().getFullYear();
+        });
     </script>
 
     </div>

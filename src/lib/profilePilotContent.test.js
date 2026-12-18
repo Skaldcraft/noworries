@@ -56,6 +56,29 @@ describe('profilePilotContent', () => {
         expect(pilot.introParagraphs.join(' ')).toMatch(/calor|lámpara|sombrilla/i);
         expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
     });
+    it('defines the amantes-de-los-animales pilot page', () => {
+        const pilot = getProfilePilotContent('amantes-de-los-animales');
+        expect(pilot.heading).toBe('Regalos para amantes de los animales');
+        expect(pilot.canonicalPath).toBe('/perfil/amantes-de-los-animales/');
+        expect(pilot.metaDescription).toMatch(/perros y gatos/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/basicos-utiles',
+            '/perfil/sin-ocasion-especial',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/cepillo|cama|paseo/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the regalos-bienestar-autocuidado pilot page', () => {
+        const pilot = getProfilePilotContent('regalos-bienestar-autocuidado');
+        expect(pilot.heading).toBe('Regalos de bienestar y vida consciente');
+        expect(pilot.canonicalPath).toBe('/perfil/regalos-bienestar-autocuidado/');
+        expect(pilot.metaDescription).toMatch(/autocuidado|sostenibles/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual(['/perfil/deportistas', '/perfil/mama/']);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/bambú|germinador|descanso/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
     it('does not define home teaser labels', () => {
         Object.values(profilePilotContent).forEach((pilot) => {
             expect(pilot).not.toHaveProperty('homeLinkLabel');
