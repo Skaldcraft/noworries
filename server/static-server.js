@@ -150,8 +150,13 @@ function loadSitemapGifts() {
 }
 
 function buildSitemapXml() {
+  // lastmod from the catalogue file mtime: the date the gift data last changed on disk.
+  let lastmod;
+  try { lastmod = fs.statSync(GIFTS_SOURCE).mtime.toISOString().slice(0, 10); } catch { lastmod = new Date().toISOString().slice(0, 10); }
   const urls = getAllSeoPaths(loadSitemapGifts())
-    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, path)}</loc>\n  </url>`)
+    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, path)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -967,6 +972,23 @@ function injectProfilePilotHtml(html, pathName) {
         .replace('<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>', intro);
 }
 
+// Known SPA routes: canonical SEO paths, guide slugs (file names in src/data/guides),
+// the unaccented alias and dynamic detail patterns the client validates itself.
+// Anything else is a real 404 instead of a soft-404 home page.
+function isKnownRoute(pathName) {
+  let decoded = pathName;
+  try { decoded = decodeURIComponent(pathName); } catch { /* keep raw path */ }
+  const normalized = decoded.length > 1 ? decoded.replace(/\/+$/, '') : decoded;
+  if (normalized === '/' || normalized === '/regalos-sin-estres') return true;
+  const seoPaths = new Set(getAllSeoPaths(loadSitemapGifts()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));
+  if (seoPaths.has(normalized)) return true;
+  try {
+    const guideSlugs = fs.readdirSync(join(__dirname, '..', 'src', 'data', 'guides')).filter((name) => name.endsWith('.json')).map((name) => '/' + name.slice(0, -5));
+    if (guideSlugs.includes(normalized)) return true;
+  } catch { /* guides folder unavailable: fall through to patterns */ }
+  return /^\/(perfil|producto|editorial|ocasion)\/[^/]+$/.test(normalized);
+}
+
 app.get('*', (req, res) => {
   const pathName = req.path || '/';
 
@@ -979,6 +1001,18 @@ app.get('*', (req, res) => {
   // Avoid stale HTML shell pointing to outdated hashed bundles.
   res.set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
 
+  res.set('Link', '</llms.txt>; rel="alternate"; type="text/plain"');
+  const accept = String(req.headers.accept || '');
+  if (pathName === '/' && accept.includes('text/markdown')) {
+    try {
+      res.set('Vary', 'Accept');
+      return res.type('text/markdown; charset=utf-8').send(fs.readFileSync(join(DIST, 'llms.txt'), 'utf8'));
+    } catch { /* fall through to HTML */ }
+  }
+  if (!isKnownRoute(pathName)) {
+    if (pathName.startsWith('/api/')) return res.status(404).json({ error: 'not_found' });
+    return res.status(404).type('html').send('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="mailto:skald@skaldcraft.com">Contacto</a></nav></main></body></html>');
+  }
   let html = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
   const campaign = getActiveCampaign(new Date());
   if (campaign) {

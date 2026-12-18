@@ -22,6 +22,9 @@
 		<title>Regalos Perfectos para Todos</title>
 		<meta name="description" content="Encuentra el regalo perfecto para cada persona en tu vida. Sin pensar demasiado." />
 		<link rel="canonical" href="https://noworries.gift" />
+		<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+
+
 		<!-- Open Graph base (overridden per-page via react-helmet) -->
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="NoWorries" />
@@ -36,6 +39,8 @@
 			{
 				"@context": "https://schema.org",
 				"@type": "WebSite",
+		"@id": "https://noworries.gift/#website",
+		"publisher": { "@id": "https://noworries.gift/#organization" },
 				"name": "NoWorries",
 				"alternateName": "noworries.gift",
 				"url": "https://noworries.gift",
@@ -49,7 +54,12 @@
 				"@type": "Organization",
 				"name": "NoWorries",
 				"url": "https://noworries.gift",
-				"description": "Selección curada de regalos por perfil y presupuesto para decidir más rápido."
+				"description": "Selección curada de regalos por perfil y presupuesto para decidir más rápido.",
+		"@id": "https://noworries.gift/#organization",
+		"email": "skald@skaldcraft.com",
+		"logo": "https://noworries.gift/favicon.svg",
+		"address": { "@type": "PostalAddress", "streetAddress": "Calle del Valle del Roncal 20, 4º 2", "postalCode": "28030", "addressLocality": "Madrid", "addressCountry": "ES" },
+		"contactPoint": { "@type": "ContactPoint", "email": "skald@skaldcraft.com", "contactType": "customer support" }
 			}
 		</script>
 		<script>
@@ -76,6 +86,9 @@
 			<!-- Contenido inicial: se ve aunque el JS tarde o no se ejecute; React lo sustituye al renderizar -->
 			<div style="font-family: system-ui, sans-serif; max-width: 42rem; margin: 12vh auto 0; padding: 0 1.25rem; text-align: center; color: #1c1917">
 				<h1 style="font-size: 1.75rem; font-weight: 700; margin: 0 0 0.75rem">El regalo perfecto en dos pasos</h1>
+			<nav aria-label="Información" style="margin: 0 0 1.5rem">
+				<a href="/como-funciona">Cómo funciona</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/politica-privacidad">Privacidad</a> · <a href="/politica-cookies">Cookies</a> · <a href="mailto:skald@skaldcraft.com">Contacto</a>
+			</nav>
 				<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>
 				<p id="carga-inicial" style="margin: 0; color: #78716c">Cargando ideas de regalo…</p>
 			</div>
