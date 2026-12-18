@@ -150,8 +150,13 @@ function loadSitemapGifts() {
 }
 
 function buildSitemapXml() {
+  // lastmod from the catalogue file mtime: the date the gift data last changed on disk.
+  let lastmod;
+  try { lastmod = fs.statSync(GIFTS_SOURCE).mtime.toISOString().slice(0, 10); } catch { lastmod = new Date().toISOString().slice(0, 10); }
   const urls = getAllSeoPaths(loadSitemapGifts())
-    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, path)}</loc>\n  </url>`)
+    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, path)}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -967,7 +972,7 @@ function injectProfilePilotHtml(html, pathName) {
         .replace('<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>', intro);
 }
 
-app.get('*', (req, res) => {
+// Known SPA routes: canonical SEO paths, guide slugs (file names in src/data/guides), // the unaccented alias and dynamic detail patterns the client validates itself. // Anything else is a real 404 instead of a soft-404 home page. function isKnownRoute(pathName) {   let decoded = pathName;   try { decoded = decodeURIComponent(pathName); } catch { /* keep raw path */ }   const normalized = decoded.length > 1 ? decoded.replace(/\/+$/, '') : decoded;   if (normalized === '/' || normalized === '/regalos-sin-estres') return true;   const seoPaths = new Set(getAllSeoPaths(loadSitemapGifts()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));   if (seoPaths.has(normalized)) return true;   try {     const guideSlugs = fs.readdirSync(join(__dirname, '..', 'src', 'data', 'guides'))       .filter((name) => name.endsWith('.json'))       .map((name) => '/' + name.slice(0, -5));     if (guideSlugs.includes(normalized)) return true;   } catch { /* guides folder unavailable: fall through to patterns */ }   return /^\/(perfil|producto|editorial|ocasion)\/[^/]+$/.test(normalized); }  app.get('*', (req, res) => {
   const pathName = req.path || '/';
 
   // Important: never serve index.html for missing assets/API endpoints.
