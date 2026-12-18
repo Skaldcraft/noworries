@@ -16,7 +16,7 @@ const sections = [
   {
     title: '2. Datos que se recogen',
     body: [
-      'Datos técnicos de acceso: como cualquier sitio web, el servidor de alojamiento puede registrar la dirección IP, la fecha y hora de acceso, el tipo de dispositivo o el navegador, para el funcionamiento y la seguridad del sitio.',
+      'Datos técnicos de acceso: como cualquier sitio web, el servidor de alojamiento y el proxy de Cloudflare pueden registrar la dirección IP, la fecha y hora de acceso, el tipo de dispositivo o el navegador, para el funcionamiento y la seguridad del sitio.',
       'Tu elección de cookies: la cookie técnica cookiealert_consent guarda en tu navegador las categorías que has aceptado o rechazado (Necesarias, Analíticas y Marketing).',
       'Datos de navegación con fines estadísticos: solo si aceptas la categoría Analíticas se carga Google Tag Manager (GTM-PLFGPH3F) y, a través de su contenedor, Google Analytics 4 (G-NTXV4LLQK8), que puede recoger datos de uso de la web e identificadores de cookie (_ga y _ga_*). Sin tu consentimiento, Google Tag Manager no se carga. No hay ninguna herramienta de marketing activa.',
       'Tus preferencias de uso, como favoritos o filtros, pueden guardarse en tu propio navegador.',
@@ -56,7 +56,8 @@ const sections = [
     title: '6. Destinatarios y encargados del tratamiento',
     body: [
       'Hostinger: proveedor de alojamiento de la web, que trata los datos técnicos de acceso como encargado del tratamiento.',
-      'Google: proveedor de Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), solo tras aceptar la categoría Analíticas. Herramientas de marketing: actualmente ninguna.',
+      'Cloudflare: proveedor de red de distribución de contenidos (CDN), proxy y seguridad, que trata los datos técnicos de conexión (como la dirección IP, la fecha y hora de acceso, el tipo de dispositivo o el navegador) como encargado del tratamiento, para servir y proteger la web.',
+            'Google: proveedor de Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), solo tras aceptar la categoría Analíticas. Herramientas de marketing: actualmente ninguna.',
       'Amazon: al hacer clic en un enlace de afiliado, Amazon actúa como responsable independiente en su propia web y puede usar cookies propias para atribuir la comisión correspondiente.',
       'No se venden datos personales a terceros. Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo; en ese caso, la transferencia se ampara en las garantías previstas en el RGPD, como decisiones de adecuación o cláusulas contractuales tipo, según el proveedor.'
     ]
@@ -92,7 +93,7 @@ function PoliticaPrivacidadPage() {
     <LegalPageLayout
       title="Política de privacidad | noworries.gift"
       description="Política de privacidad de noworries.gift: responsable, datos recogidos, finalidades, base jurídica, conservación, destinatarios y derechos RGPD."
-      intro="Última actualización: 17 de diciembre de 2026."
+      intro="Última actualización: 18 de diciembre de 2026."
       sections={sections}
     />
   );
