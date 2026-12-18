@@ -13,6 +13,10 @@ function Footer() {
           </Link>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[13px] text-[#fdffea]">
+          <Link to="/sobre-nosotros" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
+            Sobre nosotros
+          </Link>
+          <span className="text-[#fdffea]/55">·</span>
           <Link to="/aviso-legal" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
             Aviso legal
           </Link>
