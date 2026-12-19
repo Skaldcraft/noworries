@@ -257,15 +257,13 @@ function ProductDetailPage() {
             .map(({ gift }) => gift);
     }, [giftsData, product, profileId]);
     const profileAudience = profile ? getProfileAudienceText(profile.title) : '';
-    const productSchema = product ? {
+    const pageSchema = product ? { // WebPage, no Product: sin precio exacto ni disponibilidad, no se inventan offers/review/aggregateRating.
         '@context': 'https://schema.org',
-        '@type': 'Product',
+        '@type': 'WebPage',
         name: product.product_name,
-        sku: product.asin,
         description: schemaDescription,
         url: canonicalUrl,
         image: product.image ? getImageUrl(product.image) : undefined,
-        category: profile?.title,
         keywords: Array.isArray(product.searchTerms) ? product.searchTerms.join(', ') : undefined,
     } : null;
     const breadcrumbSchema = product ? {
@@ -344,7 +342,7 @@ function ProductDetailPage() {
                 <meta property="og:url" content={canonicalUrl} />
                 {product.image && <meta property="og:image" content={getImageUrl(product.image)} />}
                 <meta name="twitter:card" content="summary_large_image" />
-                <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+                <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
                 <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
             </Helmet>
 
