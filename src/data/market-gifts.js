@@ -13,7 +13,7 @@ export function buildAffiliateUrl(asin, marketplace = AMAZON_CONFIG.MARKETPLACE,
 function normalizeBaseGift(gift) {
   const tag = gift.tag || AMAZON_CONFIG.PARTNER_TAG;
   const marketplace = gift.marketplace || AMAZON_CONFIG.MARKETPLACE;
-  const englishProfile = isEnglishSite()
+  const englishProfile = isEnglishSite
     ? ENGLISH_PROFILES[gift?.profileTags?.[0] || gift?.classification?.primary_profile]
     : null;
 
