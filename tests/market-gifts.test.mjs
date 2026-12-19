@@ -6,7 +6,7 @@ describe('getMarketGifts (home española sin filtros)', () => {
     const gifts = await getMarketGifts();
 
     expect(gifts.length).toBeGreaterThan(0);
-    expect(gifts[0].name).toBeTruthy();
+    expect(gifts[0].title).toBeTruthy();
     expect(gifts[0].affiliateUrl).toContain('amazon.es');
   });
 });
