@@ -125,7 +125,12 @@ function selectCampaign(campaigns, date) {
   });
   if (!campaign) return null;
   const banner = { ...getCampaignBanner(campaign, date) };
-  if (campaign.end) {
+  if (campaign.start) {
+      const startWithTime = new Date(campaign.start);
+      startWithTime.setHours(0, 0, 0, 0);
+      banner.startDate = startWithTime;
+    }
+    if (campaign.end) {
     const endWithTime = new Date(campaign.end);
     endWithTime.setHours(23, 59, 59, 999);
     banner.endDate = endWithTime;
@@ -333,6 +338,7 @@ export function selectBanner(date) {
     : candidates[(day - 1) % candidates.length];
   return {
     ...entry,
+    startDate: createDate(date.getFullYear(), entry.month, entry.from),
     endDate: createEndDate(date.getFullYear(), entry.month, entry.to),
   };
 }
