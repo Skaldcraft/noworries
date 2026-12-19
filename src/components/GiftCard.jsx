@@ -16,7 +16,7 @@ const addSizeSuffix = (path, suffix) => {
   return path.slice(0, dot) + suffix + path.slice(dot);
 };
 
-function GiftCard({ gift, productData, loading, compact = false, eager = false }) {
+function GiftCard({ gift, productData, loading, compact = false, eager = false, useAffiliateLink = false }) {
   const [imageLoaded, setImageLoaded] = useState(true);
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -28,16 +28,9 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
   const displayEmoji = (profileId && profileEmojis[profileId]) || gift.emoji || '🎁';
 
   const displayTitle = (gift.product_name || productData?.title || '').replace(/ \(ASIN: .*\)/g, '');
-
-  const getPriceLabel = (range) => {
-    const labels = {
-      'under15': 'Hasta 15€',
-      '15-35': '15€–35€',
-      '35-70': '35€–70€',
-      '70-150': '70€–150€'
-    };
-    return labels[range] || range;
-  };
+  // English phase 1 has no Associate tags yet. Cards stay informational: no
+  // outbound link and no link into the Spanish product-detail route.
+  const infoOnly = useAffiliateLink && !gift.affiliate_url_format;
 
   return (
     <div
@@ -50,13 +43,13 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
             <EmojiText
               value={displayEmoji}
               className="text-[36px] leading-none filter drop-shadow-sm"
-              ariaLabel={profileDisplayLabels[profileId] ||
+              ariaLabel={gift.profileLabel || profileDisplayLabels[profileId] ||
   styleGuide.profiles?.[profileId]?.title ||
   null}
             />
           </div>
           <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
-            {profileDisplayLabels[profileId] ||
+            {gift.profileLabel || profileDisplayLabels[profileId] ||
   styleGuide.profiles?.[profileId]?.title ||
   null}
           </p>
@@ -156,34 +149,46 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false }
         </h3>
       </div>
 
-      {/* 4. Botón: Ver características */}
+      {/* 4. Acción: enlace de afiliado cuando exista; tarjeta informativa mientras no haya tag */}
       <div className="flex flex-col gap-1 mt-auto">
-        <button
-          onClick={() => {
-            if (gift.is_external && gift.url) {
-              window.open(gift.url, '_blank', 'noopener,noreferrer');
-            } else {
-              sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
-              sessionStorage.setItem('homeShouldRestoreScroll', '1');
-              const productPath = buildProductPath(gift.asin);
-              const profilePath = buildProfilePathFromGiftId(gift.id);
+        {infoOnly ? (
+          <div
+            aria-label={`Product details: ${displayTitle}`}
+            className="gift-button font-semibold text-white text-center"
+            style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
+          >
+            <span style={{ textAlign: 'center', width: '100%' }}>Product details · check retailer for price</span>
+          </div>
+        ) : (
+          <button
+            onClick={() => {
+              if (useAffiliateLink && gift.affiliate_url_format) {
+                window.open(gift.affiliate_url_format, '_blank', 'noopener,noreferrer');
+              } else if (gift.is_external && gift.url) {
+                window.open(gift.url, '_blank', 'noopener,noreferrer');
+              } else {
+                sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
+                sessionStorage.setItem('homeShouldRestoreScroll', '1');
+                const productPath = buildProductPath(gift.asin);
+                const profilePath = buildProfilePathFromGiftId(gift.id);
 
-              if (productPath) {
-                navigate(productPath);
-                return;
-              }
+                if (productPath) {
+                  navigate(productPath);
+                  return;
+                }
 
-              if (profilePath) {
-                navigate(`${profilePath}?id=${gift.id}`);
+                if (profilePath) {
+                  navigate(`${profilePath}?id=${gift.id}`);
+                }
               }
-            }
-          }}
-          aria-label={`Por qué elegirlo: ${displayTitle}`}
-          className="gift-button font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-md shadow-emerald-900/20 transform active:scale-[0.98] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
-        >
-          <span style={{ textAlign: 'center', width: '100%' }}>{gift.is_external ? t('card.view_store') : t('card.view_details')}</span>
-        </button>
+            }}
+            aria-label={`${useAffiliateLink ? 'View on Amazon' : 'Por qué elegirlo'}: ${displayTitle}`}
+            className="gift-button font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-md shadow-emerald-900/20 transform active:scale-[0.98] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
+          >
+            <span style={{ textAlign: 'center', width: '100%' }}>{useAffiliateLink ? 'View on Amazon' : gift.is_external ? t('card.view_store') : t('card.view_details')}</span>
+          </button>
+        )}
       </div>
     </div>
   );
@@ -197,6 +202,7 @@ export const MemoGiftCard = React.memo(GiftCard, (prev, next) => {
     prev.productData === next.productData &&
     prev.loading === next.loading &&
     prev.compact === next.compact &&
-    prev.eager === next.eager
+    prev.eager === next.eager &&
+    prev.useAffiliateLink === next.useAffiliateLink
   );
 });

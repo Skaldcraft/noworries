@@ -10,6 +10,7 @@ import styleGuide from '@/config/style-guide-data.js';
 import { useGifts } from '@/hooks/useGifts';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
+import { AMAZON_CONFIG } from '@/config';
 import {
   getPriceColor,
   getPriceLabel,
@@ -28,12 +29,19 @@ import { buildProductPath } from '@/lib/seo-routes';
 import { MemoGiftCard } from '@/components/GiftCard';
 import { getProfilePilotContent } from '@/lib/profilePilotContent';
 
-const PRICE_COPY = {
-  under15: 'Hasta 15€',
-  '15-35': '15€-35€',
-  '35-70': '35€-70€',
-  '70-150': '70€-150€',
-};
+const PRICE_COPY = AMAZON_CONFIG.SITE_VARIANT === 'en'
+  ? {
+      under15: 'Under $15',
+      '15-35': '$15–$35',
+      '35-70': '$35–$70',
+      '70-150': '$70–$150',
+    }
+  : {
+      under15: 'Hasta 15€',
+      '15-35': '15€-35€',
+      '35-70': '35€-70€',
+      '70-150': '70€-150€',
+    };
 
 const GIFT_TYPE_LABELS = {
   accesorio: 'Accesorio útil',
@@ -64,8 +72,11 @@ const USE_CONTEXT_LABELS = {
 
 function getPriceRangeHint(range) {
   const normalized = String(range || '').trim().toLowerCase();
-  if (normalized === 'under15' || normalized === 'under-15') return 'Menos de 15 €';
-  return normalized ? `${normalized} €` : '';
+  const isEnglish = AMAZON_CONFIG.SITE_VARIANT === 'en';
+  if (normalized === 'under15' || normalized === 'under-15') return isEnglish ? 'Under $15' : 'Menos de 15 €';
+  if (!normalized) return '';
+  if (isEnglish) return `$${normalized.replace('-', '–')}`;
+  return `${normalized} €`;
 }
 
 function getProfileAudienceText(profileTitle = '') {
@@ -186,7 +197,8 @@ function ProfilePage() {
   const pageTitle = pilotContent?.heading || (isQuickPick ? 'El detalle funcional' : isToughPick ? '¿Ya tiene de todo?' : profileInfo?.title);
   const pageSubtitle = isQuickPick ? 'Ideas que resuelven y muestran atención' : isToughPick ? 'El reto de regalar a quien parece tenerlo todo' : null;
   const profileAudience = getProfileAudienceText(profileInfo?.title || pageTitle);
-  const canonicalUrl = pilotContent ? `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${pilotContent.canonicalPath}` : `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}/perfil/${getProfileSlug(profileId)}`;
+  const canonicalPath = pilotContent?.canonicalPath || `/perfil/${getProfileSlug(profileId)}`;
+  const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${canonicalPath}`;
   const getGiftDetailPath = (gift) => buildProductPath(gift?.asin) || `/perfil/${getProfileSlug(profileId)}?id=${gift?.id}`;
   const profileDescription = pilotContent?.metaDescription || profileMetaDescriptions[profileId] || profileInfo.public_description;
   const profileCollectionSchema = {

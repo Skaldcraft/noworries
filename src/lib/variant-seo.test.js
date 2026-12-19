@@ -1,0 +1,58 @@
+import { describe, it, expect } from 'vitest';
+import {
+  getVariantForHost,
+  getVariantDomain,
+  getCanonicalPath,
+  getCanonicalUrl,
+  getAlternateLinks,
+  getRobotsContent,
+  getHtmlLang,
+} from './variant-seo.js';
+
+describe('variant SEO helpers', () => {
+  it('detects the variant from the host', () => {
+    expect(getVariantForHost('noworries.gift')).toBe('es');
+    expect(getVariantForHost('en.noworries.gift')).toBe('en');
+    expect(getVariantForHost('www.en.noworries.gift')).toBe('en');
+  });
+
+  it('uses self-referencing canonicals on each host', () => {
+    expect(getVariantDomain('es')).toBe('https://noworries.gift');
+    expect(getVariantDomain('en')).toBe('https://en.noworries.gift');
+    expect(getCanonicalUrl('es', '/')).toBe('https://noworries.gift');
+    expect(getCanonicalUrl('en', '/')).toBe('https://en.noworries.gift');
+    expect(getCanonicalUrl('en', '/profile/mom/')).toBe('https://en.noworries.gift/profile/mom/');
+    expect(getCanonicalPath('en', '/profile/mom/')).toBe('/profile/mom/');
+    expect(getCanonicalUrl('en', '/profile/unknown/')).toBeNull();
+  });
+
+  it('emits reciprocal hreflang only where an equivalent exists', () => {
+    expect(getAlternateLinks('en', '/profile/mom/', '?budget=under15&market=ca')).toEqual([
+      { hreflang: 'es', href: 'https://noworries.gift/perfil/mama/' },
+    ]);
+    expect(getAlternateLinks('es', '/perfil/mama/')).toEqual([
+      { hreflang: 'en', href: 'https://en.noworries.gift/profile/mom/' },
+    ]);
+    expect(getAlternateLinks('es', '/perfil/manitas/')).toEqual([]);
+    expect(getAlternateLinks('en', '/profile/unknown/')).toEqual([]);
+  });
+
+  it('does not put filter queries into hreflang URLs', () => {
+    const links = getAlternateLinks('en', '/profile/mom/', '?budget=15-35&market=us');
+    expect(links[0].href).not.toContain('?');
+  });
+
+  it('maps English support pages and keeps them reciprocal', () => {
+    expect(getCanonicalPath('en', '/politica-cookies')).toBe('/politica-cookies');
+    expect(getAlternateLinks('en', '/politica-cookies')).toEqual([
+      { hreflang: 'es', href: 'https://noworries.gift/politica-cookies' },
+    ]);
+  });
+
+  it('keeps the English variant on hold', () => {
+    expect(getRobotsContent('en')).toBe('noindex, nofollow');
+    expect(getRobotsContent('es')).toBe('index, follow');
+    expect(getHtmlLang('en')).toBe('en');
+    expect(getHtmlLang('es')).toBe('es');
+  });
+});

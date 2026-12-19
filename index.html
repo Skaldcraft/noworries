@@ -19,6 +19,7 @@
 
 		<link rel="dns-prefetch" href="https://www.amazon.es" />
 		<link rel="dns-prefetch" href="https://www.amazon.com" />
+		<link rel="dns-prefetch" href="https://www.amazon.ca" />
 		<title>Regalos Perfectos para Todos</title>
 		<meta name="description" content="Encuentra el regalo perfecto para cada persona en tu vida. Sin pensar demasiado." />
 		<link rel="canonical" href="https://noworries.gift" />
@@ -169,7 +170,62 @@
 (function (window, document) {
   'use strict';
 
-  var CONFIG = {"displayType":"bottom-bar","position":"bottom-right","manageTabPosition":"bottom-left","cookieName":"cookiealert_consent","cookieMaxAge":7776000,"consentVersion":2,"showManageTab":true,"texts":{"title":"Tus preferencias de cookies","description":"Utilizamos cookies necesarias para el funcionamiento del sitio y guardamos tu elección de consentimiento. Solo si aceptas la categoría Analíticas se cargará Google Tag Manager para medir el uso del sitio; no utilizamos cookies de marketing. Puedes aceptar, rechazar o configurar tus preferencias.","accept":"Aceptar","reject":"Rechazar","configure":"Configurar","savePreferences":"Guardar preferencias","manageCookies":"Gestionar cookies","necessaryTitle":"Necesarias","necessaryDescription":"Estas cookies son necesarias para el funcionamiento básico del sitio y permanecen activas.","analyticsTitle":"Analíticas","analyticsDescription":"Permite cargar Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor. Solo se carga con tu consentimiento; si la rechazas, no se carga ningún script de medición.","marketingTitle":"Marketing","marketingDescription":"Actualmente no hay ninguna herramienta de marketing con cookies activa en este sitio. Si se activa una en el futuro, solo se cargará con tu consentimiento.","back":"Volver","reloadMessage":"Es posible que sea necesario recargar la página para que todos los cambios se apliquen."},"policy":{"text":"Política de cookies","url":"https://noworries.gift/politica-cookies"}};
+  var RUNTIME = (function () {
+    var host = String(window.location.hostname || '').toLowerCase();
+    var isEnglish = host === 'en.noworries.gift' || host === 'www.en.noworries.gift';
+    var queryMarket = '';
+    var storedMarket = '';
+    try { queryMarket = new URLSearchParams(window.location.search).get('market') || ''; } catch (e) {}
+    try { storedMarket = window.localStorage.getItem('nw_market_pref') || ''; } catch (e) {}
+    var navLanguage = String(window.navigator.language || '').toLowerCase();
+    var market = 'es';
+    if (isEnglish) {
+      market = (queryMarket === 'ca' || storedMarket === 'ca' || (!queryMarket && !storedMarket && navLanguage.indexOf('en-ca') === 0)) ? 'ca' : 'us';
+    }
+    return {
+      isEnglish: isEnglish,
+      market: market,
+      language: isEnglish ? 'en' : 'es',
+      siteVariant: isEnglish ? 'en' : 'es'
+    };
+  })();
+
+  var ES_TEXTS = {"title":"Tus preferencias de cookies","description":"Utilizamos cookies necesarias para el funcionamiento del sitio y guardamos tu elección de consentimiento. Solo si aceptas la categoría Analíticas se cargará Google Tag Manager para medir el uso del sitio; no utilizamos cookies de marketing. Puedes aceptar, rechazar o configurar tus preferencias.","accept":"Aceptar","reject":"Rechazar","configure":"Configurar","savePreferences":"Guardar preferencias","manageCookies":"Gestionar cookies","necessaryTitle":"Necesarias","necessaryDescription":"Estas cookies son necesarias para el funcionamiento básico del sitio y permanecen activas.","analyticsTitle":"Analíticas","analyticsDescription":"Permite cargar Google Tag Manager (GTM-PLFGPH3F) y Google Analytics 4 (G-NTXV4LLQK8), la herramienta de medición configurada en su contenedor. Solo se carga con tu consentimiento; si la rechazas, no se carga ningún script de medición.","marketingTitle":"Marketing","marketingDescription":"Actualmente no hay ninguna herramienta de marketing con cookies activa en este sitio. Si se activa una en el futuro, solo se cargará con tu consentimiento.","back":"Volver","reloadMessage":"Es posible que sea necesario recargar la página para que todos los cambios se apliquen."};
+
+  var EN_TEXTS = {
+    "title": "Your cookie preferences",
+    "description": "We use necessary cookies to run this site. Analytics is off until you opt in. If you accept, Google Tag Manager loads with a US or Canada market label so we can measure site use. No marketing cookies are active. Your choice is stored separately for each market.",
+    "accept": "Accept analytics",
+    "reject": "Reject",
+    "configure": "Manage",
+    "savePreferences": "Save preferences",
+    "manageCookies": "Cookie settings",
+    "necessaryTitle": "Necessary",
+    "necessaryDescription": "These cookies keep the site working and remember your choice. They stay on.",
+    "analyticsTitle": "Analytics",
+    "analyticsDescription": "Loads Google Tag Manager and Google Analytics 4 with a US or Canada market label. This stays off until you opt in.",
+    "marketingTitle": "Marketing",
+    "marketingDescription": "No marketing cookies are active on this site. If we add one later, it will only load with your consent.",
+    "back": "Back",
+    "reloadMessage": "Reload the page to apply every change."
+  };
+
+  var CONFIG = {
+    displayType: 'bottom-bar',
+    position: 'bottom-right',
+    manageTabPosition: 'bottom-left',
+    cookieName: RUNTIME.isEnglish ? (RUNTIME.market === 'ca' ? 'cookiealert_consent_ca' : 'cookiealert_consent_us') : 'cookiealert_consent',
+    cookieMaxAge: 7776000,
+    consentVersion: RUNTIME.isEnglish ? 3 : 2,
+    showManageTab: true,
+    texts: RUNTIME.isEnglish ? EN_TEXTS : ES_TEXTS,
+    policy: RUNTIME.isEnglish
+      ? { text: 'Cookie policy', url: 'https://en.noworries.gift/politica-cookies' }
+      : { text: 'Política de cookies', url: 'https://noworries.gift/politica-cookies' },
+    market: RUNTIME.market,
+    siteVariant: RUNTIME.siteVariant,
+    acceptAnalyticsOnly: RUNTIME.isEnglish
+  };
   var DEBUG = 0;
 
   var root = null;
@@ -189,14 +245,14 @@
   }
 
   function detectLanguage() {
-    return 'es';
+    return RUNTIME.language;
   }
 
-  var detectedLanguage = 'es';
+  var detectedLanguage = RUNTIME.language;
   var consent = readConsent();
 
   function currentLanguage() {
-    return 'es';
+    return RUNTIME.language;
   }
 
   function texts() {
@@ -262,6 +318,18 @@
     if (st && st.analytics === true) { cats.push('analytics'); }
     if (st && st.marketing === true) { cats.push('marketing'); }
     return cats;
+  }
+
+  function labelAnalyticsScripts() {
+    try {
+      var placeholders = document.querySelectorAll('script[type="text/plain"][data-cookiealert-category="analytics"]');
+      var i;
+      for (i = 0; i < placeholders.length; i++) {
+        var ph = placeholders[i];
+        if (ph.getAttribute('data-cookiealert-src')) { continue; }
+        ph.textContent = 'window.dataLayer = window.dataLayer || []; window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js", market: "' + CONFIG.market + '", site_variant: "' + CONFIG.siteVariant + '" });';
+      }
+    } catch (e) {}
   }
 
   function loadGuardedScripts(categories) {
@@ -443,13 +511,15 @@
       marketing: marketing,
       timestamp: now(),
       language: currentLanguage(),
+      market: CONFIG.market,
+      site_variant: CONFIG.siteVariant,
       version: CONFIG.consentVersion
     };
   }
 
   function actionAccept() {
     madeDecision = true;
-    var data = createConsentState(true, true);
+    var data = createConsentState(true, CONFIG.acceptAnalyticsOnly ? false : true);
     writeConsent(data);
     loadGuardedScripts(allowedFromState(data));
     dispatchUpdate(data);
@@ -634,6 +704,7 @@
   }
 
   function init() {
+    labelAnalyticsScripts();
     buildDOM();
     if (!root) { return; }
     buildNotice();

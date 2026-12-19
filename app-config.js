@@ -19,15 +19,22 @@ export const DEPLOYMENT_CONFIG = {
 export const SITE_VARIANTS = {
   es: {
     language: 'es',
-    market: 'es',
+    locale: 'es-ES',
+    defaultMarket: 'es',
+    markets: ['es'],
+    indexable: true,
     canonicalDomain: 'https://noworries.gift',
     hosts: ['noworries.gift', 'www.noworries.gift', 'es.noworries.gift'],
   },
   en: {
     language: 'en',
-    market: 'us',
+    locale: 'en-US',
+    defaultMarket: 'us',
+    markets: ['us', 'ca'],
+    // Keep en.noworries.gift on hold until phase 1 is verified in production.
+    indexable: false,
     canonicalDomain: 'https://en.noworries.gift',
-    hosts: ['en.noworries.gift'],
+    hosts: ['en.noworries.gift', 'www.en.noworries.gift'],
   },
 };
 
@@ -43,4 +50,12 @@ export function resolveSiteVariant(hostname = '') {
   }
 
   return DEFAULT_SITE_VARIANT;
+}
+
+export function getSiteVariantConfig(variant = DEFAULT_SITE_VARIANT) {
+  return SITE_VARIANTS[variant] || SITE_VARIANTS[DEFAULT_SITE_VARIANT];
+}
+
+export function isIndexableVariant(variant = DEFAULT_SITE_VARIANT) {
+  return Boolean(getSiteVariantConfig(variant).indexable);
 }

@@ -1,12 +1,17 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { Route, Routes, BrowserRouter as Router, useLocation } from 'react-router-dom';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import ScrollToTop from './components/ScrollToTop';
 import CampaignSchema from './components/CampaignSchema';
+import { AMAZON_CONFIG } from '@/config';
+import { getAlternateLinks } from '@/lib/variant-seo';
+import EnglishInfoPage from './pages/EnglishInfoPage';
 
 
 const HomePage = lazy(() => import('./pages/HomePage'));
+const EnglishHomePage = lazy(() => import('./pages/EnglishHomePage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const EnglishProfilePage = lazy(() => import('./pages/EnglishProfilePage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
 const PromotionPage = lazy(() => import('./pages/PromotionPage'));
 const ComoFuncionaPage = lazy(() => import('./pages/ComoFuncionaPage'));
@@ -20,46 +25,90 @@ const NuevaEtapaPage = lazy(() => import('./pages/NuevaEtapaPage'));
 const EditorialPage = lazy(() => import('./pages/EditorialPage'));
 const GuideRoute = lazy(() => import('./pages/GuideRoute'));
 
+function VariantAlternates() {
+  const location = useLocation();
+  const links = getAlternateLinks(AMAZON_CONFIG.SITE_VARIANT, location.pathname, location.search);
+  if (!links.length) return null;
+  return (
+    <Helmet>
+      {links.map((link) => (
+        <link key={link.hreflang} rel="alternate" hrefLang={link.hreflang} href={link.href} />
+      ))}
+    </Helmet>
+  );
+}
+
 function App() {
   const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const isEnglish = AMAZON_CONFIG.SITE_VARIANT === 'en';
+  const domain = AMAZON_CONFIG.CANONICAL_DOMAIN;
+  const globalSchema = isEnglish ? {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${domain}/#organization`,
+        name: 'NoWorries',
+        url: domain,
+        description: 'Practical gift ideas by person and budget for shoppers in the United States and Canada.',
+        founder: { '@type': 'Person', name: 'Skaldcraft' },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${domain}/#website`,
+        url: domain,
+        name: 'NoWorries.gift',
+        description: 'Gift ideas by person, occasion and budget. Clear picks for the US and Canada.',
+        inLanguage: 'en',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: `${domain}/?q={search_term_string}` },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  } : {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': 'https://noworries.gift/#organization',
+        name: 'NoWorries',
+        url: 'https://noworries.gift',
+        description: 'Encuentra el regalo perfecto sin estrés. Recomendaciones personalizadas por perfil y presupuesto.',
+        founder: { '@type': 'Person', name: 'Skaldcraft' },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://noworries.gift/#website',
+        url: 'https://noworries.gift',
+        name: 'NoWorries.gift',
+        description: 'Recomendaciones de regalos personalizadas por perfil y presupuesto.',
+        inLanguage: 'es-ES',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: 'https://noworries.gift/?q={search_term_string}' },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
+  };
 
   return (
     <HelmetProvider>
       <Router basename={basename}>
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify({
-          '@context': 'https://schema.org',
-          '@graph': [
-            {
-              '@type': 'Organization',
-              '@id': 'https://noworries.gift/#organization',
-              name: 'NoWorries',
-              url: 'https://noworries.gift',
-              description: 'Encuentra el regalo perfecto sin estrés. Recomendaciones personalizadas por perfil y presupuesto.',
-              founder: { '@type': 'Person', name: 'Skaldcraft' },
-            },
-            {
-              '@type': 'WebSite',
-              '@id': 'https://noworries.gift/#website',
-              url: 'https://noworries.gift',
-              name: 'NoWorries.gift',
-              description: 'Recomendaciones de regalos personalizadas por perfil y presupuesto.',
-              inLanguage: 'es-ES',
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: { '@type': 'EntryPoint', urlTemplate: 'https://noworries.gift/?q={search_term_string}' },
-                'query-input': 'required name=search_term_string',
-              },
-            },
-          ],
-        })}</script>
+        <script type="application/ld+json">{JSON.stringify(globalSchema)}</script>
       </Helmet>
-      <CampaignSchema />
+      <VariantAlternates />
+      {!isEnglish && <CampaignSchema />}
       <ScrollToTop />
       <Suspense fallback={<div className="min-h-[40vh]" />}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/perfil/:profileId" element={<ProfilePage />} />
+          <Route path="/" element={isEnglish ? <EnglishHomePage /> : <HomePage />} />
+          {isEnglish
+            ? <Route path="/profile/:profileId" element={<EnglishProfilePage />} />
+            : <Route path="/perfil/:profileId" element={<ProfilePage />} />}
           <Route path="/producto/:asin" element={<ProductDetailPage />} />
           <Route path="/regalos-sin-estrés" element={<PromotionPage />} />
           <Route path="/regalos-sin-estres" element={<PromotionPage />} />
@@ -67,11 +116,11 @@ function App() {
 
           <Route path="/ocasion/nueva-etapa" element={<NuevaEtapaPage />} />
           <Route path="/editorial/:editorialSlug" element={<EditorialPage />} />
-          <Route path="/aviso-legal" element={<AvisoLegalPage />} />
-          <Route path="/como-funciona" element={<ComoFuncionaPage />} />
-          <Route path="/sobre-nosotros" element={<SobreNosotrosPage />} />
-          <Route path="/politica-privacidad" element={<PoliticaPrivacidadPage />} />
-          <Route path="/politica-cookies" element={<PoliticaCookiesPage />} />
+          <Route path="/aviso-legal" element={isEnglish ? <EnglishInfoPage /> : <AvisoLegalPage />} />
+          <Route path="/como-funciona" element={isEnglish ? <EnglishInfoPage /> : <ComoFuncionaPage />} />
+          <Route path="/sobre-nosotros" element={isEnglish ? <EnglishInfoPage /> : <SobreNosotrosPage />} />
+          <Route path="/politica-privacidad" element={isEnglish ? <EnglishInfoPage /> : <PoliticaPrivacidadPage />} />
+          <Route path="/politica-cookies" element={isEnglish ? <EnglishInfoPage /> : <PoliticaCookiesPage />} />
           <Route path="/:guideSlug" element={<GuideRoute />} />
         </Routes>
       </Suspense>

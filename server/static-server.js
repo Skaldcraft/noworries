@@ -17,10 +17,17 @@ import path from 'path'; // Importando path correctamente
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import * as Sentry from '@sentry/node';
-import { DEPLOYMENT_CONFIG, SITE_VARIANTS } from '../app-config.js';
+import { DEPLOYMENT_CONFIG, SITE_VARIANTS, resolveSiteVariant } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit, apiKeyAuth } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
 import { getProfilePilotContent } from '../src/lib/profilePilotContent.js';
+import {
+  getAlternateLinks,
+  getCanonicalUrl,
+  getRobotsContent,
+} from '../src/lib/variant-seo.js';
+import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
+import { ENGLISH_INFO_PAGES, ENGLISH_INFO_PATHS, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
   expandQueryTokens,
@@ -149,17 +156,35 @@ function loadSitemapGifts() {
   }
 }
 
-function buildSitemapXml() {
+const ENGLISH_SITE_PATHS = [
+  '/',
+  ...Object.values(ENGLISH_PROFILES).map((profile) => profile.canonicalPath),
+  ...Object.keys(ENGLISH_INFO_PAGES),
+];
+
+function buildSitemapXml(variant = 'es') {
   // lastmod from the catalogue file mtime: the date the gift data last changed on disk.
   let lastmod;
   try { lastmod = fs.statSync(GIFTS_SOURCE).mtime.toISOString().slice(0, 10); } catch { lastmod = new Date().toISOString().slice(0, 10); }
-  const urls = getAllSeoPaths(loadSitemapGifts())
-    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, path)}</loc>
+  const domain = SITE_VARIANTS[variant]?.canonicalDomain || DEPLOYMENT_CONFIG.CANONICAL_DOMAIN;
+  const paths = variant === 'en'
+    ? ENGLISH_SITE_PATHS
+    : getAllSeoPaths(loadSitemapGifts());
+  const urls = paths
+    .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(domain, path)}</loc>
     <lastmod>${lastmod}</lastmod>
   </url>`)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+function buildRobotsTxt(variant = 'es') {
+  const domain = SITE_VARIANTS[variant]?.canonicalDomain || DEPLOYMENT_CONFIG.CANONICAL_DOMAIN;
+  const onHoldNote = variant === 'en'
+    ? '# English variant is on hold: HTML carries noindex,nofollow until phase 1 is verified.\nNoindex: /\n'
+    : '';
+  return `User-agent: *\n${onHoldNote}Content-Signal: search=yes, ai-train=no\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nCrawl-delay: 10\n\nSitemap: ${domain}/sitemap.xml\n`;
 }
 
 
@@ -221,6 +246,7 @@ app.use((req, res, next) => {
   const hostNoWww = rawHost.startsWith('www.') ? rawHost.slice(4) : rawHost;
   const originalUrl = req.originalUrl || '/';
   const targetHost = ES_HOST_REDIRECTS.has(hostNoWww) ? CANONICAL_HOST : hostNoWww;
+  req.siteVariant = resolveSiteVariant(targetHost);
 
   if (!isLocal && (!isHttps || targetHost !== rawHost)) {
     return res.redirect(301, `https://${targetHost}${originalUrl}`);
@@ -272,7 +298,13 @@ app.get('/api/ready', (req, res) => {
 app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml');
   res.set('Cache-Control', 'public, max-age=900');
-  res.send(buildSitemapXml());
+  res.send(buildSitemapXml(req.siteVariant || 'es'));
+});
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.set('Cache-Control', 'public, max-age=900');
+  res.send(buildRobotsTxt(req.siteVariant || 'es'));
 });
 
 // Global API umbrella limiter — catches all /api/ traffic before per-route limits.
@@ -962,6 +994,9 @@ function injectProfilePilotHtml(html, pathName) {
     const intro = pilot.introParagraphs
         .map((paragraph) => `<p style="margin: 0 0 1rem; color: #57534e">${escapeHtml(paragraph)}</p>`)
         .join('');
+    const alternateLinks = getAlternateLinks('es', pilot.canonicalPath)
+        .map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)
+        .join('');
     return html
         .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(pilot.metaTitle)}</title>`)
         .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(pilot.metaDescription)}" />`)
@@ -971,18 +1006,117 @@ function injectProfilePilotHtml(html, pathName) {
         .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonical}" />`)
         .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(pilot.metaTitle)}" />`)
         .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(pilot.metaDescription)}" />`)
+        .replace('</head>', `${alternateLinks}\n  </head>`)
         .replace('>El regalo perfecto en dos pasos</h1>', `>${escapeHtml(pilot.heading)}</h1>`)
         .replace('<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>', intro);
+}
+
+function injectSpanishAlternateHtml(html, pathName) {
+    const normalized = normalizeServerPath(pathName);
+    if (normalized !== '/' && !ENGLISH_INFO_PATHS.includes(normalized)) return html;
+    const alternateLinks = getAlternateLinks('es', normalized)
+        .map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)
+        .join('');
+    return html.replace('</head>', `${alternateLinks}\n  </head>`);
+}
+
+function getEnglishSeoPage(pathName, market = 'us') {
+    const normalized = normalizeServerPath(pathName);
+    if (normalized === '/') {
+      return {
+        canonicalPath: '/',
+        title: ENGLISH_SITE_COPY.home.metaTitle,
+        description: ENGLISH_SITE_COPY.home.metaDescription,
+        heading: ENGLISH_SITE_COPY.home.h1,
+        paragraphs: [ENGLISH_SITE_COPY.home.intro, getEnglishDisclosure(market)],
+      };
+    }
+
+    const profileMatch = normalized.match(/^\/profile\/([^/]+)$/i);
+    const profile = profileMatch ? ENGLISH_PROFILES[profileMatch[1]] : null;
+    if (profile) {
+      return {
+        canonicalPath: profile.canonicalPath,
+        title: profile.metaTitle,
+        description: profile.metaDescription,
+        heading: profile.title,
+        paragraphs: [...profile.introParagraphs, getEnglishDisclosure(market)],
+      };
+    }
+
+    const info = getEnglishInfoPage(normalized, market);
+    if (info) {
+      return {
+        canonicalPath: info.canonicalPath,
+        title: info.metaTitle,
+        description: info.metaDescription,
+        heading: info.heading,
+        paragraphs: [...info.paragraphs, getEnglishDisclosure(market)],
+      };
+    }
+
+    return null;
+}
+
+function injectEnglishSeoHtml(html, pathName, market = 'us') {
+    const seo = getEnglishSeoPage(pathName, market);
+    if (!seo) {
+      return html
+        .replace('<html lang="es">', '<html lang="en">')
+        .replace(/<title>[^<]*<\/title>/, '<title>Page not found | NoWorries</title>')
+        .replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n  </head>')
+        .replace('>El regalo perfecto en dos pasos</h1>', '>This gift page is not available yet</h1>');
+    }
+    const canonicalUrl = getCanonicalUrl('en', seo.canonicalPath);
+    const title = seo.title;
+    const description = seo.description;
+    const heading = seo.heading;
+    const intro = seo.paragraphs
+      .map((paragraph) => `<p style="margin: 0 0 1rem; color: #57534e">${escapeHtml(paragraph)}</p>`)
+      .join('');
+    const hreflangLinks = getAlternateLinks('en', seo.canonicalPath)
+      .map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)
+      .join('');
+    const robots = `<meta name="robots" content="${getRobotsContent('en')}" />`;
+    const englishNav = '<a href="/como-funciona">How it works</a> · <a href="/sobre-nosotros">About</a> · <a href="/aviso-legal">Legal</a> · <a href="/politica-privacidad">Privacy</a> · <a href="/politica-cookies">Cookies</a>';
+
+    return html
+      .replace('<html lang="es">', '<html lang="en">')
+      .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+      .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
+      .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonicalUrl}" />`)
+      .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`)
+      .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeHtml(description)}" />`)
+      .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`)
+      .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/, '<meta property="og:locale" content="en_US" />')
+      .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`)
+      .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`)
+      .replace('</head>', `    ${robots}\n    ${hreflangLinks}\n  </head>`)
+      .replace('>El regalo perfecto en dos pasos</h1>', `>${escapeHtml(heading)}</h1>`)
+      .replace(/<nav aria-label="Información"[^>]*>[\s\S]*?<\/nav>/, `<nav aria-label="Information" style="margin: 0 0 1.5rem">${englishNav}</nav>`)
+      .replace('<p style="margin: 0 0 1.5rem; color: #57534e">Solo marca presupuesto y perfil: encuentra ideas geniales para cualquier ocasión.</p>', intro)
+      .replace('id="carga-inicial" style="margin: 0; color: #78716c">Cargando ideas de regalo…', 'id="carga-inicial" style="margin: 0; color: #78716c">Loading gift ideas…')
+      .replace("aviso.textContent = 'Está tardando más de lo normal. Comprueba tu conexión y recarga la página; si abriste el enlace dentro de otra app, ábrelo en tu navegador.';", "aviso.textContent = 'This is taking longer than expected. Check your connection and reload; if you opened this link inside another app, open it in your browser.';")
+      .replace('Esta web necesita JavaScript para mostrar las ideas de regalo. Actívalo en tu navegador o prueba con otro navegador para continuar.', 'This site needs JavaScript to show gift ideas. Enable it in your browser or try another browser to continue.');
+}
+
+function normalizeServerPath(pathName) {
+  const decoded = String(pathName || '/');
+  return decoded.length > 1 ? decoded.replace(/\/+$/, '') : decoded;
 }
 
 // Known SPA routes: canonical SEO paths, guide slugs (file names in src/data/guides),
 // the unaccented alias and dynamic detail patterns the client validates itself.
 // Anything else is a real 404 instead of a soft-404 home page.
-function isKnownRoute(pathName) {
+function isKnownRoute(pathName, variant = 'es') {
   let decoded = pathName;
   try { decoded = decodeURIComponent(pathName); } catch { /* keep raw path */ }
   const normalized = decoded.length > 1 ? decoded.replace(/\/+$/, '') : decoded;
-  if (normalized === '/' || normalized === '/regalos-sin-estres') return true;
+  if (normalized === '/') return true;
+  if (variant === 'en') {
+    return ENGLISH_SITE_PATHS.some((path) => normalizeServerPath(path) === normalized);
+  }
+  if (normalized === '/regalos-sin-estres') return true;
   const seoPaths = new Set(getAllSeoPaths(loadSitemapGifts()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));
   if (seoPaths.has(normalized)) return true;
   try {
@@ -994,6 +1128,7 @@ function isKnownRoute(pathName) {
 
 app.get('*', (req, res) => {
   const pathName = req.path || '/';
+  const variant = req.siteVariant || 'es';
 
   // Important: never serve index.html for missing assets/API endpoints.
   // Returning HTML for a stale JS bundle breaks the app on clients with cached index files.
@@ -1012,18 +1147,28 @@ app.get('*', (req, res) => {
       return res.type('text/markdown; charset=utf-8').send(fs.readFileSync(join(DIST, 'llms.txt'), 'utf8'));
     } catch { /* fall through to HTML */ }
   }
-  if (!isKnownRoute(pathName)) {
+  if (!isKnownRoute(pathName, variant)) {
     if (pathName.startsWith('/api/')) return res.status(404).json({ error: 'not_found' });
-    return res.status(404).type('html').send('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/sobre-nosotros">Sobre nosotros</a> · <a href="/aviso-legal">Aviso legal</a></nav></main></body></html>');
+    const notFound = variant === 'en'
+      ? '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Page not found | NoWorries</title></head><body><main><h1>Page not found</h1><p>That address does not exist on en.noworries.gift.</p><nav><a href="/">Home</a></nav></main></body></html>'
+      : '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/sobre-nosotros">Sobre nosotros</a> · <a href="/aviso-legal">Aviso legal</a></nav></main></body></html>';
+    return res.status(404).type('html').send(notFound);
   }
   let html = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
-  const campaign = getActiveCampaign(new Date());
-  if (campaign) {
-    const text = campaign.text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
-    const content = `${text} [${campaign.path}]`;
-    html = html.replace('</head>', `<meta name="noworries:campaign" content="${content.replace(/"/g, '&quot;')}"></head>`);
+  if (variant === 'es') {
+    const campaign = getActiveCampaign(new Date());
+    if (campaign) {
+      const text = campaign.text.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim();
+      const content = `${text} [${campaign.path}]`;
+      html = html.replace('</head>', `<meta name="noworries:campaign" content="${content.replace(/"/g, '&quot;')}"></head>`);
+    }
+    html = injectSpanishAlternateHtml(html, pathName);
   }
-  res.send(injectProfilePilotHtml(html, pathName));
+  const requestedMarket = String(req.query?.market || '').toLowerCase();
+  const englishMarket = requestedMarket === 'ca' ? 'ca' : 'us';
+  res.send(variant === 'en'
+    ? injectEnglishSeoHtml(html, pathName, englishMarket)
+    : injectProfilePilotHtml(html, pathName));
 });
 
 // Sentry error reporting — only active if SENTRY_DSN env var is set
