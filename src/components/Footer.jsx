@@ -18,19 +18,19 @@ function Footer() {
           </Link>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[13px] text-[#fdffea]">
-          <Link to="/sobre-nosotros" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
+          <Link to={isEnglish ? '/about-us' : '/sobre-nosotros'} className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
             {isEnglish ? 'About us' : 'Sobre nosotros'}
           </Link>
           <span className="text-[#fdffea]/55">·</span>
-          <Link to="/aviso-legal" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
+          <Link to={isEnglish ? '/legal-notice' : '/aviso-legal'} className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
             {isEnglish ? 'Legal notice' : 'Aviso legal'}
           </Link>
           <span className="text-[#fdffea]/55">·</span>
-          <Link to="/politica-privacidad" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
+          <Link to={isEnglish ? '/privacy-policy' : '/politica-privacidad'} className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
             {isEnglish ? 'Privacy policy' : 'Política de privacidad'}
           </Link>
           <span className="text-[#fdffea]/55">·</span>
-          <Link to="/politica-cookies" className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
+          <Link to={isEnglish ? '/cookie-policy' : '/politica-cookies'} className="text-[#fdffea] hover:text-[#e3d4b8] transition-colors">
             {isEnglish ? 'Cookie policy' : 'Política de cookies'}
           </Link>
         </div>
