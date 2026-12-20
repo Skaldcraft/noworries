@@ -60,7 +60,7 @@ function Header() {
                 onClick={() => switchLanguage('es')}
                 disabled={!isEnglish}
                 title={isEnglish ? 'Switch to Spanish' : 'Español'}
-                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${!isEnglish ? 'bg-white text-[#1a7431]' : esUrl ? 'text-[#666] hover:text-[#1a7431]' : 'text-[#bbb] cursor-not-allowed'}`}
+                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${!isEnglish ? 'bg-white text-[#1a7431]' : 'text-[#666] hover:text-[#1a7431]'}`}
                 aria-pressed={!isEnglish}
               aria-label={isEnglish ? 'Switch to Spanish' : 'Español'}
               >
@@ -71,7 +71,7 @@ function Header() {
                 onClick={() => switchLanguage('en')}
                 disabled={isEnglish}
                 title={isEnglish ? 'English' : 'Cambiar a inglés'}
-                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${isEnglish ? 'bg-white text-[#1a7431]' : enUrl ? 'text-[#666] hover:text-[#1a7431]' : 'text-[#bbb] cursor-not-allowed'}`}
+                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${isEnglish ? 'bg-white text-[#1a7431]' : 'text-[#666] hover:text-[#1a7431]'}`}
                 aria-pressed={isEnglish}
               aria-label={isEnglish ? 'English' : 'Cambiar a inglés'}
               >
