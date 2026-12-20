@@ -61,7 +61,7 @@ describe('English phase-1 pages', () => {
   });
 
   it('renders English support pages from the same slugs', () => {
-    renderAt('/politica-cookies', '/politica-cookies', <EnglishInfoPage />);
+    renderAt('/cookie-policy', '/cookie-policy', <EnglishInfoPage />);
     expect(screen.getByRole('heading', { name: 'Cookie policy' })).toBeTruthy();
     expect(screen.getByText(/cookiealert_consent_ca/)).toBeTruthy();
     expect(screen.getAllByText(/do not use affiliate links yet/).length).toBeGreaterThan(0);
