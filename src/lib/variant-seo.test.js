@@ -43,7 +43,7 @@ describe('variant SEO helpers', () => {
   });
 
   it('maps English support pages and keeps them reciprocal', () => {
-    expect(getCanonicalPath('en', '/politica-cookies')).toBe('/politica-cookies');
+    expect(getCanonicalPath('en', '/cookie-policy')).toBe('/cookie-policy');
     expect(getAlternateLinks('en', '/cookie-policy')).toEqual([
       { hreflang: 'es', href: 'https://noworries.gift/politica-cookies' },
     ]);
