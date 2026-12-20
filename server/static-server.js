@@ -181,7 +181,7 @@ function buildSitemapXml(variant = 'es') {
 
 function buildRobotsTxt(variant = 'es') {
   const domain = SITE_VARIANTS[variant]?.canonicalDomain || DEPLOYMENT_CONFIG.CANONICAL_DOMAIN;
-  const onHoldNote = variant === 'en'
+  const onHoldNote = !SITE_VARIANTS[variant]?.indexable
     ? '# English variant is on hold: HTML carries noindex,nofollow until phase 1 is verified.\nNoindex: /\n'
     : '';
   return `User-agent: *\n${onHoldNote}Content-Signal: search=yes, ai-train=no\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nCrawl-delay: 10\n\nSitemap: ${domain}/sitemap.xml\n`;
