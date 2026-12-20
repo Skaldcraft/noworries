@@ -12,7 +12,7 @@ vi.mock('@/config', () => ({
     MARKETPLACE: 'www.amazon.com',
     PARTNER_TAG: '',
     CANONICAL_DOMAIN: 'https://en.noworries.gift',
-    SITE_INDEXABLE: false,
+    SITE_INDEXABLE: true,
   },
   storeMarketPreference: vi.fn(),
 }));
@@ -42,7 +42,7 @@ describe('English phase-1 pages', () => {
     expect(screen.getByRole('heading', { name: 'Find a gift without the guessing' })).toBeTruthy();
     expect(screen.getAllByText(/do not use affiliate links yet/).length).toBeGreaterThan(0);
     await waitFor(() => {
-      expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
+      expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('index, follow');
     });
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://en.noworries.gift');
   });
@@ -56,7 +56,7 @@ describe('English phase-1 pages', () => {
       expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))
         .toBe('https://en.noworries.gift/profile/mom/');
     });
-    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('index, follow');
     // Reciprocal hreflang is centralized in App.jsx and covered by variant-seo.test.js.
   });
 
