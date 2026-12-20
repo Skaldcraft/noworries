@@ -13,7 +13,7 @@ function Footer() {
             : 'Los enlaces de esta web son de Amazon y son de afiliado. Si compras desde ellos, podemos ganar una pequeña comisión, y tú pagas exactamente lo mismo.'}
         </p>
         <div>
-          <Link to="/como-funciona" className="text-[13px] text-[#fdffea] hover:text-[#e3d4b8] transition-colors underline underline-offset-2">
+          <Link to={isEnglish ? '/how-it-works' : '/como-funciona'} className="text-[13px] text-[#fdffea] hover:text-[#e3d4b8] transition-colors underline underline-offset-2">
             {isEnglish ? 'How NoWorries works' : 'Cómo funciona NoWorries'}
           </Link>
         </div>
