@@ -5,6 +5,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { Activity, ChevronUp, ChevronDown, RefreshCw, Trash2 } from 'lucide-react';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import GuidesSection from '@/components/GuidesSection';
 import SeasonalBanner from '@/components/SeasonalBanner';
 import { GiftSteps } from '@/components/GiftSteps';
@@ -626,6 +627,7 @@ function HomePageContent({ giftsData }) {
       </Helmet>
 
       <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: 'var(--nw-bg)' }}>
+        <Header />
         <main className="flex-grow pt-2 sm:pt-3 pb-8 sm:pb-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
           <div className="max-w-[1100px] mx-auto">
             <div className="mx-auto max-w-[720px] mb-8 text-center mt-0 sm:mt-0">

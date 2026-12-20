@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 export function ComoFuncionaPage() {
@@ -85,6 +86,7 @@ export function ComoFuncionaPage() {
       </Helmet>
 
       <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--nw-bg)' }}>
+        <Header />
         <main className="nw-page nw-page--como-funciona flex-1">
           <header className="nw-page__header">
             <span className="nw-page__eyebrow">Guía rápida ✨</span>
