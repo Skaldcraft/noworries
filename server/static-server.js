@@ -25,7 +25,7 @@ import {
   getAlternateLinks,
   getCanonicalUrl,
   getRobotsContent,
-} from '../src/lib/variant-seo.js'; import { EN_TO_ES_LEGAL_PATHS, ES_TO_EN_LEGAL_PATHS, SPANISH_INFO_PATHS } from '../src/lib/language.js';
+} from '../src/lib/variant-seo.js'; import { EN_TO_ES_TRANSLATED_PATHS, ES_TO_EN_TRANSLATED_PATHS, SPANISH_INFO_PATHS } from '../src/lib/language.js';
 import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
 import { ENGLISH_INFO_PAGES, ENGLISH_INFO_PATHS, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
@@ -1078,7 +1078,7 @@ function injectEnglishSeoHtml(html, pathName, market = 'us') {
       .map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)
       .join('');
     const robots = `<meta name="robots" content="${getRobotsContent('en')}" />`;
-    const englishNav = '<a href="/como-funciona">How it works</a> · <a href="/about-us">About</a> · <a href="/legal-notice">Legal</a> · <a href="/privacy-policy">Privacy</a> · <a href="/cookie-policy">Cookies</a>';
+    const englishNav = '<a href="/how-it-works">How it works</a> · <a href="/about-us">About</a> · <a href="/legal-notice">Legal</a> · <a href="/privacy-policy">Privacy</a> · <a href="/cookie-policy">Cookies</a>';
 
     return html
       .replace('<html lang="es">', '<html lang="en">')
@@ -1127,7 +1127,7 @@ function isKnownRoute(pathName, variant = 'es') {
 }
 
 app.get('*', (req, res) => {
-  const pathName = req.path || '/'; const legalRedirect = (req.siteVariant === 'en' ? ES_TO_EN_LEGAL_PATHS : EN_TO_ES_LEGAL_PATHS)[pathName.replace(/\/+$/, '') || '/']; if (legalRedirect) { const queryStart = req.url.indexOf('?'); return res.redirect(301, legalRedirect + (queryStart >= 0 ? req.url.slice(queryStart) : '')); }
+  const pathName = req.path || '/'; const translatedRedirect = (req.siteVariant === 'en' ? ES_TO_EN_TRANSLATED_PATHS : EN_TO_ES_TRANSLATED_PATHS)[pathName.replace(/\/+$/, '') || '/']; if (translatedRedirect) { const queryStart = req.url.indexOf('?'); return res.redirect(301, translatedRedirect + (queryStart >= 0 ? req.url.slice(queryStart) : '')); }
   const variant = req.siteVariant || 'es';
 
   // Important: never serve index.html for missing assets/API endpoints.

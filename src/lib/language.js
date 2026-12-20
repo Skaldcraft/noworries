@@ -44,7 +44,7 @@ export function getEquivalentPath(pathname = '/', search = '', targetVariant = '
   if (normalized === '/') return withQuery('/', query);
 
   const infoPath = normalized.replace(/\/+$/, '');
-  const legalPath = targetVariant === 'en' ? ES_TO_EN_LEGAL_PATHS[infoPath] : EN_TO_ES_LEGAL_PATHS[infoPath];   if (legalPath) return withQuery(legalPath, query);   if (infoPath === '/como-funciona') return withQuery(infoPath, query);   if (targetVariant === 'en' && ENGLISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);   if (targetVariant === 'es' && SPANISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);
+  const translatedPath = targetVariant === 'en' ? ES_TO_EN_TRANSLATED_PATHS[infoPath] : EN_TO_ES_TRANSLATED_PATHS[infoPath];   if (translatedPath) return withQuery(translatedPath, query);     if (targetVariant === 'en' && ENGLISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);   if (targetVariant === 'es' && SPANISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);
 
   const profileMatch = normalized.match(/^\/(perfil|profile)\/([^/]+)$/i);
   if (profileMatch) {
@@ -90,15 +90,16 @@ export function getAlternateForCurrentPage() {
   };
 }
 
-export const ES_TO_EN_LEGAL_PATHS = {
+export const ES_TO_EN_TRANSLATED_PATHS = {
+  '/como-funciona': '/how-it-works',
   '/sobre-nosotros': '/about-us',
   '/aviso-legal': '/legal-notice',
   '/politica-privacidad': '/privacy-policy',
   '/politica-cookies': '/cookie-policy',
 };
 
-export const EN_TO_ES_LEGAL_PATHS = Object.fromEntries(
-  Object.entries(ES_TO_EN_LEGAL_PATHS).map(([es, en]) => [en, es])
+export const EN_TO_ES_TRANSLATED_PATHS = Object.fromEntries(
+  Object.entries(ES_TO_EN_TRANSLATED_PATHS).map(([es, en]) => [en, es])
 );
 
-export const SPANISH_INFO_PATHS = ['/como-funciona', ...Object.keys(ES_TO_EN_LEGAL_PATHS)];
+export const SPANISH_INFO_PATHS = Object.keys(ES_TO_EN_TRANSLATED_PATHS);

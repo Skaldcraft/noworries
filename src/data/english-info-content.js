@@ -4,8 +4,8 @@
 import { ENGLISH_AFFILIATE_DISCLOSURE_TOKEN, getEnglishDisclosure } from './english-site-content.js';
 
 export const ENGLISH_INFO_PAGES = {
-  '/como-funciona': {
-    canonicalPath: '/como-funciona',
+  '/how-it-works': {
+    canonicalPath: '/how-it-works',
     title: 'How NoWorries works',
     metaTitle: 'How NoWorries works | NoWorries',
     metaDescription: 'Pick a person, set a budget, and get a short list of gift ideas for shoppers in the US and Canada.',
