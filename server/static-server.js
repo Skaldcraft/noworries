@@ -25,7 +25,7 @@ import {
   getAlternateLinks,
   getCanonicalUrl,
   getRobotsContent,
-} from '../src/lib/variant-seo.js'; import { EN_TO_ES_LEGAL_PATHS, ES_TO_EN_LEGAL_PATHS } from '../src/lib/language.js';
+} from '../src/lib/variant-seo.js'; import { EN_TO_ES_LEGAL_PATHS, ES_TO_EN_LEGAL_PATHS, SPANISH_INFO_PATHS } from '../src/lib/language.js';
 import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
 import { ENGLISH_INFO_PAGES, ENGLISH_INFO_PATHS, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
@@ -1013,7 +1013,7 @@ function injectProfilePilotHtml(html, pathName) {
 
 function injectSpanishAlternateHtml(html, pathName) {
     const normalized = normalizeServerPath(pathName);
-    if (normalized !== '/' && !ENGLISH_INFO_PATHS.includes(normalized)) return html;
+    if (normalized !== '/' && !SPANISH_INFO_PATHS.includes(normalized)) return html;
     const alternateLinks = getAlternateLinks('es', normalized)
         .map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)
         .join('');
