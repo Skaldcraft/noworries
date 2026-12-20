@@ -117,7 +117,7 @@ function App() {
           <Route path="/ocasion/nueva-etapa" element={<NuevaEtapaPage />} />
           <Route path="/editorial/:editorialSlug" element={<EditorialPage />} />
           <Route path="/aviso-legal" element={isEnglish ? <Navigate to="/legal-notice" replace /> : <AvisoLegalPage />} /> <Route path="/legal-notice" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/aviso-legal" replace />} />
-          <Route path="/como-funciona" element={isEnglish ? <EnglishInfoPage /> : <ComoFuncionaPage />} />
+          <Route path="/como-funciona" element={isEnglish ? <Navigate to="/how-it-works" replace /> : <ComoFuncionaPage />} />          <Route path="/how-it-works" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/como-funciona" replace />} />
           <Route path="/sobre-nosotros" element={isEnglish ? <Navigate to="/about-us" replace /> : <SobreNosotrosPage />} /> <Route path="/about-us" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/sobre-nosotros" replace />} />
           <Route path="/politica-privacidad" element={isEnglish ? <Navigate to="/privacy-policy" replace /> : <PoliticaPrivacidadPage />} /> <Route path="/privacy-policy" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/politica-privacidad" replace />} />
           <Route path="/politica-cookies" element={isEnglish ? <Navigate to="/cookie-policy" replace /> : <PoliticaCookiesPage />} /> <Route path="/cookie-policy" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/politica-cookies" replace />} />
