@@ -42,7 +42,7 @@ describe('English phase-1 content', () => {
     expect(ENGLISH_SITE_COPY.home.disclosure).toMatch(/Prices and availability can change/);
     expect(getEnglishDisclosure('us')).toBe(ENGLISH_SITE_COPY.home.disclosurePreAffiliate);
     expect(getEnglishDisclosure('ca')).toMatch(/do not use affiliate links yet/);
-    expect(getEnglishInfoPage('/como-funciona').paragraphs.join(' '))
+    expect(getEnglishInfoPage('/how-it-works').paragraphs.join(' '))
       .toContain('do not use affiliate links yet');
   });
 
@@ -89,7 +89,7 @@ describe('English phase-1 content', () => {
 
   it('provides English support pages including the cookie policy', () => {
     expect(Object.keys(ENGLISH_INFO_PAGES)).toEqual(expect.arrayContaining([
-      '/como-funciona', '/about-us', '/legal-notice',
+      '/how-it-works', '/about-us', '/legal-notice',
       '/privacy-policy', '/cookie-policy',
     ]));
     expect(ENGLISH_INFO_PAGES['/cookie-policy'].paragraphs.join(' '))
