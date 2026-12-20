@@ -26,9 +26,9 @@ describe('site variant configuration', () => {
     expect(DEFAULT_SITE_VARIANT).toBe('es');
   });
 
-  it('keeps English non-indexable while Spanish stays indexable', () => {
-    expect(isIndexableVariant('es')).toBe(true);
-    expect(isIndexableVariant('en')).toBe(false);
+  it('keeps both Spanish and English indexable', () => {
+    expect(isIndexableVariant('es')).toBe(true); expect(isIndexableVariant('en')).toBe(true);
+    expect(isIndexableVariant('en')).toBe(true);
   });
 
   it('uses one English domain with two markets and no /en/ routes', () => {
