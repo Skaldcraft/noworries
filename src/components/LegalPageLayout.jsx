@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 
 function LegalPageLayout({ title, description, intro, sections }) {
   return (
@@ -10,6 +11,7 @@ function LegalPageLayout({ title, description, intro, sections }) {
       </Helmet>
 
       <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--nw-bg)' }}>
+        <Header />
         <main className="flex-1 px-4 sm:px-6 py-10 sm:py-14">
           <div className="max-w-[920px] mx-auto">
             <div className="mb-10 sm:mb-12 text-center">

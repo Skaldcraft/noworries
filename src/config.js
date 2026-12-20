@@ -39,7 +39,7 @@ function writeLanguageCookie(value) {
   if (typeof document === 'undefined') return;
   const host = typeof window !== 'undefined' ? window.location.hostname : '';
   const domain = host.endsWith('.noworries.gift') || host === 'noworries.gift'
-    ? '; Domain=noworries.gift'
+    ? '; Domain=.noworries.gift'
     : '';
   const expires = value ? `; Expires=${new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString()}` : '; Expires=Thu, 01 Jan 1970 00:00:00 GMT';
   const secure = typeof window !== 'undefined' && window.location.protocol === 'https:' ? '; Secure' : '';

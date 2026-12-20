@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 
 export function SobreNosotrosPage() {
@@ -41,6 +42,7 @@ export function SobreNosotrosPage() {
       </Helmet>
 
       <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--nw-bg)' }}>
+        <Header />
         <main className="nw-page flex-1">
           <header className="nw-page__header">
             <span className="nw-page__eyebrow">Sobre nosotros</span>

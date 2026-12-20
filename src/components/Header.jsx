@@ -1,15 +1,13 @@
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AMAZON_CONFIG, storeMarketPreference } from '@/config';
-import { getLanguageSwitchUrl, switchLanguage } from '@/lib/language';
+import { switchLanguage } from '@/lib/language';
 
 function Header() {
   const { t } = useTranslation();
   const location = useLocation();
   const currentPath = `${location.pathname}${location.search}`;
   const isEnglish = AMAZON_CONFIG.SITE_VARIANT === 'en';
-  const esUrl = getLanguageSwitchUrl('es');
-  const enUrl = getLanguageSwitchUrl('en');
 
   const switchMarket = (market) => {
     if (market !== 'us' && market !== 'ca') return;
@@ -60,20 +58,22 @@ function Header() {
               <button
                 type="button"
                 onClick={() => switchLanguage('es')}
-                disabled={!esUrl}
-                title={esUrl ? undefined : (isEnglish ? 'Spanish page not available yet' : undefined)}
-                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${!isEnglish ? 'bg-white text-[#1a7431]' : esUrl ? 'text-[#666] hover:text-[#1a7431]' : 'text-[#bbb] cursor-not-allowed'}`}
+                disabled={!isEnglish}
+                title={isEnglish ? 'Switch to Spanish' : 'Español'}
+                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${!isEnglish ? 'bg-white text-[#1a7431]' : 'text-[#666] hover:text-[#1a7431]'}`}
                 aria-pressed={!isEnglish}
+              aria-label={isEnglish ? 'Switch to Spanish' : 'Español'}
               >
                 ES
               </button>
               <button
                 type="button"
                 onClick={() => switchLanguage('en')}
-                disabled={!enUrl}
-                title={enUrl ? undefined : (isEnglish ? undefined : 'English page not available yet')}
-                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${isEnglish ? 'bg-white text-[#1a7431]' : enUrl ? 'text-[#666] hover:text-[#1a7431]' : 'text-[#bbb] cursor-not-allowed'}`}
+                disabled={isEnglish}
+                title={isEnglish ? 'English' : 'Cambiar a inglés'}
+                className={`px-2 py-1 text-[10px] font-semibold rounded-full transition-colors ${isEnglish ? 'bg-white text-[#1a7431]' : 'text-[#666] hover:text-[#1a7431]'}`}
                 aria-pressed={isEnglish}
+              aria-label={isEnglish ? 'English' : 'Cambiar a inglés'}
               >
                 EN
               </button>

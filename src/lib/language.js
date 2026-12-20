@@ -64,18 +64,19 @@ export function getEquivalentPath(pathname = '/', search = '', targetVariant = '
   return null;
 }
 
-export function getLanguageSwitchUrl(targetVariant = 'es') {
+export function getLanguageSwitchUrl(targetVariant = 'es', { fallbackToHome = false } = {}) {
   if (typeof window === 'undefined') return null;
   if (targetVariant !== 'es' && targetVariant !== 'en') return null;
   const equivalent = getEquivalentPath(window.location.pathname, window.location.search, targetVariant);
-  if (!equivalent) return null;
-  return new URL(equivalent, SITE_VARIANTS[targetVariant].canonicalDomain).toString();
+  const targetPath = equivalent || (fallbackToHome ? '/' : null);
+  if (!targetPath) return null;
+  return new URL(targetPath, SITE_VARIANTS[targetVariant].canonicalDomain).toString();
 }
 
 export function switchLanguage(targetVariant = 'es') {
   if (targetVariant !== 'es' && targetVariant !== 'en') return false;
   storeLanguagePreference(targetVariant);
-  const url = getLanguageSwitchUrl(targetVariant);
+  const url = getLanguageSwitchUrl(targetVariant, { fallbackToHome: true });
   if (!url || typeof window === 'undefined') return false;
   window.location.assign(url);
   return true;
