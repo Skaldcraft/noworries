@@ -22,7 +22,7 @@ describe('variant SEO helpers', () => {
     expect(getCanonicalUrl('es', '/')).toBe('https://noworries.gift');
     expect(getCanonicalUrl('en', '/')).toBe('https://en.noworries.gift');
     expect(getCanonicalUrl('en', '/profile/mom/')).toBe('https://en.noworries.gift/profile/mom/');
-    expect(getCanonicalPath('en', '/profile/mom/')).toBe('/profile/mom/');
+    expect(getCanonicalPath('en', '/profile/mom/')).toBe('/profile/mom/'); expect(getCanonicalPath('en', '/about-us')).toBe('/about-us'); expect(getCanonicalPath('es', '/sobre-nosotros')).toBe('/sobre-nosotros'); expect(getCanonicalPath('en', '/sobre-nosotros')).toBeNull(); expect(getCanonicalPath('es', '/about-us')).toBeNull();
     expect(getCanonicalUrl('en', '/profile/unknown/')).toBeNull();
   });
 
@@ -43,14 +43,14 @@ describe('variant SEO helpers', () => {
   });
 
   it('maps English support pages and keeps them reciprocal', () => {
-    expect(getCanonicalPath('en', '/politica-cookies')).toBe('/politica-cookies');
-    expect(getAlternateLinks('en', '/politica-cookies')).toEqual([
+    expect(getCanonicalPath('en', '/cookie-policy')).toBe('/cookie-policy');
+    expect(getAlternateLinks('en', '/cookie-policy')).toEqual([
       { hreflang: 'es', href: 'https://noworries.gift/politica-cookies' },
     ]);
   });
 
   it('keeps the English variant on hold', () => {
-    expect(getRobotsContent('en')).toBe('noindex, nofollow');
+    expect(getRobotsContent('en')).toBe('index, follow');
     expect(getRobotsContent('es')).toBe('index, follow');
     expect(getHtmlLang('en')).toBe('en');
     expect(getHtmlLang('es')).toBe('es');

@@ -89,10 +89,10 @@ describe('English phase-1 content', () => {
 
   it('provides English support pages including the cookie policy', () => {
     expect(Object.keys(ENGLISH_INFO_PAGES)).toEqual(expect.arrayContaining([
-      '/como-funciona', '/sobre-nosotros', '/aviso-legal',
-      '/politica-privacidad', '/politica-cookies',
+      '/como-funciona', '/about-us', '/legal-notice',
+      '/privacy-policy', '/cookie-policy',
     ]));
-    expect(ENGLISH_INFO_PAGES['/politica-cookies'].paragraphs.join(' '))
+    expect(ENGLISH_INFO_PAGES['/cookie-policy'].paragraphs.join(' '))
       .toContain('cookiealert_consent_us');
   });
 });

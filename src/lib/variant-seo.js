@@ -1,5 +1,5 @@
 import { SITE_VARIANTS, resolveSiteVariant } from '../../app-config.js';
-import { getEquivalentPath } from './language.js';
+import { getEquivalentPath, SPANISH_INFO_PATHS } from './language.js';
 import { getEnglishProfile } from '../data/english-site-content.js';
 import { ENGLISH_INFO_PATHS } from '../data/english-info-content.js';
 import { getProfilePilotContent } from './profilePilotContent.js';
@@ -21,7 +21,7 @@ export function getVariantDomain(variant) {
 export function getCanonicalPath(variant, pathname = '/') {
   const normalized = normalizePath(pathname);
   const infoPath = normalized.replace(/\/+$/, '');
-  if (ENGLISH_INFO_PATHS.includes(infoPath)) return infoPath;
+  if (variant === 'en' && ENGLISH_INFO_PATHS.includes(infoPath)) return infoPath; if (variant !== 'en' && SPANISH_INFO_PATHS.includes(infoPath)) return infoPath;
   if (variant === 'en') {
     const profileMatch = normalized.match(/^\/profile\/([^/]+)$/i);
     if (profileMatch) return getEnglishProfile(profileMatch[1])?.canonicalPath || null;

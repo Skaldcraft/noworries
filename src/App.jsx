@@ -1,5 +1,5 @@
 import { Suspense, lazy } from 'react';
-import { Route, Routes, BrowserRouter as Router, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, BrowserRouter as Router, useLocation } from 'react-router-dom';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import ScrollToTop from './components/ScrollToTop';
 import CampaignSchema from './components/CampaignSchema';
@@ -116,11 +116,11 @@ function App() {
 
           <Route path="/ocasion/nueva-etapa" element={<NuevaEtapaPage />} />
           <Route path="/editorial/:editorialSlug" element={<EditorialPage />} />
-          <Route path="/aviso-legal" element={isEnglish ? <EnglishInfoPage /> : <AvisoLegalPage />} />
+          <Route path="/aviso-legal" element={isEnglish ? <Navigate to="/legal-notice" replace /> : <AvisoLegalPage />} /> <Route path="/legal-notice" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/aviso-legal" replace />} />
           <Route path="/como-funciona" element={isEnglish ? <EnglishInfoPage /> : <ComoFuncionaPage />} />
-          <Route path="/sobre-nosotros" element={isEnglish ? <EnglishInfoPage /> : <SobreNosotrosPage />} />
-          <Route path="/politica-privacidad" element={isEnglish ? <EnglishInfoPage /> : <PoliticaPrivacidadPage />} />
-          <Route path="/politica-cookies" element={isEnglish ? <EnglishInfoPage /> : <PoliticaCookiesPage />} />
+          <Route path="/sobre-nosotros" element={isEnglish ? <Navigate to="/about-us" replace /> : <SobreNosotrosPage />} /> <Route path="/about-us" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/sobre-nosotros" replace />} />
+          <Route path="/politica-privacidad" element={isEnglish ? <Navigate to="/privacy-policy" replace /> : <PoliticaPrivacidadPage />} /> <Route path="/privacy-policy" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/politica-privacidad" replace />} />
+          <Route path="/politica-cookies" element={isEnglish ? <Navigate to="/cookie-policy" replace /> : <PoliticaCookiesPage />} /> <Route path="/cookie-policy" element={isEnglish ? <EnglishInfoPage /> : <Navigate to="/politica-cookies" replace />} />
           <Route path="/:guideSlug" element={<GuideRoute />} />
         </Routes>
       </Suspense>

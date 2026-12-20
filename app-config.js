@@ -31,8 +31,8 @@ export const SITE_VARIANTS = {
     locale: 'en-US',
     defaultMarket: 'us',
     markets: ['us', 'ca'],
-    // Keep en.noworries.gift on hold until phase 1 is verified in production.
-    indexable: false,
+    // Phase 1 verified in production on 2026-12-20; English variant is indexable.
+    indexable: true,
     canonicalDomain: 'https://en.noworries.gift',
     hosts: ['en.noworries.gift', 'www.en.noworries.gift'],
   },

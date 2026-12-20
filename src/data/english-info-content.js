@@ -16,8 +16,8 @@ export const ENGLISH_INFO_PAGES = {
       ENGLISH_AFFILIATE_DISCLOSURE_TOKEN,
     ],
   },
-  '/sobre-nosotros': {
-    canonicalPath: '/sobre-nosotros',
+  '/about-us': {
+    canonicalPath: '/about-us',
     title: 'About NoWorries',
     metaTitle: 'About NoWorries | NoWorries',
     metaDescription: 'NoWorries is a practical gift guide for the US and Canada, built around person, occasion and budget.',
@@ -28,8 +28,8 @@ export const ENGLISH_INFO_PAGES = {
       'Questions? Email skald@skaldcraft.com.',
     ],
   },
-  '/aviso-legal': {
-    canonicalPath: '/aviso-legal',
+  '/legal-notice': {
+    canonicalPath: '/legal-notice',
     title: 'Legal notice',
     metaTitle: 'Legal notice | NoWorries',
     metaDescription: 'Legal and contact information for the English edition of NoWorries.',
@@ -40,8 +40,8 @@ export const ENGLISH_INFO_PAGES = {
       'Gift suggestions are editorial opinion, not a guarantee that a product is in stock, available in your location, or suitable for a specific recipient. Check the Amazon listing before buying.',
     ],
   },
-  '/politica-privacidad': {
-    canonicalPath: '/politica-privacidad',
+  '/privacy-policy': {
+    canonicalPath: '/privacy-policy',
     title: 'Privacy policy',
     metaTitle: 'Privacy policy | NoWorries',
     metaDescription: 'How NoWorries handles language, market and consent preferences on the English edition.',
@@ -53,8 +53,8 @@ export const ENGLISH_INFO_PAGES = {
       'For privacy questions, email skald@skaldcraft.com.',
     ],
   },
-  '/politica-cookies': {
-    canonicalPath: '/politica-cookies',
+  '/cookie-policy': {
+    canonicalPath: '/cookie-policy',
     title: 'Cookie policy',
     metaTitle: 'Cookie policy | NoWorries',
     metaDescription: 'Necessary and analytics cookies on the English edition of NoWorries, with separate US and Canada consent storage.',

@@ -5,7 +5,7 @@ const scrollStore = new Map();
 
 const HOME_SCROLL_ROUTES = [
     '/perfil/', '/producto/', '/como-funciona', '/sobre-nosotros', '/aviso-legal',
-    '/politica-privacidad', '/politica-cookies',
+    '/politica-privacidad', '/politica-cookies', '/about-us', '/legal-notice', '/privacy-policy', '/cookie-policy',
     '/regalos-sin-estres', '/regalos-sin-estrés',
     '/ocasion/', '/editorial/',
 ];
