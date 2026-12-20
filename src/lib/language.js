@@ -44,7 +44,7 @@ export function getEquivalentPath(pathname = '/', search = '', targetVariant = '
   if (normalized === '/') return withQuery('/', query);
 
   const infoPath = normalized.replace(/\/+$/, '');
-  if (ENGLISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);
+  const legalPath = targetVariant === 'en' ? ES_TO_EN_LEGAL_PATHS[infoPath] : EN_TO_ES_LEGAL_PATHS[infoPath];   if (legalPath) return withQuery(legalPath, query);   if (infoPath === '/como-funciona') return withQuery(infoPath, query);   if (targetVariant === 'en' && ENGLISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);   if (targetVariant === 'es' && SPANISH_INFO_PATHS.includes(infoPath)) return withQuery(infoPath, query);
 
   const profileMatch = normalized.match(/^\/(perfil|profile)\/([^/]+)$/i);
   if (profileMatch) {
@@ -59,7 +59,7 @@ export function getEquivalentPath(pathname = '/', search = '', targetVariant = '
     return withQuery(`/perfil/${esSlug}/`, query);
   }
 
-  // Phase 1 only maps the home page and the five profile pages. Other pages
+  // Only the home page, the five profile pages and the info pages above are mapped. Other pages
   // have no verified counterpart yet, so they must not be linked or redirected.
   return null;
 }
@@ -89,3 +89,16 @@ export function getAlternateForCurrentPage() {
     en: getLanguageSwitchUrl('en'),
   };
 }
+
+export const ES_TO_EN_LEGAL_PATHS = {
+  '/sobre-nosotros': '/about-us',
+  '/aviso-legal': '/legal-notice',
+  '/politica-privacidad': '/privacy-policy',
+  '/politica-cookies': '/cookie-policy',
+};
+
+export const EN_TO_ES_LEGAL_PATHS = Object.fromEntries(
+  Object.entries(ES_TO_EN_LEGAL_PATHS).map(([es, en]) => [en, es])
+);
+
+export const SPANISH_INFO_PATHS = ['/como-funciona', ...Object.keys(ES_TO_EN_LEGAL_PATHS)];
