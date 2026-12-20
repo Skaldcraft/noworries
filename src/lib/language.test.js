@@ -4,7 +4,7 @@ import { getEquivalentPath } from './language.js';
 describe('ES ↔ EN equivalents', () => {
   it('maps the home page in both directions', () => {
     expect(getEquivalentPath('/', '', 'en')).toBe('/');
-    expect(getEquivalentPath('/', '', 'es')).toBe('/');
+    expect(getEquivalentPath('/', '', 'es')).toBe('/'); expect(getEquivalentPath('/sobre-nosotros', '', 'en')).toBe('/about-us'); expect(getEquivalentPath('/aviso-legal', '', 'en')).toBe('/legal-notice'); expect(getEquivalentPath('/politica-privacidad', '', 'en')).toBe('/privacy-policy'); expect(getEquivalentPath('/politica-cookies', '', 'en')).toBe('/cookie-policy'); expect(getEquivalentPath('/about-us', '', 'es')).toBe('/sobre-nosotros'); expect(getEquivalentPath('/privacy-policy', '', 'es')).toBe('/politica-privacidad');
   });
 
   it('maps the five phase-1 Spanish profiles to English slugs', () => {
