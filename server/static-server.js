@@ -25,7 +25,7 @@ import {
   getAlternateLinks,
   getCanonicalUrl,
   getRobotsContent,
-} from '../src/lib/variant-seo.js';
+} from '../src/lib/variant-seo.js'; import { EN_TO_ES_LEGAL_PATHS, ES_TO_EN_LEGAL_PATHS } from '../src/lib/language.js';
 import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
 import { ENGLISH_INFO_PAGES, ENGLISH_INFO_PATHS, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
@@ -1078,7 +1078,7 @@ function injectEnglishSeoHtml(html, pathName, market = 'us') {
       .map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)
       .join('');
     const robots = `<meta name="robots" content="${getRobotsContent('en')}" />`;
-    const englishNav = '<a href="/como-funciona">How it works</a> · <a href="/sobre-nosotros">About</a> · <a href="/aviso-legal">Legal</a> · <a href="/politica-privacidad">Privacy</a> · <a href="/politica-cookies">Cookies</a>';
+    const englishNav = '<a href="/como-funciona">How it works</a> · <a href="/about-us">About</a> · <a href="/legal-notice">Legal</a> · <a href="/privacy-policy">Privacy</a> · <a href="/cookie-policy">Cookies</a>';
 
     return html
       .replace('<html lang="es">', '<html lang="en">')
@@ -1127,7 +1127,7 @@ function isKnownRoute(pathName, variant = 'es') {
 }
 
 app.get('*', (req, res) => {
-  const pathName = req.path || '/';
+  const pathName = req.path || '/'; const legalRedirect = (req.siteVariant === 'en' ? ES_TO_EN_LEGAL_PATHS : EN_TO_ES_LEGAL_PATHS)[pathName.replace(/\/+$/, '') || '/']; if (legalRedirect) { const queryStart = req.url.indexOf('?'); return res.redirect(301, legalRedirect + (queryStart >= 0 ? req.url.slice(queryStart) : '')); }
   const variant = req.siteVariant || 'es';
 
   // Important: never serve index.html for missing assets/API endpoints.
@@ -1151,7 +1151,7 @@ app.get('*', (req, res) => {
     if (pathName.startsWith('/api/')) return res.status(404).json({ error: 'not_found' });
     const notFound = variant === 'en'
       ? '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Page not found | NoWorries</title></head><body><main><h1>Page not found</h1><p>That address does not exist on en.noworries.gift.</p><nav><a href="/">Home</a></nav></main></body></html>'
-      : '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/sobre-nosotros">Sobre nosotros</a> · <a href="/aviso-legal">Aviso legal</a></nav></main></body></html>';
+      : '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/about-us">Sobre nosotros</a> · <a href="/legal-notice">Aviso legal</a></nav></main></body></html>';
     return res.status(404).type('html').send(notFound);
   }
   let html = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
