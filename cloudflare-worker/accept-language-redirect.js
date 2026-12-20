@@ -110,7 +110,7 @@ export function getEquivalentPath(pathname = '/', search = '', targetVariant = '
   const query = params.toString() ? `?${params.toString()}` : '';
 
   if (path === '/') return `/${query}`;
-  if (INFO_PATHS.has(path)) return `${path}${query}`;
+  const legalPath = targetVariant === 'en' ? ES_TO_EN_LEGAL[path] : EN_TO_ES_LEGAL[path]; if (legalPath) return `${legalPath}${query}`; if (path === '/como-funciona') return `${path}${query}`; if (targetVariant === 'en' && ENGLISH_INFO_PATHS.has(path)) return `${path}${query}`; if (targetVariant === 'es' && INFO_PATHS.has(path)) return `${path}${query}`;
 
   const match = path.match(/^\/(perfil|profile)\/([^/]+)$/i);
   if (!match) return null;
@@ -152,3 +152,12 @@ export default {
     return fetch(request);
   },
 };
+
+const ES_TO_EN_LEGAL = {
+  '/sobre-nosotros': '/about-us',
+  '/aviso-legal': '/legal-notice',
+  '/politica-privacidad': '/privacy-policy',
+  '/politica-cookies': '/cookie-policy',
+};
+const EN_TO_ES_LEGAL = Object.fromEntries(Object.entries(ES_TO_EN_LEGAL).map(([es, en]) => [en, es]));
+const ENGLISH_INFO_PATHS = new Set(['/como-funciona', ...Object.values(ES_TO_EN_LEGAL)]);
