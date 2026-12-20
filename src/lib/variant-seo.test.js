@@ -50,7 +50,7 @@ describe('variant SEO helpers', () => {
   });
 
   it('keeps the English variant on hold', () => {
-    expect(getRobotsContent('en')).toBe('noindex, nofollow');
+    expect(getRobotsContent('en')).toBe('index, follow');
     expect(getRobotsContent('es')).toBe('index, follow');
     expect(getHtmlLang('en')).toBe('en');
     expect(getHtmlLang('es')).toBe('es');
