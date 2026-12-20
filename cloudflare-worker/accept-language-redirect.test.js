@@ -55,7 +55,7 @@ describe('worker equivalent paths', () => {
   });
 
   it('keeps support pages on their own path', () => {
-    expect(getEquivalentPath('/politica-cookies', '', 'en')).toBe('/politica-cookies');
+    expect(getEquivalentPath('/politica-cookies', '', 'en')).toBe('/cookie-policy'); expect(getEquivalentPath('/cookie-policy', '', 'es')).toBe('/politica-cookies');
   });
 });
 
