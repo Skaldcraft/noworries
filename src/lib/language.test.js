@@ -42,8 +42,8 @@ describe('ES ↔ EN equivalents', () => {
 
   it('maps support pages in both directions', () => {
     expect(getEquivalentPath('/como-funciona', '', 'en')).toBe('/como-funciona');
-    expect(getEquivalentPath('/politica-cookies/', '', 'en')).toBe('/politica-cookies');
-    expect(getEquivalentPath('/politica-privacidad', '', 'es')).toBe('/politica-privacidad');
+    expect(getEquivalentPath('/politica-cookies/', '', 'en')).toBe('/cookie-policy');
+    expect(getEquivalentPath('/privacy-policy', '', 'es')).toBe('/politica-privacidad');
   });
 
   it('returns null when no verified equivalent exists', () => {
