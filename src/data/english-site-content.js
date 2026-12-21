@@ -38,11 +38,11 @@ export const ENGLISH_PROFILES = {
     emoji: '👩',
     title: 'Gifts for Mom',
     metaTitle: 'Gifts for Mom: ideas by budget | NoWorries',
-    metaDescription: 'Practical gift ideas for Mom — things she’ll use, not another chore. Browse by budget, from under $15 to $70–$150, for birthdays, Mother’s Day and Christmas.',
+    metaDescription: 'Practical gift ideas for Mom — things she’ll use, not another chore. Browse by budget, from under $15 to $35, for birthdays, Mother’s Day and Christmas.',
     introParagraphs: [
       'What usually works for Mom is something for her, not for the house: a small comfort she wouldn’t buy herself, a better version of something she uses daily, or a personal detail that shows you paid attention.',
       'Skip generic kitchen tools, cleaning products, clothes in a guessed size, and anything that needs setup or a learning curve. If she says she wants nothing, choose something she can use the same day and doesn’t have to store.',
-      'Under $15 works for a thoughtful add-on. $15–$35 is the easiest range to get right without overspending. $35–$70 is where you can pick something she’ll use often; $70–$150 only makes sense for a lasting upgrade. Use the budget filter below.',
+      'Under $15 works for a thoughtful add-on. $15–$35 is the easiest range to get right without overspending. This phase-1 selection has no Mom gifts above $35, so don’t stretch the budget just to fill the box. Use the budget filter below.',
     ],
     relatedLinks: [
       { href: '/profile/wellness-self-care/', label: 'Wellness & self-care gifts' },
@@ -53,9 +53,6 @@ export const ENGLISH_PROFILES = {
       'en-mom-under15-lip-balm-set',
       'en-mom-15-35-necklace',
       'en-mom-15-35-spa-kit',
-      'en-mom-35-70-blanket',
-      'en-mom-35-70-bracelet',
-      'en-mom-70-150-photo-crystal',
     ],
   },
   'pet-lovers': {

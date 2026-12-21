@@ -31,6 +31,9 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   // When no product URL is available, keep the card informational (no outbound
   // link and no link into the Spanish product-detail route).
   const infoOnly = useAffiliateLink && !gift.affiliate_url_format;
+  // English cards keep the NoWorries journey: the visitor reads the analysis and
+  // the "why it works" before the outbound Amazon link. ES cards are unchanged.
+  const hasEditorial = useAffiliateLink && Boolean(gift.justification || gift.why_it_works);
 
   return (
     <div
@@ -148,6 +151,29 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
           {displayTitle}
         </h3>
       </div>
+
+      {/* 3b. Recorrido editorial EN: análisis mejorado + "por qué elegirlo" antes del enlace */}
+      {hasEditorial && (
+        <details className="mt-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3 py-2 text-left">
+          <summary className="cursor-pointer list-none text-[11px] font-black uppercase tracking-[0.14em] text-[#1a7431]">
+            Why choose it
+          </summary>
+          <div className="pt-2 space-y-2">
+            {gift.justification && (
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#78716C]">Why we picked it</p>
+                <p className="text-[12px] leading-relaxed text-[#57534E] italic">{gift.justification}</p>
+              </div>
+            )}
+            {gift.why_it_works && (
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#78716C]">Why it works</p>
+                <p className="text-[12px] leading-relaxed text-[#57534E]">{gift.why_it_works}</p>
+              </div>
+            )}
+          </div>
+        </details>
+      )}
 
       {/* 4. Acción: enlace de afiliado cuando exista; tarjeta informativa mientras no haya tag */}
       <div className="flex flex-col gap-1 mt-auto">

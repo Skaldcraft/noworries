@@ -26,6 +26,7 @@
 		"copy:enrich": "node tools/enrich-copy.mjs",
 		"profile:add": "node tools/add-profile-product.mjs",
 		"check:links": "node tools/check-affiliate-links.mjs",
+		"check:english-copy": "node tools/check-english-copy.mjs",
 		"validate:data": "node tools/validate-data.mjs"
 	},
 	"engines": {
