@@ -24,6 +24,7 @@ vi.mock('@/hooks/useGifts', () => ({
 const { default: EnglishHomePage } = await import('./EnglishHomePage.jsx');
 const { default: EnglishProfilePage } = await import('./EnglishProfilePage.jsx');
 const { default: EnglishInfoPage } = await import('./EnglishInfoPage.jsx');
+const { default: EnglishProductPage } = await import('./EnglishProductPage.jsx');
 const { ENGLISH_GIFTS } = await import('@/data/english-market-gifts.js');
 
 function renderAt(path, routePath, element) {
@@ -76,6 +77,12 @@ describe('English phase-1 pages', () => {
       expect(screen.getByText(ENGLISH_GIFTS[0].product_name)).toBeTruthy();
       expect(screen.getByText('View on Amazon')).toBeTruthy();
       expect(screen.queryByText(/Product details . check retailer for price/)).toBeNull();
+      const productLinks = screen.getAllByRole('link', { name: ENGLISH_GIFTS[0].product_name });
+      expect(productLinks.length).toBeGreaterThan(0);
+      expect(productLinks.every((link) => link.getAttribute('href') === `/producto/${ENGLISH_GIFTS[0].asin}`)).toBe(true);
+      expect(screen.getAllByRole('link', { name: /Gifts for Mom/ }).length).toBeGreaterThan(0);
+      expect(document.body.textContent).toContain(ENGLISH_GIFTS[0].justification);
+      expect(document.body.textContent).toContain(ENGLISH_GIFTS[0].why_it_works);
       const externalLinks = [...document.querySelectorAll('a[href^="http"]')];
       expect(externalLinks.length).toBe(0); // button opens via window.open, not an <a>
       expect(globalThis.__englishTestGifts[0].affiliate_url_format).toBe(
@@ -84,6 +91,29 @@ describe('English phase-1 pages', () => {
       expect(globalThis.__englishTestGifts[0].affiliate_url_format).not.toContain('tag=');
       const bannerLink = document.querySelector('a[data-banner-cta="link"]');
       if (bannerLink) expect(bannerLink.getAttribute('href')).toMatch(/^\/(profile\/|\?)/);
+    } finally {
+      globalThis.__englishTestGifts = [];
+    }
+  });
+
+  it('renders an English product page with the full reasoning and profile navigation', async () => {
+    const gift = {
+      ...ENGLISH_GIFTS[0],
+      affiliate_url_format: `https://www.amazon.com/dp/${ENGLISH_GIFTS[0].asin}/`,
+      profilePath: '/profile/mom/',
+    };
+    globalThis.__englishTestGifts = [gift];
+    try {
+      renderAt(`/producto/${gift.asin}`, '/producto/:asin', <EnglishProductPage />);
+      expect(screen.getByRole('heading', { name: gift.product_name })).toBeTruthy();
+      expect(document.body.textContent).toContain(gift.justification);
+      expect(document.body.textContent).toContain(gift.why_it_works);
+      expect(screen.getAllByRole('link', { name: /Gifts for Mom/ }).length).toBeGreaterThan(0);
+      expect(screen.getByText('View on Amazon')).toBeTruthy();
+      await waitFor(() => {
+        expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))
+          .toBe(`https://en.noworries.gift/producto/${gift.asin}`);
+      });
     } finally {
       globalThis.__englishTestGifts = [];
     }

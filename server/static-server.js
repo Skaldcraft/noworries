@@ -27,6 +27,7 @@ import {
   getRobotsContent,
 } from '../src/lib/variant-seo.js'; import { EN_TO_ES_TRANSLATED_PATHS, ES_TO_EN_TRANSLATED_PATHS, SPANISH_INFO_PATHS } from '../src/lib/language.js';
 import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
+import { ENGLISH_GIFTS } from '../src/data/english-market-gifts.js';
 import { ENGLISH_INFO_PAGES, ENGLISH_INFO_PATHS, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
@@ -156,9 +157,14 @@ function loadSitemapGifts() {
   }
 }
 
+const ENGLISH_PRODUCT_PATHS = ENGLISH_GIFTS
+  .map((gift) => `/producto/${gift.asin}`)
+  .filter((path, index, paths) => paths.indexOf(path) === index);
+
 const ENGLISH_SITE_PATHS = [
   '/',
   ...Object.values(ENGLISH_PROFILES).map((profile) => profile.canonicalPath),
+  ...ENGLISH_PRODUCT_PATHS,
   ...Object.keys(ENGLISH_INFO_PAGES),
 ];
 
@@ -1041,6 +1047,24 @@ function getEnglishSeoPage(pathName, market = 'us') {
         description: profile.metaDescription,
         heading: profile.title,
         paragraphs: [...profile.introParagraphs, getEnglishDisclosure(market)],
+      };
+    }
+
+    const productMatch = normalized.match(/^\/producto\/([^/]+)$/i);
+    const product = productMatch
+      ? ENGLISH_GIFTS.find((gift) => gift.asin.toLowerCase() === productMatch[1].toLowerCase())
+      : null;
+    if (product) {
+      return {
+        canonicalPath: `/producto/${product.asin}`,
+        title: `${product.product_name} | NoWorries`,
+        description: product.justification || product.product_name,
+        heading: product.product_name,
+        paragraphs: [
+          product.justification,
+          product.why_it_works,
+          getEnglishDisclosure(market),
+        ].filter(Boolean),
       };
     }
 

@@ -24,8 +24,13 @@ function normalizeBaseGift(gift) {
     ...gift,
     tag,
     marketplace,
-    // On the English site, keep one consistent icon per profile (same behavior as ES).
-    ...(englishProfile ? { profileLabel: englishProfile.title, emoji: englishProfile.emoji || gift.emoji } : {}),
+    // On the English site, keep one consistent icon per profile and expose the
+    // internal profile URL so cards never need to guess it from Spanish slugs.
+    ...(englishProfile ? {
+      profileLabel: englishProfile.title,
+      emoji: englishProfile.emoji || gift.emoji,
+      profilePath: englishProfile.canonicalPath,
+    } : {}),
     affiliate_url_format: buildAffiliateUrl(gift.asin, marketplace, tag),
   };
 }

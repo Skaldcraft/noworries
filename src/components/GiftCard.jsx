@@ -1,13 +1,14 @@
 import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../utils/getImageUrl';
 import { getProfileIdFromGiftId, profileDisplayLabels, profileEmojis } from '@/lib/profiles';
 import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 import EmojiText from '@/components/EmojiText';
 import styleGuide from '@/config/style-guide-data.js';
+import { ENGLISH_PROFILES } from '@/data/english-site-content.js';
 
 const addSizeSuffix = (path, suffix) => {
   if (!path) return path;
@@ -28,12 +29,18 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   const displayEmoji = (profileId && profileEmojis[profileId]) || gift.emoji || '🎁';
 
   const displayTitle = (gift.product_name || productData?.title || '').replace(/ \(ASIN: .*\)/g, '');
-  // When no product URL is available, keep the card informational (no outbound
-  // link and no link into the Spanish product-detail route).
+  // `useAffiliateLink` is only passed by the English pages. EN cards route into
+  // the internal product/profile journey; Amazon stays a secondary action.
+  const isEnglishCard = useAffiliateLink || gift.language === 'en';
   const infoOnly = useAffiliateLink && !gift.affiliate_url_format;
-  // English cards keep the NoWorries journey: the visitor reads the analysis and
-  // the "why it works" before the outbound Amazon link. ES cards are unchanged.
-  const hasEditorial = useAffiliateLink && Boolean(gift.justification || gift.why_it_works);
+  const productPath = isEnglishCard ? buildProductPath(gift.asin) : null;
+  const englishProfileSlug = gift.profileTags?.find((slug) => ENGLISH_PROFILES[slug]);
+  const profilePath = isEnglishCard
+    ? gift.profilePath || (englishProfileSlug ? `/profile/${englishProfileSlug}/` : null)
+    : buildProfilePathFromGiftId(gift.id);
+  const hasEditorial = isEnglishCard && Boolean(gift.justification || gift.why_it_works);
+  const ImageWrapper = isEnglishCard && productPath ? Link : 'div';
+  const imageWrapperProps = isEnglishCard && productPath ? { to: productPath } : {};
 
   return (
     <div
@@ -51,11 +58,20 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   null}
             />
           </div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
-            {gift.profileLabel || profileDisplayLabels[profileId] ||
+          {isEnglishCard && profilePath ? (
+            <Link
+              to={profilePath}
+              className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80 hover:text-[#1a7431] hover:underline"
+            >
+              {gift.profileLabel || ENGLISH_PROFILES[englishProfileSlug]?.title || null}
+            </Link>
+          ) : (
+            <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
+              {gift.profileLabel || profileDisplayLabels[profileId] ||
   styleGuide.profiles?.[profileId]?.title ||
   null}
-          </p>
+            </p>
+          )}
           <div className="flex items-center gap-1 mt-1">
             {gift.badge && (
               <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider bg-blue-100 px-2 py-0.5 rounded-full">
@@ -75,7 +91,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
       )}
 
       {/* 2. Imagen — se carga desde assets locales inmediatamente, sin esperar a PAAPI */}
-      <div className="relative bg-muted/5 rounded-2xl mb-4 flex items-center justify-center overflow-hidden group shadow-inner border border-border/50" style={{ minHeight: compact ? 210 : 180, maxHeight: compact ? 230 : 200, padding: 12 }}>
+      <ImageWrapper {...imageWrapperProps} className="relative bg-muted/5 rounded-2xl mb-4 flex items-center justify-center overflow-hidden group shadow-inner border border-border/50" style={{ minHeight: compact ? 210 : 180, maxHeight: compact ? 230 : 200, padding: 12 }}>
         {gift.image ? (
           <>
             <picture>
@@ -99,7 +115,6 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
                 className="gift-card-image max-h-[160px] max-w-[90%] object-contain transition-[opacity,transform] duration-700 group-hover:scale-105 mx-auto opacity-100"
                 style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
                 loading={eager ? 'eager' : 'lazy'}
-                fetchPriority={eager ? 'high' : 'auto'}
                 decoding="async"
                 onLoad={() => setImageLoaded(true)}
                 onError={(e) => {
@@ -143,41 +158,73 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
             {t('card.no_image')}
           </div>
         )}
-      </div>
+      </ImageWrapper>
 
       {/* 3. Nombre del producto */}
       <div className="flex-grow flex flex-col justify-end mt-2">
         <h3 className="title text-foreground line-clamp-2 text-center group-hover/card:text-primary transition-colors duration-300 max-h-[2.7em] overflow-hidden" style={{ minHeight: 38 }}>
-          {displayTitle}
+          {isEnglishCard && productPath ? (
+            <Link to={productPath} className="hover:text-[#1a7431] hover:underline">
+              {displayTitle}
+            </Link>
+          ) : displayTitle}
         </h3>
       </div>
 
-      {/* 3b. Recorrido editorial EN: análisis mejorado + "por qué elegirlo" antes del enlace */}
+      {/* 3b. Recorrido editorial EN: el copy se ve sin abrir nada y enlaza a la ficha completa */}
       {hasEditorial && (
-        <details className="mt-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3 py-2 text-left">
-          <summary className="cursor-pointer list-none text-[11px] font-black uppercase tracking-[0.14em] text-[#1a7431]">
-            Why choose it
-          </summary>
-          <div className="pt-2 space-y-2">
-            {gift.justification && (
-              <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#78716C]">Why we picked it</p>
-                <p className="text-[12px] leading-relaxed text-[#57534E] italic">{gift.justification}</p>
-              </div>
-            )}
-            {gift.why_it_works && (
-              <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#78716C]">Why it works</p>
-                <p className="text-[12px] leading-relaxed text-[#57534E]">{gift.why_it_works}</p>
-              </div>
-            )}
-          </div>
-        </details>
+        <div className="mt-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3 py-2 text-left space-y-2">
+          {gift.justification && (
+            <p className="text-[11px] leading-snug text-[#57534E] italic line-clamp-3">
+              <span className="font-black uppercase tracking-widest text-[#78716C] not-italic">Why we picked it · </span>
+              {gift.justification}
+            </p>
+          )}
+          {gift.why_it_works && (
+            <p className="text-[11px] leading-snug text-[#57534E] line-clamp-2">
+              <span className="font-black uppercase tracking-widest text-[#78716C]">Why it works · </span>
+              {gift.why_it_works}
+            </p>
+          )}
+          {productPath && (
+            <Link to={productPath} className="inline-block text-[10px] font-black uppercase tracking-widest text-[#1a7431] underline underline-offset-2">
+              Read the full reasoning
+            </Link>
+          )}
+        </div>
       )}
 
-      {/* 4. Acción: enlace de afiliado cuando exista; tarjeta informativa mientras no haya tag */}
+      {/* 4. Acción: EN entra en la ficha interna; Amazon queda como acción secundaria */}
       <div className="flex flex-col gap-1 mt-auto">
-        {infoOnly ? (
+        {isEnglishCard ? (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                if (productPath) {
+                  navigate(productPath);
+                } else if (profilePath) {
+                  navigate(`${profilePath}?id=${gift.id}`);
+                }
+              }}
+              aria-label={`Why this works: ${displayTitle}`}
+              className="gift-button font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-md shadow-emerald-900/20 transform active:scale-[0.98] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
+            >
+              <span style={{ textAlign: 'center', width: '100%' }}>Why this works</span>
+            </button>
+            {gift.affiliate_url_format && (
+              <button
+                type="button"
+                onClick={() => window.open(gift.affiliate_url_format, '_blank', 'noopener,noreferrer')}
+                aria-label={`View on Amazon: ${displayTitle}`}
+                className="text-[10px] font-black uppercase tracking-widest text-[#1a7431] underline underline-offset-2 py-1"
+              >
+                <span>View on Amazon</span>
+              </button>
+            )}
+          </>
+        ) : infoOnly ? (
           <div
             aria-label={`Product details: ${displayTitle}`}
             className="gift-button font-semibold text-white text-center"
@@ -188,31 +235,30 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
         ) : (
           <button
             onClick={() => {
-              if (useAffiliateLink && gift.affiliate_url_format) {
-                window.open(gift.affiliate_url_format, '_blank', 'noopener,noreferrer');
-              } else if (gift.is_external && gift.url) {
+              if (gift.is_external && gift.url) {
                 window.open(gift.url, '_blank', 'noopener,noreferrer');
-              } else {
-                sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
-                sessionStorage.setItem('homeShouldRestoreScroll', '1');
-                const productPath = buildProductPath(gift.asin);
-                const profilePath = buildProfilePathFromGiftId(gift.id);
+                return;
+              }
 
-                if (productPath) {
-                  navigate(productPath);
-                  return;
-                }
+              sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
+              sessionStorage.setItem('homeShouldRestoreScroll', '1');
+              const spanishProductPath = buildProductPath(gift.asin);
+              const spanishProfilePath = buildProfilePathFromGiftId(gift.id);
 
-                if (profilePath) {
-                  navigate(`${profilePath}?id=${gift.id}`);
-                }
+              if (spanishProductPath) {
+                navigate(spanishProductPath);
+                return;
+              }
+
+              if (spanishProfilePath) {
+                navigate(`${spanishProfilePath}?id=${gift.id}`);
               }
             }}
-            aria-label={`${useAffiliateLink ? 'View on Amazon' : 'Por qué elegirlo'}: ${displayTitle}`}
+            aria-label={`Por qué elegirlo: ${displayTitle}`}
             className="gift-button font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-md shadow-emerald-900/20 transform active:scale-[0.98] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
           >
-            <span style={{ textAlign: 'center', width: '100%' }}>{useAffiliateLink ? 'View on Amazon' : gift.is_external ? t('card.view_store') : t('card.view_details')}</span>
+            <span style={{ textAlign: 'center', width: '100%' }}>{gift.is_external ? t('card.view_store') : t('card.view_details')}</span>
           </button>
         )}
       </div>

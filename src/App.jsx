@@ -13,6 +13,7 @@ const EnglishHomePage = lazy(() => import('./pages/EnglishHomePage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const EnglishProfilePage = lazy(() => import('./pages/EnglishProfilePage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
+const EnglishProductPage = lazy(() => import('./pages/EnglishProductPage'));
 const PromotionPage = lazy(() => import('./pages/PromotionPage'));
 const ComoFuncionaPage = lazy(() => import('./pages/ComoFuncionaPage'));
 const SobreNosotrosPage = lazy(() => import('./pages/SobreNosotrosPage'));
@@ -109,7 +110,7 @@ function App() {
           {isEnglish
             ? <Route path="/profile/:profileId" element={<EnglishProfilePage />} />
             : <Route path="/perfil/:profileId" element={<ProfilePage />} />}
-          <Route path="/producto/:asin" element={<ProductDetailPage />} />
+          <Route path="/producto/:asin" element={isEnglish ? <EnglishProductPage /> : <ProductDetailPage />} />
           <Route path="/regalos-sin-estrés" element={<PromotionPage />} />
           <Route path="/regalos-sin-estres" element={<PromotionPage />} />
 

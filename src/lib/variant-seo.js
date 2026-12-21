@@ -22,6 +22,10 @@ export function getCanonicalPath(variant, pathname = '/') {
   const normalized = normalizePath(pathname);
   const infoPath = normalized.replace(/\/+$/, '');
   if (variant === 'en' && ENGLISH_INFO_PATHS.includes(infoPath)) return infoPath; if (variant !== 'en' && SPANISH_INFO_PATHS.includes(infoPath)) return infoPath;
+  // Product detail pages are shared by both variants; keep their canonical URL
+  // on the host the visitor is actually using.
+  const productMatch = normalized.match(/^\/producto\/([^/]+)$/i);
+  if (productMatch) return `/producto/${productMatch[1]}`;
   if (variant === 'en') {
     const profileMatch = normalized.match(/^\/profile\/([^/]+)$/i);
     if (profileMatch) return getEnglishProfile(profileMatch[1])?.canonicalPath || null;

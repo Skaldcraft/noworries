@@ -22,6 +22,7 @@ describe('variant SEO helpers', () => {
     expect(getCanonicalUrl('es', '/')).toBe('https://noworries.gift');
     expect(getCanonicalUrl('en', '/')).toBe('https://en.noworries.gift');
     expect(getCanonicalUrl('en', '/profile/mom/')).toBe('https://en.noworries.gift/profile/mom/');
+    expect(getCanonicalUrl('en', '/producto/B0GSGKV1HC')).toBe('https://en.noworries.gift/producto/B0GSGKV1HC');
     expect(getCanonicalPath('en', '/profile/mom/')).toBe('/profile/mom/'); expect(getCanonicalPath('en', '/about-us')).toBe('/about-us'); expect(getCanonicalPath('es', '/sobre-nosotros')).toBe('/sobre-nosotros'); expect(getCanonicalPath('en', '/sobre-nosotros')).toBeNull(); expect(getCanonicalPath('es', '/about-us')).toBeNull();
     expect(getCanonicalUrl('en', '/profile/unknown/')).toBeNull();
   });
