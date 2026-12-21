@@ -5,9 +5,12 @@ import { ENGLISH_GIFTS } from '@/data/english-market-gifts.js';
 import { ENGLISH_PROFILES } from '@/data/english-site-content.js';
 
 export function buildAffiliateUrl(asin, marketplace = AMAZON_CONFIG.MARKETPLACE, tag = AMAZON_CONFIG.PARTNER_TAG) {
-  // No tag means no link at all — never ship a placeholder or borrowed tag.
-  if (!asin || !marketplace || !tag) return null;
-  return `https://${marketplace}/dp/${asin}/?tag=${tag}`;
+  if (!asin || !marketplace) return null;
+  const base = `https://${marketplace}/dp/${asin}/`;
+  // Tag is optional: when present we emit an affiliate link; when absent we emit a
+  // plain product URL (used before affiliate accounts are approved).
+  if (!tag) return base;
+  return `${base}?tag=${tag}`;
 }
 
 function normalizeBaseGift(gift) {

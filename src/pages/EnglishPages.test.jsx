@@ -67,14 +67,21 @@ describe('English phase-1 pages', () => {
     expect(screen.getAllByText(/do not use affiliate links yet/).length).toBeGreaterThan(0);
   });
 
-  it('shows real products without affiliate links while tags are missing', () => {
-    globalThis.__englishTestGifts = [ENGLISH_GIFTS[0]];
+  it('shows real products with direct Amazon.com links (no affiliate tag) before approval', () => {
+    globalThis.__englishTestGifts = [
+      { ...ENGLISH_GIFTS[0], affiliate_url_format: `https://www.amazon.com/dp/${ENGLISH_GIFTS[0].asin}/` },
+    ];
     try {
       renderAt('/', '/', <EnglishHomePage />);
       expect(screen.getByText(ENGLISH_GIFTS[0].product_name)).toBeTruthy();
-      expect(screen.getByText(/Product details · check retailer for price/)).toBeTruthy();
-      expect(screen.queryByText('View on Amazon')).toBeNull();
-      expect(document.querySelectorAll('a[href^="http"]').length).toBe(0);
+      expect(screen.getByText('View on Amazon')).toBeTruthy();
+      expect(screen.queryByText(/Product details . check retailer for price/)).toBeNull();
+      const externalLinks = [...document.querySelectorAll('a[href^="http"]')];
+      expect(externalLinks.length).toBe(0); // button opens via window.open, not an <a>
+      expect(globalThis.__englishTestGifts[0].affiliate_url_format).toBe(
+        `https://www.amazon.com/dp/${ENGLISH_GIFTS[0].asin}/`
+      );
+      expect(globalThis.__englishTestGifts[0].affiliate_url_format).not.toContain('tag=');
       const bannerLink = document.querySelector('a[data-banner-cta="link"]');
       if (bannerLink) expect(bannerLink.getAttribute('href')).toMatch(/^\/(profile\/|\?)/);
     } finally {

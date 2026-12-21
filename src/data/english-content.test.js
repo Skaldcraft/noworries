@@ -73,10 +73,10 @@ describe('English phase-1 content', () => {
     }
   });
 
-  it('produces no affiliate URL until a real tag is configured', () => {
+  it('produces a plain product URL (no affiliate tag) until a real tag is configured', () => {
     const asin = 'B0GSGKV1HC';
-    expect(buildAffiliateUrl(asin, 'www.amazon.com', '')).toBeNull();
-    expect(buildAffiliateUrl(asin, 'www.amazon.ca', '')).toBeNull();
+    expect(buildAffiliateUrl(asin, 'www.amazon.com', '')).toBe('https://www.amazon.com/dp/B0GSGKV1HC/');
+    expect(buildAffiliateUrl(asin, 'www.amazon.ca', '')).toBe('https://www.amazon.ca/dp/B0GSGKV1HC/');
   });
 
   it('builds market-specific affiliate URLs once real tags are supplied', () => {

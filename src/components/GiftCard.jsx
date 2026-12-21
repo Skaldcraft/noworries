@@ -28,8 +28,8 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   const displayEmoji = (profileId && profileEmojis[profileId]) || gift.emoji || '🎁';
 
   const displayTitle = (gift.product_name || productData?.title || '').replace(/ \(ASIN: .*\)/g, '');
-  // English phase 1 has no Associate tags yet. Cards stay informational: no
-  // outbound link and no link into the Spanish product-detail route.
+  // When no product URL is available, keep the card informational (no outbound
+  // link and no link into the Spanish product-detail route).
   const infoOnly = useAffiliateLink && !gift.affiliate_url_format;
 
   return (

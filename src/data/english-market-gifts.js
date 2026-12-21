@@ -5,7 +5,9 @@
 const base = (gift) => ({
   language: 'en',
   markets: ['us', 'ca'],
-  marketplace: null,
+  // Phase 0: direct, non-affiliate links to Amazon.com (US). The affiliate tag
+  // is added later (phase 1) via VITE_US_AFFILIATE_TAG / normalizeBaseGift().
+  marketplace: 'www.amazon.com',
   tag: null,
   affiliate_url_format: null,
   ...gift,

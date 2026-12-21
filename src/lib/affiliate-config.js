@@ -1,7 +1,7 @@
 // Associate tags are deliberately empty for the English launch phase.
 // Paste the real US/CA tags into VITE_US_AFFILIATE_TAG / VITE_CA_AFFILIATE_TAG
-// (or edit the values below) when the accounts are approved. Until then no
-// affiliate URL is generated anywhere in the app.
+// (or edit the values below) when the accounts are approved. Until then we
+// generate plain (non-affiliate) product URLs, not tagged affiliate URLs.
 //
 // Kept free of aliases and React so the Node SSR server can import it too.
 
