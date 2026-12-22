@@ -95,13 +95,11 @@ const range = String(args.range || args['price-range'] || '').trim();
 const image = String(args.image || '').trim();
 const amazonTitle = String(args['amazon-title'] || args.amazonTitle || '').trim();
 const finalTitle = String(args.title || '').trim();
-const amazonDesc = String(args['amazon-desc'] || args.amazonDesc || '').trim();
+const amazonDesc = String(args['amazon-desc'] || args.amazonDesc || args.desc || args.description || '').trim();
 const emoji = String(args.emoji || '').trim();
 
-// Clasificación editorial opcional. Sin estas opciones la ficha queda con valores por defecto
-// y una nota "Sin revisar", que `npm run validate:data` señala como aviso.
-//   --type practico|hobby|accesorio|...  --contexts viaje,maleta  --effort facil|pensado|sorprendente|potente
-//   --risk bajo|medio|alto  --novelty ...  --practicality ...  --value ...  --premium ...  --note "texto"
+// Clasificación editorial: se autoinfiere desde descripción + título + perfil + rango.
+// Los flags son opcionales y solo sirven para sobreescribir un caso concreto.
 const classificationOverrides = {
   gift_type: args.type,
   use_contexts: typeof args.contexts === 'string' ? args.contexts.split(',').map((item) => item.trim()).filter(Boolean) : undefined,
@@ -118,6 +116,7 @@ if (!asin) fail('Falta --asin');
 if (!profile || !PREFIX_MAP[profile]) fail(`Perfil inválido. Usa: ${Object.keys(PREFIX_MAP).join(', ')}`);
 if (!range) fail('Falta --range (under15, 15-35, 35-70, 70-150)');
 if (!image) fail('Falta --image');
+if (!amazonDesc) fail('Falta --amazon-desc (la descripción de Amazon se usa para clasificar y generar el copy)');
 
 const title = finalTitle || optimizeTitle(amazonTitle);
 if (!title) fail('Falta --title o --amazon-title');
@@ -132,64 +131,126 @@ const imageExists = fs.existsSync(path.join(IMAGES_DIR, imageName)) ||
   fs.readdirSync(IMAGES_DIR).some((f) => f.startsWith(imageName + '.') || f === imageName);
 if (!imageExists) console.warn(`[add-profile-product] Aviso: imagen ${imageName} no existe`);
 
-function getClassification(profile, priceRange) {
-  const giftTypes = {
-    'under15': 'accesorio',
-    '15-35': 'accesorio',
-    '35-70': 'accesorio',
-    '70-150': 'accesorio'
-  };
-  const effortLevels = {
-    'under15': 'facil',
-    '15-35': 'pensado',
-    '35-70': 'pensado',
-    '70-150': 'potente'
-  };
-  const riskLevels = {
-    'under15': 'bajo',
-    '15-35': 'medio',
-    '35-70': 'medio',
-    '70-150': 'medio'
-  };
-  const noveltyLevels = {
-    'under15': 'medio',
-    '15-35': 'medio',
-    '35-70': 'alto',
-    '70-150': 'alto'
-  };
-  const practicalityLevels = {
-    'under15': 'alto',
-    '15-35': 'medio',
-    '35-70': 'alto',
-    '70-150': 'bajo'
-  };
-  const perceivedValueLevels = {
-    'under15': 'medio',
-    '15-35': 'alto',
-    '35-70': 'alto',
-    '70-150': 'alto'
-  };
-  const premiumLevels = {
-    'under15': 'bajo',
-    '15-35': 'medio',
-    '35-70': 'medio',
-    '70-150': 'alto'
+function normalizeText(value = '') {
+  return String(value)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const GIFT_TYPE_RULES = [
+  { type: 'experiencia', words: ['experiencia', 'smartbox', 'escapada', 'curso', 'taller', 'entrada', 'suscripcion', 'plan para dos'] },
+  { type: 'decorativo', words: ['decorac', 'lampara', 'cuadro', 'poster', 'figura', 'escultura', 'marco', 'maceta', 'planta', 'cojin', 'manta', 'cristal grabado', 'foto en cristal'] },
+  { type: 'autocuidado', words: ['masaje', 'spa', 'relaj', 'aroma', 'vela', 'difusor', 'aceite', 'crema', 'skincare', 'cuidado personal', 'bienestar', 'meditac', 'descanso', 'almohada', 'bano', 'ducha', 'facial'] },
+  { type: 'gadget', words: ['bluetooth', 'usb', 'smart', 'cargador', 'auricular', 'altavoz', 'webcam', 'led', 'pantalla', 'wifi', 'inalambr', 'camara', 'monitor', 'gadget', 'microfono', 'teclado', 'raton', 'power bank', 'proyector', 'recargable'] },
+  { type: 'practico', words: ['organizador', 'herramienta', 'soporte', 'botella', 'taza', 'termica', 'termo', 'vaso', 'mochila', 'maleta', 'funda', 'estuche', 'llavero', 'paraguas', 'linterna', 'escalera', 'portatil'] },
+  { type: 'hobby', words: ['libro', 'novela', 'comic', 'manga', 'puzzle', 'rompecabezas', 'lego', 'juego', 'juguete', 'carta', 'pintura', 'manualidad', 'dibujo', 'cocina', 'sarten', 'cuchillo', 'receta', 'instrumento', 'jardin', 'bricolaje', 'coser', 'crochet', 'coleccion'] },
+  { type: 'comida', words: ['chocolate', 'cafe', 'te', 'vino', 'cava', 'gourmet', 'snack', 'dulce', 'galleta', 'mermelada', 'especia', 'reposteria', 'comida', 'bebida', 'queso', 'miel'] },
+  { type: 'accesorio', words: ['accesorio', 'cartera', 'reloj', 'joya', 'pulsera', 'collar', 'gafas', 'calcetin', 'camiseta', 'sudadera', 'bolso', 'correa'] },
+];
+
+const USE_CONTEXT_RULES = [
+  { context: 'movilidad', words: ['viaje', 'viajar', 'maleta', 'maletin', 'mochila', 'coche', 'tren', 'avion', 'trayecto', 'llevar encima', 'equipaje', 'camping', 'excursion', 'senderismo'] },
+  { context: 'descanso', words: ['descanso', 'dormir', 'sueno', 'almohada', 'manta', 'pijama', 'relaj', 'siesta'] },
+  { context: 'bienestar', words: ['autocuidado', 'bienestar', 'cuidado personal', 'masaje', 'spa', 'skincare', 'crema', 'aceite', 'salud', 'rutina de cuidado'] },
+  { context: 'lectura', words: ['lectura', 'leer', 'libro', 'novela', 'manga', 'comic', 'soporte de lectura'] },
+  { context: 'setup', words: ['setup', 'monitor', 'teclado', 'raton', 'microfono', 'webcam', 'auricular', 'streaming', 'gaming', 'videollamada'] },
+  { context: 'ambiente', words: ['vela', 'difusor', 'aroma', 'lampara', 'luz decorativa', 'decorac', 'ambiente', 'musica', 'altavoz'] },
+  { context: 'compartir', words: ['compartir', 'pareja', 'juego', 'partida', 'familia', 'amigos', 'fiesta', 'reunion', 'cena', 'picnic'] },
+  { context: 'confort', words: ['calido', 'calidez', 'comodidad', 'confort', 'termico', 'abrigo', 'calcetin', 'cojin', 'suave'] },
+  { context: 'casa', words: ['hogar', 'casa', 'cocina', 'salon', 'dormitorio', 'bano', 'jardin', 'terraza', 'limpieza', 'organizacion', 'garaje'] },
+  { context: 'escritorio', words: ['escritorio', 'mesa de trabajo', 'oficina', 'ordenador', 'portatil', 'pc', 'lapiz', 'cuaderno', 'agenda', 'papel'] },
+  { context: 'trabajo', words: ['trabajo', 'compañero', 'companero', 'jefe', 'corporativo', 'teletrabajo', 'empresa'] },
+  { context: 'detalle', words: ['detalle', 'pequeno', 'sencillo', 'regalo facil'] },
+  { context: 'uso_diario', words: ['diario', 'dia a dia', 'todos los dias', 'rutina', 'cotidiano'] },
+];
+
+const PROFILE_CONTEXT_DEFAULTS = {
+  viajeros: ['movilidad', 'uso_diario'],
+  cocinillas: ['casa', 'compartir'],
+  deportistas: ['uso_diario', 'movilidad'],
+  vidaconsciente: ['bienestar', 'descanso'],
+  mascotas: ['casa', 'uso_diario'],
+  bebes: ['casa', 'descanso'],
+  companeros: ['trabajo', 'escritorio'],
+  nueva_etapa: ['trabajo', 'casa'],
+  celebraciones: ['compartir', 'detalle'],
+  detalle: ['detalle', 'uso_diario'],
+};
+
+function matchesAny(text, words) {
+  return words
+    .map(normalizeText)
+    .filter(Boolean)
+    .some((word) => new RegExp(`(?:^|\\s)${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(text));
+}
+
+function inferGiftType(text, profile) {
+  for (const rule of GIFT_TYPE_RULES) {
+    if (matchesAny(text, rule.words)) return rule.type;
+  }
+  if (profile === 'mascotas' || profile === 'bebes') return 'accesorio';
+  if (profile === 'cocinillas') return 'hobby';
+  return 'accesorio';
+}
+
+function inferUseContexts(text, profile, priceRange) {
+  const found = [];
+  for (const rule of USE_CONTEXT_RULES) {
+    const words = rule.words.map(normalizeText).filter(Boolean);
+    if (words.some((word) => text.includes(word))) found.push(rule.context);
+  }
+  if (priceRange === 'under15' && !found.includes('detalle')) found.push('detalle');
+  const defaults = PROFILE_CONTEXT_DEFAULTS[profile] || ['uso_diario'];
+  for (const ctx of defaults) if (!found.includes(ctx)) found.push(ctx);
+  if (found.length === 1 && found[0] !== 'uso_diario') found.push('uso_diario');
+  return [...new Set(found)].slice(0, 3);
+}
+
+function inferLevels(text, priceRange) {
+  const levels = {
+    effort_level: { under15: 'facil', '15-35': 'pensado', '35-70': 'pensado', '70-150': 'potente' }[priceRange] || 'pensado',
+    risk_level: { under15: 'bajo', '15-35': 'bajo', '35-70': 'medio', '70-150': 'medio' }[priceRange] || 'bajo',
+    novelty_level: { under15: 'medio', '15-35': 'medio', '35-70': 'alto', '70-150': 'alto' }[priceRange] || 'medio',
+    practicality_level: { under15: 'alto', '15-35': 'alto', '35-70': 'medio', '70-150': 'medio' }[priceRange] || 'medio',
+    perceived_value_level: { under15: 'medio', '15-35': 'alto', '35-70': 'alto', '70-150': 'alto' }[priceRange] || 'alto',
+    premium_level: { under15: 'bajo', '15-35': 'medio', '35-70': 'medio', '70-150': 'alto' }[priceRange] || 'medio',
   };
 
-  const defaults = {
+  const isConsumable = /chocolate|cafe|vino|snack|comida|dulce|galleta|vela|aroma/.test(text);
+  const isPersonalFit = /talla|ropa|camiseta|sudadera|zapato|anillo|perfume|colonia/.test(text);
+  const isSurprising = /sorpresa|original|inusual|novedoso|curioso|divertido/.test(text);
+  const isEasy = /facil|sin complicac|listo para usar|practico/.test(text);
+  const isDecor = /decorac|cuadro|figura|maceta|lampara|cojin|cristal grabado/.test(text);
+  const isPractical = /organizador|soporte|botella|termo|herramienta|maleta|mochila/.test(text);
+  const isExperience = /experiencia|smartbox|escapada|curso|taller/.test(text);
+
+  if (isConsumable) { levels.risk_level = 'bajo'; levels.effort_level = 'facil'; levels.practicality_level = 'medio'; }
+  if (isPersonalFit) levels.risk_level = 'alto';
+  if (isSurprising) { levels.novelty_level = 'alto'; levels.effort_level = priceRange === '70-150' ? 'potente' : 'sorprendente'; }
+  else if (isEasy) levels.effort_level = 'facil';
+  if (isDecor) { levels.novelty_level = 'alto'; levels.practicality_level = 'medio'; levels.risk_level = 'medio'; }
+  if (isPractical) { levels.practicality_level = 'alto'; levels.risk_level = 'bajo'; }
+  if (isExperience) { levels.novelty_level = 'alto'; levels.effort_level = 'sorprendente'; levels.practicality_level = 'bajo'; }
+  if (priceRange === '70-150') levels.perceived_value_level = 'alto';
+
+  return levels;
+}
+
+function getClassification(profile, priceRange, { title = '', amazonDesc = '' } = {}) {
+  const text = normalizeText(`${title} ${amazonDesc}`);
+  const inferred = {
     primary_profile: profile,
-    gift_type: giftTypes[priceRange] || 'accesorio',
-    use_contexts: ['uso_diario'],
-    effort_level: effortLevels[priceRange] || 'pensado',
-    risk_level: riskLevels[priceRange] || 'bajo',
-    novelty_level: noveltyLevels[priceRange] || 'alto',
-    practicality_level: practicalityLevels[priceRange] || 'medio',
-    perceived_value_level: perceivedValueLevels[priceRange] || 'alto',
-    premium_level: premiumLevels[priceRange] || 'medio',
-    editorial_note: `Sin revisar: ${PROFILE_DISPLAY_LABELS[profile]} en rango ${priceRange}`,
+    gift_type: inferGiftType(text, profile),
+    use_contexts: inferUseContexts(text, profile, priceRange),
+    ...inferLevels(text, priceRange),
+    editorial_note: `Autoclasificado desde descripción, título, perfil y rango (${priceRange})`,
   };
   const overrides = Object.fromEntries(Object.entries(classificationOverrides).filter(([, value]) => value !== undefined && value !== true));
-  return { ...defaults, ...overrides };
+  return { ...inferred, ...overrides };
 }
 
 const entry = {
@@ -205,7 +266,7 @@ const entry = {
   marketplace: 'www.amazon.es',
   affiliate_url_format: `https://www.amazon.es/dp/${asin}/?tag=skaldcraft-21`,
   ...(amazonDesc ? { amazon_description: amazonDesc } : {}),
-  classification: getClassification(profile, range)
+  classification: getClassification(profile, range, { title: `${title} ${amazonTitle}`, amazonDesc })
 };
 
 secondary.push(entry);

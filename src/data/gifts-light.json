@@ -52,7 +52,8 @@
       "romance",
       "hogar",
       "tecnologia"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-couple-35-70-smartbox-parejas",
@@ -145,7 +146,8 @@
       "romance",
       "escapada",
       "bienestar"
-    ]
+    ],
+    "copy_source": "template"
   },
   {
     "id": "for-couple-70-150-escultura-pareja",

@@ -5,13 +5,13 @@
 ### Flujo recomendado (un solo comando)
 
 ```bash
-node tools/add-profile-product.mjs --asin B0XXXX --profile for-someone-who-has-everything --range 15-35 --image /images/producto.webp --amazon-title "Título de Amazon" --amazon-desc "Descripción breve de Amazon (opcional)"
+node tools/add-profile-product.mjs --asin B0XXXX --profile cocinillas --range 15-35 --image /images/producto.webp --amazon-title "Título de Amazon" --amazon-desc "Descripción de Amazon"
 ```
 
 Esto:
-1. Crea la ficha mínima en `secondary-gifts-es.json`.
+1. Crea la ficha en `secondary-gifts-es.json`, autoinfiriendo `gift_type`, `use_contexts` y niveles de clasificación a partir de la descripción, el título, el perfil y el rango (los flags `--type`, `--contexts`, `--effort`, `--risk`, `--novelty`, `--practicality`, `--value`, `--premium`, `--note` quedan como sobrescritura opcional).
 2. La promueve al escaparate (`manage.js promote`).
-3. Genera el copy automáticamente solo para ese producto (`copy:enrich`).
+3. Genera el copy automáticamente solo para ese producto (`copy:enrich`, con Ollama `qwen3:4b`).
 
 > **Importante:** promover un regalo **no elimina** los regalos anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último promovido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. Solo se mueven al almacén los productos retirados explícitamente con `node manage.js demote`.
 
@@ -20,7 +20,7 @@ Esto:
 - `--range`: `under15`, `15-35`, `35-70`, `70-150`.
 - `--amazon-title`: se optimiza automáticamente (primera cláusula, ≤65 caracteres).
 - `--title`: fuerza un título final si no quieres optimización automática.
-- `--amazon-desc`: opcional; mejora mucho el copy (más concreto y variado).
+- `--amazon-desc`: obligatorio; se usa tanto para autoinferir la clasificación como para generar un copy más concreto y variado.
 
 ### Validar
 ```bash
@@ -69,10 +69,10 @@ npm run build
   node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX  # ver el texto propuesto sin escribir
   node tools/rewrite-gifts-copy.js --asin=B0XXXX            # aplicar copy + SEO de ese regalo
   ```
-  Requiere Ollama local (`http://localhost:11434`, configurable con `OLLAMA_URL`); si la IA falla, se usa la plantilla de respaldo. Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Es además el único generador de `src/data/gift-seo.json`.
+  Requiere Ollama local (`http://localhost:11434`, modelo fijo `qwen3:4b`, sin fallback; configurable con `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`); si la IA falla, se usa la plantilla de respaldo. Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Es además el único generador de `src/data/gift-seo.json`.
 - **No ejecutar `rewrite-gifts-copy.js` sin filtros**: por defecto procesa todos los regalos sin entrada SEO (hoy, los 140). `--force` rehace también los que ya tienen SEO y sobrescribe el copy `manual`. La regeneración global se hace solo de forma intencional.
-- Si aportas `amazon_description`, el copy será más concreto y variado.
-- Si no la aportas, se usa `product_name` + perfil + rango (más genérico).
+- `profile:add` exige `amazon_description`: con ella, la clasificación se autoinfiere y el copy resulta más concreto y variado.
+- Para productos antiguos sin descripción, se usa `product_name` + perfil + rango (más genérico).
 
 ### Reglas que cumple automáticamente
 - No repite el título literal.

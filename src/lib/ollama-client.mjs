@@ -1,8 +1,6 @@
-// Generación de textos de NoWorries con Ollama (qwen3:8b por defecto, qwen2.5:14b de respaldo).
-// Configurable por entorno: OLLAMA_URL, OLLAMA_MODELS (lista separada por comas), OLLAMA_MODEL
-// (un único modelo; tiene prioridad sobre OLLAMA_MODELS), OLLAMA_DEBUG=1 (muestra la respuesta bruta).
-// Orden por defecto: qwen3:8b y, si no está instalado o no da un resultado válido para ese regalo,
-// qwen2.5:14b. Los errores de red o de tiempo no cambian de modelo (afectarían a cualquiera).
+// Generación de textos de NoWorries con Ollama (modelo local fijo: qwen3:4b).
+// Configurable por entorno: OLLAMA_URL, OLLAMA_MODEL, OLLAMA_TIMEOUT_MS, OLLAMA_DEBUG=1.
+// No hay fallback ni selección automática de modelos: todas las solicitudes usan OLLAMA_MODEL.
 //
 // generateCopyWithOllama(gift, profile, useCase, features, extra?)
 //   extra.sourceText       descripción de Amazon o artículo ya publicado (opcional)
@@ -24,20 +22,12 @@
 const ENV = typeof process !== 'undefined' && process.env ? process.env : {};
 
 const OLLAMA_URL = ENV.OLLAMA_URL || 'http://localhost:11434';
-// Orden de preferencia: el primero que responda se usa para toda la ejecución.
-const DEFAULT_MODELS = ['qwen3:8b', 'qwen2.5:14b'];
-const OLLAMA_MODELS = (() => {
-  if (ENV.OLLAMA_MODEL) return [ENV.OLLAMA_MODEL];
-  const fromList = String(ENV.OLLAMA_MODELS || '')
-    .split(',')
-    .map((model) => model.trim())
-    .filter(Boolean);
-  return fromList.length ? fromList : DEFAULT_MODELS;
-})();
+// Modelo único, sin fallback ni descubrimiento automático.
+const OLLAMA_MODEL = String(ENV.OLLAMA_MODEL || 'qwen3:4b').trim() || 'qwen3:4b';
 const DEBUG = ENV.OLLAMA_DEBUG === '1';
 
-// Intentos por modelo: el primero (el preferido) tiene más margen; los de respaldo, menos.
-const ATTEMPTS_PER_MODEL = [3, 2];
+// Reintentos de validación sobre el mismo modelo (no cambia de modelo).
+const MAX_ATTEMPTS = 3;
 // En CPU un prompt real (guía de estilo + descripción) tarda 2-5 min; 180 s no alcanza.
 // Ajustable con OLLAMA_TIMEOUT_MS.
 const REQUEST_TIMEOUT_MS = Number(ENV.OLLAMA_TIMEOUT_MS) || 600_000;
@@ -435,9 +425,6 @@ Responde solo con este JSON (válido, sin markdown):
 
 // --- Ollama ----------------------------------------------------------------
 
-// Avisos de modelos ausentes: una vez por ejecución, no por cada regalo.
-const missingModels = new Set();
-
 // Con stream:false Ollama no envía ni las cabeceras hasta terminar, y el fetch de Node corta a los
 // 300 s por defecto (UND_ERR_HEADERS_TIMEOUT) antes de que llegue nada. Pidiendo la respuesta en
 // streaming (NDJSON) las cabeceras llegan al instante y el único límite real es nuestro timeout.
@@ -474,9 +461,7 @@ async function readStreamedContent(body) {
   return content.trim();
 }
 
-class ModelMissingError extends Error {}
-
-async function callOllama(messages, model) {
+async function callOllama(messages, model = OLLAMA_MODEL) {
   const response = await fetch(`${OLLAMA_URL}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -501,11 +486,7 @@ async function callOllama(messages, model) {
   });
 
   if (response.status === 404) {
-    if (!missingModels.has(model)) {
-      missingModels.add(model);
-      console.error(`[ollama-client] El modelo "${model}" no está instalado; se prueba el siguiente de la lista.`);
-    }
-    throw new ModelMissingError(model);
+    throw new Error(`El modelo "${model}" no está disponible en Ollama (${OLLAMA_URL}). Instálalo o ajusta OLLAMA_MODEL.`);
   }
 
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -515,60 +496,41 @@ async function callOllama(messages, model) {
 
 const describeError = (error) => `${error.message}${error.cause?.code ? ` (${error.cause.code})` : ''}`;
 
-// Prueba los modelos en orden. Con cada uno: llama, valida y, si hay problemas, reenvía la lista
-// para que reescriba. Cuando se agotan sus intentos pasa al siguiente modelo.
-// Devuelve el valor validado o null (error de red/tiempo o ningún modelo válido).
+// Usa exclusivamente OLLAMA_MODEL. Si la salida no valida, reintenta sobre el mismo modelo.
+// No hay fallback a otros modelos.
 async function generateValidated(gift, label, baseMessages, validateFn) {
-  const tried = [];
-  let position = 0; // posición entre los modelos instalados (no cuenta los ausentes)
+  const model = OLLAMA_MODEL;
+  const messages = baseMessages.map((message) => ({ ...message })); // parte del prompt original
 
-  for (const model of OLLAMA_MODELS) {
-    if (missingModels.has(model)) continue;
-
-    tried.push(model);
-    const attempts = ATTEMPTS_PER_MODEL[Math.min(position, ATTEMPTS_PER_MODEL.length - 1)];
-    const messages = baseMessages.map((message) => ({ ...message })); // cada modelo parte del prompt original
-
-    for (let attempt = 1; attempt <= attempts; attempt++) {
-      let raw;
-      try {
-        raw = await callOllama(messages, model);
-      } catch (error) {
-        if (error instanceof ModelMissingError) break;
-        console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): ${describeError(error)}`);
-        return null;
-      }
-
-      if (DEBUG) console.error(`[ollama-client] Raw response for ${gift.asin} (${label}, ${model}, intento ${attempt}):\n${raw.substring(0, 800)}`);
-
-      const { value, problems } = validateFn(raw);
-      if (problems.length === 0) {
-        if (position > 0) console.error(`[ollama-client] ${gift.asin} (${label}): resuelto con ${model}.`);
-        return value;
-      }
-
-      console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): intento ${attempt}/${attempts} rechazado: ${problems.join('; ')}`);
-
-      messages.push(
-        { role: 'assistant', content: raw },
-        {
-          role: 'user',
-          content:
-            'El resultado no es válido por estos motivos:\n' +
-            problems.map((p) => `- ${p}`).join('\n') +
-            '\nReescribe el JSON completo corrigiendo esos problemas y manteniendo todas las instrucciones anteriores.',
-        },
-      );
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    let raw;
+    try {
+      raw = await callOllama(messages, model);
+    } catch (error) {
+      console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): ${describeError(error)}`);
+      return null;
     }
 
-    if (!missingModels.has(model)) position += 1;
+    if (DEBUG) console.error(`[ollama-client] Raw response for ${gift.asin} (${label}, ${model}, intento ${attempt}):\n${raw.substring(0, 800)}`);
+
+    const { value, problems } = validateFn(raw);
+    if (problems.length === 0) return value;
+
+    console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): intento ${attempt}/${MAX_ATTEMPTS} rechazado: ${problems.join('; ')}`);
+
+    messages.push(
+      { role: 'assistant', content: raw },
+      {
+        role: 'user',
+        content:
+          'El resultado no es válido por estos motivos:\n' +
+          problems.map((p) => `- ${p}`).join('\n') +
+          '\nReescribe el JSON completo corrigiendo esos problemas y manteniendo todas las instrucciones anteriores.',
+      },
+    );
   }
 
-  console.error(
-    tried.length
-      ? `[ollama-client] ${gift.asin} (${label}): sin resultado válido (probados: ${tried.join(', ')})`
-      : `[ollama-client] ${gift.asin} (${label}): ningún modelo disponible (${OLLAMA_MODELS.join(', ')})`,
-  );
+  console.error(`[ollama-client] ${gift.asin} (${label}): sin resultado válido con ${model} tras ${MAX_ATTEMPTS} intentos`);
   return null;
 }
 
