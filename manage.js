@@ -186,18 +186,22 @@ function promote(idOrAsin) {
     
     // Check image
     if (product.image && product.image.trim() !== "") {
-        let imgName = product.image.replace('/images/', '').split('?')[0];
+        let imgName = String(product.image).replace(/^\/?images\//, '').split('?')[0].replace(/^\/+/, '');
         let imgExists = false;
         
         // Buscar archivos sin extensión o con cualquier extensión
         if (fs.existsSync(path.join(IMAGES_DIR, imgName))) {
             imgExists = true;
+            product.image = '/images/' + imgName;
         } else {
             const files = fs.readdirSync(IMAGES_DIR);
             const match = files.find(f => f.startsWith(imgName + '.') || f === imgName);
             if (match) {
                 imgExists = true;
                 product.image = '/images/' + match;
+            } else if (!String(product.image).startsWith('http')) {
+                // Normaliza la ruta aunque el fichero no exista, para evitar rutas rotas tipo "foo.webp".
+                product.image = '/images/' + imgName;
             }
         }
         

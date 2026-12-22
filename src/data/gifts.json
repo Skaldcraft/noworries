@@ -518,8 +518,8 @@
     "tier": "person",
     "price_range": "15-35",
     "asin": "B0GY9KL5PF",
-    "product_name": "Marco con Foto 3D Personalizado con Caricatura. Regalos",
-    "image": "marco-caricatura.webp",
+    "product_name": "Marco con foto 3D personalizado con caricatura",
+    "image": "/images/marco-caricatura.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GY9KL5PF/?tag=skaldcraft-21",
@@ -538,9 +538,12 @@
       "premium_level": "medio",
       "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
     },
-    "justification": "Cuando se mira una foto en el día a día, suele ser rápido y sin mucha atención. Este marco convierte tu imagen en un dibujo animado que incluye a tus mascotas como personajes que salen del marco, hecho de metacrilato para que esté visible siempre. No ocupa espacio ni requiere mantenimiento, útil para alguien que busca detalles sin compromisos en su rutina diaria.",
-    "why_it_works": "Evita el riesgo de regalos que ocupan espacio o generan obligaciones. Al ser un detalle que se integra en la mirada cotidiana, no interrumpe la vida de quien lo recibe ni exige atención adicional. Con su diseño minimalista y material ligero, se adapta a cualquier momento sin forzar el uso.",
-    "copy_source": "ai"
+    "justification": "Cuando mamá tiene fotos repartidas por el móvil y pocas a la vista, este marco las convierte en una escena que apetece mirar. La imagen se transforma en caricatura y las personas, o incluso las mascotas, asoman del marco en metacrilato con un resultado alegre y personal. Queda bien en una estantería o en la mesa y recuerda un momento compartido sin necesidad de decir nada.",
+    "why_it_works": "Para un regalo a mamá funciona porque parte de una foto con significado y la vuelve un objeto decorativo con personalidad. No exige acertar con tallas ni gustos complicados: el valor está en el recuerdo elegido y en el guiño de ver a la familia en versión ilustrada cada día.",
+    "copy_source": "manual",
+    "profiles": [
+      "Para mamá"
+    ]
   },
   {
     "id": "for-mom-35-70-manta-bedsure",

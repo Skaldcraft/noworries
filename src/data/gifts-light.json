@@ -496,8 +496,8 @@
     "tier": "person",
     "price_range": "15-35",
     "asin": "B0GY9KL5PF",
-    "product_name": "Marco con Foto 3D Personalizado con Caricatura. Regalos",
-    "image": "marco-caricatura.webp",
+    "product_name": "Marco con foto 3D personalizado con caricatura",
+    "image": "/images/marco-caricatura.webp",
     "tag": "skaldcraft-21",
     "marketplace": "www.amazon.es",
     "affiliate_url_format": "https://www.amazon.es/dp/B0GY9KL5PF/?tag=skaldcraft-21",
@@ -516,7 +516,10 @@
       "premium_level": "medio",
       "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
     },
-    "copy_source": "ai"
+    "copy_source": "manual",
+    "profiles": [
+      "Para mamá"
+    ]
   },
   {
     "id": "for-mom-35-70-manta-bedsure",

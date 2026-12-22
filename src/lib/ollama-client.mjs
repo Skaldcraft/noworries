@@ -192,6 +192,29 @@ const PROFILE_NOTES = {
     'perfil de persona difícil de sorprender: ya tiene casi todo, así que el texto se centra en la originalidad y en lo que quizá no tenga, sin asumir edad ni género.',
 };
 
+// Menciones mínimas para que el copy nombre al destinatario/perfil (evita textos genéricos).
+const PROFILE_MENTIONS = {
+  pareja: ['pareja'],
+  mama: ['mamá', 'mama', 'madre'],
+  papa: ['papá', 'papa', 'padre'],
+  bebes: ['bebé', 'bebe', 'bebés', 'bebes', 'recien nacido', 'recién nacido'],
+  ninos: ['niño', 'nina', 'niños', 'ninas', 'peque'],
+  adolescentes: ['adolescente', 'chico', 'chica', 'joven'],
+  abuelos: ['abuelo', 'abuela', 'abuelos', 'yayo', 'yaya'],
+  mejor_amigo: ['amigo', 'amiga'],
+  companeros: ['compañero', 'companera', 'compañeros', 'companeros', 'colega'],
+  deportistas: ['deportista', 'entrena', 'deporte'],
+  viajeros: ['viajero', 'viajera', 'viaje', 'viajar'],
+  mascotas: ['mascota', 'perro', 'gato', 'dueño', 'dueno'],
+  cocinillas: ['cocinillas', 'cocina', 'cocinar'],
+  creativos: ['creativo', 'creativa', 'creativos'],
+  videojugadores: ['gamer', 'videojuego', 'jugador', 'jugadora'],
+  tecnologicos: ['tecnológico', 'tecnologico', 'tecnología', 'tecnologia', 'tech'],
+  vidaconsciente: ['autocuidado', 'bienestar', 'cuidarse'],
+  amigo_invisible: ['amigo invisible'],
+  nueva_etapa: ['nueva etapa', 'mudanza', 'despedida', 'nuevo trabajo'],
+};
+
 let profilesModule; // undefined = sin intentar; null = no disponible
 
 // Ruta absoluta (C:\\...\\profiles.js o /ruta/profiles.js) o URL file:// -> URL de módulo.
@@ -680,6 +703,15 @@ function validate(raw, ctx) {
   const repeated = sharedSequence(copy.justification, copy.why_it_works, COPY_FIELDS_WORDS);
   if (repeated) problems.push(`los dos campos repiten la secuencia "${repeated}"; cada uno debe aportar ideas distintas`);
 
+  const mentions = Array.isArray(ctx.recipientMentions) ? ctx.recipientMentions : [];
+  if (mentions.length) {
+    const combined = normalizeKey(`${copy.justification} ${copy.why_it_works}`);
+    const mentioned = mentions.some((term) => combined.includes(normalizeKey(term)));
+    if (!mentioned) {
+      problems.push(`el texto debe mencionar al destinatario/perfil (${mentions.slice(0, 3).join(', ')}) de forma natural al menos una vez`);
+    }
+  }
+
   return { value: copy, problems };
 }
 
@@ -826,6 +858,7 @@ export async function generateCopyWithOllama(gift, profile, useCase, features, e
         productName: gift.product_name,
         sourceCorpus,
         productWords,
+        recipientMentions: profileCtx?.id ? (PROFILE_MENTIONS[profileCtx.id] || []) : [],
         exampleTexts: [
           example.justification,
           example.why_it_works,

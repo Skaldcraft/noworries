@@ -80,8 +80,19 @@ function slugify(text = '') {
 
 function optimizeTitle(raw) {
   if (!raw) return '';
-  let t = String(raw).split(/[|,]/)[0].trim();
-  if (t.length > 65) t = t.slice(0, 65).replace(/\s+\S*$/, '');
+  let t = String(raw).split(/[|]/)[0].trim();
+  // Elimina sufijos de marketing típicos de Amazon (al final o tras separador).
+  t = t
+    .replace(/[.,;:\-–—]\s*(regalos?|ideas? de regalo|gift ideas?|regalo original\w*|original\w*|para (hombre|mujer|ella|[eé]l|mam[aá]|pap[aá]|niñ[oa]s?).*)$/i, '')
+    .replace(/\s+(regalos?|ideas? de regalo|gift ideas?)$/i, '')
+    .replace(/[.,;:\-–—\s]+$/, '')
+    .trim();
+  // Si queda muy largo, corta por separador natural o por palabra.
+  if (t.length > 65) {
+    const cut = t.slice(0, 66);
+    const sep = Math.max(cut.lastIndexOf(','), cut.lastIndexOf(' - '), cut.lastIndexOf(':'));
+    t = (sep >= 35 ? cut.slice(0, sep) : cut).replace(/\s+\S*$/, '').replace(/[.,;:\-–—\s]+$/, '').trim();
+  }
   if (!t) return '';
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -126,10 +137,11 @@ const id = args.id || `${PREFIX_MAP[profile]}-${range}-${slugify(title)}`;
 if (secondary.some((p) => p.id === id || p.asin === asin)) fail('Ya existe un producto con ese id o ASIN');
 if (getProfileIdFromGiftId(id) !== profile) fail(`El id "${id}" no se reconoce como del perfil ${profile} en src/lib/profiles.js`);
 
-const imageName = image.replace('/images/', '').split('?')[0];
+const imageName = image.replace(/^\/?images\//, '').split('?')[0].replace(/^\/+/, '');
 const imageExists = fs.existsSync(path.join(IMAGES_DIR, imageName)) ||
   fs.readdirSync(IMAGES_DIR).some((f) => f.startsWith(imageName + '.') || f === imageName);
-if (!imageExists) console.warn(`[add-profile-product] Aviso: imagen ${imageName} no existe`);
+if (!imageExists) console.warn(`[add-profile-product] Aviso: imagen ${imageName} no existe en public/images`);
+const normalizedImage = image.startsWith('http') ? image : `/images/${imageName}`;
 
 function normalizeText(value = '') {
   return String(value)
@@ -256,12 +268,13 @@ function getClassification(profile, priceRange, { title = '', amazonDesc = '' } 
 const entry = {
   id,
   recipient: PROFILE_DISPLAY_LABELS[profile],
+  profiles: [PROFILE_DISPLAY_LABELS[profile]],
   emoji: emoji || PROFILE_EMOJI_MAP[profile] || '',
   tier: profileSegmentById[profile] || 'person',
   price_range: range,
   asin,
   product_name: title,
-  image,
+  image: normalizedImage,
   tag: 'skaldcraft-21',
   marketplace: 'www.amazon.es',
   affiliate_url_format: `https://www.amazon.es/dp/${asin}/?tag=skaldcraft-21`,
