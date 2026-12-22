@@ -38,7 +38,6 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   const profilePath = isEnglishCard
     ? gift.profilePath || (englishProfileSlug ? `/profile/${englishProfileSlug}/` : null)
     : buildProfilePathFromGiftId(gift.id);
-  const hasEditorial = isEnglishCard && Boolean(gift.justification || gift.why_it_works);
   const ImageWrapper = isEnglishCard && productPath ? Link : 'div';
   const imageWrapperProps = isEnglishCard && productPath ? { to: productPath } : {};
 
@@ -171,28 +170,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
         </h3>
       </div>
 
-      {/* 3b. Recorrido editorial EN: el copy se ve sin abrir nada y enlaza a la ficha completa */}
-      {hasEditorial && (
-        <div className="mt-3 rounded-xl border border-[#E7E5E4] bg-[#FAFAF9] px-3 py-2 text-left space-y-2">
-          {gift.justification && (
-            <p className="text-[11px] leading-snug text-[#57534E] italic line-clamp-3">
-              <span className="font-black uppercase tracking-widest text-[#78716C] not-italic">Why we picked it · </span>
-              {gift.justification}
-            </p>
-          )}
-          {gift.why_it_works && (
-            <p className="text-[11px] leading-snug text-[#57534E] line-clamp-2">
-              <span className="font-black uppercase tracking-widest text-[#78716C]">Why it works · </span>
-              {gift.why_it_works}
-            </p>
-          )}
-          {productPath && (
-            <Link to={productPath} className="inline-block text-[10px] font-black uppercase tracking-widest text-[#1a7431] underline underline-offset-2">
-              Read the full reasoning
-            </Link>
-          )}
-        </div>
-      )}
+
 
       {/* 4. Acción: EN entra en la ficha interna; Amazon queda como acción secundaria */}
       <div className="flex flex-col gap-1 mt-auto">
@@ -207,11 +185,11 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
                   navigate(`${profilePath}?id=${gift.id}`);
                 }
               }}
-              aria-label={`Why this works: ${displayTitle}`}
+              aria-label={`See why it fits: ${displayTitle}`}
               className="gift-button font-semibold text-white hover:opacity-90 transition-all duration-300 shadow-md shadow-emerald-900/20 transform active:scale-[0.98] ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
             >
-              <span style={{ textAlign: 'center', width: '100%' }}>Why this works</span>
+              <span style={{ textAlign: 'center', width: '100%' }}>See why it fits</span>
             </button>
             {gift.affiliate_url_format && (
               <button

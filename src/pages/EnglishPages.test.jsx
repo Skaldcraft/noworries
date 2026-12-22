@@ -75,14 +75,17 @@ describe('English phase-1 pages', () => {
     try {
       renderAt('/', '/', <EnglishHomePage />);
       expect(screen.getByText(ENGLISH_GIFTS[0].product_name)).toBeTruthy();
+      expect(screen.getByText('See why it fits')).toBeTruthy();
       expect(screen.getByText('View on Amazon')).toBeTruthy();
       expect(screen.queryByText(/Product details . check retailer for price/)).toBeNull();
       const productLinks = screen.getAllByRole('link', { name: ENGLISH_GIFTS[0].product_name });
       expect(productLinks.length).toBeGreaterThan(0);
       expect(productLinks.every((link) => link.getAttribute('href') === `/producto/${ENGLISH_GIFTS[0].asin}`)).toBe(true);
       expect(screen.getAllByRole('link', { name: /Gifts for Mom/ }).length).toBeGreaterThan(0);
-      expect(document.body.textContent).toContain(ENGLISH_GIFTS[0].justification);
-      expect(document.body.textContent).toContain(ENGLISH_GIFTS[0].why_it_works);
+      // Entry cards stay clean: full reasoning lives on the product page.
+      expect(document.body.textContent).not.toContain(ENGLISH_GIFTS[0].justification);
+      expect(document.body.textContent).not.toContain(ENGLISH_GIFTS[0].why_it_works);
+      expect(screen.queryByText('Read the full reasoning')).toBeNull();
       const externalLinks = [...document.querySelectorAll('a[href^="http"]')];
       expect(externalLinks.length).toBe(0); // button opens via window.open, not an <a>
       expect(globalThis.__englishTestGifts[0].affiliate_url_format).toBe(
