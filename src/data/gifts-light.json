@@ -490,6 +490,35 @@
     "copy_source": "template"
   },
   {
+    "id": "for-mom-15-35-marco-con-foto-3d-personalizado-con-cari",
+    "recipient": "PARA MAMÁ",
+    "emoji": "👩",
+    "tier": "person",
+    "price_range": "15-35",
+    "asin": "B0GY9KL5PF",
+    "product_name": "Marco con Foto 3D Personalizado con Caricatura. Regalos",
+    "image": "marco-caricatura.webp",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GY9KL5PF/?tag=skaldcraft-21",
+    "amazon_description": "Tu foto en caricatura: nuestro equipo convierte tu foto en un dibujo animado y quienes salen en ella, también tus mascotas, pasan a ser personajes que asoman del marco, en una pieza de metacrilato para tener a la vista",
+    "classification": {
+      "primary_profile": "mama",
+      "gift_type": "decorativo",
+      "use_contexts": [
+        "uso_diario"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
+    },
+    "copy_source": "ai"
+  },
+  {
     "id": "for-mom-35-70-manta-bedsure",
     "recipient": "PARA MAMÁ",
     "emoji": "👩",
