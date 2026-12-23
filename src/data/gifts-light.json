@@ -53,7 +53,8 @@
       "hogar",
       "tecnologia"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "marco-fotos"
   },
   {
     "id": "for-couple-35-70-smartbox-parejas",
@@ -99,7 +100,8 @@
       "romance",
       "escapada"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "smartbox-parejas"
   },
   {
     "id": "for-couple-70-150-caja-regalo",
@@ -147,7 +149,8 @@
       "escapada",
       "bienestar"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "caja-regalo"
   },
   {
     "id": "for-couple-70-150-escultura-pareja",
@@ -194,7 +197,8 @@
       "romance",
       "hogar"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "escultura-pareja"
   },
   {
     "id": "for-mom-under15-corazon-ganchillo",
@@ -236,7 +240,8 @@
     "bannerThemes": [
       "detalle",
       "hogar"
-    ]
+    ],
+    "concept_key": "crochet-heart-planter"
   },
   {
     "id": "for-mom-under15-set-12",
@@ -279,7 +284,8 @@
       "detalle",
       "bienestar"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "set-12"
   },
   {
     "id": "for-mom-15-35-colgante-personalizado",
@@ -320,7 +326,8 @@
     "bannerThemes": [
       "celebracion",
       "romance"
-    ]
+    ],
+    "concept_key": "colgante-personalizado"
   },
   {
     "id": "for-mom-15-35-juego-joyas",
@@ -362,7 +369,8 @@
     "bannerThemes": [
       "celebracion",
       "romance"
-    ]
+    ],
+    "concept_key": "juego-joyas"
   },
   {
     "id": "for-mom-15-35-kit-spa",
@@ -402,7 +410,8 @@
     "bannerThemes": [
       "bienestar",
       "descanso"
-    ]
+    ],
+    "concept_key": "kit-spa"
   },
   {
     "id": "for-mom-15-35-portavelas-madera",
@@ -443,7 +452,8 @@
     "bannerThemes": [
       "detalle",
       "hogar"
-    ]
+    ],
+    "concept_key": "portavelas-madera"
   },
   {
     "id": "for-mom-15-35-vela-aromatica-joya",
@@ -487,7 +497,8 @@
       "bienestar",
       "hogar"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "vela-aromatica-joya"
   },
   {
     "id": "for-mom-15-35-marco-con-foto-3d-personalizado-con-cari",
@@ -519,7 +530,8 @@
     "copy_source": "manual",
     "profiles": [
       "Para mamá"
-    ]
+    ],
+    "concept_key": "marco-con-foto-3d-personalizado-con-cari"
   },
   {
     "id": "for-mom-35-70-manta-bedsure",
@@ -562,7 +574,8 @@
     "bannerThemes": [
       "hogar",
       "descanso"
-    ]
+    ],
+    "concept_key": "manta-bedsure"
   },
   {
     "id": "for-mom-35-70-pulsera-viceroy",
@@ -606,7 +619,8 @@
       "celebracion",
       "romance"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "pulsera-viceroy"
   },
   {
     "id": "for-mom-70-150-foto-cristal",
@@ -650,7 +664,8 @@
       "familia",
       "celebracion"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "foto-cristal"
   },
   {
     "id": "for-dad-15-35-210000-lux-12-modos-de-linterna-frontal-",
@@ -680,7 +695,8 @@
       "perceived_value_level": "medio",
       "premium_level": "bajo",
       "editorial_note": "Luz manos libres para arreglos, garaje o salidas al monte: resuelve un problema concreto sin dudas de compra."
-    }
+    },
+    "concept_key": "210000-lux-12-modos-de-linterna-frontal-"
   },
   {
     "id": "for-dad-15-35-kit-cuidado",
@@ -720,7 +736,8 @@
       "detalle",
       "bienestar"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "kit-cuidado"
   },
   {
     "id": "for-dad-15-35-multiherramienta-acampar",
@@ -760,7 +777,8 @@
       "escapada",
       "aire-libre"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "multiherramienta-acampar"
   },
   {
     "id": "for-dad-15-35-termo-cafe",
@@ -801,7 +819,8 @@
       "practico",
       "trabajo"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "termo-cafe"
   },
   {
     "id": "for-dad-35-70-bosch-laser-de-lineas-cruzadas-quigo-plu",
@@ -830,7 +849,8 @@
       "perceived_value_level": "alto",
       "premium_level": "medio",
       "editorial_note": "Herramienta de marca conocida para quien hace bricolaje en casa: evita medir a ojo y se nota en el acabado."
-    }
+    },
+    "concept_key": "bosch-laser-de-lineas-cruzadas-quigo-plu"
   },
   {
     "id": "for-dad-35-70-mini-compresor",
@@ -869,7 +889,8 @@
       "practico",
       "coche"
     ],
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "mini-compresor"
   },
   {
     "id": "for-dad-70-150-caja-regalo",
@@ -912,7 +933,8 @@
       "celebracion",
       "escapada",
       "aventura"
-    ]
+    ],
+    "concept_key": "caja-regalo-70-150"
   },
   {
     "id": "for-dad-70-150-cartera-bellroy",
@@ -955,7 +977,8 @@
     "bannerThemes": [
       "practico",
       "trabajo"
-    ]
+    ],
+    "concept_key": "cartera-bellroy"
   },
   {
     "id": "for-best-friend-under15-fundas-cerveza",
@@ -1004,7 +1027,8 @@
     "bannerThemes": [
       "verbena",
       "fiesta"
-    ]
+    ],
+    "concept_key": "fundas-cerveza"
   },
   {
     "id": "for-best-friend-15-35-encendedor-zippo",
@@ -1055,7 +1079,8 @@
       "noche",
       "verbena",
       "noche-magica"
-    ]
+    ],
+    "concept_key": "encendedor-zippo"
   },
   {
     "id": "for-best-friend-35-70-juego-escape-cluebox",
@@ -1103,7 +1128,8 @@
       "juego",
       "sorpresa",
       "compartir"
-    ]
+    ],
+    "concept_key": "juego-escape-cluebox"
   },
   {
     "id": "for-best-friend-35-70-set-tablas",
@@ -1146,7 +1172,8 @@
       "hogar",
       "detalle",
       "cocina"
-    ]
+    ],
+    "concept_key": "set-tablas"
   },
   {
     "id": "for-best-friend-70-150-brasero-exterior",
@@ -1196,7 +1223,8 @@
       "noche",
       "noche-magica",
       "fiesta"
-    ]
+    ],
+    "concept_key": "brasero-exterior"
   },
   {
     "id": "for-grandparents-under15-calentador-manos",
@@ -1241,7 +1269,8 @@
       "practico",
       "bienestar",
       "invierno"
-    ]
+    ],
+    "concept_key": "calentador-manos"
   },
   {
     "id": "for-grandparents-15-35-almohadilla-cervical",
@@ -1287,7 +1316,8 @@
     "bannerThemes": [
       "bienestar",
       "descanso"
-    ]
+    ],
+    "concept_key": "almohadilla-cervical"
   },
   {
     "id": "for-grandparents-15-35-lampara-cuello",
@@ -1332,7 +1362,8 @@
       "practico",
       "hogar",
       "bricolaje"
-    ]
+    ],
+    "concept_key": "lampara-cuello"
   },
   {
     "id": "for-grandparents-70-150-caja-regalo",
@@ -1377,7 +1408,8 @@
       "escapada",
       "descanso",
       "romance"
-    ]
+    ],
+    "concept_key": "caja-regalo-escapada-rural"
   },
   {
     "id": "for-babies-under15-set-muselinas",
@@ -1418,7 +1450,8 @@
     "bannerThemes": [
       "bebe",
       "practico"
-    ]
+    ],
+    "concept_key": "muslin-set"
   },
   {
     "id": "for-babies-15-35-sophie-jirafa",
@@ -1462,7 +1495,8 @@
     "bannerThemes": [
       "bebe",
       "juego"
-    ]
+    ],
+    "concept_key": "sophie-jirafa"
   },
   {
     "id": "for-newparents-15-35-body-mama-bebe",
@@ -1510,7 +1544,8 @@
     "bannerThemes": [
       "bebe",
       "familia"
-    ]
+    ],
+    "concept_key": "newparents-15-35-body-mama-bebe"
   },
   {
     "id": "for-babies-35-70-gimnasio-actividades",
@@ -1551,7 +1586,8 @@
     "bannerThemes": [
       "bebe",
       "juego"
-    ]
+    ],
+    "concept_key": "play-gym"
   },
   {
     "id": "for-fitness-15-35-Barra-dominadas-puerta",
@@ -1610,7 +1646,8 @@
     "bannerThemes": [
       "deporte",
       "fitness"
-    ]
+    ],
+    "concept_key": "Barra-dominadas-puerta"
   },
   {
     "id": "for-newparents-35-70-vigilabebes-audio",
@@ -1648,7 +1685,8 @@
     "bannerThemes": [
       "bebe",
       "practico"
-    ]
+    ],
+    "concept_key": "newparents-35-70-vigilabebes-audio"
   },
   {
     "id": "for-kids-15-35-devir-codigo-secreto-con-imagenes",
@@ -1678,7 +1716,8 @@
       "perceived_value_level": "medio",
       "premium_level": "bajo",
       "editorial_note": "Juego de equipos con imágenes en lugar de palabras, fácil de explicar y pensado para partidas en grupo."
-    }
+    },
+    "concept_key": "devir-codigo-secreto-con-imagenes"
   },
   {
     "id": "for-kids-35-70-kit-completo",
@@ -1726,7 +1765,8 @@
       "juego",
       "aire-libre",
       "aventura"
-    ]
+    ],
+    "concept_key": "kit-completo"
   },
   {
     "id": "for-kids-35-70-zapatillas-ruedas-retractiles",
@@ -1775,7 +1815,8 @@
       "juego",
       "aire-libre",
       "deporte"
-    ]
+    ],
+    "concept_key": "zapatillas-ruedas-retractiles"
   },
   {
     "id": "for-kids-70-150-porteria-jardin",
@@ -1830,7 +1871,8 @@
       "juego",
       "aire-libre",
       "deporte"
-    ]
+    ],
+    "concept_key": "porteria-jardin"
   },
   {
     "id": "for-teens-under15-tripode-movil",
@@ -1882,7 +1924,8 @@
     "bannerThemes": [
       "tecnologia",
       "creatividad"
-    ]
+    ],
+    "concept_key": "tripode-movil"
   },
   {
     "id": "for-teens-15-35-cascos-bluetooth",
@@ -1937,7 +1980,8 @@
     "bannerThemes": [
       "tecnologia",
       "musica"
-    ]
+    ],
+    "concept_key": "cascos-bluetooth"
   },
   {
     "id": "for-teens-15-35-quizz-futbol",
@@ -1978,7 +2022,8 @@
     "bannerThemes": [
       "juego",
       "deporte"
-    ]
+    ],
+    "concept_key": "quizz-futbol"
   },
   {
     "id": "for-coworker-under15-calientatazas-usb",
@@ -2029,7 +2074,8 @@
       "practico",
       "trabajo",
       "hogar"
-    ]
+    ],
+    "concept_key": "calientatazas-usb"
   },
   {
     "id": "for-coworker-under15-soporte-movil",
@@ -2075,7 +2121,8 @@
     "bannerThemes": [
       "practico",
       "trabajo"
-    ]
+    ],
+    "concept_key": "soporte-movil"
   },
   {
     "id": "for-coworker-15-35-bialetti-tazas",
@@ -2118,7 +2165,8 @@
       "hogar",
       "cocina",
       "detalle"
-    ]
+    ],
+    "concept_key": "bialetti-tazas"
   },
   {
     "id": "for-coworker-15-35-juego-3",
@@ -2163,7 +2211,8 @@
       "hogar",
       "bienestar",
       "oficina"
-    ]
+    ],
+    "concept_key": "juego-3"
   },
   {
     "id": "for-coworker-15-35-lampara-escritorio",
@@ -2209,7 +2258,8 @@
       "practico",
       "trabajo",
       "hogar"
-    ]
+    ],
+    "concept_key": "lampara-escritorio"
   },
   {
     "id": "for-coworker-15-35-rocketbook-mini",
@@ -2252,7 +2302,8 @@
       "practico",
       "trabajo",
       "tecnologia"
-    ]
+    ],
+    "concept_key": "rocketbook-mini"
   },
   {
     "id": "for-petowner-under15-cepillo-vapor",
@@ -2291,7 +2342,8 @@
     "bannerThemes": [
       "mascotas",
       "practico"
-    ]
+    ],
+    "concept_key": "steam-brush"
   },
   {
     "id": "for-petowner-15-35-cama-impermeable",
@@ -2336,7 +2388,8 @@
     "bannerThemes": [
       "mascotas",
       "practico"
-    ]
+    ],
+    "concept_key": "washable-bed"
   },
   {
     "id": "for-petowner-15-35-alfombrilla-refrescante",
@@ -2397,7 +2450,8 @@
       "mascotas",
       "bienestar",
       "verano"
-    ]
+    ],
+    "concept_key": "cooling-mat"
   },
   {
     "id": "for-petowner-15-35-chaleco-refrescante-perros",
@@ -2459,7 +2513,8 @@
       "mascotas",
       "aire-libre",
       "verano"
-    ]
+    ],
+    "concept_key": "cooling-vest"
   },
   {
     "id": "for-petowner-15-35-piscina-perros",
@@ -2522,7 +2577,8 @@
       "mascotas",
       "aire-libre",
       "verano"
-    ]
+    ],
+    "concept_key": "foldable-pool"
   },
   {
     "id": "for-petowner-under15-cuenco-plegable",
@@ -2591,7 +2647,8 @@
       "aire-libre",
       "verano",
       "practico"
-    ]
+    ],
+    "concept_key": "foldable-bowls"
   },
   {
     "id": "for-grandparents-under15-plantillas-gel",
@@ -2659,7 +2716,8 @@
       "verano",
       "practico",
       "deporte"
-    ]
+    ],
+    "concept_key": "plantillas-gel"
   },
   {
     "id": "for-gamers-35-70-fc26-ps5",
@@ -2712,7 +2770,8 @@
     "bannerThemes": [
       "juego",
       "gaming"
-    ]
+    ],
+    "concept_key": "fc26-ps5"
   },
   {
     "id": "for-gamers-35-70-microfono-tonor",
@@ -2771,7 +2830,8 @@
     "bannerThemes": [
       "tecnologia",
       "gaming"
-    ]
+    ],
+    "concept_key": "microfono-tonor"
   },
   {
     "id": "for-techies-15-35-barra-luz",
@@ -2820,7 +2880,8 @@
       "tecnologia",
       "gaming",
       "trabajo"
-    ]
+    ],
+    "concept_key": "barra-luz"
   },
   {
     "id": "for-techies-15-35-teclado-plegable",
@@ -2867,7 +2928,8 @@
       "tecnologia",
       "trabajo",
       "viaje"
-    ]
+    ],
+    "concept_key": "teclado-plegable"
   },
   {
     "id": "for-techies-35-70-altavoz-bluetooth",
@@ -2916,7 +2978,8 @@
       "musica",
       "fiesta",
       "verbena"
-    ]
+    ],
+    "concept_key": "altavoz-bluetooth"
   },
   {
     "id": "for-techies-35-70-camara-web",
@@ -2971,7 +3034,8 @@
     "bannerThemes": [
       "tecnologia",
       "trabajo"
-    ]
+    ],
+    "concept_key": "camara-web"
   },
   {
     "id": "for-techies-70-150-barra-sonido",
@@ -3023,7 +3087,8 @@
       "tecnologia",
       "hogar",
       "musica"
-    ]
+    ],
+    "concept_key": "barra-sonido"
   },
   {
     "id": "for-fitness-under15-gorra-upf50",
@@ -3077,7 +3142,8 @@
       "deporte",
       "aire-libre",
       "viaje"
-    ]
+    ],
+    "concept_key": "gorra-upf50"
   },
   {
     "id": "for-fitness-35-70-bolos-finlandeses",
@@ -3127,7 +3193,8 @@
       "aire-libre",
       "fiesta",
       "verbena"
-    ]
+    ],
+    "concept_key": "bolos-finlandeses"
   },
   {
     "id": "for-fitness-35-70-camiseta-seleccion",
@@ -3178,7 +3245,8 @@
       "deporte",
       "fiesta",
       "celebracion"
-    ]
+    ],
+    "concept_key": "camiseta-seleccion"
   },
   {
     "id": "for-fitness-35-70-reloj-inteligente",
@@ -3222,7 +3290,8 @@
       "deporte",
       "tecnologia",
       "practico"
-    ]
+    ],
+    "concept_key": "reloj-inteligente"
   },
   {
     "id": "for-fitness-70-150-camara-deportiva",
@@ -3272,7 +3341,8 @@
       "deporte",
       "aventura",
       "tecnologia"
-    ]
+    ],
+    "concept_key": "camara-deportiva"
   },
   {
     "id": "for-eco-friendly-15-35-filtro-infusor",
@@ -3324,7 +3394,8 @@
     "bannerThemes": [
       "cocina",
       "bienestar"
-    ]
+    ],
+    "concept_key": "eco-friendly-15-35-filtro-infusor"
   },
   {
     "id": "for-eco-friendly-15-35-germinador-semillas",
@@ -3374,7 +3445,8 @@
       "cocina",
       "bienestar",
       "hogar"
-    ]
+    ],
+    "concept_key": "eco-friendly-15-35-germinador-semillas"
   },
   {
     "id": "for-selfcare-35-70-almohada-cervical",
@@ -3424,7 +3496,8 @@
     "bannerThemes": [
       "bienestar",
       "descanso"
-    ]
+    ],
+    "concept_key": "cervical-pillow"
   },
   {
     "id": "for-selfcare-35-70-masajeador-ojos",
@@ -3466,7 +3539,8 @@
     "bannerThemes": [
       "bienestar",
       "descanso"
-    ]
+    ],
+    "concept_key": "eye-massager"
   },
   {
     "id": "for-selfcare-35-70-respaldo-lectura",
@@ -3515,7 +3589,8 @@
     "bannerThemes": [
       "hogar",
       "descanso"
-    ]
+    ],
+    "concept_key": "reading-pillow"
   },
   {
     "id": "for-traveler-15-35-almohada-viaje",
@@ -3561,7 +3636,8 @@
     "bannerThemes": [
       "viaje",
       "descanso"
-    ]
+    ],
+    "concept_key": "almohada-viaje"
   },
   {
     "id": "for-traveler-15-35-lavadora-viaje",
@@ -3606,7 +3682,8 @@
     "bannerThemes": [
       "viaje",
       "practico"
-    ]
+    ],
+    "concept_key": "lavadora-viaje"
   },
   {
     "id": "for-traveler-15-35-set-7",
@@ -3650,7 +3727,8 @@
     "bannerThemes": [
       "viaje",
       "practico"
-    ]
+    ],
+    "concept_key": "set-7"
   },
   {
     "id": "for-traveler-35-70-termo-stanley",
@@ -3677,7 +3755,8 @@
       "perceived_value_level": "alto",
       "premium_level": "bajo",
       "editorial_note": "Termo clásico para llevar café y bebidas calientes en viajes y uso diario"
-    }
+    },
+    "concept_key": "termo-stanley"
   },
   {
     "id": "for-traveler-70-150-osprey-fairview",
@@ -3726,7 +3805,8 @@
     "bannerThemes": [
       "viaje",
       "practico"
-    ]
+    ],
+    "concept_key": "osprey-fairview"
   },
   {
     "id": "for-cooks-35-70-raclette-grill",
@@ -3776,7 +3856,8 @@
       "cocina",
       "hogar",
       "fiesta"
-    ]
+    ],
+    "concept_key": "raclette-grill"
   },
   {
     "id": "for-creative-persons-under15-bloc-papel",
@@ -3816,7 +3897,8 @@
     "bannerThemes": [
       "creatividad",
       "detalle"
-    ]
+    ],
+    "concept_key": "bloc-papel"
   },
   {
     "id": "for-readers-under15-gafas-perezosas",
@@ -3863,7 +3945,8 @@
     "bannerThemes": [
       "lectura",
       "descanso"
-    ]
+    ],
+    "concept_key": "reading-glasses"
   },
   {
     "id": "for-creative-persons-15-35-kit-caligrafia",
@@ -3902,7 +3985,8 @@
     "bannerThemes": [
       "creatividad",
       "detalle"
-    ]
+    ],
+    "concept_key": "kit-caligrafia"
   },
   {
     "id": "for-readers-15-35-atril-rotacion",
@@ -3943,7 +4027,8 @@
       "lectura",
       "practico",
       "hogar"
-    ]
+    ],
+    "concept_key": "bamboo-stand"
   },
   {
     "id": "for-readers-15-35-sujeta-libros",
@@ -3983,7 +4068,8 @@
     "bannerThemes": [
       "hogar",
       "lectura"
-    ]
+    ],
+    "concept_key": "bookends"
   },
   {
     "id": "for-creative-persons-70-150-camara-digital-4k",
@@ -4039,7 +4125,8 @@
       "tecnologia",
       "creatividad",
       "viaje"
-    ]
+    ],
+    "concept_key": "camara-digital-4k"
   },
   {
     "id": "for-someone-who-has-everything-under15-convierte-caos",
@@ -4079,7 +4166,8 @@
     "bannerThemes": [
       "practico",
       "hogar"
-    ]
+    ],
+    "concept_key": "convierte-caos"
   },
   {
     "id": "for-invisible-friend-under15-calcetines-artisticos",
@@ -4119,7 +4207,8 @@
     "bannerThemes": [
       "detalle",
       "sorpresa"
-    ]
+    ],
+    "concept_key": "calcetines-artisticos"
   },
   {
     "id": "for-invisible-friend-under15-esponja-scrub",
@@ -4160,7 +4249,8 @@
       "detalle",
       "practico",
       "hogar"
-    ]
+    ],
+    "concept_key": "esponja-scrub"
   },
   {
     "id": "for-celebration-15-35-caja-degustacion-frutos-secos",
@@ -4209,7 +4299,8 @@
     "bannerThemes": [
       "gastronomia",
       "detalle"
-    ]
+    ],
+    "concept_key": "caja-degustacion-frutos-secos"
   },
   {
     "id": "for-celebration-15-35-farolillos-voladores",
@@ -4261,7 +4352,8 @@
       "noche",
       "sorpresa"
     ],
-    "copy_source": "manual"
+    "copy_source": "manual",
+    "concept_key": "farolillos-voladores"
   },
   {
     "id": "for-celebration-15-35-japan-box",
@@ -4311,7 +4403,8 @@
       "sorpresa",
       "detalle",
       "gastronomia"
-    ]
+    ],
+    "concept_key": "japan-box"
   },
   {
     "id": "for-celebration-15-35-juego-guatafac",
@@ -4363,7 +4456,8 @@
     "bannerThemes": [
       "juego",
       "noche"
-    ]
+    ],
+    "concept_key": "juego-guatafac"
   },
   {
     "id": "for-celebration-15-35-maquina-burbujas",
@@ -4408,7 +4502,8 @@
     "bannerThemes": [
       "juego",
       "aire-libre"
-    ]
+    ],
+    "concept_key": "maquina-burbujas"
   },
   {
     "id": "for-celebration-15-35-palomitera-taurus",
@@ -4457,7 +4552,8 @@
     "bannerThemes": [
       "cocina",
       "hogar"
-    ]
+    ],
+    "concept_key": "palomitera-taurus"
   },
   {
     "id": "for-celebration-15-35-throw-throw-avocado",
@@ -4502,7 +4598,8 @@
     "bannerThemes": [
       "juego",
       "compartir"
-    ]
+    ],
+    "concept_key": "throw-throw-avocado"
   },
   {
     "id": "for-celebration-35-70-karaoke-portatil",
@@ -4545,7 +4642,8 @@
     "bannerThemes": [
       "fiesta",
       "noche"
-    ]
+    ],
+    "concept_key": "karaoke-portatil"
   },
   {
     "id": "for-celebration-35-70-maquina-fuegos",
@@ -4596,7 +4694,8 @@
       "verbena",
       "noche-magica",
       "fiesta"
-    ]
+    ],
+    "concept_key": "maquina-fuegos"
   },
   {
     "id": "new-home-15-35-velas-aromaticas",
@@ -4636,7 +4735,8 @@
     "bannerThemes": [
       "hogar",
       "bienestar"
-    ]
+    ],
+    "concept_key": "new-home-15-35-velas-aromaticas"
   },
   {
     "id": "new-home-35-70-mesa-auxiliar",
@@ -4690,7 +4790,8 @@
       "hogar",
       "practico",
       "tecnologia"
-    ]
+    ],
+    "concept_key": "new-home-35-70-mesa-auxiliar"
   },
   {
     "id": "farewell-15-35-caja-chocolates",
@@ -4734,7 +4835,8 @@
       "detalle",
       "celebracion",
       "despedida"
-    ]
+    ],
+    "concept_key": "farewell-15-35-caja-chocolates"
   },
   {
     "id": "for-sinocasionespecial-under15-vela-aromatica",
@@ -4781,7 +4883,8 @@
       "hogar",
       "bienestar",
       "detalle"
-    ]
+    ],
+    "concept_key": "sinocasionespecial-under15-vela-aromatica"
   },
   {
     "id": "just-because-15-35-germinador-microgreens",
@@ -4830,7 +4933,8 @@
       "cocina",
       "bienestar",
       "hogar"
-    ]
+    ],
+    "concept_key": "just-because-15-35-germinador-microgreens"
   },
   {
     "id": "for-grandparents-15-35-humidificador-ultrasonico",
@@ -4889,7 +4993,8 @@
       "hogar",
       "bienestar",
       "verano"
-    ]
+    ],
+    "concept_key": "humidificador-ultrasonico"
   },
   {
     "id": "basicos-utiles-under15-comprobador-pilas-digital",
@@ -4949,7 +5054,8 @@
     "bannerThemes": [
       "practico",
       "hogar"
-    ]
+    ],
+    "concept_key": "basicos-utiles-under15-comprobador-pilas-digital"
   },
   {
     "id": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico",
@@ -4979,7 +5085,8 @@
       "premium_level": "bajo",
       "editorial_note": "Pequeño detalle de cocina que resuelve el tarro que no se abre."
     },
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico"
   },
   {
     "id": "basicos-utiles-15-35-comprobador-enchufes",
@@ -5031,7 +5138,8 @@
       "practico",
       "hogar",
       "bricolaje"
-    ]
+    ],
+    "concept_key": "basicos-utiles-15-35-comprobador-enchufes"
   },
   {
     "id": "basicos-utiles-15-35-organizador-antideslizante",
@@ -5078,7 +5186,8 @@
       "practico",
       "hogar",
       "viaje"
-    ]
+    ],
+    "concept_key": "basicos-utiles-15-35-organizador-antideslizante"
   },
   {
     "id": "basicos-utiles-15-35-quitapelusas-electrico",
@@ -5117,7 +5226,8 @@
     "bannerThemes": [
       "practico",
       "hogar"
-    ]
+    ],
+    "concept_key": "basicos-utiles-15-35-quitapelusas-electrico"
   },
   {
     "id": "for-celebration-15-35-nevera-portatil",
@@ -5172,7 +5282,8 @@
       "aire-libre",
       "aventura",
       "fiesta"
-    ]
+    ],
+    "concept_key": "nevera-portatil"
   },
   {
     "id": "for-best-friend-15-35-velas-perfumadas",
@@ -5227,7 +5338,8 @@
       "hogar",
       "bienestar",
       "relax"
-    ]
+    ],
+    "concept_key": "velas-perfumadas"
   },
   {
     "id": "for-selfcare-15-35-gafas-sol-polarizadas",
@@ -5282,7 +5394,8 @@
       "aire-libre",
       "playa",
       "moda"
-    ]
+    ],
+    "concept_key": "polarized-sunglasses"
   },
   {
     "id": "for-newparents-15-35-toldo-carrito",
@@ -5339,7 +5452,8 @@
       "bebe",
       "practico",
       "verano"
-    ]
+    ],
+    "concept_key": "newparents-15-35-toldo-carrito"
   },
   {
     "id": "basicos-utiles-15-35-parasol-coche",
@@ -5388,7 +5502,8 @@
       "practico",
       "viaje",
       "verano"
-    ]
+    ],
+    "concept_key": "basicos-utiles-15-35-parasol-coche"
   },
   {
     "id": "for-grandparents-70-150-climatizador-evaporativo",
@@ -5443,7 +5558,8 @@
       "hogar",
       "bienestar",
       "verano"
-    ]
+    ],
+    "concept_key": "climatizador-evaporativo"
   },
   {
     "id": "new-home-15-35-cortinas-opacas",
@@ -5494,7 +5610,8 @@
       "hogar",
       "decoracion",
       "verano"
-    ]
+    ],
+    "concept_key": "new-home-15-35-cortinas-opacas"
   },
   {
     "id": "for-sinocasionespecial-under15-sombrero-uv",
@@ -5553,7 +5670,8 @@
       "viaje",
       "aire-libre",
       "deporte"
-    ]
+    ],
+    "concept_key": "sinocasionespecial-under15-sombrero-uv"
   },
   {
     "id": "for-traveler-15-35-bolsa-termica",
@@ -5607,7 +5725,8 @@
       "aire-libre",
       "practico",
       "verano"
-    ]
+    ],
+    "concept_key": "bolsa-termica"
   },
   {
     "id": "for-fitness-under15-toalla-microfibra",
@@ -5666,7 +5785,8 @@
       "escapada",
       "playa",
       "verano"
-    ]
+    ],
+    "concept_key": "toalla-microfibra"
   },
   {
     "id": "for-fitness-under15-calcetines-transpirables",
@@ -5718,7 +5838,8 @@
       "practico",
       "bienestar",
       "verano"
-    ]
+    ],
+    "concept_key": "calcetines-transpirables"
   },
   {
     "id": "for-grandparents-35-70-ventilador-camping",
@@ -5774,7 +5895,8 @@
       "viaje",
       "hogar",
       "practico"
-    ]
+    ],
+    "concept_key": "ventilador-camping"
   },
   {
     "id": "for-selfcare-35-70-sabana-bajera-bambu",
@@ -5838,7 +5960,8 @@
       "hogar",
       "descanso",
       "bienestar"
-    ]
+    ],
+    "concept_key": "bamboo-sheet"
   },
   {
     "id": "for-selfcare-35-70-manta-refrescante",
@@ -5905,7 +6028,8 @@
       "descanso",
       "bienestar",
       "viaje"
-    ]
+    ],
+    "concept_key": "cooling-blanket"
   },
   {
     "id": "for-sinocasionespecial-15-35-sombrilla-proteccion-uv",
@@ -5967,7 +6091,8 @@
       "viaje",
       "aire-libre",
       "practico"
-    ]
+    ],
+    "concept_key": "sinocasionespecial-15-35-sombrilla-proteccion-uv"
   },
   {
     "id": "for-grandparents-15-35-sombrilla-uv-encaje",
@@ -6037,7 +6162,8 @@
       "aire-libre",
       "viaje",
       "practico"
-    ]
+    ],
+    "concept_key": "sombrilla-uv-encaje"
   },
   {
     "id": "new-home-15-35-estores-opacos",
@@ -6104,7 +6230,8 @@
       "descanso",
       "verano",
       "viaje"
-    ]
+    ],
+    "concept_key": "new-home-15-35-estores-opacos"
   },
   {
     "id": "for-traveler-70-150-nevera-electrica",
@@ -6168,7 +6295,8 @@
       "coche",
       "tecnologia",
       "practico"
-    ]
+    ],
+    "concept_key": "nevera-electrica"
   },
   {
     "id": "for-traveler-15-35-funda-volante",
@@ -6230,7 +6358,8 @@
       "conduccion",
       "verano",
       "practico"
-    ]
+    ],
+    "concept_key": "funda-volante"
   },
   {
     "id": "for-sinocasionespecial-15-35-cargador-solar-portatil",
@@ -6295,7 +6424,8 @@
       "verano",
       "practico",
       "emergencia"
-    ]
+    ],
+    "concept_key": "sinocasionespecial-15-35-cargador-solar-portatil"
   },
   {
     "id": "for-babies-15-35-alfombra-bebe",
@@ -6350,7 +6480,8 @@
       "hogar",
       "practico",
       "juego"
-    ]
+    ],
+    "concept_key": "activity-mat"
   },
   {
     "id": "new-home-15-35-red-sombra",
@@ -6416,7 +6547,8 @@
       "viaje",
       "aire-libre",
       "practico"
-    ]
+    ],
+    "concept_key": "new-home-15-35-red-sombra"
   },
   {
     "id": "for-selfcare-15-35-colchoneta-bambu",
@@ -6478,7 +6610,8 @@
       "verano",
       "viaje",
       "practico"
-    ]
+    ],
+    "concept_key": "bamboo-mat"
   },
   {
     "id": "for-selfcare-0-15-parches-gel",
@@ -6543,7 +6676,8 @@
       "practico",
       "hogar",
       "viaje"
-    ]
+    ],
+    "concept_key": "cooling-gel-patches"
   },
   {
     "id": "for-fitness-0-15-toallas-enfriamiento",
@@ -6605,7 +6739,8 @@
       "verano",
       "aire-libre",
       "practico"
-    ]
+    ],
+    "concept_key": "toallas-enfriamiento"
   },
   {
     "id": "for-fitness-0-15-diadema-enfriamiento",
@@ -6666,7 +6801,8 @@
       "verano",
       "aire-libre",
       "practico"
-    ]
+    ],
+    "concept_key": "diadema-enfriamiento"
   },
   {
     "id": "for-fitness-0-15-pulsera-enfriamiento",
@@ -6728,7 +6864,8 @@
       "aire-libre",
       "practico",
       "tecnologia"
-    ]
+    ],
+    "concept_key": "pulsera-enfriamiento"
   },
   {
     "id": "new-home-15-35-tira-led-ambilight",
@@ -6770,7 +6907,8 @@
     "bannerThemes": [
       "hogar",
       "bienestar"
-    ]
+    ],
+    "concept_key": "new-home-15-35-tira-led-ambilight"
   },
   {
     "id": "for-someone-who-has-everything-15-35-secador-de-zapatos",
@@ -6805,7 +6943,8 @@
       "regalo original",
       "lluvia"
     ],
-    "copy_source": "manual"
+    "copy_source": "manual",
+    "concept_key": "secador-de-zapatos"
   },
   {
     "id": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa",
@@ -6836,7 +6975,8 @@
       "premium_level": "bajo",
       "editorial_note": "Dos luces de lectura con clip para leer en la cama sin molestar y llevar en la maleta."
     },
-    "copy_source": "template"
+    "copy_source": "template",
+    "concept_key": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa"
   },
   {
     "id": "for-creative-persons-35-70-prensa-para-flores-secas-grande",
@@ -6866,6 +7006,7 @@
       "perceived_value_level": "medio",
       "premium_level": "bajo",
       "editorial_note": "Afición tranquila para quien disfruta de manualidades y naturaleza, con un resultado decorativo que se queda en casa."
-    }
+    },
+    "concept_key": "prensa-para-flores-secas-grande"
   }
 ]

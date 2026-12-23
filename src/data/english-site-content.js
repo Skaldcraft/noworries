@@ -152,7 +152,7 @@ export const ENGLISH_PROFILES = {
     productIds: [
       'en-baby-under15-muslin-set',
       'en-baby-15-35-activity-mat',
-      'en-baby-15-35-stroller-shade',
+      'en-baby-15-35-universal-stroller-shade',
       'en-baby-35-70-play-gym',
       'en-baby-35-70-baby-monitor',
     ],

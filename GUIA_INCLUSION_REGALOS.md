@@ -1,32 +1,68 @@
-# Guía rápida: inclusión de regalos y guías
+# Guía rápida: inclusión de regalos y guías (ES + EN)
 
-## 1. Añadir un regalo a un perfil (catálogo)
+## 1. Añadir un regalo a un perfil (catálogo) — comando unificado
 
-### Flujo recomendado (un solo comando)
+Un solo comando para ambos mercados; el ASIN es **específico de cada mercado** y la idea compartida se identifica con `concept_key`:
 
 ```bash
-node tools/add-profile-product.mjs --asin B0XXXX --profile cocinillas --range 15-35 --image /images/producto.webp --amazon-title "Título de Amazon" --amazon-desc "Descripción de Amazon"
+# Español (amazon.es)
+npm run gift:add -- --locale es --asin B0XXXX --profile cocinillas --range 15-35 \
+  --image /images/producto.webp --amazon-title "Título de Amazon" --amazon-desc "Descripción de Amazon" \
+  --concept acero-espuma-limpieza
+
+# Inglés (amazon.com / Canadá, fase pre-afiliado)
+npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
+  --image /images/producto.webp --amazon-title "Amazon title" --amazon-desc "Amazon description" \
+  --concept crochet-heart-planter
 ```
 
+`npm run profile:add` y `node tools/add-profile-product.mjs` siguen funcionando como alias de `gift:add --locale es`.
+
 Esto:
-1. Crea la ficha en `secondary-gifts-es.json`, autoinfiriendo `gift_type`, `use_contexts` y niveles de clasificación a partir de la descripción, el título, el perfil y el rango (los flags `--type`, `--contexts`, `--effort`, `--risk`, `--novelty`, `--practicality`, `--value`, `--premium`, `--note` quedan como sobrescritura opcional).
-2. La promueve al escaparate (`manage.js promote`).
-3. Genera el copy automáticamente solo para ese producto (`copy:enrich`, con Ollama `qwen3:4b`).
+1. Crea la ficha autoinfiriendo `gift_type`, `use_contexts` y niveles de clasificación a partir de `--amazon-desc`, `--amazon-title`, `--profile` y `--range` (los flags `--type`, `--contexts`, `--effort`, `--risk`, `--novelty`, `--practicality`, `--value`, `--premium`, `--note` quedan como sobrescritura opcional). Normaliza el título y la ruta de imagen, y marca `concept_key`.
+2. **En ES:** crea la entrada en `secondary-gifts-es.json`, la promueve al escaparate (`manage.js promote`) y genera el copy con Ollama `qwen3:4b` (`copy:enrich`). Con `--draft` genera un borrador en `copy-drafts-es.json` en lugar de publicar directamente.
+3. **En EN:** añade la ficha a `src/data/english-gifts.json` con `copy_status: "pending"` (invisible en la web) y `copy_source: "manual"`. Después genera el borrador de copy con `copy:draft`, lo revisas y lo publicas con `copy:apply`. Nunca escribe copy publicado sin revisión explícita, ni sobrescribe `manual` sin `--force`.
+4. Con `--dry-run` imprime la ficha sin escribir nada. Con `--no-copy` salta la generación de copy.
 
 > **Importante:** promover un regalo **no elimina** los regalos anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último promovido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. Solo se mueven al almacén los productos retirados explícitamente con `node manage.js demote`.
 
 ### Campos clave
-- `--profile`: id de perfil (ej. `cocinillas`, `viajeros`, `mama`).
+- `--locale`: `es` (por defecto) o `en`.
+- `--concept`: clave estable de la idea de regalo para emparejar ES ↔ EN aunque el ASIN sea distinto (`concept_key`). Si se omite, se infiere del id/título/perfil/rango.
+- `--profile`: id de perfil (`cocinillas`, `viajeros`, `mama` en ES; `mom`, `pet-lovers`, `book-lovers`, `wellness-self-care`, `baby-shower-new-parents` en EN).
 - `--range`: `under15`, `15-35`, `35-70`, `70-150`.
 - `--amazon-title`: se optimiza automáticamente (primera cláusula, ≤65 caracteres).
 - `--title`: fuerza un título final si no quieres optimización automática.
-- `--amazon-desc`: obligatorio; se usa tanto para autoinferir la clasificación como para generar un copy más concreto y variado.
+- `--amazon-desc`: obligatorio; se usa para autoinferir la clasificación y generar un copy más concreto y variado.
 
 ### Validar
 ```bash
 npm run validate:titles
+npm run validate:data
+npm run check:english-copy   # solo catálogo EN
 npm run check:health
 ```
+
+---
+
+## 1b. Coordinar ES y EN (conceptos, pendientes y enlaces publicados)
+
+```bash
+npm run gift:pending                        # conceptos en ambos / solo ES / solo EN, copy pendiente y borradores
+npm run gift:pending -- --concept crochet-heart-planter
+npm run gift:pending -- --links --locale en
+
+# Revisión mensual de enlaces de Amazon (misma sesión, por locale)
+node tools/review-links.mjs --locale es
+node tools/review-links.mjs --locale en
+node tools/review-links.mjs --locale en ok --batch
+node tools/review-links.mjs --locale en gone B0XXXX --note "Ya no está" --replaced-by <id-nuevo>
+node tools/review-links.mjs --locale en report
+```
+
+- `review-links` imprime URLs **sin etiqueta de afiliado** para no generar clics propios; `ok|gone|changed` escribe `link_check` en el catálogo del locale y `gone`/`changed` oculta el regalo en la web hasta sustituirlo.
+- `check-images` y `validate-data` cubren ya `english-gifts.json` además del catálogo ES.
+- En EN, los enlaces son directos a `www.amazon.com` mientras no haya tags US/CA configurados (`VITE_US_AFFILIATE_TAG` / `VITE_CA_AFFILIATE_TAG`): nunca aparecen `amazon.es` ni `skaldcraft-21`.
 
 ---
 
@@ -47,7 +83,7 @@ Las guías viven como JSON en `src/data/guides/<slug>.json` (cargadas por `src/d
 ### Productos en la guía
 - Cada ítem de una sección `products` referencia un producto por `id` en `items` y puede añadir texto propio (`note`, `title`, `badge`, `bestFor`, `notFor`, `context`, etc.).
 - Los productos deben existir en el **catálogo** (`gifts.json`) o en **`src/data/guide-gifts.json`** (regalos exclusivos de guías / transitorios).
-- `guide-gifts.json`: entradas con `pending_catalog: true` son transitorias (pendientes de pasar al catálogo con `profile:add` y de actualizar el id en la guía). Evita reutilizar el mismo id varias veces en una misma guía (la validación lo marca como error).
+- `guide-gifts.json`: entradas con `pending_catalog: true` son transitorias (pendientes de pasar al catálogo con `gift:add --locale es` y de actualizar el id en la guía). Evita reutilizar el mismo id varias veces en una misma guía (la validación lo marca como error).
 
 ### Validar
 ```bash
@@ -59,7 +95,10 @@ npm run build
 
 ## 3. Copy: cómo funciona
 
-- `copy:enrich` genera copy **solo si falta o es débil**. Es el flujo normal y es lo que llama `profile:add` al dar de alta un regalo:
+Todos los textos se generan con Ollama local (`http://localhost:11434`, modelo fijo `qwen3:4b`, sin fallback ni selección automática; configurable con `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`, `OLLAMA_DEBUG=1`). Si el modelo no está disponible, el comando informa del error y no escribe nada.
+
+### Español (flujo automático, como hasta ahora)
+- `copy:enrich` genera copy **solo si falta o es débil**. Es el flujo normal y es lo que llama `gift:add --locale es`:
   ```bash
   npm run copy:enrich                   # todos los que falten
   npm run copy:enrich -- --asin B0XXXX  # uno concreto
@@ -69,10 +108,28 @@ npm run build
   node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX  # ver el texto propuesto sin escribir
   node tools/rewrite-gifts-copy.js --asin=B0XXXX            # aplicar copy + SEO de ese regalo
   ```
-  Requiere Ollama local (`http://localhost:11434`, modelo fijo `qwen3:4b`, sin fallback; configurable con `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`); si la IA falla, se usa la plantilla de respaldo. Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Es además el único generador de `src/data/gift-seo.json`.
+  Si la IA falla, se usa la plantilla de respaldo. Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Es además el único generador de `src/data/gift-seo.json`.
 - **No ejecutar `rewrite-gifts-copy.js` sin filtros**: por defecto procesa todos los regalos sin entrada SEO (hoy, los 140). `--force` rehace también los que ya tienen SEO y sobrescribe el copy `manual`. La regeneración global se hace solo de forma intencional.
-- `profile:add` exige `amazon_description`: con ella, la clasificación se autoinfiere y el copy resulta más concreto y variado.
 - Para productos antiguos sin descripción, se usa `product_name` + perfil + rango (más genérico).
+
+### Inglés (borrador revisable; nunca auto-publica)
+```bash
+# 1. Ver la propuesta sin escribir nada
+npm run copy:draft -- --locale en --asin B0XXXX --dry-run
+
+# 2. Guardar el borrador validado en src/data/copy-drafts-en.json (catálogo intacto)
+npm run copy:draft -- --locale en --asin B0XXXX
+
+# 3. Revisar/editar el JSON de borrador y decidir:
+npm run copy:apply -- --locale en --asin B0XXXX           # publica como copy_source: 'ai'
+npm run copy:apply -- --locale en --asin B0XXXX --reject  # descarta; catálogo intacto
+# Si el regalo ya tenía copy manual y quieres sustituirlo deliberadamente:
+npm run copy:apply -- --locale en --asin B0XXXX --force
+```
+
+- El borrador EN se redacta **en inglés original** a partir de la descripción del producto EN (nunca traduciendo el copy ES) y se valida contra `src/lib/english-copy-rules.mjs`: 70-95 palabras en `justification`, 55-72 en `why_it_works`, sin frases genéricas, exclamaciones, cifras ni afirmaciones no verificables.
+- Al aplicarlo, se elimina `copy_status: "pending"` y el regalo pasa a estar visible en la web. El generador de plantillas ES **no toca** el catálogo EN (`copy_source: 'manual' | 'ai'`).
+- Comprueba siempre el resultado con `npm run check:english-copy`.
 
 ### Reglas que cumple automáticamente
 - No repite el título literal.
@@ -86,45 +143,58 @@ npm run build
 
 - Sube directamente archivos `.webp` optimizados en `public/images`.
 - Si no hay `-320.webp`, `GiftCard` usará la imagen principal como fallback.
+- `npm run check:images` comprueba las imágenes de los 4 catálogos (`gifts.json`, `secondary-gifts-es.json`, `guide-gifts.json`, `english-gifts.json`).
 
 ---
 
 ## 5. Evitar errores comunes
 
-- **Duplicados**: los scripts validan por `id` y `asin`.
+- **Duplicados**: los scripts validan por `id` y `asin`, **dentro de cada locale**. El mismo `concept_key` en ES y EN es esperado y deseable; no reutilices el mismo ASIN en ambos mercados salvo confirmación.
 - **Imágenes**: verifica que existan en `public/images`.
 - **No mezclar fuentes**:
-  - Perfiles/catálogo → `gifts.json` (vía `profile:add`)
+  - Perfiles/catálogo ES → `gifts.json` (vía `gift:add --locale es`)
+  - Catálogo EN → `src/data/english-gifts.json` (vía `gift:add --locale en` + `copy:draft`/`copy:apply`)
   - Exclusivos/transitorios de guía → `src/data/guide-gifts.json`
   - Contenido y estructura de guía → `src/data/guides/<slug>.json`
 - **Validación dirigida** (no toda la web):
   ```bash
   npm run validate:titles
   npm run validate:data
+  npm run check:english-copy
+  npm run check:images
+  npm run check:links
   npm run check:health
   npm run build
   ```
-- **No ejecutar `rewrite-gifts-copy.js` sin `--asin`** salvo que quieras regenerar todo el catálogo de forma intencional.
+- **No ejecutar `rewrite-gifts-copy.js` sin `--asin`** salvo que quieras regenerar todo el catálogo ES de forma intencional.
 
 ---
 
 ## 6. Comandos rápidos
 
 ```bash
-# Regalo de perfil/catálogo
-node tools/add-profile-product.mjs --asin B0XXXX --profile cocinillas --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..."
+# Alta de regalo (ES o EN; mismos inputs, autoinferencia y concept_key)
+npm run gift:add -- --locale es --asin B0XXXX --profile cocinillas --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..." --concept <clave>
+npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..." --concept <clave>
 
-# Copy (flujo normal)
-npm run copy:enrich
-npm run copy:enrich -- --asin B0XXXX
+# Copia y revisión
+npm run copy:enrich -- --asin B0XXXX                       # ES, automático
+npm run copy:draft -- --locale en --asin B0YYYY --dry-run  # EN, ver propuesta
+npm run copy:draft -- --locale en --asin B0YYYY            # EN, guardar borrador
+npm run copy:apply -- --locale en --asin B0YYYY            # EN, publicar tras revisión
+node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX   # ES, reescribir + SEO
 
-# Reescribir el copy y el SEO de un regalo puntual
-node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX
-node tools/rewrite-gifts-copy.js --asin=B0XXXX
+# Panorama ES + EN y revisión mensual de enlaces
+npm run gift:pending
+node tools/review-links.mjs --locale es
+node tools/review-links.mjs --locale en
 
 # Validación
 npm run validate:titles
 npm run validate:data
+npm run check:english-copy
+npm run check:images
+npm run check:links
 npm run check:health
 npm run build
 ```

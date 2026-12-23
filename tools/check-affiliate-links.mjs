@@ -1,30 +1,10 @@
-#!/usr/bin/env node
-/**
- * Comprueba que todo enlace a Amazon del proyecto lleva la etiqueta de afiliado (y por tanto da comisión).
- *
- *   node tools/check-affiliate-links.mjs     revisa el código y los datos, sin hacer ninguna petición a Amazon
- *
- * Por diseño NO abre ni sigue enlaces de Amazon: las condiciones de uso de Amazon prohíben los robots y la
- * extracción automática de datos, y las normas del programa de afiliados prohíben abrir páginas de Amazon de
- * forma artificial. Los enlaces cortos (amzn.to) en código o documentación se comprueban una vez a mano: se
- * abren en el navegador y se mira que la URL final lleve tag=skaldcraft-21. En los datos de producto
- * (gifts.json, guide-gifts.json, secondary-gifts-es.json) se rechazan directamente.
- *
- * Etiqueta esperada: skaldcraft-21 (se cambia con la variable de entorno AMAZON_TAG).
- * Sale con código 1 si hay enlaces sin etiqueta, con otra etiqueta, un PARTNER_TAG distinto o un enlace corto
- * en datos de producto.
- *
- * Qué revisa, en src/, public/, tools/ y los .js de la raíz:
- *   - Cualquier URL de amazon.* o amzn.to/amzn.eu escrita en código, JSON, HTML o Markdown.
- *   - Cualquier "tag=" con un valor distinto del esperado.
- *   - El campo "tag" de gifts.json y guide-gifts.json, y cualquier PARTNER_TAG escrito como texto.
- * Los enlaces que el código construye en el navegador con ${tag} se comprueban por su plantilla.
- */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const EXPECTED_TAG = process.env.AMAZON_TAG || 'skaldcraft-21';
+export const EXPECTED_US_TAG = process.env.AMAZON_US_TAG || process.env.VITE_US_AFFILIATE_TAG || '';
+export const EXPECTED_CA_TAG = process.env.AMAZON_CA_TAG || process.env.VITE_CA_AFFILIATE_TAG || '';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCAN_DIRS = ['src', 'public', 'tools'];
@@ -34,7 +14,7 @@ const SKIP_FILES = new Set(['gifts-light.json', 'gifts-detail.json', 'package-lo
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git']);
 const SKIP_PATTERN = /\.test\.[cm]?[jt]sx?$/; // los tests usan enlaces de ejemplo
 // Solo en estos JSON de productos "tag" es la etiqueta de afiliado (en otros, como las tarjetas de guía, es un rótulo).
-const PRODUCT_DATA_FILES = new Set(['gifts.json', 'guide-gifts.json', 'secondary-gifts-es.json']);
+const PRODUCT_DATA_FILES = new Set(['gifts.json', 'guide-gifts.json', 'secondary-gifts-es.json', 'english-gifts.json']);
 
 const AMAZON_URL = /https?:\/\/(?:www\.)?(?:amazon\.[a-z.]+|amzn\.(?:to|eu))\/[^\s"'<>`\\)]*/gi;
 const SHORT_LINK = /^https?:\/\/(?:www\.)?amzn\.(?:to|eu)\//i;
@@ -51,6 +31,19 @@ function walk(dir, files = []) {
 }
 
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
+
+function expectedTagForUrl(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'amazon.com') return { required: EXPECTED_US_TAG, label: 'US', host };
+    if (host === 'amazon.ca') return { required: EXPECTED_CA_TAG, label: 'CA', host };
+    if (host === 'amazon.es' || host.endsWith('.amazon.es')) return { required: EXPECTED_TAG, label: 'ES', host };
+    // Otros marketplaces de Amazon: exigir la etiqueta ES por defecto solo si parece ES; si no, no asumir.
+    return { required: '', label: host, host };
+  } catch {
+    return { required: EXPECTED_TAG, label: 'ES', host: '' };
+  }
+}
 
 /** Revisa un texto y devuelve los problemas y los enlaces cortos encontrados. */
 export function scanText(text, file, tag = EXPECTED_TAG) {
@@ -70,9 +63,17 @@ export function scanText(text, file, tag = EXPECTED_TAG) {
       continue;
     }
     checked += 1;
+    const { required, label } = expectedTagForUrl(url);
     const found = url.match(/[?&]tag=([^&#]*)/);
-    if (!found) issues.push(`${where}  sin etiqueta: ${url}`);
-    else if (!found[1].includes('${') && found[1] !== tag) issues.push(`${where}  etiqueta "${found[1]}" en vez de "${tag}": ${url}`);
+    if (!required) {
+      // Mercado sin tag configurado (fase pre-afiliado, p. ej. US/CA): aceptar enlace directo sin tag.
+      if (found && found[1] && !found[1].includes('${')) {
+        issues.push(`${where}  etiqueta inesperada para ${label} (no hay tag configurado): ${url}`);
+      }
+      continue;
+    }
+    if (!found) issues.push(`${where}  sin etiqueta ${label}: ${url}`);
+    else if (!found[1].includes('${') && found[1] !== required) issues.push(`${where}  etiqueta "${found[1]}" en vez de "${required}" (${label}): ${url}`);
   }
 
   for (const match of PRODUCT_DATA_FILES.has(path.basename(file)) ? text.matchAll(/["']tag["']\s*:\s*["']([^"']+)["']/g) : []) {
@@ -103,10 +104,12 @@ async function main() {
 
   const unique = [...new Map(shortLinks.map((link) => [link.url, link])).values()];
   const warnings = unique.length
-    ? [`${unique.length} enlaces cortos (amzn.to) en código/documentación que no se pueden verificar aquí; compruébalos a mano en el navegador: ${unique.slice(0, 3).map((link) => link.where).join(', ')}${unique.length > 3 ? '…' : ''}`]
+    ? [`${unique.length} enlaces cortos (amzn.to) en código/documentación que no se pueden verificar aquí; compruébalos a mano en el navegador: ${unique.slice(0, 3).map((link) => link.where).join(', ')}${unique.length > 3 ? '.' : ''}`]
     : [];
+  if (!EXPECTED_US_TAG) warnings.push('VITE_US_AFFILIATE_TAG no configurado: los enlaces amazon.com sin tag se aceptan (fase pre-afiliado).');
+  if (!EXPECTED_CA_TAG) warnings.push('VITE_CA_AFFILIATE_TAG no configurado: los enlaces amazon.ca sin tag se aceptan (fase pre-afiliado).');
 
-  console.log(`[check-affiliate-links] ${files.length} archivos, ${checked} enlaces a Amazon revisados, etiqueta esperada: ${EXPECTED_TAG}.`);
+  console.log(`[check-affiliate-links] ${files.length} archivos, ${checked} enlaces a Amazon revisados, etiqueta ES: ${EXPECTED_TAG}.`);
   warnings.forEach((warning) => console.warn(`  aviso: ${warning}`));
   issues.forEach((issue) => console.error(`  ERROR: ${issue}`));
 
@@ -114,7 +117,7 @@ async function main() {
     console.error(`\n✗ ${issues.length} enlaces sin comisión asegurada.`);
     process.exitCode = 1;
   } else {
-    console.log('✔ Todos los enlaces revisados llevan la etiqueta.');
+    console.log('✔ Todos los enlaces revisados cumplen la política de afiliados.');
   }
 }
 

@@ -93,6 +93,34 @@ for (const file of guideFiles) {
   warnings.push(...result.warnings);
 }
 
+
+// --- Catálogo inglés (english-gifts.json) -----------------------------------
+const english = readCatalog('english-gifts.json');
+const { ENGLISH_PROFILES } = await import('../src/data/english-site-content.js');
+const EN_PROFILE_IDS = new Set(Object.keys(ENGLISH_PROFILES));
+const IMAGES_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'images');
+const imagesOnDisk = fs.existsSync(IMAGES_DIR) ? new Set(fs.readdirSync(IMAGES_DIR)) : new Set();
+
+for (const id of duplicates(english.map((gift) => gift.id))) errors.push(`EN: id duplicado: ${id}`);
+for (const asin of duplicates(english.map((gift) => gift.asin).filter(Boolean))) errors.push(`EN: ASIN duplicado: ${asin}`);
+for (const gift of english) {
+  const profile = gift.profileTags?.[0];
+  if (!EN_PROFILE_IDS.has(profile)) errors.push(`EN: perfil inválido en ${gift.id}: ${profile}`);
+  if (gift.classification?.primary_profile && gift.classification.primary_profile !== profile) {
+    errors.push(`EN: classification.primary_profile no coincide con profileTags en ${gift.id}`);
+  }
+  if (!['manual', 'ai'].includes(gift.copy_source)) errors.push(`EN: copy_source inválido en ${gift.id}: ${gift.copy_source}`);
+  if (gift.link_check && !LINK_STATUSES.includes(gift.link_check.status)) errors.push(`EN: link_check.status no válido en ${gift.id}`);
+  if (gift.link_check?.replaced_by && !english.some((item) => item.id === gift.link_check.replaced_by)) {
+    errors.push(`EN: ${gift.id}: su sustituto no existe: ${gift.link_check.replaced_by}`);
+  }
+  const image = String(gift.image || '').replace(/^\/images\//, '').split('?')[0];
+  if (!image || !imagesOnDisk.has(image)) errors.push(`EN: imagen ausente en ${gift.id}: ${gift.image}`);
+  if (gift.copy_status === 'pending' && (gift.justification || gift.why_it_works)) {
+    warnings.push(`EN: ${gift.id} tiene copy_status: pending pero ya trae texto`);
+  }
+}
+
 const usedByGuides = new Set();
 const retiredIds = new Set(gifts.filter((gift) => !isLinkUsable(gift)).map((gift) => gift.id));
 for (const file of guideFiles) {
@@ -119,13 +147,16 @@ for (const gift of gifts.filter((item) => item.link_check)) {
 const retiredWithoutReplacement = gifts.filter((gift) => !isLinkUsable(gift) && !gift.link_check.replaced_by);
 if (retiredWithoutReplacement.length) warnings.push(`${retiredWithoutReplacement.length} regalos retirados sin sustituto (ocultos en la web): ${retiredWithoutReplacement.slice(0, 3).map((gift) => gift.id).join(', ')}${retiredWithoutReplacement.length > 3 ? '…' : ''}`);
 const dueForReview = dueGifts(gifts).length;
-if (dueForReview) warnings.push(`${dueForReview} regalos sin revisar su enlace en 35 días o más: ejecuta node tools/review-links.mjs`);
+if (dueForReview) warnings.push(`${dueForReview} regalos ES sin revisar su enlace en 35 días o más: ejecuta node tools/review-links.mjs --locale es`);
+
+const dueForReviewEn = dueGifts(english).length;
+if (dueForReviewEn) warnings.push(`${dueForReviewEn} regalos EN sin revisar su enlace en 35 días o más: ejecuta node tools/review-links.mjs --locale en`);
 
 // Aviso: clasificación sin revisar (la deja add-profile-product con valores por defecto)
 const unreviewed = gifts.filter((gift) => /^(Sin revisar:|Regalo para .+ en rango )/.test(gift.classification?.editorial_note || ''));
 if (unreviewed.length) warnings.push(`${unreviewed.length} regalos con clasificación sin revisar: ${unreviewed.slice(0, 4).map((gift) => gift.id).join(', ')}${unreviewed.length > 4 ? '…' : ''}`);
 
-console.log(`[validate-data] ${gifts.length} regalos, ${secondary.length} en almacén secundario, ${guideGifts.length} propios de guías, ${guideFiles.length} guías.`);
+console.log(`[validate-data] ${gifts.length} regalos ES, ${english.length} EN, ${secondary.length} en almacén secundario, ${guideGifts.length} propios de guías, ${guideFiles.length} guías.`);
 warnings.forEach((warning) => console.warn(`  aviso: ${warning}`));
 errors.forEach((error) => console.error(`  ERROR: ${error}`));
 

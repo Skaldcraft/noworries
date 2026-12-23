@@ -21,9 +21,9 @@
 // y esos módulos no existen allí. Las variables de entorno se leen de forma segura.
 const ENV = typeof process !== 'undefined' && process.env ? process.env : {};
 
-const OLLAMA_URL = ENV.OLLAMA_URL || 'http://localhost:11434';
+export const OLLAMA_URL = ENV.OLLAMA_URL || 'http://localhost:11434';
 // Modelo único, sin fallback ni descubrimiento automático.
-const OLLAMA_MODEL = String(ENV.OLLAMA_MODEL || 'qwen3:4b').trim() || 'qwen3:4b';
+export const OLLAMA_MODEL = String(ENV.OLLAMA_MODEL || 'qwen3:4b').trim() || 'qwen3:4b';
 const DEBUG = ENV.OLLAMA_DEBUG === '1';
 
 // Reintentos de validación sobre el mismo modelo (no cambia de modelo).
@@ -521,11 +521,11 @@ const describeError = (error) => `${error.message}${error.cause?.code ? ` (${err
 
 // Usa exclusivamente OLLAMA_MODEL. Si la salida no valida, reintenta sobre el mismo modelo.
 // No hay fallback a otros modelos.
-async function generateValidated(gift, label, baseMessages, validateFn) {
+export async function generateValidated(gift, label, baseMessages, validateFn, retryInstruction, maxAttempts = MAX_ATTEMPTS) {
   const model = OLLAMA_MODEL;
   const messages = baseMessages.map((message) => ({ ...message })); // parte del prompt original
 
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     let raw;
     try {
       raw = await callOllama(messages, model);
@@ -539,21 +539,25 @@ async function generateValidated(gift, label, baseMessages, validateFn) {
     const { value, problems } = validateFn(raw);
     if (problems.length === 0) return value;
 
-    console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): intento ${attempt}/${MAX_ATTEMPTS} rechazado: ${problems.join('; ')}`);
+    console.error(`[ollama-client] ${gift.asin} (${label}, ${model}): intento ${attempt}/${maxAttempts} rechazado: ${problems.join('; ')}`);
 
     messages.push(
       { role: 'assistant', content: raw },
       {
         role: 'user',
         content:
-          'El resultado no es válido por estos motivos:\n' +
+          (typeof retryInstruction === 'function'
+            ? retryInstruction(attempt)
+            : retryInstruction || 'El resultado no es válido por estos motivos:\n') +
           problems.map((p) => `- ${p}`).join('\n') +
-          '\nReescribe el JSON completo corrigiendo esos problemas y manteniendo todas las instrucciones anteriores.',
+          (retryInstruction
+            ? '\nReturn the complete corrected JSON only, strictly following the word-count ranges and every rule above.'
+            : '\nReescribe el JSON completo corrigiendo esos problemas y manteniendo todas las instrucciones anteriores.'),
       },
     );
   }
 
-  console.error(`[ollama-client] ${gift.asin} (${label}): sin resultado válido con ${model} tras ${MAX_ATTEMPTS} intentos`);
+  console.error(`[ollama-client] ${gift.asin} (${label}): sin resultado válido con ${model} tras ${maxAttempts} intentos`);
   return null;
 }
 
