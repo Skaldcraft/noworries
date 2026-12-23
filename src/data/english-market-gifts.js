@@ -358,10 +358,10 @@ export const ENGLISH_GIFTS = [
   }),
   base({
     id: 'en-baby-35-70-baby-monitor',
-    asin: 'B0BQ77KZJ8',
+    asin: 'B0DS25KXT7',
     product_name: 'Audio baby monitor for night feeds',
     price_range: '35-70',
-    image: '/images/audio-bebe.webp',
+    image: '/images/baby-monitor.webp',
     emoji: '👶',
     justification: 'Night feeds are tiring partly because parents cannot relax while listening for the baby. An audio monitor gives them a way to hear from another room without checking constantly, and it does not need a camera in the nursery. It suits families who want the practical part of monitoring without setting up a screen or worrying about where it points. The nights are long; a simple audio link is enough for many of them. It is used every night from the first week.',
     why_it_works: 'The gift helps parents rest while still hearing the baby, which is the real need behind a monitor. Audio-only keeps it simple: there is no camera angle to arrange and no screen to watch, so it fits a dark room and a tired routine. It also avoids the privacy concerns that come with video. It is the kind of practical item that is noticed from the first night.',
