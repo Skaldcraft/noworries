@@ -116,13 +116,13 @@
     "tier": "person",
     "price_range": "70-150",
     "asin": "B07DVHRWPX",
-    "product_name": "Caja regalo escapada relajante - Noche Hotel + Spa para dos",
+    "product_name": "Caja regalo Wonderbox: 2 noches con desayuno en casa rural con encanto",
     "profiles": [
       "Para tu pareja"
     ],
     "amazon_description": "Dos noches en una casa rural, posada, hacienda u hotel en plena naturaleza. Es una escapada romántica en la que se elige el alojamiento y se reserva con facilidad. Hay 3 años y 3 meses para disfrutarla, con cambios y prórrogas ilimitados.",
-    "justification": "Cubre la necesidad de desconectar en pareja sin prisas ni estrés. Cada persona elige el lugar que más le gusta y reserva cuando le viene bien. La validez es larga y los cambios y prórrogas no tienen límite.",
-    "why_it_works": "Es una experiencia, no un objeto más. No ocupa sitio y se disfruta en compañía. Sirve para cumpleaños, bodas o aniversarios, y la libertad de fechas evita presiones.",
+    "justification": "Cuando tu pareja llega a la casa rural por primera vez, no hay que esperar confirmaciones: dos noches en un lugar que combina naturaleza y tranquilidad están listas para disfrutar. Elige tú mismo el alojamiento —una posada, una hacienda o un hotel— y resérvalo con facilidad. Con 3 años y 3 meses de tiempo para ajustar fechas o prórrogas, se adapta a sus planes sin esperar confirmación. Es un momento que no depende del calendario, sino de lo que tú quieras compartir con ella.",
+    "why_it_works": "Para alguien que busca una escapada romántica sin obligaciones, este regalo evita la presión de organizar detalles. Al permitir elegir el lugar y ajustar fechas libremente, se traduce en un momento compartido que responde a lo que mencionó: tiempo para disfrutar juntos sin prisas.",
     "tag": "skaldcraft-21",
     "affiliate_url_format": "https://www.amazon.es/dp/B07DVHRWPX/?tag=skaldcraft-21",
     "image": "/images/tres-dias-encanto.webp",
@@ -172,8 +172,9 @@
     "profiles": [
       "Para tu pareja"
     ],
-    "justification": "Es una de las ideas de 70 a 150 € de la selección «Para tu pareja». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
-    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+    "amazon_description": "Una pareja que se besa, en hierro fundido de 18 cm, para tener a la vista cada día. El set incluye un recuerdo acrílico rosa grabado por las dos caras y una tarjeta en blanco para escribir tus palabras. Todo llega envuelto con lazo.",
+    "justification": "Cuando buscas un detalle para tu pareja que no se quede en una frase rápida, esta escultura transmite el mensaje con presencia y tacto. Se coloca en casa, acompaña la rutina diaria y convierte un rincón normal en un recordatorio visible del vínculo. La tarjeta incluida facilita personalizar el gesto sin montajes extra ni preparativos largos.",
+    "why_it_works": "Funciona porque no depende de una ocasión única ni de una moda pasajera. Tu pareja la verá cada día en un espacio propio y asociará el regalo a un momento concreto entre los dos. Ese uso continuo le da valor real con el tiempo: no se consume, no se guarda en un cajón y mantiene viva la intención con la que se regaló.",
     "tag": "skaldcraft-21",
     "affiliate_url_format": "https://www.amazon.es/dp/B0DRT9TYF2/?tag=skaldcraft-21",
     "image": "/images/pareja-hierro.webp",
@@ -208,7 +209,7 @@
       "romance",
       "hogar"
     ],
-    "copy_source": "template",
+    "copy_source": "ai",
     "concept_key": "escultura-pareja"
   },
   {

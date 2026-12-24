@@ -37,5 +37,31 @@
     "model": "qwen3:4b",
     "created_at": "2026-12-24",
     "reviewed_at": "2026-12-24"
+  },
+  "B07DVHRWPX": {
+    "locale": "es",
+    "asin": "B07DVHRWPX",
+    "id": "for-couple-70-150-caja-regalo",
+    "concept_key": "caja-regalo",
+    "product_name": "Caja regalo Wonderbox: 2 noches con desayuno en casa rural con encanto",
+    "justification": "Cuando tu pareja llega a la casa rural por primera vez, no hay que esperar confirmaciones: dos noches en un lugar que combina naturaleza y tranquilidad están listas para disfrutar. Elige tú mismo el alojamiento —una posada, una hacienda o un hotel— y resérvalo con facilidad. Con 3 años y 3 meses de tiempo para ajustar fechas o prórrogas, se adapta a sus planes sin esperar confirmación. Es un momento que no depende del calendario, sino de lo que tú quieras compartir con ella.",
+    "why_it_works": "Para alguien que busca una escapada romántica sin obligaciones, este regalo evita la presión de organizar detalles. Al permitir elegir el lugar y ajustar fechas libremente, se traduce en un momento compartido que responde a lo que mencionó: tiempo para disfrutar juntos sin prisas.",
+    "status": "applied",
+    "model": "qwen3:4b",
+    "created_at": "2026-12-24",
+    "reviewed_at": "2026-12-24"
+  },
+  "B0DRT9TYF2": {
+    "locale": "es",
+    "asin": "B0DRT9TYF2",
+    "id": "for-couple-70-150-escultura-pareja",
+    "concept_key": "escultura-pareja",
+    "product_name": "Escultura de pareja besándose en hierro fundido con corazón",
+    "justification": "Cuando buscas un detalle para tu pareja que no se quede en una frase rápida, esta escultura transmite el mensaje con presencia y tacto. Se coloca en casa, acompaña la rutina diaria y convierte un rincón normal en un recordatorio visible del vínculo. La tarjeta incluida facilita personalizar el gesto sin montajes extra ni preparativos largos.",
+    "why_it_works": "Funciona porque no depende de una ocasión única ni de una moda pasajera. Tu pareja la verá cada día en un espacio propio y asociará el regalo a un momento concreto entre los dos. Ese uso continuo le da valor real con el tiempo: no se consume, no se guarda en un cajón y mantiene viva la intención con la que se regaló.",
+    "status": "applied",
+    "model": "manual",
+    "created_at": "2026-12-24",
+    "reviewed_at": "2026-12-24"
   }
 }
