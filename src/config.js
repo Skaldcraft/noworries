@@ -153,7 +153,7 @@ export const AMAZON_CONFIG = {
   CANONICAL_DOMAIN: siteConfig.canonicalDomain,
 };
 
-// Shared budget-to-price-range mapping (used by ResultsGrid, FilterBar, etc.)
+// Shared budget-to-price-range mapping (used by ResultsGrid, etc.)
 export const BUDGET_RANGE_MAP = {
   low: 'under15',
   mid: '15-35',

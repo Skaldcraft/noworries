@@ -23,8 +23,8 @@ In Hostinger hPanel → **Node.js** → **Environment Variables**, add:
 | `PGDATABASE` | Database name — opcional |
 | `PGUSER` | Database user — opcional |
 | `PGPASSWORD` | Database password — opcional (no usar `postgres`) |
-| `AMAZON_ACCESS_KEY` | Amazon PA API access key (**optional** — omit to disable Amazon product lookup) |
-| `AMAZON_SECRET_KEY` | Amazon PA API secret key (**optional**) |
+| `AMAZON_ACCESS_KEY` | PA-API 5.0 is retired: leave unset |
+| `AMAZON_SECRET_KEY` | PA-API 5.0 is retired: leave unset |
 | `AMAZON_PARTNER_TAG` | Amazon associate tag (**optional**) |
 | `PORT` | Server port (default: `3000`) |
 

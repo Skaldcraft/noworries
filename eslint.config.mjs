@@ -50,7 +50,7 @@ export default [
 		},
 	},
 	{
-		files: ['tools/**/*.js', 'tailwind.config.js', 'server/**/*.js', 'app-config.js', 'plugins/**/*.js'],
+		files: ['tools/**/*.js', 'tailwind.config.js', 'server/**/*.js', 'app-config.js'],
 		languageOptions: { globals: { ...globals.node, ...globals.es2021 } }
 	},
 ];

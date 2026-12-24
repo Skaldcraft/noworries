@@ -202,6 +202,9 @@ app.use(express.json({ limit: '16kb' }));
 // Favicon: the site ships an SVG icon at /favicon.svg; redirect legacy /favicon.ico requests.
 app.get('/favicon.ico', (req, res) => res.redirect(302, '/favicon.svg'));
 
+// Retired campaign page: keep old links working.
+app.get('/eclipse-agosto-2026', (req, res) => res.redirect(301, '/'));
+
 // Security headers — shared middleware (see server/middleware/securityHeaders.js)
 app.use(securityHeaders);
 

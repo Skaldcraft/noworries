@@ -2,7 +2,7 @@
 
 Estado: sitios ES (`noworries.gift`) y EN (`en.noworries.gift`) publicados; los enlaces US/CA son directos a Amazon hasta la aprobación de las cuentas de afiliado.
 
-Este proyecto puede operar con la API de Amazon cuando esté disponible y, mientras tanto, degradar de forma segura con datos de respaldo.
+Hoy funciona en modo manual con los catálogos JSON. El código de `server/amazon-api.js` usa PA-API 5.0, retirada en mayo de 2026; la integración con la Creators API está pendiente.
 
 ## Requisitos
 
