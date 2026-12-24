@@ -115,15 +115,16 @@
     "emoji": "💕",
     "tier": "person",
     "price_range": "70-150",
-    "asin": "B09J251D4T",
+    "asin": "B07DVHRWPX",
     "product_name": "Caja regalo escapada relajante - Noche Hotel + Spa para dos",
     "profiles": [
       "Para tu pareja"
     ],
-    "justification": "Caja regalo escapada relajante es una elección con criterio para cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos: útil, claro en su propósito y fácil de aprovechar al día siguiente. Ayuda a mantener el espacio ordenado y reduce el caos diario. Se adapta bien a la rutina y mejora la comodidad al usarlo a diario. El precio se justifica por acabados, resistencia y experiencia de uso.",
-    "why_it_works": "Es una compra con sentido para tu pareja porque ayuda a mantener el espacio ordenado y reduce el caos diario y se adapta bien a la rutina y mejora la comodidad al usarlo a diario.",
+    "amazon_description": "Dos noches en una casa rural, posada, hacienda u hotel en plena naturaleza. Es una escapada romántica en la que se elige el alojamiento y se reserva con facilidad. Hay 3 años y 3 meses para disfrutarla, con cambios y prórrogas ilimitados.",
+    "justification": "Cubre la necesidad de desconectar en pareja sin prisas ni estrés. Cada persona elige el lugar que más le gusta y reserva cuando le viene bien. La validez es larga y los cambios y prórrogas no tienen límite.",
+    "why_it_works": "Es una experiencia, no un objeto más. No ocupa sitio y se disfruta en compañía. Sirve para cumpleaños, bodas o aniversarios, y la libertad de fechas evita presiones.",
     "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B09J251D4T/?tag=skaldcraft-21",
+    "affiliate_url_format": "https://www.amazon.es/dp/B07DVHRWPX/?tag=skaldcraft-21",
     "image": "/images/tres-dias-encanto.webp",
     "classification": {
       "primary_profile": "pareja",
@@ -157,7 +158,7 @@
       "escapada",
       "bienestar"
     ],
-    "copy_source": "template",
+    "copy_source": "ai",
     "concept_key": "caja-regalo"
   },
   {

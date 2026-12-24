@@ -24,5 +24,18 @@
     "model": "qwen3:4b",
     "created_at": "2026-12-24",
     "reviewed_at": "2026-12-24"
+  },
+  "B09J251D4T": {
+    "locale": "es",
+    "asin": "B09J251D4T",
+    "id": "for-couple-70-150-caja-regalo",
+    "concept_key": "caja-regalo",
+    "product_name": "Caja regalo escapada relajante - Noche Hotel + Spa para dos",
+    "justification": "Para tu pareja que busca un momento para desconectar, una noche en hotel con spa o bañera hidromasaje ofrece desayuno incluido y opciones de tratamiento o cena. Con 1.850 estancias disponibles y reservación durante tres años, se adapta a su horario sin imponer cambios en la rutina. Es un detalle que demuestra haber prestado atención a sus gustos para una escapada relajante.",
+    "why_it_works": "Evita el estrés de organizar una escapada compleja al ofrecer estancias preseleccionadas y reservables a largo plazo. Al incluir desayuno y opciones flexibles como tratamientos o cena, se ajusta a sus hábitos sin alterar su día. La flexibilidad para elegir cuando mejor venga hace que sea un detalle pensado para quienes valoran compartir tiempo en tranquilidad.",
+    "status": "applied",
+    "model": "qwen3:4b",
+    "created_at": "2026-12-24",
+    "reviewed_at": "2026-12-24"
   }
 }
