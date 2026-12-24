@@ -2100,18 +2100,18 @@
     "copy_source": "template"
   },
   {
-    "id": "for-teens-15-35-quizz-futbol",
+    "id": "for-teens-15-35-hijos-del-gol",
     "recipient": "PARA ADOLESCENTES",
     "emoji": "🧑‍🦱🧑‍🦰",
     "tier": "person",
     "price_range": "15-35",
-    "asin": "B0D81C92T7",
-    "product_name": "Quiz de fútbol para jugar en familia y con amigos",
-    "justification": "Lo encontrarás en «Para adolescentes», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
-    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+    "asin": "B0FQW8Q674",
+    "product_name": "Hijos del Gol, juego de mesa de fútbol",
+    "justification": "En Hijos del Gol cada participante intenta formar su once titular tirando seis dados y colocando fichas de madera en su tablero. Admite de 2 a 4 personas, desde los 8 años, y las partidas duran unos 20 minutos.",
+    "why_it_works": "Puede encajar con quien sigue el fútbol y disfruta picándose con amigos o en familia: combina azar y decisiones, y permite fichar, lesionar o expulsar jugadores rivales.",
     "tag": "skaldcraft-21",
-    "affiliate_url_format": "https://www.amazon.es/dp/B0D81C92T7/?tag=skaldcraft-21",
-    "image": "/images/preguntas-futbol.webp",
+    "affiliate_url_format": "https://www.amazon.es/dp/B0FQW8Q674/?tag=skaldcraft-21",
+    "image": "/images/futbol-juego-mesa.webp",
     "classification": {
       "primary_profile": "adolescentes",
       "secondary_profiles": [
@@ -2120,7 +2120,8 @@
       "gift_type": "hobby",
       "use_contexts": [
         "amigos",
-        "entretenimiento"
+        "entretenimiento",
+        "compartir"
       ],
       "effort_level": "facil",
       "risk_level": "bajo",
@@ -2128,7 +2129,7 @@
       "practicality_level": "medio",
       "perceived_value_level": "alto",
       "premium_level": "bajo",
-      "editorial_note": "Muy fácil de colocar cuando el fútbol ya forma parte del grupo y apetece algo social, rápido y competitivo."
+      "editorial_note": "Juego de dados y estrategia para quien vive el fútbol y quiere jugarlo en grupo."
     },
     "derived": {
       "editorial_slot": "apuesta_segura"
@@ -2141,8 +2142,17 @@
       "juego",
       "deporte"
     ],
-    "concept_key": "quizz-futbol",
-    "copy_source": "template"
+    "concept_key": "hijos-del-gol",
+    "copy_source": "ai",
+    "searchTerms": [
+      "adolescentes",
+      "futbol",
+      "juego",
+      "mesa",
+      "hijos",
+      "gol",
+      "dados"
+    ]
   },
   {
     "id": "for-coworker-under15-calientatazas-usb",
