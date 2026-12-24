@@ -16,6 +16,8 @@ import {
 } from '../tools/lib/catalog-config.mjs';
 import { checkEnglishCatalog, checkEnglishGift } from '../src/lib/english-copy-rules.mjs';
 import { ENGLISH_GIFTS, ENGLISH_PENDING_GIFTS } from '../src/data/english-market-gifts.js';
+import { FORBIDDEN_PHRASES, checkSpanishGiftCopy, validateSpanishCopy } from '../src/lib/spanish-copy-rules.mjs';
+import { getAllSeoPaths } from '../src/lib/seo-routes.js';
 
 const validEnGift = {
   id: 'en-mom-under15-crochet-heart-planter',
@@ -160,5 +162,42 @@ describe('catálogos ES + EN', () => {
     expect(en.every((gift) => gift.tag == null)).toBe(true);
     expect(en.every((gift) => !/amazon\.es|skaldcraft-21/.test(JSON.stringify(gift)))).toBe(true);
     expect(fs.existsSync(localeConfig('en').catalogPath)).toBe(true);
+  });
+});
+
+describe('spanish-copy-rules (reglas ES compartidas)', () => {
+  it('rechaza frases genéricas de todas las listas unificadas y especificaciones', () => {
+    expect(FORBIDDEN_PHRASES).toContain('ideal para');
+    expect(FORBIDDEN_PHRASES).toContain('muy práctico');
+    expect(FORBIDDEN_PHRASES).toContain('te encantará');
+    expect(validateSpanishCopy('Un detalle muy práctico de 20 cm para el escritorio.').join(' | '))
+      .toContain('frase prohibida');
+  });
+
+  it('valida los dos campos publicables y el título repetido', () => {
+    const name = 'Lámpara de lectura recargable con clip flexible';
+    const copy = {
+      product_name: name,
+      justification: 'Una lectura tranquila antes de dormir sin molestar a quien comparte la cama. El clip se sujeta a la tapa y el cuello flexible permite orientar la luz.',
+      why_it_works: 'Encaja con quien lee cada noche y no quiere encender la luz general de la habitación.',
+    };
+    expect(checkSpanishGiftCopy(copy, { minLength: 40 })).toEqual([]);
+    expect(checkSpanishGiftCopy(copy, { minLength: 100 }).join(' | ')).toContain('demasiado corto');
+    expect(validateSpanishCopy(`Con ${name.toLowerCase()} se lee mejor.`, { productName: name }).join(' | '))
+      .toContain('título repetido literalmente');
+  });
+});
+
+describe('link_check en rutas SEO', () => {
+  it('excluye rutas de regalos retirados (gone/changed)', () => {
+    const active = getAllSeoPaths([{ id: 'for-mom-15-35-aceite-de-masaje', asin: 'B0ACTIVE1' }]);
+    const withRetired = getAllSeoPaths([
+      { id: 'for-mom-15-35-aceite-de-masaje', asin: 'B0ACTIVE1' },
+      { id: 'for-dad-15-35-llavero', asin: 'B0GONE01', link_check: { status: 'gone' } },
+      { id: 'for-dad-15-35-cartera', asin: 'B0CHANGED1', link_check: { status: 'changed' } },
+    ]);
+    expect(withRetired).toEqual(active);
+    expect(withRetired).not.toContain('/producto/B0GONE01');
+    expect(withRetired).not.toContain('/producto/B0CHANGED1');
   });
 });

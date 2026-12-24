@@ -1,5 +1,6 @@
 import { getProfileIdFromGiftId, getProfileSlug } from './profiles.js';
 import { getProfilePilotContent } from './profilePilotContent.js';
+import { isLinkUsable } from './linkCheck.js';
 
 export const STATIC_SEO_PATHS = [
   '/',
@@ -48,7 +49,7 @@ export function toAbsoluteUrl(baseUrl, path) {
 export function getAllSeoPaths(gifts = []) {
   const paths = new Set(STATIC_SEO_PATHS);
 
-  for (const gift of gifts) {
+  for (const gift of gifts.filter(isLinkUsable)) {
     const profilePath = buildProfilePathFromGiftId(gift?.id);
     const productPath = buildProductPath(gift?.asin);
 

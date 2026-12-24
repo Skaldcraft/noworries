@@ -9,8 +9,7 @@ export const EXPECTED_CA_TAG = process.env.AMAZON_CA_TAG || process.env.VITE_CA_
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCAN_DIRS = ['src', 'public', 'tools'];
 const SCAN_EXTENSIONS = new Set(['.js', '.jsx', '.mjs', '.cjs', '.json', '.html', '.md']);
-// gifts-light.json y gifts-detail.json son copias de gifts.json: se revisa el original.
-const SKIP_FILES = new Set(['gifts-light.json', 'gifts-detail.json', 'package-lock.json', 'check-affiliate-links.mjs']);
+const SKIP_FILES = new Set(['package-lock.json', 'check-affiliate-links.mjs']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', '.git']);
 const SKIP_PATTERN = /\.test\.[cm]?[jt]sx?$/; // los tests usan enlaces de ejemplo
 // Solo en estos JSON de productos "tag" es la etiqueta de afiliado (en otros, como las tarjetas de guía, es un rótulo).

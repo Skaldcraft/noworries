@@ -44,9 +44,8 @@ Si cambias `BASE_PATH`, ejecuta `npm run build` para regenerar el output con la 
 
 ## Datos de respaldo
 
-- El unico snapshot de respaldo del dataset secundario es `src/data/recovered_secondary.json`.
-- Evitar crear variantes como `old_secondary*.json` para no acumular duplicados.
-- El dataset operativo actual sigue siendo `src/data/secondary-gifts-es.json`.
+- El catálogo operativo ES es `src/data/gifts.json` y el EN es `src/data/english-gifts.json`; no se generan copias derivadas.
+- `src/data/secondary-gifts-es.json` es solo el archivo de regalos retirados (`node manage.js demote`), recuperables con `manage.js promote`.
 
 ## Nota sobre Amazon API
 

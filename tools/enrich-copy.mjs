@@ -1,138 +1,19 @@
 #!/usr/bin/env node
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import { enrichGiftCopy } from '../src/lib/giftCopyAI.mjs';
+import { checkSpanishGiftCopy, validateSpanishCopy } from '../src/lib/spanish-copy-rules.mjs';
+import { loadCatalog, parseArgs, saveCatalog } from './lib/catalog-config.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const GIFTS_PATH = path.join(__dirname, '..', 'src', 'data', 'gifts.json');
+const validateCopy = (copy = '', productName = '') => validateSpanishCopy(copy, { productName });
+const isWeakCopy = (gift) => checkSpanishGiftCopy(gift, { minLength: 100 }).length > 0;
 
-const FORBIDDEN_PHRASES = [
-  'ideal para',
-  'sin complicaciones',
-  'para cualquier persona',
-  'soluciones inteligentes',
-  'mejor experiencia',
-  'encaja bien',
-  'encaja porque',
-  'se siente bien elegido',
-  'relación calidad-precio',
-  'uso prolongado',
-  'perfecto para',
-  'excelente compra',
-  'gran opción',
-  'compra inteligente',
-  'lo que funciona aquí es que',
-  'porque encaja con tu estilo de vida',
-  'fácil de usar',
-  'es una buena elección',
-];
-
-// MEJORA 1: Agregar más patrones genéricos para detectar variaciones
-const GENERIC_COPY_PATTERNS = [
-  /encaja bien/i,
-  /porque encaja/i,
-  /se siente bien elegido/i,
-  /calidad-precio/i,
-  /uso prolongado/i,
-  /ideal para cualquier persona/i,
-  /sin complicaciones/i,
-  /perfecto para/i,
-  /excelente compra/i,
-  /gran opción/i,
-  // Nuevos patrones para detectar copy de DEFAULT_FACTS
-  /tiene una propuesta útil/i,
-  /propuesta útil y muy clara/i,
-  /suma confianza por su reputación/i,
-  /experiencia de uso es más cómoda/i,
-  /sin caer en el gasto innecesario/i,
-  /no hace falta más que/i,
-];
-
-function parseArgs(argv) {
-  const args = {};
-  for (let i = 0; i < argv.length; i += 1) {
-    const token = argv[i];
-    if (!token.startsWith('--')) continue;
-
-    const key = token.slice(2);
-    const value = argv[i + 1] && !argv[i + 1].startsWith('--')
-      ? argv[++i]
-      : true;
-
-    args[key] = value;
-  }
-  return args;
-}
-
-function normalizeText(value = '') {
-  return String(value)
-    .replace(/\s+/g, ' ')
-    .replace(/\s+([.,;:!?])/g, '$1')
-    .trim();
-}
-
-// MEJORA 2: Validación mejorada que detecta título repetido y contenido genérico
-function validateCopy(copy = '', productName = '') {
-  const text = normalizeText(copy);
-  const issues = [];
-
-  if (!text || text.length < 40) {
-    issues.push('copy demasiado corto');
-  }
-
-  // Detectar si el título completo del producto aparece en el copy
-  if (productName) {
-    const titleNorm = normalizeText(productName).toLowerCase();
-    const copyLower = text.toLowerCase();
-    if (titleNorm.length > 20 && copyLower.includes(titleNorm)) {
-      issues.push('título repetido literalmente en copy');
-    }
-  }
-
-  for (const phrase of FORBIDDEN_PHRASES) {
-    if (text.toLowerCase().includes(phrase)) {
-      issues.push(`frase prohibida: "${phrase}"`);
-    }
-  }
-
-  for (const pattern of GENERIC_COPY_PATTERNS) {
-    if (pattern.test(text)) {
-      issues.push(`copy genérico: ${pattern}`);
-    }
-  }
-
-  if (/\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)/i.test(text)) {
-    issues.push('demasiada especificación técnica');
-  }
-
-  return issues;
-}
-
-function isWeakCopy(gift) {
-  const justification = String(gift?.justification || '').trim();
-  const whyItWorks = String(gift?.why_it_works || '').trim();
-  const productName = String(gift?.product_name || '').trim();
-
-  return (
-    !justification ||
-    !whyItWorks ||
-    justification.length < 100 ||
-    whyItWorks.length < 100 ||
-    validateCopy(justification, productName).length > 0 ||
-    validateCopy(whyItWorks, productName).length > 0
-  );
-}
-
-// MEJORA 3: Agregar flags --rewrite y --verbose
-const args = parseArgs(process.argv.slice(2));
+const { flags: args } = parseArgs(process.argv.slice(2));
 const force = Boolean(args.force);
 const dryRun = Boolean(args['dry-run'] || args.dryRun);
 const rewrite = Boolean(args.rewrite);
 const verbose = Boolean(args.verbose || args.v);
 const onlyAsin = args.asin ? String(args.asin).trim() : null;
 
-const gifts = JSON.parse(fs.readFileSync(GIFTS_PATH, 'utf8'));
+const gifts = loadCatalog('es');
 let changed = 0;
 const processedItems = [];
 
@@ -214,9 +95,7 @@ if (dryRun) {
 }
 
 if (changed > 0) {
-  const tmp = GIFTS_PATH + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(gifts, null, 2), 'utf8');
-  fs.renameSync(tmp, GIFTS_PATH);
+  saveCatalog('es', gifts);
   console.log(`[enrich-copy] ✓ ${changed} regalos actualizados.`);
   if (verbose) {
     console.log('[enrich-copy] Items updated:');

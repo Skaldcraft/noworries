@@ -20,6 +20,7 @@ export const LOCALES = {
   es: {
     locale: 'es',
     catalogPath: path.join(DATA_DIR, 'gifts.json'),
+    // Archivo de retirados (manage.js demote/promote); ya no es paso del alta.
     secondaryPath: path.join(DATA_DIR, 'secondary-gifts-es.json'),
     draftPath: path.join(DATA_DIR, 'copy-drafts-es.json'),
     marketplace: 'www.amazon.es',
@@ -135,14 +136,9 @@ export function loadCatalog(locale) {
   return readJson(localeConfig(locale).catalogPath, []);
 }
 
-/** Guarda el catálogo de un locale y regenera derivados cuando aplica. */
-export async function saveCatalog(locale, data) {
-  const cfg = localeConfig(locale);
-  writeJsonAtomic(cfg.catalogPath, data);
-  if (locale === 'es') {
-    const { buildMarketCatalogSnapshots } = await import('../build-market-data.mjs');
-    buildMarketCatalogSnapshots();
-  }
+/** Guarda el catálogo de un locale (fuente única, sin copias derivadas). */
+export function saveCatalog(locale, data) {
+  writeJsonAtomic(localeConfig(locale).catalogPath, data);
 }
 
 export function slugify(text = '') {

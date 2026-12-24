@@ -7,44 +7,11 @@
  *   node tools/validate-titles.mjs
  *   node tools/validate-titles.mjs --strict
  */
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { FORBIDDEN_PHRASES } from '../src/lib/spanish-copy-rules.mjs';
+import { loadCatalog } from './lib/catalog-config.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const gifts = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '../src/data/gifts.json'), 'utf8')
-);
-
+const gifts = loadCatalog('es');
 const strict = process.argv.includes('--strict');
-
-const forbiddenPhrases = [
-  'ideal para',
-  'sin complicaciones',
-  'para cualquier persona',
-  'soluciones inteligentes',
-  'mejor experiencia',
-  'encaja bien',
-  'encaja porque',
-  'se siente bien elegido',
-  'relación calidad-precio',
-  'uso prolongado',
-  'detalles pensados para',
-  'perfecto para',
-  'gran opción',
-  'excelente compra',
-  'compra inteligente',
-  'ideal para regalar',
-  'muy útil',
-  'muy práctico',
-  'se adapta a cualquier estilo',
-  'fácil de usar',
-  'es una buena elección',
-  'no te arrepentirás',
-  'sin duda',
-  'lo que funciona aquí es que',
-  'porque encaja con tu estilo de vida',
-];
 
 const titleInvalidPatterns = [
   /ideal para/i,
@@ -79,7 +46,7 @@ for (const g of gifts) {
     issues.push('estilo Amazon');
   }
 
-  for (const phrase of forbiddenPhrases) {
+  for (const phrase of FORBIDDEN_PHRASES) {
     if (t.toLowerCase().includes(phrase)) {
       issues.push(`frase prohibida: "${phrase}"`);
     }

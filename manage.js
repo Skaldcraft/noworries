@@ -1,329 +1,156 @@
-
-
-// NOTA IMPORTANTE:
-// Al promover o añadir un regalo con este script, la inserción en gifts.json respeta automáticamente el orden por perfil (según style-guide.json)
-// y por rango de precio (under15, 15-35, 35-70, 70-150).
-// Los regalos de un mismo perfil+rango se acumulan: la homepage muestra el último (índice más alto)
-// y el resto sigue visible en la página de perfil, filtros y búsqueda. NO se envían al almacén.
-// Usa `node manage.js promote [ID/ASIN]` para promover sin perder los regalos anteriores.
-
-import { buildMarketCatalogSnapshots } from './tools/build-market-data.mjs';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+#!/usr/bin/env node
+/**
+ * Gestión del archivo de retirados ES (src/data/secondary-gifts-es.json).
+ * El alta habitual NO pasa por aquí: usa `npm run gift:add`.
+ *
+ *   node manage.js status             - Ver estado general
+ *   node manage.js clean              - Eliminar duplicados del archivo de retirados
+ *   node manage.js list [perfil]      - Listar retirados
+ *   node manage.js promote [ID/ASIN]  - Devolver un retirado al final de gifts.json
+ *   node manage.js demote [ID/ASIN]   - Retirar de gifts.json (sin borrar)
+ */
 import process from 'node:process';
-import { profileDisplayLabels, normalizePriceRange } from './src/lib/profiles.js';
+import {
+  localeConfig,
+  loadCatalog,
+  normalizeImage,
+  readJson,
+  saveCatalog,
+  writeJsonAtomic,
+} from './tools/lib/catalog-config.mjs';
+import { profileDisplayLabels } from './src/lib/profiles.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const cfg = localeConfig('es');
+const RETIRED_PATH = cfg.secondaryPath;
 
-const GIFTS_PATH = path.join(__dirname, 'src/data/gifts.json');
-const SECONDARY_PATH = path.join(__dirname, 'src/data/secondary-gifts-es.json');
-const IMAGES_DIR = path.join(__dirname, 'public/images');
-
-// Mapeo de prefijos antiguos a nuevos para mantener consistencia
-const PREFIX_MAP = {
-    'invisible-friend': 'for-invisible-friend',
-    'detalle': 'small-gift',
-    'solo-porque-si': 'just-because',
-    'quien-lo-tiene-todo': 'for-someone-who-has-everything'
+// Compatibilidad con los stubs antiguos del archivo de retirados.
+const LEGACY_PREFIX_MAP = {
+  'invisible-friend': 'for-invisible-friend',
+  detalle: 'small-gift',
+  'solo-porque-si': 'just-because',
+  'quien-lo-tiene-todo': 'for-someone-who-has-everything',
+};
+const LEGACY_PROFILE_NAMES = {
+  'amigo-invisible': 'PARA AMIGO INVISIBLE',
+  detalle: 'EL DETALLE',
+  'solo-porque-si': 'SOLO PORQUE SÍ',
+  'quien-lo-tiene-todo': 'PARA QUIEN LO TIENE TODO',
+  'basicos-utiles': 'BÁSICOS ÚTILES',
+  ninos: 'PARA NIÑOS (5–12 AÑOS)',
 };
 
-// Mapeo de recipient a prefijo correcto
-const RECIPIENT_PREFIX_MAP = {
-    'PARA AMIGO INVISIBLE': 'for-invisible-friend',
-    'EL DETALLE': 'small-gift',
-    'SOLO PORQUE SÍ': 'just-because',
-    'PARA QUIEN LO TIENE TODO': 'for-someone-who-has-everything',
-    'BÁSICOS ÚTILES': 'basicos-utiles'
-};
-
-function getCorrectPrefix(product) {
-    // Primero verificar si el recipient tiene mapeo directo
-    const recipientUpper = product.recipient?.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    for (const [key, value] of Object.entries(RECIPIENT_PREFIX_MAP)) {
-        const keyNormalized = key.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        if (recipientUpper.includes(keyNormalized)) {
-            return value;
-        }
+function normalizeRetired(product) {
+  const next = { ...product };
+  if (next.profile_fit && !next.profiles) {
+    const fit = next.profile_fit.replace(/-/g, '_');
+    next.profiles = [
+      profileDisplayLabels[fit] ||
+      LEGACY_PROFILE_NAMES[next.profile_fit] ||
+      `Perfil: ${next.profile_fit}`,
+    ];
+  }
+  for (const [oldPrefix, newPrefix] of Object.entries(LEGACY_PREFIX_MAP)) {
+    if (next.id.startsWith(`${oldPrefix}-`)) {
+      next.id = next.id.replace(`${oldPrefix}-`, `${newPrefix}-`);
+      break;
     }
-    
-    // Si no, verificar si el prefijo actual necesita corrección
-    for (const [oldPrefix, newPrefix] of Object.entries(PREFIX_MAP)) {
-        if (product.id.startsWith(oldPrefix + '-')) {
-            return newPrefix;
-        }
-    }
-    
-    // Devolver el prefijo original
-    return product.id.split('-').slice(0, 2).join('-');
+  }
+  if (next.image) next.image = normalizeImage(next.image);
+  return next;
 }
 
-function getProfileFromId(giftId) {
-    const prefix = giftId.split('-').slice(0, 2).join('-');
-    for (const [oldPrefix, newPrefix] of Object.entries(PREFIX_MAP)) {
-        if (prefix === oldPrefix) return newPrefix;
-    }
-    return prefix;
+function load() {
+  return { gifts: loadCatalog('es'), retired: readJson(RETIRED_PATH, []) };
 }
 
-function loadData() {
-    const gifts = JSON.parse(fs.readFileSync(GIFTS_PATH, 'utf8'));
-    const secondary = JSON.parse(fs.readFileSync(SECONDARY_PATH, 'utf8'));
-    return { gifts, secondary };
-}
-
-function saveData(gifts, secondary) {
-    const tmpGifts = GIFTS_PATH + '.tmp';
-    const tmpSecondary = SECONDARY_PATH + '.tmp';
-    fs.writeFileSync(tmpGifts, JSON.stringify(gifts, null, 2), 'utf8');
-    fs.writeFileSync(tmpSecondary, JSON.stringify(secondary, null, 2), 'utf8');
-    fs.renameSync(tmpGifts, GIFTS_PATH);
-    fs.renameSync(tmpSecondary, SECONDARY_PATH);
-
-    buildMarketCatalogSnapshots();
+function save(gifts, retired) {
+  saveCatalog('es', gifts);
+  writeJsonAtomic(RETIRED_PATH, retired);
 }
 
 function status() {
-    const { gifts, secondary } = loadData();
-    console.log(`\n=== ESTADO DEL PROYECTO ===`);
-    console.log(`Showroom (gifts.json):     ${gifts.length} productos`);
-    console.log(`Warehouse (secondary.json): ${secondary.length} productos`);
-    
-    // Check duplicates
-    const giftAsins = new Set(gifts.map(p => p.asin));
-    const duplicates = secondary.filter(p => giftAsins.has(p.asin));
-    if (duplicates.length > 0) {
-        console.log(`\n[!] ADVERTENCIA: ${duplicates.length} productos del almacén ya están en el escaparate.`);
-    }
+  const { gifts, retired } = load();
+  const giftAsins = new Set(gifts.map((gift) => gift.asin));
+  const duplicates = retired.filter((gift) => giftAsins.has(gift.asin));
+  console.log(`\n=== ESTADO DEL PROYECTO ===`);
+  console.log(`Catálogo ES (gifts.json): ${gifts.length} productos`);
+  console.log(`Retirados (secondary-gifts-es.json): ${retired.length} productos`);
+  if (duplicates.length) console.log(`\n[!] Aviso: ${duplicates.length} retirados ya están en el catálogo.`);
 }
 
 function clean() {
-    const { gifts, secondary } = loadData();
-    const giftAsins = new Set(gifts.map(p => p.asin).filter(Boolean));
-    const giftIds = new Set(gifts.map(p => p.id));
-    
-    const initialCount = secondary.length;
-    const cleaned = secondary.filter(p => !giftAsins.has(p.asin) && !giftIds.has(p.id));
-    
-    if (cleaned.length < initialCount) {
-        saveData(gifts, cleaned);
-        console.log(`\n[+] Limpieza completada: se han eliminado ${initialCount - cleaned.length} duplicados del Almacén.`);
-    } else {
-        console.log(`\n[+] El Almacén ya está limpio de duplicados.`);
-    }
+  const { gifts, retired } = load();
+  const giftAsins = new Set(gifts.map((gift) => gift.asin).filter(Boolean));
+  const giftIds = new Set(gifts.map((gift) => gift.id));
+  const cleaned = retired.filter((gift) => !giftAsins.has(gift.asin) && !giftIds.has(gift.id));
+  if (cleaned.length < retired.length) {
+    save(gifts, cleaned);
+    console.log(`\n[+] Limpieza completada: ${retired.length - cleaned.length} duplicados eliminados.`);
+  } else {
+    console.log('\n[+] El archivo de retirados ya está limpio.');
+  }
+}
+
+function list(profile) {
+  const { retired } = load();
+  const filtered = profile
+    ? retired.filter((gift) => String(gift.profile_fit || '').includes(profile))
+    : retired;
+  console.log(`\n=== RETIRADOS${profile ? ` (Perfil: ${profile})` : ''} ===`);
+  if (!filtered.length) return console.log('No hay productos que coincidan.');
+  filtered.forEach((gift) => {
+    const hasImg = gift.image ? '[IMG]' : '[   ]';
+    console.log(`${hasImg} ID: ${gift.id.padEnd(35)} | ASIN: ${String(gift.asin || '').padEnd(10)} | ${gift.product_name}`);
+  });
 }
 
 function promote(idOrAsin) {
-    const { gifts, secondary } = loadData();
-    const index = secondary.findIndex(p => p.id === idOrAsin || p.asin === idOrAsin);
+  if (!idOrAsin) return console.log('\n[!] Indica el ID o ASIN a promover.');
+  const { gifts, retired } = load();
+  const retiredIndex = retired.findIndex((gift) => gift.id === idOrAsin || gift.asin === idOrAsin);
+  const showcaseIndex = gifts.findIndex((gift) => gift.id === idOrAsin || gift.asin === idOrAsin);
 
-    let alreadyInShowcase = false;
-    let showcaseIndex = -1;
-    let product;
+  if (retiredIndex === -1 && showcaseIndex === -1) {
+    return console.log(`\n[!] No se encontró '${idOrAsin}' ni en retirados ni en el catálogo.`);
+  }
 
-    if (index !== -1) {
-        product = JSON.parse(JSON.stringify(secondary[index])); // Clonar para no mutar el original
-    } else {
-        // Fallback: buscar en el Escaparate (gifts) por si ya fue promovido
-        showcaseIndex = gifts.findIndex(p => p.id === idOrAsin || p.asin === idOrAsin);
-        if (showcaseIndex !== -1) {
-            product = JSON.parse(JSON.stringify(gifts[showcaseIndex]));
-            alreadyInShowcase = true;
-            console.log(`\n[*] Producto '${product.product_name}' ya está en el Escaparate. Refrescando posición...`);
-        }
-    }
+  const product = normalizeRetired(retiredIndex !== -1 ? retired[retiredIndex] : gifts[showcaseIndex]);
+  if (product.asin && gifts.some((gift, index) => gift.asin === product.asin && index !== showcaseIndex)) {
+    return console.log(`\n[!] Ya existe un producto con el ASIN ${product.asin} en el catálogo.`);
+  }
+  if (gifts.some((gift, index) => gift.id === product.id && index !== showcaseIndex)) {
+    return console.log(`\n[!] Ya existe un producto con el id ${product.id} en el catálogo.`);
+  }
 
-    if (!product) {
-        console.log(`\n[!] Error: No se encontró el producto '${idOrAsin}' en el Almacén ni en el Escaparate.`);
-        return;
-    }
-
-    // REFUERZO: Convertir profile_fit (string) en profiles (array) con el nombre de perfil correcto
-    if (product.profile_fit && !product.profiles) {
-        const fit = product.profile_fit.trim();
-        const normalizedFit = fit.replace('-', '_');
-        let profileName = profileDisplayLabels[fit] || profileDisplayLabels[normalizedFit] || '';
-        
-        if (!profileName) {
-            switch (fit) {
-                case 'amigo-invisible': profileName = 'Para amigo invisible'; break;
-                case 'detalle': profileName = 'Para el detalle'; break;
-                case 'solo-porque-si': profileName = 'Solo porque sí'; break;
-                case 'quien-lo-tiene-todo': profileName = 'Para quien lo tiene todo'; break;
-                case 'basicos-utiles': profileName = 'Básicos útiles'; break;
-                case 'ninos': profileName = 'Para niños (5–12 años)'; break;
-                default: profileName = 'Perfil: ' + fit;
-            }
-        }
-        product.profiles = [profileName];
-    }
-    
-    // Corregir prefijo del ID si es necesario
-    const correctPrefix = getCorrectPrefix(product);
-    let oldPrefix = '';
-    
-    for (const [old, _newPrefix] of Object.entries(PREFIX_MAP)) {
-        if (product.id.startsWith(old + '-')) {
-            oldPrefix = old;
-            break;
-        }
-    }
-    
-    if (oldPrefix && oldPrefix !== correctPrefix) {
-        const newId = product.id.replace(oldPrefix + '-', correctPrefix + '-');
-        console.log(`\n[*] Corrigiendo ID: ${product.id} → ${newId}`);
-        product.id = newId;
-    }
-    
-    // Check if ASIN already in gifts (skip if product is already in showcase — we're refreshing)
-    if (!alreadyInShowcase && product.asin && gifts.some(p => p.asin === product.asin)) {
-        console.log(`\n[!] Error: El producto '${product.product_name}' ya existe en el escaparate.`);
-        return;
-    }
-    
-    const productProfile = getProfileFromId(product.id);
-    const normalizedTargetRange = normalizePriceRange(product.price_range);
-    
-    // Check image
-    if (product.image && product.image.trim() !== "") {
-        let imgName = String(product.image).replace(/^\/?images\//, '').split('?')[0].replace(/^\/+/, '');
-        let imgExists = false;
-        
-        // Buscar archivos sin extensión o con cualquier extensión
-        if (fs.existsSync(path.join(IMAGES_DIR, imgName))) {
-            imgExists = true;
-            product.image = '/images/' + imgName;
-        } else {
-            const files = fs.readdirSync(IMAGES_DIR);
-            const match = files.find(f => f.startsWith(imgName + '.') || f === imgName);
-            if (match) {
-                imgExists = true;
-                product.image = '/images/' + match;
-            } else if (!String(product.image).startsWith('http')) {
-                // Normaliza la ruta aunque el fichero no exista, para evitar rutas rotas tipo "foo.webp".
-                product.image = '/images/' + imgName;
-            }
-        }
-        
-        if (!imgExists) {
-            console.log(`\n[?] Aviso: La imagen '${imgName}' no existe, pero el producto será promovido igual.`);
-        }
-    } else {
-        console.log(`\n[?] Aviso: El producto no tiene imagen definida.`);
-    }
-    
-        // Remove product from its current location (warehouse or showcase)
-    if (alreadyInShowcase) {
-        // Remove from gifts by ASIN or ID (the original index may have shifted)
-        const currentIndex = gifts.findIndex(p => p.asin === product.asin || p.id === product.id);
-        if (currentIndex !== -1) {
-            gifts.splice(currentIndex, 1);
-        }
-    } else {
-        secondary.splice(index, 1);
-    }
-
-        // Determinar posición de inserción según perfil y rango de precio.
-        // Importante: el producto debe quedar DESPUÉS de los regalos existentes
-        // del mismo perfil+rango para que gane el dedup de la homepage (último índice).
-        // Los demás NO se eliminan: siguen visibles en perfil, filtros y búsqueda.
-        const order = [
-            'under15',
-            '15-35',
-            '35-70',
-            '70-150'
-        ];
-
-        const productRangeRank = order.indexOf(normalizedTargetRange);
-        let insertIndex = -1;
-
-        // 1) Insertar justo después del último producto del mismo perfil+rango.
-        for (let i = gifts.length - 1; i >= 0; i--) {
-            const gProfile = getProfileFromId(gifts[i].id);
-            const gRange = normalizePriceRange(gifts[i].price_range);
-            if (gProfile === productProfile && gRange === normalizedTargetRange) {
-                insertIndex = i + 1;
-                break;
-            }
-        }
-
-        // 2) Si es el primer producto de ese perfil+rango, colocarlo antes del
-        //    primer producto del mismo perfil con un rango superior.
-        if (insertIndex === -1) {
-            insertIndex = gifts.findIndex(g => {
-                if (getProfileFromId(g.id) !== productProfile) return false;
-                return order.indexOf(normalizePriceRange(g.price_range)) > productRangeRank;
-            });
-        }
-
-        // 3) Si no hay rango superior, colocarlo después del último del mismo perfil.
-        if (insertIndex === -1) {
-            for (let i = gifts.length - 1; i >= 0; i--) {
-                if (getProfileFromId(gifts[i].id) === productProfile) {
-                    insertIndex = i + 1;
-                    break;
-                }
-            }
-        }
-
-        if (insertIndex === -1) insertIndex = gifts.length;
-        gifts.splice(insertIndex, 0, product);
-
-        saveData(gifts, secondary);
-        console.log(`\n[+] PROMOVIDO: '${product.product_name}' añadido al Escaparate en la posición ${insertIndex}.`);
+  // La homepage y las páginas de perfil priorizan el último índice:
+  // añadir al final basta, sin reordenar el catálogo entero.
+  const nextGifts = gifts.filter((_, index) => index !== showcaseIndex);
+  nextGifts.push(product);
+  const nextRetired = retired.filter((_, index) => index !== retiredIndex);
+  save(nextGifts, nextRetired);
+  console.log(`\n[+] PROMOVIDO: '${product.product_name}' añadido al final de gifts.json.`);
 }
 
 function demote(idOrAsin) {
-    const { gifts, secondary } = loadData();
-    const index = gifts.findIndex(p => p.id === idOrAsin || p.asin === idOrAsin);
-    
-    if (index === -1) {
-        console.log(`\n[!] Error: No se encontró el producto '${idOrAsin}' en el Escaparate.`);
-        return;
-    }
-    
-    const product = gifts[index];
-    gifts.splice(index, 1);
-    secondary.push(product);
-    
-    saveData(gifts, secondary);
-    console.log(`\n[-] RETIRADO: '${product.product_name}' devuelto al Almacén.`);
+  if (!idOrAsin) return console.log('\n[!] Indica el ID o ASIN a retirar.');
+  const { gifts, retired } = load();
+  const index = gifts.findIndex((gift) => gift.id === idOrAsin || gift.asin === idOrAsin);
+  if (index === -1) return console.log(`\n[!] No se encontró '${idOrAsin}' en el catálogo.`);
+
+  const [product] = gifts.splice(index, 1);
+  retired.push(product);
+  save(gifts, retired);
+  console.log(`\n[-] RETIRADO: '${product.product_name}' guardado en secondary-gifts-es.json.`);
 }
 
-function listWarehouse(profile) {
-    const { secondary } = loadData();
-    const filtered = profile 
-        ? secondary.filter(p => p.profile_fit && p.profile_fit.includes(profile))
-        : secondary;
-        
-    console.log(`\n=== PRODUCTOS EN ALMÁCEN${profile ? ' (Perfil: ' + profile + ')' : ''} ===`);
-    if (filtered.length === 0) {
-        console.log("No hay productos que coincidan.");
-        return;
-    }
-    
-    filtered.forEach(p => {
-        const hasImg = (p.image && p.image.trim() !== "") ? "[IMG]" : "[   ]";
-        console.log(`${hasImg} ID: ${p.id.padEnd(35)} | ASIN: ${p.asin.padEnd(10)} | ${p.product_name}`);
-    });
-}
-
-// MAIN
-const args = process.argv.slice(2);
-const cmd = args[0];
-const target = args[1];
-
-switch(cmd) {
-    case 'status': status(); break;
-    case 'clean': clean(); break;
-    case 'list': listWarehouse(target); break;
-    case 'promote': promote(target); break;
-    case 'demote': demote(target); break;
-    default:
-        console.log("\nUso de manage.js:");
-        console.log("  node manage.js status             - Ver estado general");
-        console.log("  node manage.js clean              - Eliminar duplicados del Almacén");
-        console.log("  node manage.js list [perfil]      - Listar productos del Almacén");
-        console.log("  node manage.js promote [ID/ASIN]  - Mover del Almacén al Escaparate");
-        console.log("  node manage.js demote [ID/ASIN]   - Mover del Escaparate al Almacén");
+const [cmd, target] = process.argv.slice(2);
+const commands = { status, clean, list, promote, demote };
+if (commands[cmd]) commands[cmd](target);
+else {
+  console.log('\nUso de manage.js:');
+  console.log('  node manage.js status             - Ver estado general');
+  console.log('  node manage.js clean              - Eliminar duplicados del archivo de retirados');
+  console.log('  node manage.js list [perfil]      - Listar retirados');
+  console.log('  node manage.js promote [ID/ASIN]  - Devolver un retirado al catálogo');
+  console.log('  node manage.js demote [ID/ASIN]   - Retirar del catálogo sin borrar');
 }

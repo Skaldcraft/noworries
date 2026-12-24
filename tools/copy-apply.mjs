@@ -79,7 +79,7 @@ if (locale === 'en') {
 }
 
 catalog[index] = updated;
-await saveCatalog(locale, catalog);
+saveCatalog(locale, catalog);
 draft.status = 'applied';
 draft.reviewed_at = new Date().toISOString().slice(0, 10);
 writeJsonAtomic(cfg.draftPath, drafts);

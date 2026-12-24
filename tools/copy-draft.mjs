@@ -23,24 +23,7 @@ import {
 import { checkEnglishGift } from '../src/lib/english-copy-rules.mjs';
 import { generateEnglishCopyWithOllama, OLLAMA_MODEL } from '../src/lib/ollama-client-en.mjs';
 import { generateGiftContent } from '../src/lib/giftCopyAI.mjs';
-
-const ES_FORBIDDEN = [
-  'ideal para', 'perfecto para', 'gran opción', 'excelente compra', 'fácil de usar',
-  'encaja bien', 'encaja porque', 'sin complicaciones', 'relación calidad-precio',
-  'para cualquier persona',
-];
-
-function validateEsDraft(draft) {
-  const issues = [];
-  for (const field of ['justification', 'why_it_works']) {
-    const text = String(draft[field] || '').trim();
-    if (text.length < 100) issues.push(`"${field}" demasiado corto`);
-    const lower = text.toLowerCase();
-    for (const phrase of ES_FORBIDDEN) if (lower.includes(phrase)) issues.push(`"${field}" frase genérica: ${phrase}`);
-    if (/\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)/i.test(text)) issues.push(`"${field}" especificación técnica`);
-  }
-  return issues;
-}
+import { checkSpanishGiftCopy } from '../src/lib/spanish-copy-rules.mjs';
 
 const { flags } = parseArgs(process.argv.slice(2));
 const locale = String(flags.locale || flags.l || 'en').toLowerCase();
@@ -94,7 +77,7 @@ for (const [index, gift] of queue.entries()) {
     const content = await generateGiftContent(gift, { withSeo: false });
     if (content?.justification && content?.whyItWorks) {
       copy = { justification: content.justification, why_it_works: content.whyItWorks };
-      issues = validateEsDraft(copy);
+      issues = checkSpanishGiftCopy(copy, { minLength: 100 });
     }
   }
 

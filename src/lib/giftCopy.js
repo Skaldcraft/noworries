@@ -1,6 +1,7 @@
 import styleGuide from '../config/style-guide-data.js';
 
 import { getProfileIdFromGiftId } from './profiles.js';
+import { FORBIDDEN_PHRASES, validateSpanishCopy } from './spanish-copy-rules.mjs';
 
 // Prioridad del copy (justification / why_it_works): IA (Ollama) > plantilla.
 // `copy_source` en cada regalo indica quién escribió el texto actual:
@@ -347,27 +348,6 @@ export function enrichGiftCopy(gift, { force = false } = {}) {
 // Copy "útil" con perfil explícito (validado contra frases prohibidas)
 // ---------------------------------------------------------------------------
 
-const FORBIDDEN_COPY_PHRASES = [
-  'ideal para',
-  'sin complicaciones',
-  'para cualquier persona',
-  'soluciones inteligentes',
-  'mejor experiencia',
-  'encaja bien',
-  'encaja porque',
-  'se siente bien elegido',
-  'relación calidad-precio',
-  'uso prolongado',
-  'perfecto para',
-  'excelente compra',
-  'gran opción',
-  'compra inteligente',
-  'lo que funciona aquí es que',
-  'porque encaja con tu estilo de vida',
-  'fácil de usar',
-  'es una buena elección',
-];
-
 function makeUsefulTitle(gift, profile) {
   const name = normalizeText(gift?.product_name || '');
   const brand = extractBrand(gift);
@@ -407,20 +387,11 @@ function makeNaturalWhyItWorks(gift, profile) {
 }
 
 function validateUsefulCopy(text = '') {
-  const normalized = normalizeText(text);
-  const lower = normalized.toLowerCase();
-  const issues = [];
-
-  if (normalized.length < 35) issues.push('copy demasiado corto');
-
-  for (const phrase of FORBIDDEN_COPY_PHRASES) {
-    if (lower.includes(phrase)) issues.push(`frase prohibida: "${phrase}"`);
-  }
-
-  if (/\d+\s*(cm|mm|kg|g|ml|l|piezas|pcs)/i.test(normalized)) issues.push('demasiada especificación técnica');
-  if (normalized.split(',').length > 3) issues.push('estilo catalogo o amazon');
-
-  return issues;
+  return validateSpanishCopy(text, {
+    minLength: MIN_COPY_LENGTH,
+    phrases: FORBIDDEN_PHRASES,
+    maxCommas: 3,
+  });
 }
 
 export function buildUsefulGiftCopy(gift = {}, profile = {}) {

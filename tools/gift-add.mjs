@@ -10,10 +10,10 @@
  *
  * Con --amazon-desc se autoinfiere la clasificación (gift_type, use_contexts y
  * niveles). Los flags de clasificación quedan como sobrescritura opcional.
- * En ES se publica vía manage.js promote y se genera copy con Ollama (como antes).
+ * En ES se añade directamente a gifts.json y se genera copy con Ollama.
  * En EN el regalo queda con copy_status: 'pending' (invisible en la web) hasta que
  * se genera un borrador con `npm run copy:draft` y se aplica con `npm run copy:apply`.
- * Con --dry-run no escribe nada.
+ * Con --dry-run no escribe nada; con --no-copy no invoca a Ollama.
  */
 import { spawnSync } from 'node:child_process';
 import { profileSegmentById } from '../src/lib/profiles.js';
@@ -30,8 +30,8 @@ import {
   optimizeTitle,
   parseArgs,
   readJson,
+  saveCatalog,
   validProfile,
-  writeJsonAtomic,
 } from './lib/catalog-config.mjs';
 
 const ROOT = process.cwd();
@@ -50,7 +50,6 @@ const finalTitle = String(flags.title || '').trim();
 const concept = String(flags.concept || flags['concept-key'] || '').trim();
 const dryRun = Boolean(flags['dry-run'] || flags.dryRun);
 const noCopy = Boolean(flags['no-copy'] || flags.noCopy);
-const draftOnly = Boolean(flags.draft);
 
 const classificationOverrides = {
   gift_type: flags.type,
@@ -80,8 +79,9 @@ if (!normalizedImage.startsWith('http') && !imageExists(normalizedImage)) {
 
 const id = makeGiftId(locale, profile, range, title, flags.id);
 const catalog = loadCatalog(locale);
-const secondary = cfg.secondaryPath ? readJson(cfg.secondaryPath, []) : [];
-const allKnown = [...catalog, ...secondary];
+// El archivo de retirados solo se consulta para evitar reintroducir un ASIN o id ya usado.
+const retired = cfg.secondaryPath ? readJson(cfg.secondaryPath, []) : [];
+const allKnown = [...catalog, ...retired];
 
 if (allKnown.some((item) => item.asin === asin)) {
   fail(`Ya existe un producto con el ASIN ${asin} en ${locale.toUpperCase()}. Para sustituirlo, edita esa entrada o retírala antes.`);
@@ -132,34 +132,20 @@ console.log(JSON.stringify(entry, null, 2));
 
 if (dryRun) process.exit(0);
 
+// Alta directa en el catálogo del locale: sin almacén intermedio ni promotions.
+catalog.push(entry);
+saveCatalog(locale, catalog);
+
 if (locale === 'en') {
-  catalog.push(entry);
-  writeJsonAtomic(cfg.catalogPath, catalog);
   console.log(`\n[gift:add] ✔ Añadido a ${cfg.catalogPath} con copy pendiente (no visible en la web).`);
-  if (!noCopy) {
-    console.log(`\n[gift:add] Siguiente paso: npm run copy:draft -- --locale en --asin ${asin}`);
-    if (draftOnly) {
-      const result = spawnSync('node', ['tools/copy-draft.mjs', '--locale', 'en', '--asin', asin], { cwd: ROOT, stdio: 'inherit' });
-      if (result.status !== 0) fail('Error generando el borrador de copy EN');
-    }
-  }
+  if (!noCopy) console.log(`\n[gift:add] Siguiente paso: npm run copy:draft -- --locale en --asin ${asin}`);
   process.exit(0);
 }
 
-// Flujo ES: secondary -> promote -> copy (idéntico al comando profile:add).
-secondary.push(entry);
-writeJsonAtomic(cfg.secondaryPath, secondary);
-console.log('\n[gift:add] Promoviendo...');
-const promote = spawnSync('node', ['manage.js', 'promote', id], { cwd: ROOT, stdio: 'inherit' });
-if (promote.status !== 0) fail('Error en manage.js promote');
-
 if (!noCopy) {
-  const args = draftOnly
-    ? ['tools/copy-draft.mjs', '--locale', 'es', '--asin', asin]
-    : ['tools/enrich-copy.mjs', '--asin', asin];
-  console.log(`\n[gift:add] ${draftOnly ? 'Generando borrador de copy...' : 'Generando copy...'}`);
-  const enrich = spawnSync('node', args, { cwd: ROOT, stdio: 'inherit' });
-  if (enrich.status !== 0) fail(`Error en ${args[0]}`);
+  console.log('\n[gift:add] Generando copy con Ollama...');
+  const enrich = spawnSync('node', ['tools/enrich-copy.mjs', '--asin', asin], { cwd: ROOT, stdio: 'inherit' });
+  if (enrich.status !== 0) fail('Error en tools/enrich-copy.mjs');
 }
 
 console.log('\n[gift:add] Listo. Valida con: npm run validate:titles && npm run check:health');

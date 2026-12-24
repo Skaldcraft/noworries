@@ -30,9 +30,8 @@ Se modificó para que cuando se especifica `--asin`, siempre procese y actualice
 
 ## Flujo actual
 
-1. `node tools/add-profile-product.mjs --asin ... --profile ...` → añade producto
-2. `manage.js promote` → promociona a gifts.json
-3. **Automáticamente** `tools/enrich-copy.mjs` → genera/actualiza copy con perfiles
+1. `npm run gift:add -- --locale es ...` → añade producto directamente a `gifts.json`
+2. **Automáticamente** `tools/enrich-copy.mjs` → genera/actualiza copy con perfiles
 4. `npm run validate:titles && npm run check:health` → validación
 
 ## Nota importante

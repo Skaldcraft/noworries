@@ -19,6 +19,8 @@
 
 // Sin imports de Node (node:path, node:url...): Vite empaqueta este archivo para el navegador
 // y esos módulos no existen allí. Las variables de entorno se leen de forma segura.
+import { GENERATION_FORBIDDEN_PHRASES as FORBIDDEN_PHRASES, UNVERIFIABLE_CLAIMS } from './spanish-copy-rules.mjs';
+
 const ENV = typeof process !== 'undefined' && process.env ? process.env : {};
 
 export const OLLAMA_URL = ENV.OLLAMA_URL || 'http://localhost:11434';
@@ -64,19 +66,6 @@ const REPEAT_SEO = { maxProduct: 1, maxAny: 2 };
 const COPY_SOURCE_WORDS = 12;    // frente a la fuente (Amazon / artículo previo); permite nombres de características
 const COPY_OTHER_WORDS = 8;      // frente a otros artículos de la misma ejecución y a los ejemplos del prompt
 const COPY_FIELDS_WORDS = 5;     // entre justification y why_it_works
-
-const FORBIDDEN_PHRASES = [
-  'ideal para', 'regalo ideal', 'regalo perfecto', 'imprescindible', 'indispensable', 'increíble',
-  'sin complicaciones', 'perfectamente', 'encaja bien', 'propuesta útil', 'suma confianza',
-  'te encantará', 'no podrás',
-];
-
-// Afirmaciones que no se pueden verificar o que cambian con el tiempo.
-const UNVERIFIABLE_CLAIMS = [
-  'el mejor', 'la mejor', 'los mejores', 'las mejores', 'número 1', 'nº 1',
-  'garantiz', '100%', '100 %', 'clínicamente', 'milagro',
-  '€', 'euros', 'estrellas', 'valoraciones', 'reseñas',
-];
 
 // El texto puede tutear a quien busca el regalo (tú, te, tu); no se admite usted ni vosotros.
 const FORMAL_OR_PLURAL_ADDRESS = /(?<![\p{L}])(?:usted|ustedes|vosotros|vosotras|vuestro|vuestra|vuestros|vuestras)(?![\p{L}])/iu;
@@ -395,7 +384,7 @@ INSTRUCCIONES:
    - "justification": entre 75 y 90 palabras, en 4 o 5 frases cortas. Es el razonamiento: abre con una situación concreta de uso, di para quién funciona y conecta las características del producto con lo que permiten hacer. Si el producto tiene una limitación real que se deduzca de los datos (tamaño, compatibilidad, uso previsto), menciónala en una frase breve; si no, no inventes ninguna.
    - "why_it_works": entre 55 y 70 palabras. Explica por qué acierta con este perfil: el riesgo que evita al regalar, cómo se usará o se compartirá y un dato concreto del producto. Sin repetir frases de "justification".
 
-6. PROHIBIDO: "ideal para", "regalo ideal", "regalo perfecto", "imprescindible", "indispensable", "increíble", "sin complicaciones", "perfectamente", "encaja bien", "propuesta útil", "suma confianza", "te encantará", "no podrás".
+6. PROHIBIDO: ${FORBIDDEN_PHRASES.map((phrase) => `"${phrase}"`).join(', ')}.
 
 ESTILO:
 - Tono de persona de confianza que recomienda algo a quien tiene que elegir regalo: realista, cercano, sin anuncio ni teletienda, sin urgencias ni tópicos.

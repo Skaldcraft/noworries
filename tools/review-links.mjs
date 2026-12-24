@@ -30,7 +30,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { loadCatalog, localeConfig, profileIdOf, saveCatalog } from './lib/catalog-config.mjs';
+import { loadCatalog, localeConfig, parseArgs, profileIdOf, saveCatalog } from './lib/catalog-config.mjs';
 import {
   DEFAULT_REVIEW_DAYS,
   LINK_STATUSES,
@@ -44,21 +44,6 @@ import {
 // Última lista mostrada (fuera del repositorio, por locale): `ok --batch` solo marca lo que esa lista contenía.
 const batchPath = (locale) => path.join(os.tmpdir(), `noworries-review-links-batch-${locale}.json`);
 const BATCH_MAX_AGE_MS = 48 * 60 * 60 * 1000;
-
-function parseArgs(argv) {
-  const positional = [];
-  const flags = {};
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (!arg.startsWith('--')) {
-      positional.push(arg);
-      continue;
-    }
-    const [key, inline] = arg.slice(2).split(/=(.*)/s);
-    flags[key] = inline ?? (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true);
-  }
-  return { positional, flags };
-}
 
 const fail = (message) => {
   console.error(`✗ ${message}`);
@@ -143,7 +128,7 @@ async function mark(gifts, status, keys, flags, locale = 'es') {
     changes.push(gift);
   }
 
-  await saveCatalog(locale, updated);
+  saveCatalog(locale, updated);
   if (flags.batch) fs.rmSync(batchPath(locale), { force: true }); // la lista queda consumida
   changes.forEach((gift) => console.log(`✔ ${status.padEnd(7)} ${describe(gift, locale)}`));
 

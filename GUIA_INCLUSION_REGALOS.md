@@ -20,11 +20,11 @@ npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
 
 Esto:
 1. Crea la ficha autoinfiriendo `gift_type`, `use_contexts` y niveles de clasificación a partir de `--amazon-desc`, `--amazon-title`, `--profile` y `--range` (los flags `--type`, `--contexts`, `--effort`, `--risk`, `--novelty`, `--practicality`, `--value`, `--premium`, `--note` quedan como sobrescritura opcional). Normaliza el título y la ruta de imagen, y marca `concept_key`.
-2. **En ES:** crea la entrada en `secondary-gifts-es.json`, la promueve al escaparate (`manage.js promote`) y genera el copy con Ollama `qwen3:4b` (`copy:enrich`). Con `--draft` genera un borrador en `copy-drafts-es.json` en lugar de publicar directamente.
+2. **En ES:** añade la ficha directamente al final de `src/data/gifts.json` y genera el copy con Ollama `qwen3:4b` (`copy:enrich`). No pasa por ningún almacén intermedio.
 3. **En EN:** añade la ficha a `src/data/english-gifts.json` con `copy_status: "pending"` (invisible en la web) y `copy_source: "manual"`. Después genera el borrador de copy con `copy:draft`, lo revisas y lo publicas con `copy:apply`. Nunca escribe copy publicado sin revisión explícita, ni sobrescribe `manual` sin `--force`.
 4. Con `--dry-run` imprime la ficha sin escribir nada. Con `--no-copy` salta la generación de copy.
 
-> **Importante:** promover un regalo **no elimina** los regalos anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último promovido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. Solo se mueven al almacén los productos retirados explícitamente con `node manage.js demote`.
+> **Importante:** añadir un regalo **no elimina** los anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último añadido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. `src/data/secondary-gifts-es.json` es solo un **archivo de retirados**: guarda únicamente los productos que se sacan del catálogo con `node manage.js demote <id|ASIN>` y se recuperan con `node manage.js promote <id|ASIN>`.
 
 ### Campos clave
 - `--locale`: `es` (por defecto) o `en`.
@@ -103,13 +103,13 @@ Todos los textos se generan con Ollama local (`http://localhost:11434`, modelo f
   npm run copy:enrich                   # todos los que falten
   npm run copy:enrich -- --asin B0XXXX  # uno concreto
   ```
-- Si quieres **reescribir el copy de un regalo concreto** (y generar su entrada SEO), usa `rewrite-gifts-copy.js` filtrando por ASIN:
+- Si quieres **reescribir el copy de un regalo concreto**, usa `copy:enrich` filtrando por ASIN:
   ```bash
-  node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX  # ver el texto propuesto sin escribir
-  node tools/rewrite-gifts-copy.js --asin=B0XXXX            # aplicar copy + SEO de ese regalo
+  npm run copy:enrich -- --asin B0XXXX --dry-run   # ver cuántos regalos se actualizarían
+  npm run copy:enrich -- --asin B0XXXX --rewrite   # forzar regeneración de ese regalo
+  npm run copy:enrich -- --asin B0XXXX --force     # sobrescribir también copy 'manual'
   ```
-  Si la IA falla, se usa la plantilla de respaldo. Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Es además el único generador de `src/data/gift-seo.json`.
-- **No ejecutar `rewrite-gifts-copy.js` sin filtros**: por defecto procesa todos los regalos sin entrada SEO (hoy, los 140). `--force` rehace también los que ya tienen SEO y sobrescribe el copy `manual`. La regeneración global se hace solo de forma intencional.
+  Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Reglas compartidas en `src/lib/spanish-copy-rules.mjs`.
 - Para productos antiguos sin descripción, se usa `product_name` + perfil + rango (más genérico).
 
 ### Inglés (borrador revisable; nunca auto-publica)
@@ -132,8 +132,8 @@ npm run copy:apply -- --locale en --asin B0XXXX --force
 - Comprueba siempre el resultado con `npm run check:english-copy`.
 
 ### Reglas que cumple automáticamente
-- No repite el título literal.
-- No menciona rangos técnicos.
+- Módulos puros compartidos: `src/lib/spanish-copy-rules.mjs` (ES) y `src/lib/english-copy-rules.mjs` (EN).
+- No repite el título literal ni usa frases genéricas ni cifras/especificaciones técnicas.
 - Varía por producto (semilla = id + descripción).
 - Combina perfil, uso real, valor diferencial y SEO.
 
@@ -143,7 +143,7 @@ npm run copy:apply -- --locale en --asin B0XXXX --force
 
 - Sube directamente archivos `.webp` optimizados en `public/images`.
 - Si no hay `-320.webp`, `GiftCard` usará la imagen principal como fallback.
-- `npm run check:images` comprueba las imágenes de los 4 catálogos (`gifts.json`, `secondary-gifts-es.json`, `guide-gifts.json`, `english-gifts.json`).
+- `npm run check:images` comprueba las imágenes de los 4 ficheros de productos (`gifts.json`, `secondary-gifts-es.json` [retirados], `guide-gifts.json`, `english-gifts.json`).
 
 ---
 
@@ -166,7 +166,7 @@ npm run copy:apply -- --locale en --asin B0XXXX --force
   npm run check:health
   npm run build
   ```
-- **No ejecutar `rewrite-gifts-copy.js` sin `--asin`** salvo que quieras regenerar todo el catálogo ES de forma intencional.
+- **Retiradas**: `node manage.js demote <id|ASIN>` mueve el regalo a `secondary-gifts-es.json` (recuperable con `manage.js promote`). No hace falta para añadir regalos nuevos.
 
 ---
 
@@ -182,7 +182,7 @@ npm run copy:enrich -- --asin B0XXXX                       # ES, automático
 npm run copy:draft -- --locale en --asin B0YYYY --dry-run  # EN, ver propuesta
 npm run copy:draft -- --locale en --asin B0YYYY            # EN, guardar borrador
 npm run copy:apply -- --locale en --asin B0YYYY            # EN, publicar tras revisión
-node tools/rewrite-gifts-copy.js --dry-run --asin=B0XXXX   # ES, reescribir + SEO
+npm run copy:enrich -- --asin B0XXXX --rewrite             # ES, regenerar copy
 
 # Panorama ES + EN y revisión mensual de enlaces
 npm run gift:pending
