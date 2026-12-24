@@ -408,3 +408,48 @@ export function inferClassification({ locale = 'es', profile, priceRange, title 
   );
   return { ...inferred, ...cleanOverrides };
 }
+
+// --- Alta: rango desde el precio, temas de banner y términos de búsqueda (ES) ---
+
+export function priceRangeFrom(price) {
+  const value = Number(String(price ?? '').replace('€', '').replace(',', '.').trim());
+  if (!Number.isFinite(value) || value <= 0 || value > 150) return '';
+  if (value < 15) return 'under15';
+  if (value <= 35) return '15-35';
+  return value <= 70 ? '35-70' : '70-150';
+}
+
+// Solo temas que ya usa el catálogo (ver src/data/banner-schedule.js).
+const THEME_BY_CONTEXT = {
+  casa: 'hogar', ambiente: 'hogar', movilidad: 'viaje', descanso: 'descanso', bienestar: 'bienestar',
+  detalle: 'detalle', compartir: 'compartir', trabajo: 'trabajo', escritorio: 'trabajo', lectura: 'lectura',
+};
+const THEME_BY_PROFILE = {
+  pareja: 'romance', mascotas: 'mascotas', deportistas: 'deporte', viajeros: 'viaje', cocinillas: 'cocina',
+  bebes: 'bebe', creativos: 'creatividad', videojugadores: 'gaming', celebraciones: 'celebracion',
+};
+const THEME_BY_TYPE = { gadget: 'tecnologia', practico: 'practico', experiencia: 'escapada' };
+const THEME_BY_WORD = [
+  [/\b(ventilador|piscina|playa|nevera|refrescante|parasol)/, 'verano'],
+  [/\b(camping|picnic|jardin|senderismo|terraza|playa)/, 'aire-libre'],
+];
+
+export function inferBannerThemes({ profile, classification = {}, text = '' }) {
+  const normalized = normalizeText(text);
+  const themes = [
+    THEME_BY_PROFILE[profile],
+    ...THEME_BY_WORD.filter(([re]) => re.test(normalized)).map(([, theme]) => theme),
+    THEME_BY_TYPE[classification.gift_type],
+    ...(classification.use_contexts || []).map((context) => THEME_BY_CONTEXT[context]),
+  ];
+  return [...new Set(themes.filter(Boolean))].slice(0, 4);
+}
+
+const SEARCH_STOPWORDS = new Set(['para', 'con', 'del', 'los', 'las', 'por', 'una', 'que', 'sin', 'regalo', 'regalos', 'juego']);
+
+export function inferSearchTerms({ profile, title = '' }) {
+  const words = normalizeText(`${String(profile).replace(/_/g, ' ')} ${title}`)
+    .split(' ')
+    .filter((word) => word.length > 2 && !SEARCH_STOPWORDS.has(word));
+  return [...new Set(words)].slice(0, 8);
+}

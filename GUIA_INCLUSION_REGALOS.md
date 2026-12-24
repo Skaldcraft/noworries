@@ -16,6 +16,19 @@ npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
   --concept crochet-heart-planter
 ```
 
+Varios a la vez (se valida todo antes de escribir):
+
+```bash
+npm run gift:add -- --file nuevos.json --dry-run
+npm run gift:add -- --file nuevos.json
+```
+
+```json
+[{ "locale": "es", "asin": "B0XXXX", "profile": "mama", "price": 24.9, "image": "/images/x.webp", "amazon-title": "Título", "amazon-desc": "Descripción" }]
+```
+
+`price` sustituye a `--range`. En ES se infieren además `bannerThemes` y `searchTerms`: revísalos.
+
 `npm run profile:add` y `node tools/add-profile-product.mjs` siguen funcionando como alias de `gift:add --locale es`.
 
 Esto:

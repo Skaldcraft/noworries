@@ -4,6 +4,9 @@ import {
   conceptKeyOf,
   emojiFor,
   imageExists,
+  inferBannerThemes,
+  inferSearchTerms,
+  priceRangeFrom,
   inferClassification,
   inferConceptKey,
   loadCatalog,
@@ -31,6 +34,14 @@ const validEnGift = {
 };
 
 describe('catalog-config (tooling unificado ES/EN)', () => {
+  it('deduce rango, temas y términos en el alta', () => {
+    expect([14.99, '15', '35', '35,50', 150, 151].map(priceRangeFrom))
+      .toEqual(['under15', '15-35', '15-35', '35-70', '70-150', '']);
+    expect(inferBannerThemes({ profile: 'viajeros', classification: { gift_type: 'practico', use_contexts: ['movilidad'] } }))
+      .toEqual(['viaje', 'practico']);
+    expect(inferSearchTerms({ profile: 'mama', title: 'Lámpara para mamá' })).toEqual(['mama', 'lampara']);
+  });
+
   it('resuelve rutas y mercados por locale y rechaza locales desconocidos', () => {
     expect(localeConfig('es').marketplace).toBe('www.amazon.es');
     expect(localeConfig('es').tag).toBe('skaldcraft-21');

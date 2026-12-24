@@ -8,6 +8,11 @@
  *   npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
  *     --image /images/y.webp --amazon-title "..." --amazon-desc "..." [--concept 3d-photo-frame]
  *
+ * Por lote: npm run gift:add -- --file nuevos.json [--dry-run] [--no-copy]
+ *   [{ "locale": "es", "asin": "B0XXXX", "profile": "mama", "price": 24.9,
+ *      "image": "/images/x.webp", "amazon-title": "...", "amazon-desc": "..." }]
+ * `price` (en la moneda del mercado) sustituye a --range.
+ *
  * Con --amazon-desc se autoinfiere la clasificación (gift_type, use_contexts y
  * niveles). Los flags de clasificación quedan como sobrescritura opcional.
  * En ES se añade directamente a gifts.json y se genera copy con Ollama.
@@ -16,12 +21,16 @@
  * Con --dry-run no escribe nada; con --no-copy no invoca a Ollama.
  */
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { profileSegmentById } from '../src/lib/profiles.js';
 import {
   PRICE_RANGES,
   emojiFor,
   imageExists,
+  inferBannerThemes,
   inferClassification,
+  inferSearchTerms,
   inferConceptKey,
   loadCatalog,
   localeConfig,
@@ -29,6 +38,7 @@ import {
   normalizeImage,
   optimizeTitle,
   parseArgs,
+  priceRangeFrom,
   readJson,
   saveCatalog,
   validProfile,
@@ -38,11 +48,40 @@ const ROOT = process.cwd();
 const fail = (message) => { console.error(`[gift:add] ${message}`); process.exit(1); };
 
 const { flags } = parseArgs(process.argv.slice(2));
+
+// Alta por lote: valida todas las fichas (dry-run) y solo entonces escribe.
+if (flags.file) {
+  let items;
+  try {
+    items = JSON.parse(fs.readFileSync(String(flags.file), 'utf8'));
+  } catch (error) {
+    fail(`No puedo leer ${flags.file}: ${error.message}`);
+  }
+  if (!Array.isArray(items) || !items.length) fail('El archivo debe ser un array JSON de regalos');
+  const keys = items.map((item) => `${String(item.locale || flags.locale || 'es').toLowerCase()}:${String(item.asin).toUpperCase()}`);
+  const repeated = keys.find((key, index) => keys.indexOf(key) !== index);
+  if (repeated) fail(`Repetido en el archivo: ${repeated}`);
+  const common = ['dry-run', 'no-copy'].filter((name) => flags[name]).map((name) => `--${name}`);
+  if (flags.locale) common.push('--locale', String(flags.locale));
+  const run = (item, extra) => spawnSync(process.execPath, [
+    fileURLToPath(import.meta.url),
+    ...common,
+    ...Object.entries(item).map(([key, value]) => `--${key}=${value}`),
+    ...extra,
+  ], { cwd: ROOT, stdio: ['inherit', extra.length ? 'ignore' : 'inherit', 'inherit'] }).status === 0;
+  const invalid = items.filter((item) => !run(item, ['--dry-run']));
+  if (invalid.length) fail(`${invalid.length} fichas con errores; no se ha escrito nada.`);
+  const failed = flags['dry-run'] ? [] : items.filter((item) => !run(item, []));
+  if (failed.length) fail(`Fallaron: ${failed.map((item) => item.asin).join(', ')}`);
+  console.log(`[gift:add] ✔ ${items.length} fichas ${flags['dry-run'] ? 'válidas (sin escritura)' : 'procesadas'}.`);
+  process.exit(0);
+}
+
 const locale = String(flags.locale || flags.l || 'es').toLowerCase();
 const cfg = localeConfig(locale);
 const asin = String(flags.asin || '').trim().toUpperCase();
 const profile = String(flags.profile || '').trim();
-const range = String(flags.range || flags['price-range'] || '').trim();
+const range = String(flags.range || flags['price-range'] || priceRangeFrom(flags.price)).trim();
 const image = String(flags.image || '').trim();
 const amazonTitle = String(flags['amazon-title'] || flags.amazonTitle || '').trim();
 const amazonDesc = String(flags['amazon-desc'] || flags.amazonDesc || flags.desc || flags.description || '').trim();
@@ -117,6 +156,8 @@ const entry = locale === 'es'
       tier: profileSegmentById[profile] || 'person',
       tag: cfg.tag,
       marketplace: cfg.marketplace,
+      bannerThemes: inferBannerThemes({ profile, classification, text: `${title} ${amazonDesc}` }),
+      searchTerms: inferSearchTerms({ profile, title }),
       affiliate_url_format: `https://${cfg.marketplace}/dp/${asin}/?tag=${cfg.tag}`,
     }
   : {
