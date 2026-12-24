@@ -55,7 +55,8 @@ if (index < 0) {
 }
 
 const gift = catalog[index];
-if (gift.copy_source === 'manual' && !force) {
+// Un alta EN nace como 'manual' y sin texto: solo se protege el copy que ya existe.
+if (gift.copy_source === 'manual' && (gift.justification || gift.why_it_works) && !force) {
   console.error(`[copy:apply] ${key} tiene copy manual protegido; pasa --force si quieres sustituirlo.`);
   process.exit(1);
 }
