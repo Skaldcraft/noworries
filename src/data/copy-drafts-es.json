@@ -11,5 +11,18 @@
     "model": "manual",
     "created_at": "2026-12-24",
     "reviewed_at": "2026-12-24"
+  },
+  "B07Z5LF3G3": {
+    "locale": "es",
+    "asin": "B07Z5LF3G3",
+    "id": "for-couple-35-70-smartbox-parejas",
+    "concept_key": "smartbox-parejas",
+    "product_name": "Smartbox para parejas con escapadas y experiencias",
+    "justification": "Cuando terminas un día lleno de reuniones y planes, el momento de relajarse con algo que no dependa de otros factores suele ser crucial para tu pareja. Este tipo de experiencia está pensado para quienes quieren compartir tiempo sin presión, como en una escapada o aniversario. Mantiene la temperatura útil para disfrutar del momento juntos, sin necesidad de recurrir a elementos externos. Su diseño compacto permite llevarlo a cualquier lugar.",
+    "why_it_works": "Evita que el detalle sea solo un objeto físico, sino una oportunidad para crear momentos compartidos con facilidad. Funciona como un espacio seguro donde ambos pueden relajarse y disfrutar de la compañía sin preocupaciones por el tiempo o las distancias. Su doble pared mantiene la calidez durante horas, útil para compartir en espacios pequeños.",
+    "status": "applied",
+    "model": "qwen3:4b",
+    "created_at": "2026-12-24",
+    "reviewed_at": "2026-12-24"
   }
 }

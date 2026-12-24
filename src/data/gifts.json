@@ -70,11 +70,12 @@
     "profiles": [
       "Para tu pareja"
     ],
-    "justification": "Lo encontrarás en «Para tu pareja», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
-    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+    "justification": "Cuando terminas un día lleno de reuniones y planes, el momento de relajarse con algo que no dependa de otros factores suele ser crucial para tu pareja. Este tipo de experiencia está pensado para quienes quieren compartir tiempo sin presión, como en una escapada o aniversario. Mantiene la temperatura útil para disfrutar del momento juntos, sin necesidad de recurrir a elementos externos. Su diseño compacto permite llevarlo a cualquier lugar.",
+    "why_it_works": "Evita que el detalle sea solo un objeto físico, sino una oportunidad para crear momentos compartidos con facilidad. Funciona como un espacio seguro donde ambos pueden relajarse y disfrutar de la compañía sin preocupaciones por el tiempo o las distancias. Su doble pared mantiene la calidez durante horas, útil para compartir en espacios pequeños.",
     "tag": "skaldcraft-21",
     "affiliate_url_format": "https://www.amazon.es/dp/B07Z5LF3G3/?tag=skaldcraft-21",
     "image": "/images/smartbox-masaje.webp",
+    "amazon_description": "Una pausa para desconectar en pareja, sin prisas. Eliges entre más de 3.300 actividades en Europa: circuitos termales, spa, balnearios o masajes orientales. Se reserva cuando mejor viene, y el cambio es gratuito e ilimitado durante 3 años y 3 meses desde la compra. No ocupa sitio ni se queda en un cajón. Se disfruta en compañía y cada persona elige su momento y su destino. Tiene más de tres años de validez y se puede cambiar gratis, así que encaja con cualquier agenda. Sirve igual para padres, parejas o aniversarios.",
     "classification": {
       "primary_profile": "pareja",
       "gift_type": "experiencia",
@@ -105,7 +106,7 @@
       "romance",
       "escapada"
     ],
-    "copy_source": "template",
+    "copy_source": "ai",
     "concept_key": "smartbox-parejas"
   },
   {
