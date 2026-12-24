@@ -1,0 +1,591 @@
+From 0485ca65efe124c4625e29a7ef4b8682e3cb6699 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 12:02:25 +0000
+Subject: [PATCH] feat(copy): single draft/apply flow for ES and EN, no
+ template fallback; neutralize 13 filler texts
+
+---
+ .env.example              |   2 +-
+ GUIA_INCLUSION_REGALOS.md |  53 +++++-------------
+ package.json              |   1 -
+ src/data/gifts.json       |  55 +++++++++---------
+ src/data/market-gifts.js  |   4 +-
+ src/lib/linkCheck.js      |   3 +
+ src/lib/linkCheck.test.js |   2 +
+ src/lib/seo-routes.js     |   4 +-
+ tools/copy-apply.mjs      |  13 ++++-
+ tools/copy-draft.mjs      |   1 +
+ tools/enrich-copy.mjs     | 115 --------------------------------------
+ tools/gift-add.mjs        |  26 +++------
+ 12 files changed, 71 insertions(+), 208 deletions(-)
+ delete mode 100644 tools/enrich-copy.mjs
+
+diff --git a/.env.example b/.env.example
+index e231471..39c2310 100644
+--- a/.env.example
++++ b/.env.example
+@@ -29,7 +29,7 @@ SENTRY_DSN=
+ VITE_SENTRY_DSN=
+ 
+ # ── Ollama (generación/revisión de copy local) ──
+-# Modelo local fijo usado por tools/enrich-copy.mjs, tools/copy-draft.mjs y src/lib/ollama-client*.mjs.
++# Modelo local fijo usado por tools/copy-draft.mjs y src/lib/ollama-client*.mjs.
+ # No hay fallback ni selección automática de modelos.
+ # OLLAMA_URL=http://localhost:11434
+ # OLLAMA_MODEL=qwen3:4b
+diff --git a/GUIA_INCLUSION_REGALOS.md b/GUIA_INCLUSION_REGALOS.md
+index a997666..c3e3abb 100644
+--- a/GUIA_INCLUSION_REGALOS.md
++++ b/GUIA_INCLUSION_REGALOS.md
+@@ -33,9 +33,9 @@ npm run gift:add -- --file nuevos.json
+ 
+ Esto:
+ 1. Crea la ficha autoinfiriendo `gift_type`, `use_contexts` y niveles de clasificación a partir de `--amazon-desc`, `--amazon-title`, `--profile` y `--range` (los flags `--type`, `--contexts`, `--effort`, `--risk`, `--novelty`, `--practicality`, `--value`, `--premium`, `--note` quedan como sobrescritura opcional). Normaliza el título y la ruta de imagen, y marca `concept_key`.
+-2. **En ES:** añade la ficha directamente al final de `src/data/gifts.json` y genera el copy con Ollama `qwen3:4b` (`copy:enrich`). No pasa por ningún almacén intermedio.
+-3. **En EN:** añade la ficha a `src/data/english-gifts.json` con `copy_status: "pending"` (invisible en la web) y `copy_source: "manual"`. Después genera el borrador de copy con `copy:draft`, lo revisas y lo publicas con `copy:apply`. Nunca escribe copy publicado sin revisión explícita, ni sobrescribe `manual` sin `--force`.
+-4. Con `--dry-run` imprime la ficha sin escribir nada. Con `--no-copy` salta la generación de copy.
++2. **En ES y EN:** la ficha entra en su catálogo con `copy_status: "pending"` y no se ve en la web.
++3. Genera el borrador con `copy:draft`, revísalo y publícalo con `copy:apply`. No hay plantilla de respaldo.
++4. Con `--dry-run` imprime la ficha sin escribir nada.
+ 
+ > **Importante:** añadir un regalo **no elimina** los anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último añadido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. `src/data/secondary-gifts-es.json` es solo un **archivo de retirados**: guarda únicamente los productos que se sacan del catálogo con `node manage.js demote <id|ASIN>` y se recuperan con `node manage.js promote <id|ASIN>`.
+ 
+@@ -110,39 +110,17 @@ npm run build
+ 
+ Todos los textos se generan con Ollama local (`http://localhost:11434`, modelo fijo `qwen3:4b`, sin fallback ni selección automática; configurable con `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`, `OLLAMA_DEBUG=1`). Si el modelo no está disponible, el comando informa del error y no escribe nada.
+ 
+-### Español (flujo automático, como hasta ahora)
+-- `copy:enrich` genera copy **solo si falta o es débil**. Es el flujo normal y es lo que llama `gift:add --locale es`:
+-  ```bash
+-  npm run copy:enrich                   # todos los que falten
+-  npm run copy:enrich -- --asin B0XXXX  # uno concreto
+-  ```
+-- Si quieres **reescribir el copy de un regalo concreto**, usa `copy:enrich` filtrando por ASIN:
+-  ```bash
+-  npm run copy:enrich -- --asin B0XXXX --dry-run   # ver cuántos regalos se actualizarían
+-  npm run copy:enrich -- --asin B0XXXX --rewrite   # forzar regeneración de ese regalo
+-  npm run copy:enrich -- --asin B0XXXX --force     # sobrescribir también copy 'manual'
+-  ```
+-  Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Reglas compartidas en `src/lib/spanish-copy-rules.mjs`.
+-- Para productos antiguos sin descripción, se usa `product_name` + perfil + rango (más genérico).
+-
+-### Inglés (borrador revisable; nunca auto-publica)
++### Flujo único ES y EN (borrador revisable; nunca auto-publica)
+ ```bash
+-# 1. Ver la propuesta sin escribir nada
+-npm run copy:draft -- --locale en --asin B0XXXX --dry-run
+-
+-# 2. Guardar el borrador validado en src/data/copy-drafts-en.json (catálogo intacto)
+-npm run copy:draft -- --locale en --asin B0XXXX
+-
+-# 3. Revisar/editar el JSON de borrador y decidir:
+-npm run copy:apply -- --locale en --asin B0XXXX           # publica como copy_source: 'ai'
+-npm run copy:apply -- --locale en --asin B0XXXX --reject  # descarta; catálogo intacto
+-# Si el regalo ya tenía copy manual y quieres sustituirlo deliberadamente:
+-npm run copy:apply -- --locale en --asin B0XXXX --force
++npm run copy:draft -- --locale es --asin B0XXXX             # guarda el borrador (--dry-run para solo verlo)
++npm run copy:draft -- --locale en --all                     # todos los pendientes
++# Revisa o edita src/data/copy-drafts-<locale>.json y decide:
++npm run copy:apply -- --locale es --asin B0XXXX             # publica
++npm run copy:apply -- --locale es --asin B0XXXX --reject    # descarta
+ ```
+ 
+-- El borrador EN se redacta **en inglés original** a partir de la descripción del producto EN (nunca traduciendo el copy ES) y se valida contra `src/lib/english-copy-rules.mjs`: 70-95 palabras en `justification`, 55-72 en `why_it_works`, sin frases genéricas, exclamaciones, cifras ni afirmaciones no verificables.
+-- Al aplicarlo, se elimina `copy_status: "pending"` y el regalo pasa a estar visible en la web. El generador de plantillas ES **no toca** el catálogo EN (`copy_source: 'manual' | 'ai'`).
+-- Comprueba siempre el resultado con `npm run check:english-copy`.
++- `--force` es necesario para sustituir un texto `manual` o reaplicar un borrador.
++- ES se valida contra `src/lib/spanish-copy-rules.mjs`; EN contra `src/lib/english-copy-rules.mjs` (70-95 palabras en `justification`, 55-72 en `why_it_works`). El texto EN se redacta en inglés original, nunca traducido del ES.
+ 
+ ### Reglas que cumple automáticamente
+ - Módulos puros compartidos: `src/lib/spanish-copy-rules.mjs` (ES) y `src/lib/english-copy-rules.mjs` (EN).
+@@ -190,12 +168,9 @@ npm run copy:apply -- --locale en --asin B0XXXX --force
+ npm run gift:add -- --locale es --asin B0XXXX --profile cocinillas --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..." --concept <clave>
+ npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..." --concept <clave>
+ 
+-# Copia y revisión
+-npm run copy:enrich -- --asin B0XXXX                       # ES, automático
+-npm run copy:draft -- --locale en --asin B0YYYY --dry-run  # EN, ver propuesta
+-npm run copy:draft -- --locale en --asin B0YYYY            # EN, guardar borrador
+-npm run copy:apply -- --locale en --asin B0YYYY            # EN, publicar tras revisión
+-npm run copy:enrich -- --asin B0XXXX --rewrite             # ES, regenerar copy
++# Texto: borrador, revisión y publicación (es | en)
++npm run copy:draft -- --locale es --asin B0XXXX
++npm run copy:apply -- --locale es --asin B0XXXX
+ 
+ # Panorama ES + EN y revisión mensual de enlaces
+ npm run gift:pending
+diff --git a/package.json b/package.json
+index 0c27af2..be53c04 100644
+--- a/package.json
++++ b/package.json
+@@ -22,7 +22,6 @@
+ 		"check:health": "node tools/check-health.mjs",
+ 		"check:images": "node tools/check-images.mjs",
+ 		"validate:titles": "node tools/validate-titles.mjs",
+-		"copy:enrich": "node tools/enrich-copy.mjs",
+ 		"profile:add": "node tools/add-profile-product.mjs",
+ 		"gift:add": "node tools/gift-add.mjs",
+ 		"gift:pending": "node tools/gift-pending.mjs",
+diff --git a/src/data/gifts.json b/src/data/gifts.json
+index 7bd5530..00dba1c 100644
+--- a/src/data/gifts.json
++++ b/src/data/gifts.json
+@@ -10,8 +10,8 @@
+     "profiles": [
+       "Para tu pareja"
+     ],
+-    "justification": "Marco de fotos destaca por su practicidad en cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos y por ese punto de calidad que se nota con el tiempo. La conectividad y la facilidad de uso hacen que se integre muy bien en la rutina. Resuelve una necesidad concreta de quien busca algo práctico y fiable. La calidad y la resistencia compensan muy bien el precio.",
+-    "why_it_works": "Lo que lo hace útil es que se usa con comodidad y fluidez desde el primer momento y que la conectividad y la facilidad de uso hacen que se integre muy bien en la rutina, algo que cuadra con la rutina de tu pareja.",
++    "justification": "Forma parte de nuestra selección «Para tu pareja», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DFH5RC76/?tag=skaldcraft-21",
+     "image": "/images/marco-digital.webp",
+@@ -69,8 +69,8 @@
+     "profiles": [
+       "Para tu pareja"
+     ],
+-    "justification": "Smartbox para parejas entra muy bien en cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos porque aporta utilidad real sin complicar la rutina. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio. La marca Smartbox añade un respaldo extra a la calidad general del producto. Se nota que está pensado para uso frecuente y duradero.",
+-    "why_it_works": "Lo que cuenta es que se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio: por eso este regalo tiene sentido en la vida real de tu pareja.",
++    "justification": "Lo encontrarás en «Para tu pareja», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07Z5LF3G3/?tag=skaldcraft-21",
+     "image": "/images/smartbox-masaje.webp",
+@@ -169,8 +169,8 @@
+     "profiles": [
+       "Para tu pareja"
+     ],
+-    "justification": "Escultura de pareja es una buena opción para cuando una persona de la pareja quiere sorprender a la otra o montarlo como plan para los dos y ayuda a mantener experiencial en el día a día. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. El precio se justifica por acabados, resistencia y experiencia de uso.",
+-    "why_it_works": "Es una compra con sentido para tu pareja porque tiene un diseño práctico y cómodo para uso frecuente en la vida diaria y se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.",
++    "justification": "Es una de las ideas de 70 a 150 € de la selección «Para tu pareja». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DRT9TYF2/?tag=skaldcraft-21",
+     "image": "/images/pareja-hierro.webp",
+@@ -262,8 +262,8 @@
+     "price_range": "under15",
+     "asin": "B075NMP4S1",
+     "product_name": "Set de 12 bálsamos labiales hidratantes",
+-    "justification": "Set de bálsamos es una buena opción para su rutina de casa, descanso o autocuidado y ayuda a mantener descanso en el día a día. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. Aporta valor sin que el desembolso se sienta excesivo.",
+-    "why_it_works": "Lo que lo hace útil es que se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio y que tiene un diseño práctico y cómodo para uso frecuente en la vida diaria, algo que cuadra con la rutina de mamá.",
++    "justification": "Forma parte de nuestra selección «Para mamá», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B075NMP4S1/?tag=skaldcraft-21",
+     "image": "/images/balsamos-labiales.webp",
+@@ -488,8 +488,8 @@
+     "price_range": "15-35",
+     "asin": "B0CQCWM69R",
+     "product_name": "Vela de soja con joya flor de cerezo",
+-    "justification": "Vela de soja destaca por su practicidad en su rutina de casa, descanso o autocuidado y por ese punto de calidad que se nota con el tiempo. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. Es una compra útil y proporcionada a lo que ofrece.",
+-    "why_it_works": "Es una compra con sentido para mamá porque tiene un diseño práctico y cómodo para uso frecuente en la vida diaria y se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.",
++    "justification": "Lo encontrarás en «Para mamá», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CQCWM69R/?tag=skaldcraft-21",
+     "image": "/images/vela-aromatica-joya.webp",
+@@ -617,8 +617,8 @@
+     "price_range": "35-70",
+     "asin": "B079G6B9S6",
+     "product_name": "Pulsera elegante para mamá con toque brillante",
+-    "justification": "Pulsera elegante destaca por su practicidad en su rutina de casa, descanso o autocuidado y por ese punto de calidad que se nota con el tiempo. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. Se nota que está pensado para uso frecuente y duradero.",
+-    "why_it_works": "Lo que cuenta es que se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio: por eso este regalo tiene sentido en la vida real de mamá.",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para mamá». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B079G6B9S6/?tag=skaldcraft-21",
+     "image": "/images/pulsera-viceroy.webp",
+@@ -664,8 +664,8 @@
+     "price_range": "70-150",
+     "asin": "B081BB6B9Y",
+     "product_name": "Foto en cristal 3D grabada con láser — ArtPix 3D",
+-    "justification": "Foto en cristal 3D grabada con láser es una elección con criterio para su rutina de casa, descanso o autocuidado: útil, claro en su propósito y fácil de aprovechar al día siguiente. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio. El precio se justifica por acabados, resistencia y experiencia de uso.",
+-    "why_it_works": "Lo que lo hace útil es que se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio y que tiene un diseño práctico y cómodo para uso frecuente en la vida diaria, algo que cuadra con la rutina de mamá.",
++    "justification": "Forma parte de nuestra selección «Para mamá», en el tramo de 70 a 150 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B081BB6B9Y/?tag=skaldcraft-21",
+     "image": "/images/foto-cristal.webp",
+@@ -774,8 +774,8 @@
+       "detalle",
+       "bienestar"
+     ],
+-    "justification": "Kit de cuidado para barba y afeitado diario destaca por su practicidad en trabajo, ocio o uso diario y por ese punto de calidad que se nota con el tiempo. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. Es una compra útil sin caer en el gasto innecesario.",
+-    "why_it_works": "Lo que cuenta es que se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio: por eso este regalo tiene sentido en la vida real de papá.",
++    "justification": "Lo encontrarás en «Para papá», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "copy_source": "template",
+     "concept_key": "kit-cuidado"
+   },
+@@ -817,8 +817,8 @@
+       "escapada",
+       "aire-libre"
+     ],
+-    "justification": "Multiherramienta de acampar 16 en 1 con hacha destaca por su practicidad en trabajo, ocio o uso diario y por ese punto de calidad que se nota con el tiempo. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. Mantiene una relación muy buena entre precio y uso real.",
+-    "why_it_works": "Es una compra con sentido para papá porque tiene un diseño práctico y cómodo para uso frecuente en la vida diaria y se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para papá». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "copy_source": "template",
+     "concept_key": "multiherramienta-acampar"
+   },
+@@ -935,8 +935,8 @@
+       "practico",
+       "coche"
+     ],
+-    "justification": "Mini compresor es una buena opción para trabajo, ocio o uso diario y ayuda a mantener calidad premium en el día a día. Tiene un diseño práctico y cómodo para uso frecuente en la vida diaria. Tiene un equilibrio muy bueno entre utilidad, resistencia y presencia visual. Se nota que está pensado para uso frecuente y duradero.",
+-    "why_it_works": "Es una compra con sentido para papá porque tiene un diseño práctico y cómodo para uso frecuente en la vida diaria y se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.",
++    "justification": "Forma parte de nuestra selección «Para papá», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "copy_source": "template",
+     "concept_key": "mini-compresor"
+   },
+@@ -5378,8 +5378,8 @@
+       "premium_level": "bajo",
+       "editorial_note": "Pequeño detalle de cocina que resuelve el tarro que no se abre."
+     },
+-    "justification": "BRIX Abretapas destaca por su practicidad en el día a día y detalles prácticos y por ese punto de calidad que se nota con el tiempo. Abretapas más sencillo del mundo: ¡el original! Coloque JarKey en la tapa del tarro de conserva, levante ligeramente, el vacío se escape y ahora la tapa se puede abrir fácilmente. Acabado de alta calidad Es una compra práctica y fácil de justificar por su uso diario.",
+-    "why_it_works": "Es una compra con sentido para básicos útiles porque abretapas más sencillo del mundo: ¡el original! Coloque JarKey en la tapa del tarro de conserva, levante ligeramente, el vacío se escape y ahora la tapa se puede abrir fácilmente y JarKey no tiene esquinas ni bordes afilados, sin partes móviles y es extremadamente duradero.",
++    "justification": "Lo encontrarás en «Básicos útiles», entre las ideas de menos de 15 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "copy_source": "template",
+     "concept_key": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico"
+   },
+@@ -7355,8 +7355,8 @@
+       "premium_level": "bajo",
+       "editorial_note": "Dos luces de lectura con clip para leer en la cama sin molestar y llevar en la maleta."
+     },
+-    "justification": "Glocusent Paquete entra muy bien en el día a día y detalles prácticos porque aporta utilidad real sin complicar la rutina. A diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila. Se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio. La marca Glocusent añade un respaldo extra a la calidad general del producto. La calidad y la resistencia compensan muy bien el precio.",
+-    "why_it_works": "Es una compra con sentido para básicos útiles porque a diferencia de la luz recargable ordinaria, este paquete incluye 26 cuentas LED de alta calidad en diseño mejorado de doble fila y se lleva y guarda sin complicar la rutina ni ocupar demasiado espacio.",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Básicos útiles». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "copy_source": "template",
+     "concept_key": "basicos-utiles-35-70-glocusent-paquete-de-2-luces-de-libro-pa"
+   },
+@@ -7389,8 +7389,9 @@
+       "premium_level": "bajo",
+       "editorial_note": "Afición tranquila para quien disfruta de manualidades y naturaleza, con un resultado decorativo que se queda en casa."
+     },
+-    "justification": "Prensa Para Flores Secas Grande destaca por su practicidad en proyectos, dibujo o trabajo manual y por ese punto de calidad que se nota en el uso diario. Juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas. Es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños La marca Prensa Para suma confianza por su reputación y por la calidad general del producto. La calidad y la resistencia compensan muy bien el precio.",
+-    "why_it_works": "Lo que funciona aquí es que es seguro para todas las edades y transforma tus actividades de manualidades en momentos inolvidables de cohesión familiar tanto para adultos como para niños y además juego de prensa de flores simple con ajuste de presión: gracias a su diseño simple, esta prensa de flores de madera utiliza niveles de presión ajustables para obtener flores lisas y planas encaja bien en la rutina de creativos. La marca Prensa Para suma confianza por su reputación y por la calidad general del producto.",
+-    "concept_key": "prensa-para-flores-secas-grande"
++    "justification": "Forma parte de nuestra selección «Para creativos», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
++    "concept_key": "prensa-para-flores-secas-grande",
++    "copy_source": "template"
+   }
+ ]
+diff --git a/src/data/market-gifts.js b/src/data/market-gifts.js
+index 6c1d58f..5a29c8a 100644
+--- a/src/data/market-gifts.js
++++ b/src/data/market-gifts.js
+@@ -3,7 +3,7 @@ import { enrichGiftClassification } from '@/lib/giftClassification';
+ import baseGifts from '@/data/gifts.json';
+ import { ENGLISH_GIFTS } from '@/data/english-market-gifts.js';
+ import { ENGLISH_PROFILES } from '@/data/english-site-content.js';
+-import { isLinkUsable } from '@/lib/linkCheck';
++import { isPublished } from '@/lib/linkCheck';
+ 
+ export function buildAffiliateUrl(asin, marketplace = AMAZON_CONFIG.MARKETPLACE, tag = AMAZON_CONFIG.PARTNER_TAG) {
+   if (!asin || !marketplace) return null;
+@@ -39,7 +39,7 @@ function normalizeBaseGift(gift) {
+ const isEnglishSite = AMAZON_CONFIG.SITE_VARIANT === 'en';
+ // Los enlaces marcados gone/changed se ocultan de la web y de la ficha de producto.
+ const allGifts = (isEnglishSite ? ENGLISH_GIFTS : (Array.isArray(baseGifts) ? baseGifts : []))
+-  .filter(isLinkUsable);
++  .filter(isPublished);
+ let giftsPromise = null;
+ 
+ export async function getGiftDetailByAsin(asin) {
+diff --git a/src/lib/linkCheck.js b/src/lib/linkCheck.js
+index 932a149..d9cd26c 100644
+--- a/src/lib/linkCheck.js
++++ b/src/lib/linkCheck.js
+@@ -21,6 +21,9 @@ export const DEFAULT_REVIEW_DAYS = 35; // revisión mensual con margen
+ 
+ export const isLinkUsable = (gift) => !UNUSABLE_STATUSES.includes(gift?.link_check?.status);
+ 
++/** Visible en la web: enlace utilizable y texto ya aprobado. */
++export const isPublished = (gift) => isLinkUsable(gift) && gift?.copy_status !== 'pending';
++
+ /** Fecha local en formato AAAA-MM-DD. */
+ export function today(now = new Date()) {
+   const pad = (value) => String(value).padStart(2, '0');
+diff --git a/src/lib/linkCheck.test.js b/src/lib/linkCheck.test.js
+index 3606dfe..d4972d2 100644
+--- a/src/lib/linkCheck.test.js
++++ b/src/lib/linkCheck.test.js
+@@ -4,6 +4,7 @@ import {
+   dueGifts,
+   isLinkCheckDue,
+   isLinkUsable,
++  isPublished,
+   plainProductUrl,
+   summarizeLinkChecks,
+   today,
+@@ -15,6 +16,7 @@ const gift = (id, link_check) => ({ id, asin: `B${id}`, ...(link_check ? { link_
+ describe('linkCheck', () => {
+   it('solo gone y changed se consideran no utilizables', () => {
+     expect(isLinkUsable(gift('1'))).toBe(true);
++    expect(isPublished({ ...gift('1'), copy_status: 'pending' })).toBe(false);
+     expect(isLinkUsable(gift('1', { status: 'ok' }))).toBe(true);
+     expect(isLinkUsable(gift('1', { status: 'gone' }))).toBe(false);
+     expect(isLinkUsable(gift('1', { status: 'changed' }))).toBe(false);
+diff --git a/src/lib/seo-routes.js b/src/lib/seo-routes.js
+index 335e4e0..1b4bb57 100644
+--- a/src/lib/seo-routes.js
++++ b/src/lib/seo-routes.js
+@@ -1,6 +1,6 @@
+ import { getProfileIdFromGiftId, getProfileSlug } from './profiles.js';
+ import { getProfilePilotContent } from './profilePilotContent.js';
+-import { isLinkUsable } from './linkCheck.js';
++import { isPublished } from './linkCheck.js';
+ 
+ export const STATIC_SEO_PATHS = [
+   '/',
+@@ -49,7 +49,7 @@ export function toAbsoluteUrl(baseUrl, path) {
+ export function getAllSeoPaths(gifts = []) {
+   const paths = new Set(STATIC_SEO_PATHS);
+ 
+-  for (const gift of gifts.filter(isLinkUsable)) {
++  for (const gift of gifts.filter(isPublished)) {
+     const profilePath = buildProfilePathFromGiftId(gift?.id);
+     const productPath = buildProductPath(gift?.asin);
+ 
+diff --git a/tools/copy-apply.mjs b/tools/copy-apply.mjs
+index 58e93cc..49d9786 100644
+--- a/tools/copy-apply.mjs
++++ b/tools/copy-apply.mjs
+@@ -11,6 +11,7 @@
+  */
+ import { localeConfig, loadCatalog, parseArgs, readJson, saveCatalog, writeJsonAtomic } from './lib/catalog-config.mjs';
+ import { checkEnglishGift } from '../src/lib/english-copy-rules.mjs';
++import { checkSpanishGiftCopy } from '../src/lib/spanish-copy-rules.mjs';
+ 
+ const { flags } = parseArgs(process.argv.slice(2));
+ const locale = String(flags.locale || flags.l || 'en').toLowerCase();
+@@ -67,8 +68,16 @@ const updated = {
+   why_it_works: draft.why_it_works,
+   copy_source: 'ai',
+ };
+-// Al aplicar el copy revisado, el regalo EN pasa a estar publicado.
+-if (locale === 'en') delete updated.copy_status;
++// Al aplicar el copy revisado, el regalo pasa a estar publicado.
++delete updated.copy_status;
++
++if (locale === 'es') {
++  const issues = checkSpanishGiftCopy(updated, { minLength: 100 });
++  if (issues.length) {
++    console.error(`[copy:apply] El borrador no cumple las reglas ES: ${issues.join('; ')}`);
++    process.exit(1);
++  }
++}
+ 
+ if (locale === 'en') {
+   // Se valida con copy_source 'manual' para evitar el rechazo por el propio marcador.
+diff --git a/tools/copy-draft.mjs b/tools/copy-draft.mjs
+index 8944bac..4c2fc3a 100644
+--- a/tools/copy-draft.mjs
++++ b/tools/copy-draft.mjs
+@@ -42,6 +42,7 @@ const catalog = loadCatalog(locale);
+ const queue = catalog.filter((gift) => {
+   if (onlyAsin && gift.asin !== onlyAsin) return false;
+   if (onlyId && gift.id !== onlyId) return false;
++  if (all && !onlyAsin && !onlyId && gift.copy_status !== 'pending') return false;
+   return true;
+ });
+ 
+diff --git a/tools/enrich-copy.mjs b/tools/enrich-copy.mjs
+deleted file mode 100644
+index 0079a35..0000000
+--- a/tools/enrich-copy.mjs
++++ /dev/null
+@@ -1,115 +0,0 @@
+-#!/usr/bin/env node
+-import { enrichGiftCopy } from '../src/lib/giftCopyAI.mjs';
+-import { checkSpanishGiftCopy, validateSpanishCopy } from '../src/lib/spanish-copy-rules.mjs';
+-import { loadCatalog, parseArgs, saveCatalog } from './lib/catalog-config.mjs';
+-
+-const validateCopy = (copy = '', productName = '') => validateSpanishCopy(copy, { productName });
+-const isWeakCopy = (gift) => checkSpanishGiftCopy(gift, { minLength: 100 }).length > 0;
+-
+-const { flags: args } = parseArgs(process.argv.slice(2));
+-const force = Boolean(args.force);
+-const dryRun = Boolean(args['dry-run'] || args.dryRun);
+-const rewrite = Boolean(args.rewrite);
+-const verbose = Boolean(args.verbose || args.v);
+-const onlyAsin = args.asin ? String(args.asin).trim() : null;
+-
+-const gifts = loadCatalog('es');
+-let changed = 0;
+-const processedItems = [];
+-
+-(async () => {
+-for (const gift of gifts) {
+-  if (onlyAsin && gift.asin !== onlyAsin) continue;
+-
+-  const wasWeakBefore = isWeakCopy(gift);
+-  const shouldProcess = force || rewrite || Boolean(onlyAsin) || wasWeakBefore;
+-
+-  if (!shouldProcess) continue;
+-
+-let enriched = await enrichGiftCopy(gift);
+-let candidateJustification = String(enriched.justification || '').trim();
+-let candidateWhyItWorks = String(enriched.why_it_works || '').trim();
+-
+-let copyIssues = [
+-  ...validateCopy(candidateJustification, gift.product_name),
+-  ...validateCopy(candidateWhyItWorks, gift.product_name),
+-];
+-
+-if (copyIssues.length > 0 && !onlyAsin) {
+-  if (verbose) console.log(`[enrich-copy] ${gift.asin} - Issues detected, forcing rewrite...`);
+-  enriched = await enrichGiftCopy(gift, true);
+-  candidateJustification = String(enriched.justification || '').trim();
+-  candidateWhyItWorks = String(enriched.why_it_works || '').trim();
+-  copyIssues = [
+-    ...validateCopy(candidateJustification, gift.product_name),
+-    ...validateCopy(candidateWhyItWorks, gift.product_name),
+-  ];
+-}
+-
+-if (copyIssues.length > 0) {
+-  if (verbose) {
+-    console.log(`[enrich-copy] ${gift.asin} - SKIPPED (generated copy has issues): ${copyIssues.join(', ')}`);
+-  }
+-  continue;
+-}
+-
+-  const isDifferent =
+-    candidateJustification !== String(gift.justification || '').trim() ||
+-    candidateWhyItWorks !== String(gift.why_it_works || '').trim();
+-
+-  // MEJORA 4: Forzar actualización en estos casos
+-  // 1. Si fue débil ANTES pero ahora es mejor (isDifferent)
+-  // 2. Si --rewrite está activado y isDifferent
+-  // 3. Si --asin específico y fue débil
+-  const shouldUpdate = isDifferent || (rewrite && onlyAsin && wasWeakBefore);
+-
+-  if (shouldUpdate) {
+-    Object.assign(gift, enriched);
+-    changed += 1;
+-    processedItems.push({
+-      asin: gift.asin,
+-      id: gift.id,
+-      wasWeak: wasWeakBefore,
+-      isDifferent,
+-    });
+-    if (verbose) {
+-      console.log(`[enrich-copy] ✓ ${gift.asin} - ${gift.id}`);
+-      if (wasWeakBefore && isDifferent) {
+-        console.log(`  └─ Copy débil regenerado exitosamente`);
+-      }
+-    }
+-  } else if (verbose && wasWeakBefore) {
+-    console.log(`[enrich-copy] ${gift.asin} - No hubo cambio (copy regenerado identico al anterior)`);
+-  }
+-}
+-
+-if (dryRun) {
+-  console.log(`[enrich-copy] Dry run: ${changed} regalos se actualizarían.`);
+-  if (verbose && processedItems.length > 0) {
+-    console.log('[enrich-copy] Items affected:');
+-    processedItems.forEach((item) => {
+-      console.log(`  - ${item.asin}: ${item.id}`);
+-    });
+-  }
+-  process.exit(0);
+-}
+-
+-if (changed > 0) {
+-  saveCatalog('es', gifts);
+-  console.log(`[enrich-copy] ✓ ${changed} regalos actualizados.`);
+-  if (verbose) {
+-    console.log('[enrich-copy] Items updated:');
+-    processedItems.forEach((item) => {
+-      const weak = item.wasWeak ? ' (was weak)' : '';
+-      console.log(`  - ${item.asin}${weak}`);
+-    });
+-  }
+-} else {
+-  if (onlyAsin) {
+-    console.log('[enrich-copy] El regalo específico no requiere cambios (posible copy óptimo).');
+-    console.log('[enrich-copy] Usa --rewrite --asin <ASIN> para forzar regeneración.');
+-  } else {
+-    console.log('[enrich-copy] No hay cambios necesarios.');
+- }
+-  }
+-})();
+\ No newline at end of file
+diff --git a/tools/gift-add.mjs b/tools/gift-add.mjs
+index 8ae4c5b..d71d8c7 100644
+--- a/tools/gift-add.mjs
++++ b/tools/gift-add.mjs
+@@ -8,17 +8,16 @@
+  *   npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
+  *     --image /images/y.webp --amazon-title "..." --amazon-desc "..." [--concept 3d-photo-frame]
+  *
+- * Por lote: npm run gift:add -- --file nuevos.json [--dry-run] [--no-copy]
++ * Por lote: npm run gift:add -- --file nuevos.json [--dry-run]
+  *   [{ "locale": "es", "asin": "B0XXXX", "profile": "mama", "price": 24.9,
+  *      "image": "/images/x.webp", "amazon-title": "...", "amazon-desc": "..." }]
+  * `price` (en la moneda del mercado) sustituye a --range.
+  *
+  * Con --amazon-desc se autoinfiere la clasificación (gift_type, use_contexts y
+  * niveles). Los flags de clasificación quedan como sobrescritura opcional.
+- * En ES se añade directamente a gifts.json y se genera copy con Ollama.
+- * En EN el regalo queda con copy_status: 'pending' (invisible en la web) hasta que
++ * En ES y EN el regalo queda con copy_status: 'pending' (invisible en la web) hasta que
+  * se genera un borrador con `npm run copy:draft` y se aplica con `npm run copy:apply`.
+- * Con --dry-run no escribe nada; con --no-copy no invoca a Ollama.
++ * Con --dry-run no escribe nada.
+  */
+ import { spawnSync } from 'node:child_process';
+ import fs from 'node:fs';
+@@ -61,7 +60,7 @@ if (flags.file) {
+   const keys = items.map((item) => `${String(item.locale || flags.locale || 'es').toLowerCase()}:${String(item.asin).toUpperCase()}`);
+   const repeated = keys.find((key, index) => keys.indexOf(key) !== index);
+   if (repeated) fail(`Repetido en el archivo: ${repeated}`);
+-  const common = ['dry-run', 'no-copy'].filter((name) => flags[name]).map((name) => `--${name}`);
++  const common = flags['dry-run'] ? ['--dry-run'] : [];
+   if (flags.locale) common.push('--locale', String(flags.locale));
+   const run = (item, extra) => spawnSync(process.execPath, [
+     fileURLToPath(import.meta.url),
+@@ -88,7 +87,6 @@ const amazonDesc = String(flags['amazon-desc'] || flags.amazonDesc || flags.desc
+ const finalTitle = String(flags.title || '').trim();
+ const concept = String(flags.concept || flags['concept-key'] || '').trim();
+ const dryRun = Boolean(flags['dry-run'] || flags.dryRun);
+-const noCopy = Boolean(flags['no-copy'] || flags.noCopy);
+ 
+ const classificationOverrides = {
+   gift_type: flags.type,
+@@ -159,6 +157,7 @@ const entry = locale === 'es'
+       bannerThemes: inferBannerThemes({ profile, classification, text: `${title} ${amazonDesc}` }),
+       searchTerms: inferSearchTerms({ profile, title }),
+       affiliate_url_format: `https://${cfg.marketplace}/dp/${asin}/?tag=${cfg.tag}`,
++      copy_status: 'pending',
+     }
+   : {
+       ...baseEntry,
+@@ -177,16 +176,5 @@ if (dryRun) process.exit(0);
+ catalog.push(entry);
+ saveCatalog(locale, catalog);
+ 
+-if (locale === 'en') {
+-  console.log(`\n[gift:add] ✔ Añadido a ${cfg.catalogPath} con copy pendiente (no visible en la web).`);
+-  if (!noCopy) console.log(`\n[gift:add] Siguiente paso: npm run copy:draft -- --locale en --asin ${asin}`);
+-  process.exit(0);
+-}
+-
+-if (!noCopy) {
+-  console.log('\n[gift:add] Generando copy con Ollama...');
+-  const enrich = spawnSync('node', ['tools/enrich-copy.mjs', '--asin', asin], { cwd: ROOT, stdio: 'inherit' });
+-  if (enrich.status !== 0) fail('Error en tools/enrich-copy.mjs');
+-}
+-
+-console.log('\n[gift:add] Listo. Valida con: npm run validate:titles && npm run check:health');
++console.log(`\n[gift:add] ✔ Añadido a ${cfg.catalogPath} con texto pendiente (no visible en la web).`);
++console.log(`[gift:add] Siguiente paso: npm run copy:draft -- --locale ${locale} --asin ${asin}`);
+-- 
+2.43.0
+

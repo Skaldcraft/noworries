@@ -1,0 +1,5080 @@
+From 52431343bae96e33b1c4f0f0c3aa80700962f026 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 11:45:59 +0000
+Subject: [PATCH 1/2] chore: remove dead artifacts, redirect retired Eclipse
+ page, note PA-API retirement
+
+---
+ .env.example                                  |    9 +-
+ DEPLOYMENT.md                                 |    4 +-
+ ENRICH_SUMMARY.md                             |   39 -
+ README.md                                     |    2 +-
+ analysis/search-relevance-queries.json        |   14 -
+ analysis/search-relevance-report.json         |  758 ---------
+ analysis/search-relevance-report.md           |   86 --
+ analysis/search-stress-report.csv             |   21 -
+ analysis/search-stress-report.json            |  318 ----
+ eslint.config.mjs                             |    2 +-
+ .../selection-mode/selection-mode-script.js   |  430 ------
+ .../vite-plugin-selection-mode.js             |   27 -
+ plugins/utils/ast-utils.js                    |  279 ----
+ plugins/visual-editor/edit-mode-script.js     |  357 -----
+ plugins/visual-editor/visual-editor-config.js |  137 --
+ .../visual-editor/vite-plugin-edit-mode.js    |   32 -
+ .../vite-plugin-react-inline-editor.js        |  365 -----
+ .../vite-plugin-iframe-route-restoration.js   |  125 --
+ public/.htaccess                              |    1 +
+ server/static-server.js                       |    3 +
+ src/components/FilterBar.jsx                  |  274 ----
+ src/config.js                                 |    2 +-
+ src/pages/EclipseAgosto2026Page.jsx           |  121 --
+ src/templates/eclipse-agosto-2026.html        | 1367 -----------------
+ start_dev.ps1                                 |   39 -
+ 25 files changed, 13 insertions(+), 4799 deletions(-)
+ delete mode 100644 ENRICH_SUMMARY.md
+ delete mode 100644 analysis/search-relevance-queries.json
+ delete mode 100644 analysis/search-relevance-report.json
+ delete mode 100644 analysis/search-relevance-report.md
+ delete mode 100644 analysis/search-stress-report.csv
+ delete mode 100644 analysis/search-stress-report.json
+ delete mode 100644 plugins/selection-mode/selection-mode-script.js
+ delete mode 100644 plugins/selection-mode/vite-plugin-selection-mode.js
+ delete mode 100644 plugins/utils/ast-utils.js
+ delete mode 100644 plugins/visual-editor/edit-mode-script.js
+ delete mode 100644 plugins/visual-editor/visual-editor-config.js
+ delete mode 100644 plugins/visual-editor/vite-plugin-edit-mode.js
+ delete mode 100644 plugins/visual-editor/vite-plugin-react-inline-editor.js
+ delete mode 100644 plugins/vite-plugin-iframe-route-restoration.js
+ delete mode 100644 src/components/FilterBar.jsx
+ delete mode 100644 src/pages/EclipseAgosto2026Page.jsx
+ delete mode 100644 src/templates/eclipse-agosto-2026.html
+ delete mode 100644 start_dev.ps1
+
+diff --git a/.env.example b/.env.example
+index 355ec69..e231471 100644
+--- a/.env.example
++++ b/.env.example
+@@ -47,8 +47,7 @@ AMAZON_TAG=skaldcraft-21
+ # AMAZON_CA_TAG=TU_TAG_CA
+ # VITE_CA_AFFILIATE_TAG=TU_TAG_CA
+ 
+-# ── Amazon PA API 5.0 (Fase futura — deferrada; opcional por ahora) ──
+-# Obtenlas en: https://affiliate-program.amazon.es/help/topic/t405
+-# AMAZON_ACCESS_KEY=TU_AWS_ACCESS_KEY_ID
+-# AMAZON_SECRET_KEY=TU_AWS_SECRET_ACCESS_KEY
+-# AMAZON_PARTNER_TAG=skaldcraft-21
++# ── API de Amazon (fase futura) ──
++# PA-API 5.0 está retirada (mayo de 2026): no pidas claves nuevas para ella.
++# Su sustituta es la Creators API (OAuth 2.0; exige 10 ventas cualificadas en 30 días)
++# y todavía no está integrada en este proyecto.
+diff --git a/DEPLOYMENT.md b/DEPLOYMENT.md
+index 7af184e..82dc515 100644
+--- a/DEPLOYMENT.md
++++ b/DEPLOYMENT.md
+@@ -23,8 +23,8 @@ In Hostinger hPanel → **Node.js** → **Environment Variables**, add:
+ | `PGDATABASE` | Database name — opcional |
+ | `PGUSER` | Database user — opcional |
+ | `PGPASSWORD` | Database password — opcional (no usar `postgres`) |
+-| `AMAZON_ACCESS_KEY` | Amazon PA API access key (**optional** — omit to disable Amazon product lookup) |
+-| `AMAZON_SECRET_KEY` | Amazon PA API secret key (**optional**) |
++| `AMAZON_ACCESS_KEY` | PA-API 5.0 is retired: leave unset |
++| `AMAZON_SECRET_KEY` | PA-API 5.0 is retired: leave unset |
+ | `AMAZON_PARTNER_TAG` | Amazon associate tag (**optional**) |
+ | `PORT` | Server port (default: `3000`) |
+ 
+diff --git a/ENRICH_SUMMARY.md b/ENRICH_SUMMARY.md
+deleted file mode 100644
+index 5db4b4f..0000000
+--- a/ENRICH_SUMMARY.md
++++ /dev/null
+@@ -1,39 +0,0 @@
+-# Resumen de la implementación de enriquecimiento de copy
+-
+-## Objetivo
+-Modificar el flujo de `enrichGiftCopy` en `src/lib/giftCopy.js` para que siempre aplique copy mejorado usando `style-guide.json` profiles, en lugar de solo cuando el copy está bajo 100 caracteres.
+-
+-## Cambios realizados
+-
+-### 1. `src/lib/giftCopy.js` - Función `enrichGiftCopy` (líneas 219-272)
+-
+-**Antes**: Solo aplicaba mejora automática cuando `justification` o `why_it_works` tenían < 100 caracteres (copy débil). Si el copy tenía 100+ caracteres, se conservaba tal cual, aunque estuviera lleno de tópicos genéricos.
+-
+-**Después**: Siempre aplica `buildAutoJustification` y `buildAutoWhyItWorks` usando perfiles de `style-guide.json`. La lógica ahora es:
+-- Siempre genera copy mejorado con contexto de perfil, caso de uso, contexto
+-- Siempre establece `classification` al perfil correspondiente
+-- Elimina la condición de longitud mínima para aplicar la mejora
+-
+-### 2. `tools/enrich-copy.mjs`
+-
+-Se modificó para que cuando se especifica `--asin`, siempre procese y actualice ese regalo en particular, independientemente de la longitud del copy existente.
+-
+-## Resultados
+-
+-### Stanley (B07P6D2F69)
+-- El comando `npm run copy:enrich -- --asin B07P6D2F69` ahora actualiza el regalo
+-- `classification` se establece correctamente a `viajeros`
+-
+-### Secador de zapatos eléctrico (B08MDQD1QG)
+-- **Producto**: "Secador de zapatos eléctrico para calzado húmedo" (B08MDQD1QG)
+-- **Precio**: 15-35
+-
+-## Flujo actual
+-
+-1. `npm run gift:add -- --locale es ...` → añade producto directamente a `gifts.json`
+-2. **Automáticamente** `tools/enrich-copy.mjs` → genera/actualiza copy con perfiles
+-4. `npm run validate:titles && npm run check:health` → validación
+-
+-## Nota importante
+-
+-El `buildAutoJustification` y `buildAutoWhyItWorks` functions usan `pick()` que es determinista (mismo `gift.id` → mismo resultado). Para productos que ya tuvieron copy generado anteriormente, el texto puede permanecer idéntico, pero la **lógica ahora se aplica siempre** a todos los productos, cumpliendo el requisito de no limitar la mejora solo a copy corto.
+\ No newline at end of file
+diff --git a/README.md b/README.md
+index 5bbc56d..d7620de 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ Estado: sitios ES (`noworries.gift`) y EN (`en.noworries.gift`) publicados; los enlaces US/CA son directos a Amazon hasta la aprobación de las cuentas de afiliado.
+ 
+-Este proyecto puede operar con la API de Amazon cuando esté disponible y, mientras tanto, degradar de forma segura con datos de respaldo.
++Hoy funciona en modo manual con los catálogos JSON. El código de `server/amazon-api.js` usa PA-API 5.0, retirada en mayo de 2026; la integración con la Creators API está pendiente.
+ 
+ ## Requisitos
+ 
+diff --git a/analysis/search-relevance-queries.json b/analysis/search-relevance-queries.json
+deleted file mode 100644
+index cee3a22..0000000
+--- a/analysis/search-relevance-queries.json
++++ /dev/null
+@@ -1,14 +0,0 @@
+-{
+-  "queries": [
+-    "niña",
+-    "niño",
+-    "abuela",
+-    "jardinería",
+-    "germinador",
+-    "lámpara",
+-    "manta",
+-    "jugete",
+-    "abuea",
+-    "regaol"
+-  ]
+-}
+diff --git a/analysis/search-relevance-report.json b/analysis/search-relevance-report.json
+deleted file mode 100644
+index 47f84f5..0000000
+--- a/analysis/search-relevance-report.json
++++ /dev/null
+@@ -1,758 +0,0 @@
+-{
+-  "generatedAt": "2026-04-08T09:27:54.047Z",
+-  "queryFile": "analysis/search-relevance-queries.json",
+-  "broadWarnThreshold": 30,
+-  "reports": [
+-    {
+-      "query": "niña",
+-      "count": 6,
+-      "byRecipient": {
+-        "PARA NIÑOS (5–12 AÑOS)": 4,
+-        "PARA ADOLESCENTES": 1,
+-        "PARA NUEVOS PAPÁS Y MAMÁS": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-kids-15-35-B00NVDP3ZU",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "LEGO Classic Caja de Ladrillos",
+-          "asin": "B00NVDP3ZU",
+-          "key": "asin::b00nvdp3zu"
+-        },
+-        {
+-          "id": "for-kids-15-35-B0D6FGGR79",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Presas de Escalada Multicolores",
+-          "asin": "B0D6FGGR79",
+-          "key": "asin::b0d6fggr79"
+-        },
+-        {
+-          "id": "for-kids-35-70-B0FM3CJNV2",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Zapatillas con Ruedas Retráctiles",
+-          "asin": "B0FM3CJNV2",
+-          "key": "asin::b0fm3cjnv2"
+-        },
+-        {
+-          "id": "for-kids-70-150-B0CT8FP9JH",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Kit Completo de Tirolesa de 30,5m",
+-          "asin": "B0CT8FP9JH",
+-          "key": "asin::b0ct8fp9jh"
+-        },
+-        {
+-          "id": "for-teens-15-35-B0C3HCD34R",
+-          "recipient": "PARA ADOLESCENTES",
+-          "product_name": "Cascos Bluetooth Soundcore Q20i – Cancelación de Ruido",
+-          "asin": "B0C3HCD34R",
+-          "key": "asin::b0c3hcd34r"
+-        },
+-        {
+-          "id": "for-newparents-35-70-B0BQ77KZJ8",
+-          "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+-          "product_name": "Vigilabebés con audio y luz",
+-          "asin": "B0BQ77KZJ8",
+-          "key": "asin::b0bq77kzj8"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "niño",
+-      "count": 6,
+-      "byRecipient": {
+-        "PARA NIÑOS (5–12 AÑOS)": 4,
+-        "PARA ADOLESCENTES": 1,
+-        "PARA NUEVOS PAPÁS Y MAMÁS": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-kids-15-35-B00NVDP3ZU",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "LEGO Classic Caja de Ladrillos",
+-          "asin": "B00NVDP3ZU",
+-          "key": "asin::b00nvdp3zu"
+-        },
+-        {
+-          "id": "for-kids-15-35-B0D6FGGR79",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Presas de Escalada Multicolores",
+-          "asin": "B0D6FGGR79",
+-          "key": "asin::b0d6fggr79"
+-        },
+-        {
+-          "id": "for-kids-35-70-B0FM3CJNV2",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Zapatillas con Ruedas Retráctiles",
+-          "asin": "B0FM3CJNV2",
+-          "key": "asin::b0fm3cjnv2"
+-        },
+-        {
+-          "id": "for-kids-70-150-B0CT8FP9JH",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Kit Completo de Tirolesa de 30,5m",
+-          "asin": "B0CT8FP9JH",
+-          "key": "asin::b0ct8fp9jh"
+-        },
+-        {
+-          "id": "for-teens-15-35-B0C3HCD34R",
+-          "recipient": "PARA ADOLESCENTES",
+-          "product_name": "Cascos Bluetooth Soundcore Q20i – Cancelación de Ruido",
+-          "asin": "B0C3HCD34R",
+-          "key": "asin::b0c3hcd34r"
+-        },
+-        {
+-          "id": "for-newparents-35-70-B0BQ77KZJ8",
+-          "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+-          "product_name": "Vigilabebés con audio y luz",
+-          "asin": "B0BQ77KZJ8",
+-          "key": "asin::b0bq77kzj8"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "abuela",
+-      "count": 2,
+-      "byRecipient": {
+-        "PARA LOS ABUELOS": 2
+-      },
+-      "results": [
+-        {
+-          "id": "for-grandparents-15-35-B0BX98DM61",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Lámpara de cuello recargable LED",
+-          "asin": "B0BX98DM61",
+-          "key": "asin::b0bx98dm61"
+-        },
+-        {
+-          "id": "for-grandparents-70-150-B07Z5M6GP9",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Caja regalo escapada rural - Noche + Desayuno y cena para dos",
+-          "asin": "B07Z5M6GP9",
+-          "key": "asin::b07z5m6gp9"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "jardinería",
+-      "count": 3,
+-      "byRecipient": {
+-        "PARA COMPAÑERO/A": 1,
+-        "PARA ECOLOGISTAS": 1,
+-        "SOLO PORQUE SÍ": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-coworker-15-35-B0FSSFL4DM",
+-          "recipient": "PARA COMPAÑERO/A",
+-          "product_name": "Juego de 3 plantas purificadoras de aire para interior",
+-          "asin": "B0FSSFL4DM",
+-          "key": "asin::b0fssfl4dm"
+-        },
+-        {
+-          "id": "for-eco-friendly-15-35-B09GVWNR5N",
+-          "recipient": "PARA ECOLOGISTAS",
+-          "product_name": "Germinador de Semillas Cerámico",
+-          "asin": "B09GVWNR5N",
+-          "key": "asin::b09gvwnr5n"
+-        },
+-        {
+-          "id": "just-because-15-35-B0BFVFYJWF",
+-          "recipient": "SOLO PORQUE SÍ",
+-          "product_name": "Germinador de microgreens Elho (maceta con bandeja de cultivo)",
+-          "asin": "B0BFVFYJWF",
+-          "key": "asin::b0bfvfyjwf"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "germinador",
+-      "count": 3,
+-      "byRecipient": {
+-        "PARA COMPAÑERO/A": 1,
+-        "PARA ECOLOGISTAS": 1,
+-        "SOLO PORQUE SÍ": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-coworker-15-35-B0FSSFL4DM",
+-          "recipient": "PARA COMPAÑERO/A",
+-          "product_name": "Juego de 3 plantas purificadoras de aire para interior",
+-          "asin": "B0FSSFL4DM",
+-          "key": "asin::b0fssfl4dm"
+-        },
+-        {
+-          "id": "for-eco-friendly-15-35-B09GVWNR5N",
+-          "recipient": "PARA ECOLOGISTAS",
+-          "product_name": "Germinador de Semillas Cerámico",
+-          "asin": "B09GVWNR5N",
+-          "key": "asin::b09gvwnr5n"
+-        },
+-        {
+-          "id": "just-because-15-35-B0BFVFYJWF",
+-          "recipient": "SOLO PORQUE SÍ",
+-          "product_name": "Germinador de microgreens Elho (maceta con bandeja de cultivo)",
+-          "asin": "B0BFVFYJWF",
+-          "key": "asin::b0bfvfyjwf"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "lámpara",
+-      "count": 3,
+-      "byRecipient": {
+-        "PARA LOS ABUELOS": 1,
+-        "PARA TECNOLÓGICOS/GAMERS": 1,
+-        "PARA NUEVOS PAPÁS Y MAMÁS": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-grandparents-15-35-B0BX98DM61",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Lámpara de cuello recargable LED",
+-          "asin": "B0BX98DM61",
+-          "key": "asin::b0bx98dm61"
+-        },
+-        {
+-          "id": "for-techies-15-35-B0B5D6L3K1",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "product_name": "Barra de Luz LED para Monitor 41 cm con Luz Trasera y Mando a Distancia Inalámbrico",
+-          "asin": "B0B5D6L3K1",
+-          "key": "asin::b0b5d6l3k1"
+-        },
+-        {
+-          "id": "for-newparents-35-70-B0BQ77KZJ8",
+-          "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+-          "product_name": "Vigilabebés con audio y luz",
+-          "asin": "B0BQ77KZJ8",
+-          "key": "asin::b0bq77kzj8"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "manta",
+-      "count": 1,
+-      "byRecipient": {
+-        "PARA MAMÁ": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-mom-35-70-B0BZHKD7M6",
+-          "recipient": "PARA MAMÁ",
+-          "product_name": "Manta Bedsure Reversible Franela & Sherpa – Calidez suave para sus momentos de descanso",
+-          "asin": "B0BZHKD7M6",
+-          "key": "asin::b0bzhkd7m6"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "jugete",
+-      "count": 7,
+-      "byRecipient": {
+-        "PARA BEBÉS": 1,
+-        "PARA NIÑOS (5–12 AÑOS)": 4,
+-        "PARA ADOLESCENTES": 1,
+-        "PARA NUEVOS PAPÁS Y MAMÁS": 1
+-      },
+-      "results": [
+-        {
+-          "id": "for-babies-15-35-B002YT8DQ8",
+-          "recipient": "PARA BEBÉS",
+-          "product_name": "Sophie la jirafa + sonajeros",
+-          "asin": "B002YT8DQ8",
+-          "key": "asin::b002yt8dq8"
+-        },
+-        {
+-          "id": "for-kids-15-35-B00NVDP3ZU",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "LEGO Classic Caja de Ladrillos",
+-          "asin": "B00NVDP3ZU",
+-          "key": "asin::b00nvdp3zu"
+-        },
+-        {
+-          "id": "for-kids-15-35-B0D6FGGR79",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Presas de Escalada Multicolores",
+-          "asin": "B0D6FGGR79",
+-          "key": "asin::b0d6fggr79"
+-        },
+-        {
+-          "id": "for-kids-35-70-B0FM3CJNV2",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Zapatillas con Ruedas Retráctiles",
+-          "asin": "B0FM3CJNV2",
+-          "key": "asin::b0fm3cjnv2"
+-        },
+-        {
+-          "id": "for-kids-70-150-B0CT8FP9JH",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Kit Completo de Tirolesa de 30,5m",
+-          "asin": "B0CT8FP9JH",
+-          "key": "asin::b0ct8fp9jh"
+-        },
+-        {
+-          "id": "for-teens-15-35-B0C3HCD34R",
+-          "recipient": "PARA ADOLESCENTES",
+-          "product_name": "Cascos Bluetooth Soundcore Q20i – Cancelación de Ruido",
+-          "asin": "B0C3HCD34R",
+-          "key": "asin::b0c3hcd34r"
+-        },
+-        {
+-          "id": "for-newparents-35-70-B0BQ77KZJ8",
+-          "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+-          "product_name": "Vigilabebés con audio y luz",
+-          "asin": "B0BQ77KZJ8",
+-          "key": "asin::b0bq77kzj8"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "abuea",
+-      "count": 2,
+-      "byRecipient": {
+-        "PARA LOS ABUELOS": 2
+-      },
+-      "results": [
+-        {
+-          "id": "for-grandparents-15-35-B0BX98DM61",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Lámpara de cuello recargable LED",
+-          "asin": "B0BX98DM61",
+-          "key": "asin::b0bx98dm61"
+-        },
+-        {
+-          "id": "for-grandparents-70-150-B07Z5M6GP9",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Caja regalo escapada rural - Noche + Desayuno y cena para dos",
+-          "asin": "B07Z5M6GP9",
+-          "key": "asin::b07z5m6gp9"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "regaol",
+-      "count": 55,
+-      "byRecipient": {
+-        "PARA TU PAREJA": 3,
+-        "PARA MAMÁ": 4,
+-        "PARA PAPÁ": 4,
+-        "PARA BEBÉS": 1,
+-        "PARA NIÑOS (5–12 AÑOS)": 4,
+-        "PARA ADOLESCENTES": 1,
+-        "PARA LOS ABUELOS": 2,
+-        "PARA TU MEJOR AMIGO/A": 2,
+-        "PARA COMPAÑERO/A": 1,
+-        "PARA CUMPLEAÑEROS": 2,
+-        "PARA QUIENES SE CUIDAN": 1,
+-        "PARA DEPORTISTAS": 4,
+-        "PARA GENTE VIAJERA": 1,
+-        "AMANTES DE LOS ANIMALES": 2,
+-        "PARA TECNOLÓGICOS/GAMERS": 3,
+-        "PARA MANITAS": 2,
+-        "PARA NUEVOS PAPÁS Y MAMÁS": 1,
+-        "NUEVO HOGAR": 1,
+-        "NUEVO TRABAJO/ASCENSO": 1,
+-        "PARA CREATIVOS": 1,
+-        "PARA LECTORES": 2,
+-        "PARA AMIGO INVISIBLE": 2,
+-        "DESPEDIDA": 1,
+-        "EL DETALLE": 2,
+-        "SOLO PORQUE SÍ": 1,
+-        "PARA QUIEN LO TIENE TODO": 2,
+-        "BÁSICOS ÚTILES": 4
+-      },
+-      "results": [
+-        {
+-          "id": "for-couple-35-70-B0DFH5RC76",
+-          "recipient": "PARA TU PAREJA",
+-          "product_name": "Marco de Fotos Digital WiFi con Pantalla Táctil – 10,1",
+-          "asin": "B0DFH5RC76",
+-          "key": "asin::b0dfh5rc76"
+-        },
+-        {
+-          "id": "for-couple-70-150-B0DRT9TYF2",
+-          "recipient": "PARA TU PAREJA",
+-          "product_name": "Escultura de pareja besándose en hierro fundido con corazón",
+-          "asin": "B0DRT9TYF2",
+-          "key": "asin::b0drt9tyf2"
+-        },
+-        {
+-          "id": "for-couple-70-150-B09J251D4T",
+-          "recipient": "PARA TU PAREJA",
+-          "product_name": "Caja regalo escapada relajante - Noche Hotel + Spa para dos",
+-          "asin": "B09J251D4T",
+-          "key": "asin::b09j251d4t"
+-        },
+-        {
+-          "id": "for-mom-under15-B075NMP4S1",
+-          "recipient": "PARA MAMÁ",
+-          "product_name": "Set de 12 bálsamos labiales hidratantes",
+-          "asin": "B075NMP4S1",
+-          "key": "asin::b075nmp4s1"
+-        },
+-        {
+-          "id": "for-mom-15-35-B0GN9947VP",
+-          "recipient": "PARA MAMÁ",
+-          "product_name": "Kit de spa relajante",
+-          "asin": "B0GN9947VP",
+-          "key": "asin::b0gn9947vp"
+-        },
+-        {
+-          "id": "for-mom-35-70-B0BZHKD7M6",
+-          "recipient": "PARA MAMÁ",
+-          "product_name": "Manta Bedsure Reversible Franela & Sherpa – Calidez suave para sus momentos de descanso",
+-          "asin": "B0BZHKD7M6",
+-          "key": "asin::b0bzhkd7m6"
+-        },
+-        {
+-          "id": "for-mom-70-150-B081BB6B9Y",
+-          "recipient": "PARA MAMÁ",
+-          "product_name": "Foto en cristal 3D grabada con láser — ArtPix 3D",
+-          "asin": "B081BB6B9Y",
+-          "key": "asin::b081bb6b9y"
+-        },
+-        {
+-          "id": "for-dad-15-35-B0CHDX1X2B",
+-          "recipient": "PARA PAPÁ",
+-          "product_name": "Kit de cuidado para barba CUSMAY",
+-          "asin": "B0CHDX1X2B",
+-          "key": "asin::b0chdx1x2b"
+-        },
+-        {
+-          "id": "for-dad-15-35-B0FGJWK9L6",
+-          "recipient": "PARA PAPÁ",
+-          "product_name": "Termo de café Stanley To-Go 0,35 l, acero inoxidable, antifugas",
+-          "asin": "B0FGJWK9L6",
+-          "key": "asin::b0fgjwk9l6"
+-        },
+-        {
+-          "id": "for-dad-70-150-B0973Z7YDS",
+-          "recipient": "PARA PAPÁ",
+-          "product_name": "Cartera Bellroy Hide & Seek",
+-          "asin": "B0973Z7YDS",
+-          "key": "asin::b0973z7yds"
+-        },
+-        {
+-          "id": "for-dad-70-150-B07DVK4MFQ",
+-          "recipient": "PARA PAPÁ",
+-          "product_name": "Caja regalo Experiencias de conducción extrema - 3.750 actividades para dos o más",
+-          "asin": "B07DVK4MFQ",
+-          "key": "asin::b07dvk4mfq"
+-        },
+-        {
+-          "id": "for-babies-15-35-B002YT8DQ8",
+-          "recipient": "PARA BEBÉS",
+-          "product_name": "Sophie la jirafa + sonajeros",
+-          "asin": "B002YT8DQ8",
+-          "key": "asin::b002yt8dq8"
+-        },
+-        {
+-          "id": "for-kids-15-35-B00NVDP3ZU",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "LEGO Classic Caja de Ladrillos",
+-          "asin": "B00NVDP3ZU",
+-          "key": "asin::b00nvdp3zu"
+-        },
+-        {
+-          "id": "for-kids-15-35-B0D6FGGR79",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Presas de Escalada Multicolores",
+-          "asin": "B0D6FGGR79",
+-          "key": "asin::b0d6fggr79"
+-        },
+-        {
+-          "id": "for-kids-35-70-B0FM3CJNV2",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Zapatillas con Ruedas Retráctiles",
+-          "asin": "B0FM3CJNV2",
+-          "key": "asin::b0fm3cjnv2"
+-        },
+-        {
+-          "id": "for-kids-70-150-B0CT8FP9JH",
+-          "recipient": "PARA NIÑOS (5–12 AÑOS)",
+-          "product_name": "Kit Completo de Tirolesa de 30,5m",
+-          "asin": "B0CT8FP9JH",
+-          "key": "asin::b0ct8fp9jh"
+-        },
+-        {
+-          "id": "for-teens-15-35-B0C3HCD34R",
+-          "recipient": "PARA ADOLESCENTES",
+-          "product_name": "Cascos Bluetooth Soundcore Q20i – Cancelación de Ruido",
+-          "asin": "B0C3HCD34R",
+-          "key": "asin::b0c3hcd34r"
+-        },
+-        {
+-          "id": "for-grandparents-15-35-B0BX98DM61",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Lámpara de cuello recargable LED",
+-          "asin": "B0BX98DM61",
+-          "key": "asin::b0bx98dm61"
+-        },
+-        {
+-          "id": "for-grandparents-70-150-B07Z5M6GP9",
+-          "recipient": "PARA LOS ABUELOS",
+-          "product_name": "Caja regalo escapada rural - Noche + Desayuno y cena para dos",
+-          "asin": "B07Z5M6GP9",
+-          "key": "asin::b07z5m6gp9"
+-        },
+-        {
+-          "id": "for-best-friend-15-35-B0B5Y9RLVW",
+-          "recipient": "PARA TU MEJOR AMIGO/A",
+-          "product_name": "Throw Throw Avocado: el juego de cartas que acaba en batalla de aguacates",
+-          "asin": "B0B5Y9RLVW",
+-          "key": "asin::b0b5y9rlvw"
+-        },
+-        {
+-          "id": "for-best-friend-35-70-B0D7HPG1M2",
+-          "recipient": "PARA TU MEJOR AMIGO/A",
+-          "product_name": "Set tablas de bambú - Receta para mejor amigo/a",
+-          "asin": "B0D7HPG1M2",
+-          "key": "asin::b0d7hpg1m2"
+-        },
+-        {
+-          "id": "for-coworker-15-35-B0FSSFL4DM",
+-          "recipient": "PARA COMPAÑERO/A",
+-          "product_name": "Juego de 3 plantas purificadoras de aire para interior",
+-          "asin": "B0FSSFL4DM",
+-          "key": "asin::b0fssfl4dm"
+-        },
+-        {
+-          "id": "for-birthday-35-70-B07TFGZ33M",
+-          "recipient": "PARA CUMPLEAÑEROS",
+-          "product_name": "Altavoz Bluetooth Energy Sistem Urban Box 2",
+-          "asin": "B07TFGZ33M",
+-          "key": "asin::b07tfgz33m"
+-        },
+-        {
+-          "id": "for-birthday-35-70-B09296GQ55",
+-          "recipient": "PARA CUMPLEAÑEROS",
+-          "product_name": "Juego de Escape Room en caja | Cluebox",
+-          "asin": "B09296GQ55",
+-          "key": "asin::b09296gq55"
+-        },
+-        {
+-          "id": "for-selfcare-35-70-B0F8J374CL",
+-          "recipient": "PARA QUIENES SE CUIDAN",
+-          "product_name": "Masajeador de ojos con calor",
+-          "asin": "B0F8J374CL",
+-          "key": "asin::b0f8j374cl"
+-        },
+-        {
+-          "id": "for-fitness-15-35-B0181UY1U0",
+-          "recipient": "PARA DEPORTISTAS",
+-          "product_name": "Almohadilla Terapéutica",
+-          "asin": "B0181UY1U0",
+-          "key": "asin::b0181uy1u0"
+-        },
+-        {
+-          "id": "for-fitness-15-35-B0DPFQVN3X",
+-          "recipient": "PARA DEPORTISTAS",
+-          "product_name": "Bastones de Senderismo Plegables Anykuu (Par)",
+-          "asin": "B0DPFQVN3X",
+-          "key": "asin::b0dpfqvn3x"
+-        },
+-        {
+-          "id": "for-fitness-35-70-B0FM71X5LC",
+-          "recipient": "PARA DEPORTISTAS",
+-          "product_name": "Reloj inteligente deportivo LIGE",
+-          "asin": "B0FM71X5LC",
+-          "key": "asin::b0fm71x5lc"
+-        },
+-        {
+-          "id": "for-fitness-35-70-B0GPQCXPJ7",
+-          "recipient": "PARA DEPORTISTAS",
+-          "product_name": "Bolos Finlandeses de Madera",
+-          "asin": "B0GPQCXPJ7",
+-          "key": "asin::b0gpqcxpj7"
+-        },
+-        {
+-          "id": "for-traveler-under15-B0DQ8JRWWM",
+-          "recipient": "PARA GENTE VIAJERA",
+-          "product_name": "Botella de Agua Plegable de Silicona 475 ml",
+-          "asin": "B0DQ8JRWWM",
+-          "key": "asin::b0dq8jrwwm"
+-        },
+-        {
+-          "id": "for-petowner-under15-B0D3V6WJR3",
+-          "recipient": "AMANTES DE LOS ANIMALES",
+-          "product_name": "Cepillo de vapor 3 en 1 para perros y gatos, autolimpiable",
+-          "asin": "B0D3V6WJR3",
+-          "key": "asin::b0d3v6wjr3"
+-        },
+-        {
+-          "id": "for-petowner-15-35-B0D6FYSNX2",
+-          "recipient": "AMANTES DE LOS ANIMALES",
+-          "product_name": "Cama impermeable para perro",
+-          "asin": "B0D6FYSNX2",
+-          "key": "asin::b0d6fysnx2"
+-        },
+-        {
+-          "id": "for-techies-15-35-B0B5D6L3K1",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "product_name": "Barra de Luz LED para Monitor 41 cm con Luz Trasera y Mando a Distancia Inalámbrico",
+-          "asin": "B0B5D6L3K1",
+-          "key": "asin::b0b5d6l3k1"
+-        },
+-        {
+-          "id": "for-techies-15-35-B0C89WNZCQ",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "product_name": "Teclado plegable Bluetooth 5.0 con Touchpad",
+-          "asin": "B0C89WNZCQ",
+-          "key": "asin::b0c89wnzcq"
+-        },
+-        {
+-          "id": "for-techies-35-70-B0BX94BJFR",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "product_name": "Cámara Web EMEET C960 2K - Micrófono doble, con tapa de privacidad",
+-          "asin": "B0BX94BJFR",
+-          "key": "asin::b0bx94bjfr"
+-        },
+-        {
+-          "id": "for-diy-15-35-B0D44YJBTG",
+-          "recipient": "PARA MANITAS",
+-          "product_name": "Linterna Frontal LED 210000 Lux",
+-          "asin": "B0D44YJBTG",
+-          "key": "asin::b0d44yjbtg"
+-        },
+-        {
+-          "id": "for-diy-35-70-B0CGXRFF6M",
+-          "recipient": "PARA MANITAS",
+-          "product_name": "Láser de líneas cruzadas con trípode",
+-          "asin": "B0CGXRFF6M",
+-          "key": "asin::b0cgxrff6m"
+-        },
+-        {
+-          "id": "for-newparents-35-70-B0BQ77KZJ8",
+-          "recipient": "PARA NUEVOS PAPÁS Y MAMÁS",
+-          "product_name": "Vigilabebés con audio y luz",
+-          "asin": "B0BQ77KZJ8",
+-          "key": "asin::b0bq77kzj8"
+-        },
+-        {
+-          "id": "new-home-15-35-B0G69384QL",
+-          "recipient": "NUEVO HOGAR",
+-          "product_name": "Velas aromáticas de soja con aceites esenciales.",
+-          "asin": "B0G69384QL",
+-          "key": "asin::b0g69384ql"
+-        },
+-        {
+-          "id": "new-job-15-35-B0DP3JFY1Q",
+-          "recipient": "NUEVO TRABAJO/ASCENSO",
+-          "product_name": "Mini bloc de notas reutilizable negro",
+-          "asin": "B0DP3JFY1Q",
+-          "key": "asin::b0dp3jfy1q"
+-        },
+-        {
+-          "id": "for-creative-persons-under15-B08MWLHFN6",
+-          "recipient": "PARA CREATIVOS",
+-          "product_name": "Bloc de papel de acuarela 300 g grano fino",
+-          "asin": "B08MWLHFN6",
+-          "key": "asin::b08mwlhfn6"
+-        },
+-        {
+-          "id": "for-readers-15-35-B0FQHY8LBR",
+-          "recipient": "PARA LECTORES",
+-          "product_name": "Atril con Rotación 360°, plegable – Bambú y base metálica",
+-          "asin": "B0FQHY8LBR",
+-          "key": "asin::b0fqhy8lbr"
+-        },
+-        {
+-          "id": "for-readers-15-35-B0FP4PWJQW",
+-          "recipient": "PARA LECTORES",
+-          "product_name": "Sujeta­libros de cerámica de figuras humanas",
+-          "asin": "B0FP4PWJQW",
+-          "key": "asin::b0fp4pwjqw"
+-        },
+-        {
+-          "id": "for-invisible-friend-under15-B0FT8FC81K",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "product_name": "Calcetines artísticos Post Modernos – Pack 2 pares, talla única",
+-          "asin": "B0FT8FC81K",
+-          "key": "asin::b0ft8fc81k"
+-        },
+-        {
+-          "id": "for-invisible-friend-under15-B0CMPXSH34",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "product_name": "Esponja Scrub Mommy Doble Cara (Pack)",
+-          "asin": "B0CMPXSH34",
+-          "key": "asin::b0cmpxsh34"
+-        },
+-        {
+-          "id": "farewell-15-35-B08LP1F4V9",
+-          "recipient": "DESPEDIDA",
+-          "product_name": "Caja de Chocolates Amatller – Lata Metálica Surtida",
+-          "asin": "B08LP1F4V9",
+-          "key": "asin::b08lp1f4v9"
+-        },
+-        {
+-          "id": "small-gift-under15-B0056ST0XO",
+-          "recipient": "EL DETALLE",
+-          "product_name": "Taza mágica sensible al calor",
+-          "asin": "B0056ST0XO",
+-          "key": "asin::b0056st0xo"
+-        },
+-        {
+-          "id": "small-gift-under15-B0CCPFDRH5",
+-          "recipient": "EL DETALLE",
+-          "product_name": "Set de té de hierbas orgánicas",
+-          "asin": "B0CCPFDRH5",
+-          "key": "asin::b0ccpfdrh5"
+-        },
+-        {
+-          "id": "just-because-15-35-B0BFVFYJWF",
+-          "recipient": "SOLO PORQUE SÍ",
+-          "product_name": "Germinador de microgreens Elho (maceta con bandeja de cultivo)",
+-          "asin": "B0BFVFYJWF",
+-          "key": "asin::b0bfvfyjwf"
+-        },
+-        {
+-          "id": "for-someone-who-has-everything-under15-B0GRVMNN5P",
+-          "recipient": "PARA QUIEN LO TIENE TODO",
+-          "product_name": "Convierte el caos en orden sin pensar: doblas, colocas en cada hueco y de un vistazo ves todas tus camisetas, pantalones o básicos. La tela resistente y transpirable aguanta el trote diario sin deformarse.",
+-          "asin": "B0GRVMNN5P",
+-          "key": "asin::b0grvmnn5p"
+-        },
+-        {
+-          "id": "for-someone-who-has-everything-15-35-B0154TI9TU",
+-          "recipient": "PARA QUIEN LO TIENE TODO",
+-          "product_name": "Kit de autocultivo de setas en casa",
+-          "asin": "B0154TI9TU",
+-          "key": "asin::b0154ti9tu"
+-        },
+-        {
+-          "id": "basicos-utiles-15-35-B0DFYN7K8H",
+-          "recipient": "BÁSICOS ÚTILES",
+-          "product_name": "Comprobador de enchufes eléctrico – Tester rápido de tomas",
+-          "asin": "B0DFYN7K8H",
+-          "key": "asin::b0dfyn7k8h"
+-        },
+-        {
+-          "id": "basicos-utiles-35-70-B0DBVDWB6G",
+-          "recipient": "BÁSICOS ÚTILES",
+-          "product_name": "Monitor para calidad del aire interior",
+-          "asin": "B0DBVDWB6G",
+-          "key": "asin::b0dbvdwb6g"
+-        },
+-        {
+-          "id": "basicos-utiles-15-35-B0BZVPDLX2",
+-          "recipient": "BÁSICOS ÚTILES",
+-          "product_name": "Quitapelusas Eléctrico con Pantalla LCD",
+-          "asin": "B0BZVPDLX2",
+-          "key": "asin::b0bzvpdlx2"
+-        },
+-        {
+-          "id": "basicos-utiles-under15-B09PG6JYPW",
+-          "recipient": "BÁSICOS ÚTILES",
+-          "product_name": "Organizador / Protector de Cables 3 m",
+-          "asin": "B09PG6JYPW",
+-          "key": "asin::b09pg6jypw"
+-        }
+-      ]
+-    }
+-  ],
+-  "findings": [
+-    {
+-      "severity": "warn",
+-      "msg": "\"regaol\" supera el umbral de amplitud (55 > 30)."
+-    }
+-  ]
+-}
+diff --git a/analysis/search-relevance-report.md b/analysis/search-relevance-report.md
+deleted file mode 100644
+index 72e7cee..0000000
+--- a/analysis/search-relevance-report.md
++++ /dev/null
+@@ -1,86 +0,0 @@
+-# Search Relevance Snapshot
+-
+-Generated: 2026-04-08T09:27:54.052Z
+-
+-## Summary
+-- Queries tested: 10
+-- Findings: 1
+-
+-## Findings
+-- [WARN] "regaol" supera el umbral de amplitud (55 > 30).
+-
+-## Per Query
+-### niña
+-- Count: 6
+-- Recipients: PARA NIÑOS (5–12 AÑOS) (4), PARA ADOLESCENTES (1), PARA NUEVOS PAPÁS Y MAMÁS (1)
+-- PARA NIÑOS (5–12 AÑOS) :: LEGO Classic Caja de Ladrillos
+-- PARA NIÑOS (5–12 AÑOS) :: Presas de Escalada Multicolores
+-- PARA NIÑOS (5–12 AÑOS) :: Zapatillas con Ruedas Retráctiles
+-- PARA NIÑOS (5–12 AÑOS) :: Kit Completo de Tirolesa de 30,5m
+-- PARA ADOLESCENTES :: Cascos Bluetooth Soundcore Q20i – Cancelación de Ruido
+-
+-### niño
+-- Count: 6
+-- Recipients: PARA NIÑOS (5–12 AÑOS) (4), PARA ADOLESCENTES (1), PARA NUEVOS PAPÁS Y MAMÁS (1)
+-- PARA NIÑOS (5–12 AÑOS) :: LEGO Classic Caja de Ladrillos
+-- PARA NIÑOS (5–12 AÑOS) :: Presas de Escalada Multicolores
+-- PARA NIÑOS (5–12 AÑOS) :: Zapatillas con Ruedas Retráctiles
+-- PARA NIÑOS (5–12 AÑOS) :: Kit Completo de Tirolesa de 30,5m
+-- PARA ADOLESCENTES :: Cascos Bluetooth Soundcore Q20i – Cancelación de Ruido
+-
+-### abuela
+-- Count: 2
+-- Recipients: PARA LOS ABUELOS (2)
+-- PARA LOS ABUELOS :: Lámpara de cuello recargable LED
+-- PARA LOS ABUELOS :: Caja regalo escapada rural - Noche + Desayuno y cena para dos
+-
+-### jardinería
+-- Count: 3
+-- Recipients: PARA COMPAÑERO/A (1), PARA ECOLOGISTAS (1), SOLO PORQUE SÍ (1)
+-- PARA COMPAÑERO/A :: Juego de 3 plantas purificadoras de aire para interior
+-- PARA ECOLOGISTAS :: Germinador de Semillas Cerámico
+-- SOLO PORQUE SÍ :: Germinador de microgreens Elho (maceta con bandeja de cultivo)
+-
+-### germinador
+-- Count: 3
+-- Recipients: PARA COMPAÑERO/A (1), PARA ECOLOGISTAS (1), SOLO PORQUE SÍ (1)
+-- PARA COMPAÑERO/A :: Juego de 3 plantas purificadoras de aire para interior
+-- PARA ECOLOGISTAS :: Germinador de Semillas Cerámico
+-- SOLO PORQUE SÍ :: Germinador de microgreens Elho (maceta con bandeja de cultivo)
+-
+-### lámpara
+-- Count: 3
+-- Recipients: PARA LOS ABUELOS (1), PARA NUEVOS PAPÁS Y MAMÁS (1), PARA TECNOLÓGICOS/GAMERS (1)
+-- PARA LOS ABUELOS :: Lámpara de cuello recargable LED
+-- PARA TECNOLÓGICOS/GAMERS :: Barra de Luz LED para Monitor 41 cm con Luz Trasera y Mando a Distancia Inalámbrico
+-- PARA NUEVOS PAPÁS Y MAMÁS :: Vigilabebés con audio y luz
+-
+-### manta
+-- Count: 1
+-- Recipients: PARA MAMÁ (1)
+-- PARA MAMÁ :: Manta Bedsure Reversible Franela & Sherpa – Calidez suave para sus momentos de descanso
+-
+-### jugete
+-- Count: 7
+-- Recipients: PARA NIÑOS (5–12 AÑOS) (4), PARA ADOLESCENTES (1), PARA BEBÉS (1), PARA NUEVOS PAPÁS Y MAMÁS (1)
+-- PARA BEBÉS :: Sophie la jirafa + sonajeros
+-- PARA NIÑOS (5–12 AÑOS) :: LEGO Classic Caja de Ladrillos
+-- PARA NIÑOS (5–12 AÑOS) :: Presas de Escalada Multicolores
+-- PARA NIÑOS (5–12 AÑOS) :: Zapatillas con Ruedas Retráctiles
+-- PARA NIÑOS (5–12 AÑOS) :: Kit Completo de Tirolesa de 30,5m
+-
+-### abuea
+-- Count: 2
+-- Recipients: PARA LOS ABUELOS (2)
+-- PARA LOS ABUELOS :: Lámpara de cuello recargable LED
+-- PARA LOS ABUELOS :: Caja regalo escapada rural - Noche + Desayuno y cena para dos
+-
+-### regaol
+-- Count: 55
+-- Recipients: BÁSICOS ÚTILES (4), PARA DEPORTISTAS (4), PARA MAMÁ (4), PARA NIÑOS (5–12 AÑOS) (4), PARA PAPÁ (4), PARA TECNOLÓGICOS/GAMERS (3)
+-- PARA TU PAREJA :: Marco de Fotos Digital WiFi con Pantalla Táctil – 10,1
+-- PARA TU PAREJA :: Escultura de pareja besándose en hierro fundido con corazón
+-- PARA TU PAREJA :: Caja regalo escapada relajante - Noche Hotel + Spa para dos
+-- PARA MAMÁ :: Set de 12 bálsamos labiales hidratantes
+-- PARA MAMÁ :: Kit de spa relajante
+-
+diff --git a/analysis/search-stress-report.csv b/analysis/search-stress-report.csv
+deleted file mode 100644
+index a78b64b..0000000
+--- a/analysis/search-stress-report.csv
++++ /dev/null
+@@ -1,21 +0,0 @@
+-query,position,rank,id,product_name,recipient,tier,price_range
+-regalo para padre que viaja mucho por trabajo,,,,,,,
+-detalle para companera que se cuida,,,,,,,
+-regalo original para abuelos que no quieren cosas,,,,,,,
+-detalles para gente que trabaja desde casa,,,,,,,
+-regalo para madre friolera,,,,,,,
+-manta sofa invierno,1,0.0026,for-mom-35-70-B0BZHKD7M6,Manta Bedsure Reversible Franela & Sherpa – Calidez suave para sus momentos de descanso,PARA MAMÁ,person,35-70
+-regalo barato pero resulton para amigo invisible,1,0.0360,invisible-friend-under15-Calcetines-divertidos,Calcetines divertidos personalizados,PARA AMIGO INVISIBLE,occasion,under15
+-regalo barato pero resulton para amigo invisible,2,0.0360,invisible-friend-under15-Calentador-manos,Calentador de manos recargable,PARA AMIGO INVISIBLE,occasion,under15
+-regalo barato pero resulton para amigo invisible,3,0.0360,invisible-friend-under15-Guia-corte-pan,Guía de corte de pan Bread Buddy,PARA AMIGO INVISIBLE,occasion,under15
+-regalo barato pero resulton para amigo invisible,4,0.0360,invisible-friend-under15-Pajitas-reutilizables,Pajitas reutilizables plegables,PARA AMIGO INVISIBLE,occasion,under15
+-regalo barato pero resulton para amigo invisible,5,0.0360,invisible-friend-under15-Parches-granos,Parches para granos,PARA AMIGO INVISIBLE,occasion,under15
+-detalle practico de ultima hora,1,0.0331,invisible-friend-15-35-Auriculares-inalambricos,Auriculares inalámbricos con estuche de carga,PARA AMIGO INVISIBLE,occasion,15-35
+-detalle practico de ultima hora,2,0.0331,invisible-friend-15-35-Deslizadores-muebles,Deslizadores para mover muebles,PARA AMIGO INVISIBLE,occasion,15-35
+-detalle practico de ultima hora,3,0.0331,invisible-friend-15-35-Fregona-autoescurrible,Fregona autoescurrible,PARA AMIGO INVISIBLE,occasion,15-35
+-detalle practico de ultima hora,4,0.0331,invisible-friend-15-35-Mini-picadora,Mini picadora Chop Magic,PARA AMIGO INVISIBLE,occasion,15-35
+-detalle practico de ultima hora,5,0.0331,invisible-friend-15-35-Pelador-ajos-silicona,Pelador de ajos de silicona,PARA AMIGO INVISIBLE,occasion,15-35
+-regalo para gamers y jugones,1,0.0833,for-techies-15-35-B0B5D6L3K1,Barra de Luz LED para Monitor 41 cm con Luz Trasera y Mando a Distancia Inalámbrico,PARA TECNOLÓGICOS/GAMERS,personality,15-35
+-regalo para gamers y jugones,2,0.0833,for-techies-35-70-B0BX94BJFR,"Cámara Web EMEET C960 2K - Micrófono doble, con tapa de privacidad",PARA TECNOLÓGICOS/GAMERS,personality,35-70
+-regalo para gamers y jugones,3,0.0833,for-techies-15-35-B0C89WNZCQ,Teclado plegable Bluetooth 5.0 con Touchpad,PARA TECNOLÓGICOS/GAMERS,personality,15-35
+-regalo para teletrabajo y despacho en casa,,,,,,,
+diff --git a/analysis/search-stress-report.json b/analysis/search-stress-report.json
+deleted file mode 100644
+index fc87a51..0000000
+--- a/analysis/search-stress-report.json
++++ /dev/null
+@@ -1,318 +0,0 @@
+-{
+-  "generatedAt": "2026-04-07T10:42:14.405Z",
+-  "db": {
+-    "host": "127.0.0.1",
+-    "port": 5433,
+-    "database": "appdb",
+-    "user": "postgres",
+-    "password": "postgres"
+-  },
+-  "top": 5,
+-  "totals": {
+-    "queries": 10,
+-    "queriesWithResults": 4,
+-    "successRate": 40,
+-    "uniqueProductsReached": 14,
+-    "queriesWithoutResults": 6
+-  },
+-  "missingQueries": [
+-    "regalo para padre que viaja mucho por trabajo",
+-    "detalle para companera que se cuida",
+-    "regalo original para abuelos que no quieren cosas",
+-    "detalles para gente que trabaja desde casa",
+-    "regalo para madre friolera",
+-    "regalo para teletrabajo y despacho en casa"
+-  ],
+-  "coverageByTier": {
+-    "occasion": 10,
+-    "personality": 3,
+-    "person": 1
+-  },
+-  "coverageByPriceRange": {
+-    "15-35": 7,
+-    "under15": 5,
+-    "35-70": 2
+-  },
+-  "topCoverageProducts": [
+-    {
+-      "id": "invisible-friend-15-35-Auriculares-inalambricos",
+-      "product_name": "Auriculares inalámbricos con estuche de carga",
+-      "tier": "occasion",
+-      "price_range": "15-35",
+-      "hits": 1
+-    },
+-    {
+-      "id": "for-techies-15-35-B0B5D6L3K1",
+-      "product_name": "Barra de Luz LED para Monitor 41 cm con Luz Trasera y Mando a Distancia Inalámbrico",
+-      "tier": "personality",
+-      "price_range": "15-35",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-under15-Calcetines-divertidos",
+-      "product_name": "Calcetines divertidos personalizados",
+-      "tier": "occasion",
+-      "price_range": "under15",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-under15-Calentador-manos",
+-      "product_name": "Calentador de manos recargable",
+-      "tier": "occasion",
+-      "price_range": "under15",
+-      "hits": 1
+-    },
+-    {
+-      "id": "for-techies-35-70-B0BX94BJFR",
+-      "product_name": "Cámara Web EMEET C960 2K - Micrófono doble, con tapa de privacidad",
+-      "tier": "personality",
+-      "price_range": "35-70",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-15-35-Deslizadores-muebles",
+-      "product_name": "Deslizadores para mover muebles",
+-      "tier": "occasion",
+-      "price_range": "15-35",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-15-35-Fregona-autoescurrible",
+-      "product_name": "Fregona autoescurrible",
+-      "tier": "occasion",
+-      "price_range": "15-35",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-under15-Guia-corte-pan",
+-      "product_name": "Guía de corte de pan Bread Buddy",
+-      "tier": "occasion",
+-      "price_range": "under15",
+-      "hits": 1
+-    },
+-    {
+-      "id": "for-mom-35-70-B0BZHKD7M6",
+-      "product_name": "Manta Bedsure Reversible Franela & Sherpa – Calidez suave para sus momentos de descanso",
+-      "tier": "person",
+-      "price_range": "35-70",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-15-35-Mini-picadora",
+-      "product_name": "Mini picadora Chop Magic",
+-      "tier": "occasion",
+-      "price_range": "15-35",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-under15-Pajitas-reutilizables",
+-      "product_name": "Pajitas reutilizables plegables",
+-      "tier": "occasion",
+-      "price_range": "under15",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-under15-Parches-granos",
+-      "product_name": "Parches para granos",
+-      "tier": "occasion",
+-      "price_range": "under15",
+-      "hits": 1
+-    },
+-    {
+-      "id": "invisible-friend-15-35-Pelador-ajos-silicona",
+-      "product_name": "Pelador de ajos de silicona",
+-      "tier": "occasion",
+-      "price_range": "15-35",
+-      "hits": 1
+-    },
+-    {
+-      "id": "for-techies-15-35-B0C89WNZCQ",
+-      "product_name": "Teclado plegable Bluetooth 5.0 con Touchpad",
+-      "tier": "personality",
+-      "price_range": "15-35",
+-      "hits": 1
+-    }
+-  ],
+-  "queryReports": [
+-    {
+-      "query": "regalo para padre que viaja mucho por trabajo",
+-      "resultCount": 0,
+-      "results": []
+-    },
+-    {
+-      "query": "detalle para companera que se cuida",
+-      "resultCount": 0,
+-      "results": []
+-    },
+-    {
+-      "query": "regalo original para abuelos que no quieren cosas",
+-      "resultCount": 0,
+-      "results": []
+-    },
+-    {
+-      "query": "detalles para gente que trabaja desde casa",
+-      "resultCount": 0,
+-      "results": []
+-    },
+-    {
+-      "query": "regalo para madre friolera",
+-      "resultCount": 0,
+-      "results": []
+-    },
+-    {
+-      "query": "manta sofa invierno",
+-      "resultCount": 1,
+-      "results": [
+-        {
+-          "position": 1,
+-          "rank": 0.002631579,
+-          "id": "for-mom-35-70-B0BZHKD7M6",
+-          "product_name": "Manta Bedsure Reversible Franela & Sherpa – Calidez suave para sus momentos de descanso",
+-          "recipient": "PARA MAMÁ",
+-          "tier": "person",
+-          "price_range": "35-70"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "regalo barato pero resulton para amigo invisible",
+-      "resultCount": 5,
+-      "results": [
+-        {
+-          "position": 1,
+-          "rank": 0.036040768,
+-          "id": "invisible-friend-under15-Calcetines-divertidos",
+-          "product_name": "Calcetines divertidos personalizados",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "under15"
+-        },
+-        {
+-          "position": 2,
+-          "rank": 0.036040768,
+-          "id": "invisible-friend-under15-Calentador-manos",
+-          "product_name": "Calentador de manos recargable",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "under15"
+-        },
+-        {
+-          "position": 3,
+-          "rank": 0.036040768,
+-          "id": "invisible-friend-under15-Guia-corte-pan",
+-          "product_name": "Guía de corte de pan Bread Buddy",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "under15"
+-        },
+-        {
+-          "position": 4,
+-          "rank": 0.036040768,
+-          "id": "invisible-friend-under15-Pajitas-reutilizables",
+-          "product_name": "Pajitas reutilizables plegables",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "under15"
+-        },
+-        {
+-          "position": 5,
+-          "rank": 0.036040768,
+-          "id": "invisible-friend-under15-Parches-granos",
+-          "product_name": "Parches para granos",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "under15"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "detalle practico de ultima hora",
+-      "resultCount": 5,
+-      "results": [
+-        {
+-          "position": 1,
+-          "rank": 0.033073947,
+-          "id": "invisible-friend-15-35-Auriculares-inalambricos",
+-          "product_name": "Auriculares inalámbricos con estuche de carga",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "15-35"
+-        },
+-        {
+-          "position": 2,
+-          "rank": 0.033073947,
+-          "id": "invisible-friend-15-35-Deslizadores-muebles",
+-          "product_name": "Deslizadores para mover muebles",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "15-35"
+-        },
+-        {
+-          "position": 3,
+-          "rank": 0.033073947,
+-          "id": "invisible-friend-15-35-Fregona-autoescurrible",
+-          "product_name": "Fregona autoescurrible",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "15-35"
+-        },
+-        {
+-          "position": 4,
+-          "rank": 0.033073947,
+-          "id": "invisible-friend-15-35-Mini-picadora",
+-          "product_name": "Mini picadora Chop Magic",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "15-35"
+-        },
+-        {
+-          "position": 5,
+-          "rank": 0.033073947,
+-          "id": "invisible-friend-15-35-Pelador-ajos-silicona",
+-          "product_name": "Pelador de ajos de silicona",
+-          "recipient": "PARA AMIGO INVISIBLE",
+-          "tier": "occasion",
+-          "price_range": "15-35"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "regalo para gamers y jugones",
+-      "resultCount": 3,
+-      "results": [
+-        {
+-          "position": 1,
+-          "rank": 0.083333336,
+-          "id": "for-techies-15-35-B0B5D6L3K1",
+-          "product_name": "Barra de Luz LED para Monitor 41 cm con Luz Trasera y Mando a Distancia Inalámbrico",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "tier": "personality",
+-          "price_range": "15-35"
+-        },
+-        {
+-          "position": 2,
+-          "rank": 0.083333336,
+-          "id": "for-techies-35-70-B0BX94BJFR",
+-          "product_name": "Cámara Web EMEET C960 2K - Micrófono doble, con tapa de privacidad",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "tier": "personality",
+-          "price_range": "35-70"
+-        },
+-        {
+-          "position": 3,
+-          "rank": 0.083333336,
+-          "id": "for-techies-15-35-B0C89WNZCQ",
+-          "product_name": "Teclado plegable Bluetooth 5.0 con Touchpad",
+-          "recipient": "PARA TECNOLÓGICOS/GAMERS",
+-          "tier": "personality",
+-          "price_range": "15-35"
+-        }
+-      ]
+-    },
+-    {
+-      "query": "regalo para teletrabajo y despacho en casa",
+-      "resultCount": 0,
+-      "results": []
+-    }
+-  ]
+-}
+diff --git a/eslint.config.mjs b/eslint.config.mjs
+index 58575d1..1413473 100644
+--- a/eslint.config.mjs
++++ b/eslint.config.mjs
+@@ -50,7 +50,7 @@ export default [
+ 		},
+ 	},
+ 	{
+-		files: ['tools/**/*.js', 'tailwind.config.js', 'server/**/*.js', 'app-config.js', 'plugins/**/*.js'],
++		files: ['tools/**/*.js', 'tailwind.config.js', 'server/**/*.js', 'app-config.js'],
+ 		languageOptions: { globals: { ...globals.node, ...globals.es2021 } }
+ 	},
+ ];
+diff --git a/plugins/selection-mode/selection-mode-script.js b/plugins/selection-mode/selection-mode-script.js
+deleted file mode 100644
+index 82afab5..0000000
+--- a/plugins/selection-mode/selection-mode-script.js
++++ /dev/null
+@@ -1,430 +0,0 @@
+-const ALLOWED_PARENT_ORIGINS = [
+-	'https://horizons.hostinger.com',
+-	'https://horizons.hostinger.dev',
+-	'https://horizons-frontend-local.hostinger.dev',
+-	'http://localhost:4000',
+-];
+-
+-const IMPORTANT_STYLES = [
+-	'display',
+-	'position',
+-	'flex-direction',
+-	'justify-content',
+-	'align-items',
+-	'width',
+-	'height',
+-	'padding',
+-	'margin',
+-	'border',
+-	'background-color',
+-	'color',
+-	'font-size',
+-	'font-weight',
+-	'font-family',
+-	'border-radius',
+-	'box-shadow',
+-	'gap',
+-	'grid-template-columns',
+-];
+-
+-const PRIMARY_400_COLOR = '#7B68EE';
+-const TEXT_CONTEXT_MAX_LENGTH = 500;
+-const DATA_SELECTION_MODE_ENABLED_ATTRIBUTE = 'data-selection-mode-enabled';
+-const MESSAGE_TYPE_ENABLE_SELECTION_MODE = 'enableSelectionMode';
+-const MESSAGE_TYPE_DISABLE_SELECTION_MODE = 'disableSelectionMode';
+-
+-let selectionModeEnabled = false;
+-let currentHoverElement = null;
+-let overlayDiv = null;
+-let selectedOverlayDiv = null;
+-let selectedElement = null;
+-
+-
+-function injectStyles() {
+-	if (document.getElementById('selection-mode-styles')) {
+-		return;
+-	}
+-
+-	const style = document.createElement('style');
+-	style.id = 'selection-mode-styles';
+-	style.textContent = `
+-		#selection-mode-overlay {
+-			position: absolute;
+-			border: 2px dashed ${PRIMARY_400_COLOR};
+-			pointer-events: none;
+-			z-index: 999999;
+-		}
+-		#selection-mode-selected-overlay {
+-			position: absolute;
+-			border: 3px solid ${PRIMARY_400_COLOR};
+-			pointer-events: none;
+-			z-index: 999998;
+-		}
+-	`;
+-	document.head.appendChild(style);
+-}
+-
+-function getParentOrigin() {
+-	if (
+-		window.location.ancestorOrigins
+-		&& window.location.ancestorOrigins.length > 0
+-	) {
+-		return window.location.ancestorOrigins[0];
+-	}
+-
+-	if (document.referrer) {
+-		try {
+-			return new URL(document.referrer).origin;
+-		} catch {
+-			console.warn('[SELECTION MODE] Invalid referrer URL:', document.referrer);
+-		}
+-	}
+-
+-	return null;
+-}
+-
+-/**
+- * Extract file path from React Fiber metadata (simplified - only for filePath)
+- * @param {*} node - DOM node
+- * @returns {string|null} - File path if found, null otherwise
+- */
+-function getFilePathFromNode(node) {
+-	const fiberKey = Object.keys(node).find(k => k.startsWith('__reactFiber'));
+-	if (!fiberKey) {
+-		return null;
+-	}
+-
+-	const fiber = node[fiberKey];
+-	if (!fiber) {
+-		return null;
+-	}
+-
+-	// Traverse up the fiber tree to find source metadata
+-	let currentFiber = fiber;
+-	while (currentFiber) {
+-		const source = currentFiber._debugSource
+-			|| currentFiber.memoizedProps?.__source
+-			|| currentFiber.pendingProps?.__source;
+-
+-		if (source?.fileName) {
+-			return source.fileName;
+-		}
+-
+-		currentFiber = currentFiber.return;
+-	}
+-
+-	return null;
+-}
+-
+-/**
+- * Generate a CSS selector path to uniquely identify the element
+- * @param {*} element
+- * @returns {string} CSS selector path
+- */
+-function getPathToElement(element) {
+-	const path = [];
+-	let current = element;
+-	let depth = 0;
+-	const maxDepth = 20; // Prevent infinite loops
+-
+-	while (current && current.nodeType === Node.ELEMENT_NODE && depth < maxDepth) {
+-		let selector = current.nodeName.toLowerCase();
+-
+-		if (current.id) {
+-			selector += `#${current.id}`;
+-			path.unshift(selector);
+-			break; // ID is unique, stop here
+-		}
+-
+-		if (current.className && typeof current.className === 'string') {
+-			const classes = current.className.trim().split(/\s+/).filter(c => c.length > 0);
+-			if (classes.length > 0) {
+-				selector += `.${classes.join('.')}`;
+-			}
+-		}
+-
+-		if (current.parentElement) {
+-			const siblings = Array.from(current.parentElement.children);
+-			const sameTypeSiblings = siblings.filter(s => s.nodeName === current.nodeName);
+-			if (sameTypeSiblings.length > 1) {
+-				const index = sameTypeSiblings.indexOf(current) + 1;
+-				selector += `:nth-of-type(${index})`;
+-			}
+-		}
+-
+-		path.unshift(selector);
+-		current = current.parentElement;
+-		depth++;
+-	}
+-
+-	return path.join(' > ');
+-}
+-
+-function getComputedStyles(element) {
+-	const computedStyles = window.getComputedStyle(element);
+-	
+-	return Object.fromEntries(IMPORTANT_STYLES.map((style) => {
+-		const styleValue = computedStyles.getPropertyValue(style)?.trim();
+-
+-		return styleValue && styleValue !== 'none' && styleValue !== 'normal'
+-			? [style, styleValue]
+-			: null;
+-	})
+-	.filter(Boolean));
+-}
+-
+-function extractDOMContext(element) {
+-	if (!element) {
+-		return null;
+-	}
+-
+-	const textContent = element.textContent?.trim();
+-
+-	return {
+-		outerHTML: element.outerHTML,
+-		selector: getPathToElement(element),
+-		attributes: (element.attributes && element.attributes.length > 0) 
+-		? Object.fromEntries(Array.from(element.attributes).map((attr) => [attr.name, attr.value]))
+-			: {},
+-		computedStyles: getComputedStyles(element),
+-		textContent: (textContent && textContent.length > 0 && textContent.length < TEXT_CONTEXT_MAX_LENGTH)
+-			? element.textContent?.trim()
+-			: null
+-	};
+-}
+-
+-function createOverlay() {
+-	if (overlayDiv) {
+-		return;
+-	}
+-
+-	injectStyles();
+-
+-	overlayDiv = document.createElement('div');
+-	overlayDiv.id = 'selection-mode-overlay';
+-	document.body.appendChild(overlayDiv);
+-}
+-
+-function createSelectedOverlay() {
+-	if (selectedOverlayDiv) {
+-		return;
+-	}
+-
+-	injectStyles();
+-
+-	selectedOverlayDiv = document.createElement('div');
+-	selectedOverlayDiv.id = 'selection-mode-selected-overlay';
+-	document.body.appendChild(selectedOverlayDiv);
+-}
+-
+-function removeOverlay() {
+-	if (overlayDiv && overlayDiv.parentNode) {
+-		overlayDiv.parentNode.removeChild(overlayDiv);
+-		overlayDiv = null;
+-	}
+-	if (selectedOverlayDiv && selectedOverlayDiv.parentNode) {
+-		selectedOverlayDiv.parentNode.removeChild(selectedOverlayDiv);
+-		selectedOverlayDiv = null;
+-	}
+-}
+-
+-function showOverlay(element) {
+-	if (!overlayDiv) {
+-		createOverlay();
+-	}
+-
+-	const rect = element.getBoundingClientRect();
+-	overlayDiv.style.left = `${rect.left + window.scrollX}px`;
+-	overlayDiv.style.top = `${rect.top + window.scrollY}px`;
+-	overlayDiv.style.width = `${rect.width}px`;
+-	overlayDiv.style.height = `${rect.height}px`;
+-	overlayDiv.style.display = 'block';
+-}
+-
+-function showSelectedOverlay(element) {
+-	if (!selectedOverlayDiv) {
+-		createSelectedOverlay();
+-	}
+-
+-	const rect = element.getBoundingClientRect();
+-	selectedOverlayDiv.style.left = `${rect.left + window.scrollX}px`;
+-	selectedOverlayDiv.style.top = `${rect.top + window.scrollY}px`;
+-	selectedOverlayDiv.style.width = `${rect.width}px`;
+-	selectedOverlayDiv.style.height = `${rect.height}px`;
+-	selectedOverlayDiv.style.display = 'block';
+-}
+-
+-function hideOverlay() {
+-	if (overlayDiv) {
+-		overlayDiv.style.display = 'none';
+-	}
+-}
+-
+-function handleMouseMove(event) {
+-	if (!selectionModeEnabled) {
+-		return;
+-	}
+-
+-	const element = document.elementFromPoint(event.clientX, event.clientY);
+-	if (!element) {
+-		hideOverlay();
+-		currentHoverElement = null;
+-		return;
+-	}
+-
+-	if (element === overlayDiv || element === selectedOverlayDiv) {
+-		return;
+-	}
+-
+-	// Only update if we're hovering a different element
+-	if (currentHoverElement !== element) {
+-		currentHoverElement = element;
+-
+-		// Show outline on the element
+-		showOverlay(element);
+-	}
+-}
+-
+-function handleTouchStart(event) {
+-	if (!selectionModeEnabled) {
+-		return;
+-	}
+-
+-	const touch = event.touches[0];
+-	if (!touch) {
+-		return;
+-	}
+-
+-	const element = document.elementFromPoint(touch.clientX, touch.clientY);
+-	if (!element) {
+-		currentHoverElement = null;
+-		return;
+-	}
+-
+-	if (element === overlayDiv || element === selectedOverlayDiv) {
+-		return;
+-	}
+-
+-	currentHoverElement = element;
+-
+-	showOverlay(element);
+-}
+-
+-function stripFilePath(filePath) {
+-	if (!filePath) {
+-		return filePath;
+-	}
+-
+-	const publicHtmlIndex = filePath.indexOf('public_html/');
+-	if (publicHtmlIndex !== -1) {
+-		return filePath.substring(publicHtmlIndex + 'public_html/'.length);
+-	}
+-
+-	return filePath;
+-}
+-
+-function handleClick(event) {
+-	if (!selectionModeEnabled) {
+-		return;
+-	}
+-
+-	if (!currentHoverElement) {
+-		const element = document.elementFromPoint(event.clientX, event.clientY);
+-
+-		if (!element || element === overlayDiv || element === selectedOverlayDiv) {
+-			return;
+-		}
+-
+-		currentHoverElement = element;
+-	}
+-
+-	event.preventDefault();
+-	event.stopPropagation();
+-	event.stopImmediatePropagation();
+-
+-	const domContext = extractDOMContext(currentHoverElement);
+-
+-	if (!domContext) {
+-		return;
+-	}
+-
+-	selectedElement = currentHoverElement;
+-	if (selectedElement) {
+-		showSelectedOverlay(selectedElement);
+-	}
+-
+-	// Extract file path from React Fiber (if available)
+-	const filePath = getFilePathFromNode(currentHoverElement);
+-	const strippedFilePath = filePath ? stripFilePath(filePath) : undefined;
+-
+-	// Send domContext and filePath to parent window
+-	const parentOrigin = getParentOrigin();
+-	if (parentOrigin && ALLOWED_PARENT_ORIGINS.includes(parentOrigin)) {
+-		window.parent.postMessage(
+-			{
+-				type: 'elementSelected',
+-				payload: {
+-					filePath: strippedFilePath,
+-					domContext,
+-				},
+-			},
+-			parentOrigin,
+-		);
+-	}
+-}
+-
+-function handleMouseLeave() {
+-	if (!selectionModeEnabled) {
+-		return;
+-	}
+-
+-	hideOverlay();
+-	currentHoverElement = null;
+-}
+-
+-function enableSelectionMode() {
+-	if (selectionModeEnabled) {
+-		return;
+-	}
+-
+-	selectionModeEnabled = true;
+-	document.getElementById('root')?.setAttribute(DATA_SELECTION_MODE_ENABLED_ATTRIBUTE, 'true');
+-
+-	document.body.style.userSelect = 'none';
+-
+-	createOverlay();
+-	document.addEventListener('mousemove', handleMouseMove, true);
+-	document.addEventListener('touchstart', handleTouchStart, true);
+-	document.addEventListener('click', handleClick, true);
+-	document.addEventListener('mouseleave', handleMouseLeave, true);
+-}
+-
+-function disableSelectionMode() {
+-	if (!selectionModeEnabled) {
+-		return;
+-	}
+-
+-	selectionModeEnabled = false;
+-	document.getElementById('root')?.removeAttribute(DATA_SELECTION_MODE_ENABLED_ATTRIBUTE);
+-
+-	document.body.style.userSelect = '';
+-
+-	hideOverlay();
+-	removeOverlay();
+-	currentHoverElement = null;
+-	selectedElement = null;
+-
+-	document.removeEventListener('mousemove', handleMouseMove, true);
+-	document.removeEventListener('touchstart', handleTouchStart, true);
+-	document.removeEventListener('click', handleClick, true);
+-	document.removeEventListener('mouseleave', handleMouseLeave, true);
+-}
+-
+-window.addEventListener('message', (event) => {
+-	if (event.data?.type === MESSAGE_TYPE_ENABLE_SELECTION_MODE) {
+-		enableSelectionMode();
+-	}
+-	if (event.data?.type === MESSAGE_TYPE_DISABLE_SELECTION_MODE) {
+-		disableSelectionMode();
+-	}
+-});
+diff --git a/plugins/selection-mode/vite-plugin-selection-mode.js b/plugins/selection-mode/vite-plugin-selection-mode.js
+deleted file mode 100644
+index aa0c627..0000000
+--- a/plugins/selection-mode/vite-plugin-selection-mode.js
++++ /dev/null
+@@ -1,27 +0,0 @@
+-import { readFileSync } from 'node:fs';
+-import { resolve } from 'node:path';
+-import { fileURLToPath } from 'node:url';
+-
+-const __filename = fileURLToPath(import.meta.url);
+-const __dirname = resolve(__filename, '..');
+-
+-export default function selectionModePlugin() {
+-	return {
+-		name: 'vite:selection-mode',
+-		apply: 'serve',
+-
+-		transformIndexHtml() {
+-			const scriptPath = resolve(__dirname, 'selection-mode-script.js');
+-			const scriptContent = readFileSync(scriptPath, 'utf-8');
+-
+-			return [
+-				{
+-					tag: 'script',
+-					attrs: { type: 'module' },
+-					children: scriptContent,
+-					injectTo: 'body',
+-				},
+-			];
+-		},
+-	};
+-}
+diff --git a/plugins/utils/ast-utils.js b/plugins/utils/ast-utils.js
+deleted file mode 100644
+index 9013ab7..0000000
+--- a/plugins/utils/ast-utils.js
++++ /dev/null
+@@ -1,279 +0,0 @@
+-import fs from 'node:fs';
+-import path from 'node:path';
+-import { fileURLToPath } from 'node:url';
+-import generate from '@babel/generator';
+-import { parse } from '@babel/parser';
+-import traverseBabel from '@babel/traverse';
+-import {
+-	isJSXIdentifier,
+-	isJSXMemberExpression,
+-} from '@babel/types';
+-
+-const __filename = fileURLToPath(import.meta.url);
+-const __dirname = path.dirname(__filename);
+-const VITE_PROJECT_ROOT = path.resolve(__dirname, '../..');
+-
+-// Blacklist of components that should not be extracted (utility/non-visual components)
+-const COMPONENT_BLACKLIST = new Set([
+-	'Helmet',
+-	'HelmetProvider',
+-	'Head',
+-	'head',
+-	'Meta',
+-	'meta',
+-	'Script',
+-	'script',
+-	'NoScript',
+-	'noscript',
+-	'Style',
+-	'style',
+-	'title',
+-	'Title',
+-	'link',
+-	'Link',
+-]);
+-
+-/**
+- * Validates that a file path is safe to access
+- * @param {string} filePath - Relative file path
+- * @returns {{ isValid: boolean, absolutePath?: string, error?: string }} - Object containing validation result
+- */
+-export function validateFilePath(filePath) {
+-	if (!filePath) {
+-		return { isValid: false, error: 'Missing filePath' };
+-	}
+-
+-	const absoluteFilePath = path.resolve(VITE_PROJECT_ROOT, filePath);
+-
+-	if (filePath.includes('..')
+-		|| !absoluteFilePath.startsWith(VITE_PROJECT_ROOT)
+-		|| absoluteFilePath.includes('node_modules')) {
+-		return { isValid: false, error: 'Invalid path' };
+-	}
+-
+-	if (!fs.existsSync(absoluteFilePath)) {
+-		return { isValid: false, error: 'File not found' };
+-	}
+-
+-	return { isValid: true, absolutePath: absoluteFilePath };
+-}
+-
+-/**
+- * Parses a file into a Babel AST
+- * @param {string} absoluteFilePath - Absolute path to file
+- * @returns {object} Babel AST
+- */
+-export function parseFileToAST(absoluteFilePath) {
+-	const content = fs.readFileSync(absoluteFilePath, 'utf-8');
+-
+-	return parse(content, {
+-		sourceType: 'module',
+-		plugins: ['jsx', 'typescript'],
+-		errorRecovery: true,
+-	});
+-}
+-
+-/**
+- * Finds a JSX opening element at a specific line and column
+- * @param {object} ast - Babel AST
+- * @param {number} line - Line number (1-indexed)
+- * @param {number} column - Column number (0-indexed for get-code-block, 1-indexed for apply-edit)
+- * @returns {object | null} Babel path to the JSX opening element
+- */
+-export function findJSXElementAtPosition(ast, line, column) {
+-	let targetNodePath = null;
+-	let closestNodePath = null;
+-	let closestDistance = Infinity;
+-	const allNodesOnLine = [];
+-
+-	const visitor = {
+-		JSXOpeningElement(path) {
+-			const node = path.node;
+-			if (node.loc) {
+-				// Exact match (with tolerance for off-by-one column differences)
+-				if (node.loc.start.line === line
+-					&& Math.abs(node.loc.start.column - column) <= 1) {
+-					targetNodePath = path;
+-					path.stop();
+-					return;
+-				}
+-
+-				// Track all nodes on the same line
+-				if (node.loc.start.line === line) {
+-					allNodesOnLine.push({
+-						path,
+-						column: node.loc.start.column,
+-						distance: Math.abs(node.loc.start.column - column),
+-					});
+-				}
+-
+-				// Track closest match on the same line for fallback
+-				if (node.loc.start.line === line) {
+-					const distance = Math.abs(node.loc.start.column - column);
+-					if (distance < closestDistance) {
+-						closestDistance = distance;
+-						closestNodePath = path;
+-					}
+-				}
+-			}
+-		},
+-		// Also check JSXElement nodes that contain the position
+-		JSXElement(path) {
+-			const node = path.node;
+-			if (!node.loc) {
+-				return;
+-			}
+-
+-			// Check if this element spans the target line (for multi-line elements)
+-			if (node.loc.start.line > line || node.loc.end.line < line) {
+-				return;
+-			}
+-
+-			// If we're inside this element's range, consider its opening element
+-			if (!path.node.openingElement?.loc) {
+-				return;
+-			}
+-
+-			const openingLine = path.node.openingElement.loc.start.line;
+-			const openingCol = path.node.openingElement.loc.start.column;
+-
+-			// Prefer elements that start on the exact line
+-			if (openingLine === line) {
+-				const distance = Math.abs(openingCol - column);
+-				if (distance < closestDistance) {
+-					closestDistance = distance;
+-					closestNodePath = path.get('openingElement');
+-				}
+-				return;
+-			}
+-
+-			// Handle elements that start before the target line
+-			if (openingLine < line) {
+-				const distance = (line - openingLine) * 100; // Penalize by line distance
+-				if (distance < closestDistance) {
+-					closestDistance = distance;
+-					closestNodePath = path.get('openingElement');
+-				}
+-			}
+-		},
+-	};
+-
+-	traverseBabel.default(ast, visitor);
+-
+-	// Return exact match if found, otherwise return closest match if within reasonable distance
+-	// Use larger threshold (50 chars) for same-line elements, 5 lines for multi-line elements
+-	const threshold = closestDistance < 100 ? 50 : 500;
+-	return targetNodePath || (closestDistance <= threshold ? closestNodePath : null);
+-}
+-
+-/**
+- * Checks if a JSX element name is blacklisted
+- * @param {object} jsxOpeningElement - Babel JSX opening element node
+- * @returns {boolean} True if blacklisted
+- */
+-function isBlacklistedComponent(jsxOpeningElement) {
+-	if (!jsxOpeningElement || !jsxOpeningElement.name) {
+-		return false;
+-	}
+-
+-	// Handle JSXIdentifier (e.g., <Helmet>)
+-	if (isJSXIdentifier(jsxOpeningElement.name)) {
+-		return COMPONENT_BLACKLIST.has(jsxOpeningElement.name.name);
+-	}
+-
+-	// Handle JSXMemberExpression (e.g., <React.Fragment>)
+-	if (isJSXMemberExpression(jsxOpeningElement.name)) {
+-		let current = jsxOpeningElement.name;
+-		while (isJSXMemberExpression(current)) {
+-			current = current.property;
+-		}
+-		if (isJSXIdentifier(current)) {
+-			return COMPONENT_BLACKLIST.has(current.name);
+-		}
+-	}
+-
+-	return false;
+-}
+-
+-/**
+- * Generates code from an AST node
+- * @param {object} node - Babel AST node
+- * @param {object} options - Generator options
+- * @returns {string} Generated code
+- */
+-export function generateCode(node, options = {}) {
+-	const generateFunction = generate.default || generate;
+-	const output = generateFunction(node, options);
+-	return output.code;
+-}
+-
+-/**
+- * Generates a full source file from AST with source maps
+- * @param {object} ast - Babel AST
+- * @param {string} sourceFileName - Source file name for source map
+- * @param {string} originalCode - Original source code
+- * @returns {{code: string, map: object}} - Object containing generated code and source map
+- */
+-export function generateSourceWithMap(ast, sourceFileName, originalCode) {
+-	const generateFunction = generate.default || generate;
+-	return generateFunction(ast, {
+-		sourceMaps: true,
+-		sourceFileName,
+-	}, originalCode);
+-}
+-
+-/**
+- * Extracts code blocks from a JSX element at a specific location
+- * @param {string} filePath - Relative file path
+- * @param {number} line - Line number
+- * @param {number} column - Column number
+- * @param {object} [domContext] - Optional DOM context to return on failure
+- * @returns {{success: boolean, filePath?: string, specificLine?: string, error?: string, domContext?: object}} - Object with metadata for LLM
+- */
+-export function extractCodeBlocks(filePath, line, column, domContext) {
+-	try {
+-		// Validate file path
+-		const validation = validateFilePath(filePath);
+-		if (!validation.isValid) {
+-			return { success: false, error: validation.error, domContext };
+-		}
+-
+-		// Parse AST
+-		const ast = parseFileToAST(validation.absolutePath);
+-
+-		// Find target node
+-		const targetNodePath = findJSXElementAtPosition(ast, line, column);
+-
+-		if (!targetNodePath) {
+-			return { success: false, error: 'Target node not found at specified line/column', domContext };
+-		}
+-
+-		// Check if the target node is a blacklisted component
+-		const isBlacklisted = isBlacklistedComponent(targetNodePath.node);
+-
+-		if (isBlacklisted) {
+-			return {
+-				success: true,
+-				filePath,
+-				specificLine: '',
+-			};
+-		}
+-
+-		// Get specific line code
+-		const specificLine = generateCode(targetNodePath.parentPath?.node || targetNodePath.node);
+-
+-		return {
+-			success: true,
+-			filePath,
+-			specificLine,
+-		};
+-	} catch (error) {
+-		console.error('[ast-utils] Error extracting code blocks:', error);
+-		return { success: false, error: 'Failed to extract code blocks', domContext };
+-	}
+-}
+-
+-/**
+- * Project root path
+- */
+-export { VITE_PROJECT_ROOT };
+diff --git a/plugins/visual-editor/edit-mode-script.js b/plugins/visual-editor/edit-mode-script.js
+deleted file mode 100644
+index 57ed8c6..0000000
+--- a/plugins/visual-editor/edit-mode-script.js
++++ /dev/null
+@@ -1,357 +0,0 @@
+-// eslint-disable-next-line import/no-unresolved
+-import { POPUP_STYLES } from "./plugins/visual-editor/visual-editor-config.js";
+-
+-const PLUGIN_APPLY_EDIT_API_URL = "/api/apply-edit";
+-
+-const ALLOWED_PARENT_ORIGINS = [
+-	"https://horizons.hostinger.com",
+-	"https://horizons.hostinger.dev",
+-	"https://horizons-frontend-local.hostinger.dev",
+-	"http://localhost:4000",
+-];
+-
+-let disabledTooltipElement = null;
+-let currentDisabledHoverElement = null;
+-
+-let translations = {
+-	disabledTooltipText: "This text can be changed only through chat.",
+-	disabledTooltipTextImage: "This image can only be changed through chat.",
+-};
+-
+-let areStylesInjected = false;
+-
+-let globalEventHandlers = null;
+-
+-let currentEditingInfo = null;
+-
+-function injectPopupStyles() {
+-	if (areStylesInjected) return;
+-
+-	const styleElement = document.createElement("style");
+-	styleElement.id = "inline-editor-styles";
+-	styleElement.textContent = POPUP_STYLES;
+-	document.head.appendChild(styleElement);
+-	areStylesInjected = true;
+-}
+-
+-function findEditableElementAtPoint(event) {
+-	let editableElement = event.target.closest("[data-edit-id]");
+-
+-	if (editableElement) {
+-		return editableElement;
+-	}
+-
+-	const elementsAtPoint = document.elementsFromPoint(
+-		event.clientX,
+-		event.clientY
+-	);
+-
+-	const found = elementsAtPoint.find(
+-		(el) => el !== event.target && el.hasAttribute("data-edit-id")
+-	);
+-	if (found) return found;
+-
+-	return null;
+-}
+-
+-function findDisabledElementAtPoint(event) {
+-	const direct = event.target.closest("[data-edit-disabled]");
+-	if (direct) return direct;
+-	const elementsAtPoint = document.elementsFromPoint(
+-		event.clientX,
+-		event.clientY
+-	);
+-	const found = elementsAtPoint.find(
+-		(el) => el !== event.target && el.hasAttribute("data-edit-disabled")
+-	);
+-	if (found) return found;
+-	return null;
+-}
+-
+-function showPopup(targetElement, editId, currentContent, isImage = false) {
+-	currentEditingInfo = { editId, targetElement };
+-
+-	const parentOrigin = getParentOrigin();
+-
+-	if (parentOrigin && ALLOWED_PARENT_ORIGINS.includes(parentOrigin)) {
+-		const eventType = isImage ? "imageEditEnter" : "editEnter";
+-
+-		window.parent.postMessage(
+-			{
+-				type: eventType,
+-				payload: { currentText: currentContent },
+-			},
+-			parentOrigin
+-		);
+-	}
+-}
+-
+-function handleGlobalEvent(event) {
+-	if (
+-		!document.getElementById("root")?.getAttribute("data-edit-mode-enabled")
+-	) {
+-		return;
+-	}
+-
+-	// Don't handle if selection mode is active
+-	if (document.getElementById("root")?.getAttribute("data-selection-mode-enabled") === "true") {
+-		return;
+-	}
+-
+-	if (event.target.closest("#inline-editor-popup")) {
+-		return;
+-	}
+-
+-	const editableElement = findEditableElementAtPoint(event);
+-
+-	if (editableElement) {
+-		event.preventDefault();
+-		event.stopPropagation();
+-		event.stopImmediatePropagation();
+-
+-		if (event.type === "click") {
+-			const editId = editableElement.getAttribute("data-edit-id");
+-			if (!editId) {
+-				console.warn("[INLINE EDITOR] Clicked element missing data-edit-id");
+-				return;
+-			}
+-
+-			const isImage = editableElement.tagName.toLowerCase() === "img";
+-			let currentContent = "";
+-
+-			if (isImage) {
+-				currentContent = editableElement.getAttribute("src") || "";
+-			} else {
+-				currentContent = editableElement.textContent || "";
+-			}
+-
+-			showPopup(editableElement, editId, currentContent, isImage);
+-		}
+-	} else {
+-		event.preventDefault();
+-		event.stopPropagation();
+-		event.stopImmediatePropagation();
+-	}
+-}
+-
+-function getParentOrigin() {
+-	if (
+-		window.location.ancestorOrigins &&
+-		window.location.ancestorOrigins.length > 0
+-	) {
+-		return window.location.ancestorOrigins[0];
+-	}
+-
+-	if (document.referrer) {
+-		try {
+-			return new URL(document.referrer).origin;
+-		} catch (e) {
+-			console.warn("Invalid referrer URL:", document.referrer);
+-		}
+-	}
+-
+-	return null;
+-}
+-
+-async function handleEditSave(updatedText) {
+-	const newText = updatedText
+-		// Replacing characters that cause Babel parser to crash
+-		.replace(/</g, "&lt;")
+-		.replace(/>/g, "&gt;")
+-		.replace(/{/g, "&#123;")
+-		.replace(/}/g, "&#125;");
+-
+-	const { editId } = currentEditingInfo;
+-
+-	try {
+-		const response = await fetch(PLUGIN_APPLY_EDIT_API_URL, {
+-			method: "POST",
+-			headers: {
+-				"Content-Type": "application/json",
+-			},
+-			body: JSON.stringify({
+-				editId: editId,
+-				newFullText: newText,
+-			}),
+-		});
+-
+-		const result = await response.json();
+-		if (result.success) {
+-			const parentOrigin = getParentOrigin();
+-			if (parentOrigin && ALLOWED_PARENT_ORIGINS.includes(parentOrigin)) {
+-				window.parent.postMessage(
+-					{
+-						type: "editApplied",
+-						payload: {
+-							editId: editId,
+-							fileContent: result.newFileContent,
+-							beforeCode: result.beforeCode,
+-							afterCode: result.afterCode,
+-						},
+-					},
+-					parentOrigin
+-				);
+-			} else {
+-				console.error("Unauthorized parent origin:", parentOrigin);
+-			}
+-		} else {
+-			console.error(
+-				`[vite][visual-editor] Error saving changes: ${result.error}`
+-			);
+-		}
+-	} catch (error) {
+-		console.error(
+-			`[vite][visual-editor] Error during fetch for ${editId}:`,
+-			error
+-		);
+-	}
+-}
+-
+-function createDisabledTooltip() {
+-	if (disabledTooltipElement) return;
+-
+-	disabledTooltipElement = document.createElement("div");
+-	disabledTooltipElement.id = "inline-editor-disabled-tooltip";
+-	document.body.appendChild(disabledTooltipElement);
+-}
+-
+-function showDisabledTooltip(targetElement, isImage = false) {
+-	if (!disabledTooltipElement) createDisabledTooltip();
+-
+-	disabledTooltipElement.textContent = isImage
+-		? translations.disabledTooltipTextImage
+-		: translations.disabledTooltipText;
+-
+-	if (!disabledTooltipElement.isConnected) {
+-		document.body.appendChild(disabledTooltipElement);
+-	}
+-	disabledTooltipElement.classList.add("tooltip-active");
+-
+-	const tooltipWidth = disabledTooltipElement.offsetWidth;
+-	const tooltipHeight = disabledTooltipElement.offsetHeight;
+-	const rect = targetElement.getBoundingClientRect();
+-
+-	// Ensures that tooltip is not off the screen with 5px margin
+-	let newLeft = rect.left + window.scrollX + rect.width / 2 - tooltipWidth / 2;
+-	let newTop = rect.bottom + window.scrollY + 5;
+-
+-	if (newLeft < window.scrollX) {
+-		newLeft = window.scrollX + 5;
+-	}
+-	if (newLeft + tooltipWidth > window.innerWidth + window.scrollX) {
+-		newLeft = window.innerWidth + window.scrollX - tooltipWidth - 5;
+-	}
+-	if (newTop + tooltipHeight > window.innerHeight + window.scrollY) {
+-		newTop = rect.top + window.scrollY - tooltipHeight - 5;
+-	}
+-	if (newTop < window.scrollY) {
+-		newTop = window.scrollY + 5;
+-	}
+-
+-	disabledTooltipElement.style.left = `${newLeft}px`;
+-	disabledTooltipElement.style.top = `${newTop}px`;
+-}
+-
+-function hideDisabledTooltip() {
+-	if (disabledTooltipElement) {
+-		disabledTooltipElement.classList.remove("tooltip-active");
+-	}
+-}
+-
+-function handleDisabledElementHover(event) {
+-	const isImage = event.currentTarget.tagName.toLowerCase() === "img";
+-
+-	showDisabledTooltip(event.currentTarget, isImage);
+-}
+-
+-function handleDisabledElementLeave() {
+-	hideDisabledTooltip();
+-}
+-
+-function handleDisabledGlobalHover(event) {
+-	const disabledElement = findDisabledElementAtPoint(event);
+-	if (disabledElement) {
+-		if (currentDisabledHoverElement !== disabledElement) {
+-			currentDisabledHoverElement = disabledElement;
+-			const isImage = disabledElement.tagName.toLowerCase() === "img";
+-			showDisabledTooltip(disabledElement, isImage);
+-		}
+-	} else {
+-		if (currentDisabledHoverElement) {
+-			currentDisabledHoverElement = null;
+-			hideDisabledTooltip();
+-		}
+-	}
+-}
+-
+-function enableEditMode() {
+-	// Don't enable if selection mode is active
+-	if (document.getElementById("root")?.getAttribute("data-selection-mode-enabled") === "true") {
+-		console.warn("[EDIT MODE] Cannot enable edit mode while selection mode is active");
+-		return;
+-	}
+-
+-	document
+-		.getElementById("root")
+-		?.setAttribute("data-edit-mode-enabled", "true");
+-
+-	injectPopupStyles();
+-
+-	if (!globalEventHandlers) {
+-		globalEventHandlers = {
+-			mousedown: handleGlobalEvent,
+-			pointerdown: handleGlobalEvent,
+-			click: handleGlobalEvent,
+-		};
+-
+-		Object.entries(globalEventHandlers).forEach(([eventType, handler]) => {
+-			document.addEventListener(eventType, handler, true);
+-		});
+-	}
+-
+-	document.addEventListener("mousemove", handleDisabledGlobalHover, true);
+-
+-	document.querySelectorAll("[data-edit-disabled]").forEach((el) => {
+-		el.removeEventListener("mouseenter", handleDisabledElementHover);
+-		el.addEventListener("mouseenter", handleDisabledElementHover);
+-		el.removeEventListener("mouseleave", handleDisabledElementLeave);
+-		el.addEventListener("mouseleave", handleDisabledElementLeave);
+-	});
+-}
+-
+-function disableEditMode() {
+-	document.getElementById("root")?.removeAttribute("data-edit-mode-enabled");
+-
+-	hideDisabledTooltip();
+-
+-	if (globalEventHandlers) {
+-		Object.entries(globalEventHandlers).forEach(([eventType, handler]) => {
+-			document.removeEventListener(eventType, handler, true);
+-		});
+-		globalEventHandlers = null;
+-	}
+-
+-	document.removeEventListener("mousemove", handleDisabledGlobalHover, true);
+-	currentDisabledHoverElement = null;
+-
+-	document.querySelectorAll("[data-edit-disabled]").forEach((el) => {
+-		el.removeEventListener("mouseenter", handleDisabledElementHover);
+-		el.removeEventListener("mouseleave", handleDisabledElementLeave);
+-	});
+-}
+-
+-window.addEventListener("message", function (event) {
+-	if (event.data?.type === "edit-save") {
+-		handleEditSave(event.data?.payload?.newText);
+-	}
+-	if (event.data?.type === "enable-edit-mode") {
+-		if (event.data?.translations) {
+-			translations = { ...translations, ...event.data.translations };
+-		}
+-
+-		enableEditMode();
+-	}
+-	if (event.data?.type === "disable-edit-mode") {
+-		disableEditMode();
+-	}
+-});
+diff --git a/plugins/visual-editor/visual-editor-config.js b/plugins/visual-editor/visual-editor-config.js
+deleted file mode 100644
+index a5fa052..0000000
+--- a/plugins/visual-editor/visual-editor-config.js
++++ /dev/null
+@@ -1,137 +0,0 @@
+-export const POPUP_STYLES = `
+-#inline-editor-popup {
+-	width: 360px;
+-	position: fixed;
+-	z-index: 10000;
+-	background: #161718;
+-	color: white;
+-	border: 1px solid #4a5568;
+-	border-radius: 16px;
+-	padding: 8px;
+-	box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+-	flex-direction: column;
+-	gap: 10px;
+-	display: none;
+-}
+-
+-@media (max-width: 768px) {
+-	#inline-editor-popup {
+-		width: calc(100% - 20px);
+-	}
+-}
+-
+-#inline-editor-popup.is-active {
+-	display: flex;
+-	top: 50%;
+-	left: 50%;
+-	transform: translate(-50%, -50%);
+-}
+-
+-#inline-editor-popup.is-disabled-view {
+-	padding: 10px 15px;
+-}
+-
+-#inline-editor-popup textarea {
+-	height: 100px;
+-	padding: 4px 8px;
+-	background: transparent;
+-	color: white;
+-	font-family: inherit;
+-	font-size: 0.875rem;
+-	line-height: 1.42;
+-	resize: none;
+-	outline: none;
+-}
+-
+-#inline-editor-popup .button-container {
+-	display: flex;
+-	justify-content: flex-end;
+-	gap: 10px;
+-}
+-
+-#inline-editor-popup .popup-button {
+-	border: none;
+-	padding: 6px 16px;
+-	border-radius: 8px;
+-	cursor: pointer;
+-	font-size: 0.75rem;
+-	font-weight: 700;
+-	height: 34px;
+-	outline: none;
+-}
+-
+-#inline-editor-popup .save-button {
+-	background: #673de6;
+-	color: white;
+-}
+-
+-#inline-editor-popup .cancel-button {
+-	background: transparent;
+-	border: 1px solid #3b3d4a;
+-	color: white;
+-
+-	&:hover {
+-	background:#474958;
+-	}
+-}
+-`;
+-
+-export function getPopupHTMLTemplate(saveLabel, cancelLabel) {
+-	return `
+-	<textarea></textarea>
+-	<div class="button-container">
+-		<button class="popup-button cancel-button">${cancelLabel}</button>
+-		<button class="popup-button save-button">${saveLabel}</button>
+-	</div>
+-	`;
+-}
+-
+-export const EDIT_MODE_STYLES = `
+-	#root[data-edit-mode-enabled="true"] [data-edit-id] {
+-		cursor: pointer; 
+-		outline: 2px dashed #357DF9; 
+-		outline-offset: 2px;
+-		min-height: 1em;
+-	}
+-	#root[data-edit-mode-enabled="true"] img[data-edit-id] {
+-		outline-offset: -2px;
+-	}
+-	#root[data-edit-mode-enabled="true"] {
+-		cursor: pointer;
+-	}
+-	#root[data-edit-mode-enabled="true"] [data-edit-id]:hover {
+-		background-color: #357DF933;
+-		outline-color: #357DF9; 
+-	}
+-
+-	@keyframes fadeInTooltip {
+-		from {
+-			opacity: 0;
+-			transform: translateY(5px);
+-		}
+-		to {
+-			opacity: 1;
+-			transform: translateY(0);
+-		}
+-	}
+-
+-	#inline-editor-disabled-tooltip {
+-		display: none; 
+-		opacity: 0; 
+-		position: absolute;
+-		background-color: #1D1E20;
+-		color: white;
+-		padding: 4px 8px;
+-		border-radius: 8px;
+-		z-index: 10001;
+-		font-size: 14px;
+-		border: 1px solid #3B3D4A;
+-		max-width: 184px;
+-		text-align: center;
+-	}
+-
+-	#inline-editor-disabled-tooltip.tooltip-active {
+-		display: block;
+-		animation: fadeInTooltip 0.2s ease-out forwards;
+-	}
+-`;
+diff --git a/plugins/visual-editor/vite-plugin-edit-mode.js b/plugins/visual-editor/vite-plugin-edit-mode.js
+deleted file mode 100644
+index 58790b8..0000000
+--- a/plugins/visual-editor/vite-plugin-edit-mode.js
++++ /dev/null
+@@ -1,32 +0,0 @@
+-import { readFileSync } from 'fs';
+-import { resolve } from 'path';
+-import { fileURLToPath } from 'url';
+-import { EDIT_MODE_STYLES } from './visual-editor-config';
+-
+-const __filename = fileURLToPath(import.meta.url);
+-const __dirname = resolve(__filename, '..');
+-
+-export default function inlineEditDevPlugin() {
+-	return {
+-		name: 'vite:inline-edit-dev',
+-		apply: 'serve',
+-		transformIndexHtml() {
+-			const scriptPath = resolve(__dirname, 'edit-mode-script.js');
+-			const scriptContent = readFileSync(scriptPath, 'utf-8');
+-
+-			return [
+-				{
+-					tag: 'script',
+-					attrs: { type: 'module' },
+-					children: scriptContent,
+-					injectTo: 'body'
+-				},
+-				{
+-					tag: 'style',
+-					children: EDIT_MODE_STYLES,
+-					injectTo: 'head'
+-				}
+-			];
+-		}
+-	};
+-}
+diff --git a/plugins/visual-editor/vite-plugin-react-inline-editor.js b/plugins/visual-editor/vite-plugin-react-inline-editor.js
+deleted file mode 100644
+index b628421..0000000
+--- a/plugins/visual-editor/vite-plugin-react-inline-editor.js
++++ /dev/null
+@@ -1,365 +0,0 @@
+-import path from 'path';
+-import { parse } from '@babel/parser';
+-import traverseBabel from '@babel/traverse';
+-import * as t from '@babel/types';
+-import fs from 'fs';
+-import { 
+-	validateFilePath, 
+-	parseFileToAST, 
+-	findJSXElementAtPosition,
+-	generateCode,
+-	generateSourceWithMap,
+-	VITE_PROJECT_ROOT
+-} from '../utils/ast-utils.js';
+-
+-const EDITABLE_HTML_TAGS = ["a", "Button", "button", "p", "span", "h1", "h2", "h3", "h4", "h5", "h6", "label", "Label", "img"];
+-
+-function parseEditId(editId) {
+-	const parts = editId.split(':');
+-
+-	if (parts.length < 3) {
+-		return null;
+-	}
+-
+-	const column = parseInt(parts.at(-1), 10);
+-	const line = parseInt(parts.at(-2), 10);
+-	const filePath = parts.slice(0, -2).join(':');
+-
+-	if (!filePath || isNaN(line) || isNaN(column)) {
+-		return null;
+-	}
+-
+-	return { filePath, line, column };
+-}
+-
+-function checkTagNameEditable(openingElementNode, editableTagsList) {
+-	if (!openingElementNode || !openingElementNode.name) return false;
+-	const nameNode = openingElementNode.name;
+-
+-	// Check 1: Direct name (for <p>, <Button>)
+-	if (nameNode.type === 'JSXIdentifier' && editableTagsList.includes(nameNode.name)) {
+-		return true;
+-	}
+-
+-	// Check 2: Property name of a member expression (for <motion.h1>, check if "h1" is in editableTagsList)
+-	if (nameNode.type === 'JSXMemberExpression' && nameNode.property && nameNode.property.type === 'JSXIdentifier' && editableTagsList.includes(nameNode.property.name)) {
+-		return true;
+-	}
+-
+-	return false;
+-}
+-
+-function validateImageSrc(openingNode) {
+-	if (!openingNode || !openingNode.name || ( openingNode.name.name !== 'img' && openingNode.name.property?.name !== 'img')) {
+-		return { isValid: true, reason: null }; // Not an image, skip validation
+-	}
+-
+-	const hasPropsSpread = openingNode.attributes.some(attr =>
+-		t.isJSXSpreadAttribute(attr) &&
+-		attr.argument &&
+-		t.isIdentifier(attr.argument) &&
+-		attr.argument.name === 'props'
+-	);
+-
+-	if (hasPropsSpread) {
+-		return { isValid: false, reason: 'props-spread' };
+-	}
+-
+-	const srcAttr = openingNode.attributes.find(attr =>
+-		t.isJSXAttribute(attr) &&
+-		attr.name &&
+-		attr.name.name === 'src'
+-	);
+-
+-	if (!srcAttr) {
+-		return { isValid: false, reason: 'missing-src' };
+-	}
+-
+-	if (!t.isStringLiteral(srcAttr.value)) {
+-		return { isValid: false, reason: 'dynamic-src' };
+-	}
+-
+-	if (!srcAttr.value.value || srcAttr.value.value.trim() === '') {
+-		return { isValid: false, reason: 'empty-src' };
+-	}
+-
+-	return { isValid: true, reason: null };
+-}
+-
+-export default function inlineEditPlugin() {
+-	return {
+-		name: 'vite-inline-edit-plugin',
+-		enforce: 'pre',
+-
+-		transform(code, id) {
+-			if (!/\.(jsx|tsx)$/.test(id) || !id.startsWith(VITE_PROJECT_ROOT) || id.includes('node_modules')) {
+-				return null;
+-			}
+-
+-			const relativeFilePath = path.relative(VITE_PROJECT_ROOT, id);
+-			const webRelativeFilePath = relativeFilePath.split(path.sep).join('/');
+-
+-			try {
+-				const babelAst = parse(code, {
+-					sourceType: 'module',
+-					plugins: ['jsx', 'typescript'],
+-					errorRecovery: true
+-				});
+-
+-				let attributesAdded = 0;
+-
+-				traverseBabel.default(babelAst, {
+-					enter(path) {
+-						if (path.isJSXOpeningElement()) {
+-							const openingNode = path.node;
+-							const elementNode = path.parentPath.node; // The JSXElement itself
+-
+-							if (!openingNode.loc) {
+-								return;
+-							}
+-
+-							const alreadyHasId = openingNode.attributes.some(
+-								(attr) => t.isJSXAttribute(attr) && attr.name.name === 'data-edit-id'
+-							);
+-
+-							if (alreadyHasId) {
+-								return;
+-							}
+-
+-							// Condition 1: Is the current element tag type editable?
+-							const isCurrentElementEditable = checkTagNameEditable(openingNode, EDITABLE_HTML_TAGS);
+-							if (!isCurrentElementEditable) {
+-								return;
+-							}
+-
+-							const imageValidation = validateImageSrc(openingNode);
+-							if (!imageValidation.isValid) {
+-								const disabledAttribute = t.jsxAttribute(
+-									t.jsxIdentifier('data-edit-disabled'),
+-									t.stringLiteral('true')
+-								);
+-								openingNode.attributes.push(disabledAttribute);
+-								attributesAdded++;
+-								return;
+-							}
+-
+-							let shouldBeDisabledDueToChildren = false;
+-
+-							// Condition 2: Does the element have dynamic or editable children
+-							if (t.isJSXElement(elementNode) && elementNode.children) {
+-								// Check if element has {...props} spread attribute - disable editing if it does
+-								const hasPropsSpread = openingNode.attributes.some(attr => t.isJSXSpreadAttribute(attr)
+-									&& attr.argument
+-									&& t.isIdentifier(attr.argument)
+-									&& attr.argument.name === 'props'
+-								);
+-
+-								const hasDynamicChild = elementNode.children.some(child =>
+-									t.isJSXExpressionContainer(child)
+-								);
+-
+-								if (hasDynamicChild || hasPropsSpread) {
+-									shouldBeDisabledDueToChildren = true;
+-								}
+-							}
+-
+-							if (!shouldBeDisabledDueToChildren && t.isJSXElement(elementNode) && elementNode.children) {
+-								const hasEditableJsxChild = elementNode.children.some(child => {
+-									if (t.isJSXElement(child)) {
+-										return checkTagNameEditable(child.openingElement, EDITABLE_HTML_TAGS);
+-									}
+-
+-									return false;
+-								});
+-
+-								if (hasEditableJsxChild) {
+-									shouldBeDisabledDueToChildren = true;
+-								}
+-							}
+-
+-							if (shouldBeDisabledDueToChildren) {
+-								const disabledAttribute = t.jsxAttribute(
+-									t.jsxIdentifier('data-edit-disabled'),
+-									t.stringLiteral('true')
+-								);
+-
+-								openingNode.attributes.push(disabledAttribute);
+-								attributesAdded++;
+-								return;
+-							}
+-
+-							// Condition 3: Parent is non-editable if AT LEAST ONE child JSXElement is a non-editable type.
+-							if (t.isJSXElement(elementNode) && elementNode.children && elementNode.children.length > 0) {
+-								let hasNonEditableJsxChild = false;
+-								for (const child of elementNode.children) {
+-									if (t.isJSXElement(child)) {
+-										if (!checkTagNameEditable(child.openingElement, EDITABLE_HTML_TAGS)) {
+-											hasNonEditableJsxChild = true;
+-											break;
+-										}
+-									}
+-								}
+-								if (hasNonEditableJsxChild) {
+-									const disabledAttribute = t.jsxAttribute(
+-										t.jsxIdentifier('data-edit-disabled'),
+-										t.stringLiteral("true")
+-									);
+-									openingNode.attributes.push(disabledAttribute);
+-									attributesAdded++;
+-									return;
+-								}
+-							}
+-
+-							// Condition 4: Is any ancestor JSXElement also editable?
+-							let currentAncestorCandidatePath = path.parentPath.parentPath;
+-							while (currentAncestorCandidatePath) {
+-								const ancestorJsxElementPath = currentAncestorCandidatePath.isJSXElement()
+-									? currentAncestorCandidatePath
+-									: currentAncestorCandidatePath.findParent(p => p.isJSXElement());
+-
+-								if (!ancestorJsxElementPath) {
+-									break;
+-								}
+-
+-								if (checkTagNameEditable(ancestorJsxElementPath.node.openingElement, EDITABLE_HTML_TAGS)) {
+-									return;
+-								}
+-								currentAncestorCandidatePath = ancestorJsxElementPath.parentPath;
+-							}
+-
+-							const line = openingNode.loc.start.line;
+-							const column = openingNode.loc.start.column + 1;
+-							const editId = `${webRelativeFilePath}:${line}:${column}`;
+-
+-							const idAttribute = t.jsxAttribute(
+-								t.jsxIdentifier('data-edit-id'),
+-								t.stringLiteral(editId)
+-							);
+-
+-							openingNode.attributes.push(idAttribute);
+-							attributesAdded++;
+-						}
+-					}
+-				});
+-
+-				if (attributesAdded > 0) {
+-					const output = generateSourceWithMap(babelAst, webRelativeFilePath, code);
+-					return { code: output.code, map: output.map };
+-				}
+-
+-				return null;
+-			} catch (error) {
+-				console.error(`[vite][visual-editor] Error transforming ${id}:`, error);
+-				return null;
+-			}
+-		},
+-
+-
+-		// Updates source code based on the changes received from the client
+-		configureServer(server) {
+-			server.middlewares.use('/api/apply-edit', async (req, res, next) => {
+-				if (req.method !== 'POST') return next();
+-
+-				let body = '';
+-				req.on('data', chunk => { body += chunk.toString(); });
+-
+-				req.on('end', async () => {
+-					let absoluteFilePath = '';
+-					try {
+-						const { editId, newFullText } = JSON.parse(body);
+-
+-						if (!editId || typeof newFullText === 'undefined') {
+-							res.writeHead(400, { 'Content-Type': 'application/json' });
+-							return res.end(JSON.stringify({ error: 'Missing editId or newFullText' }));
+-						}
+-
+-						const parsedId = parseEditId(editId);
+-						if (!parsedId) {
+-							res.writeHead(400, { 'Content-Type': 'application/json' });
+-							return res.end(JSON.stringify({ error: 'Invalid editId format (filePath:line:column)' }));
+-						}
+-
+-						const { filePath, line, column } = parsedId;
+-
+-						// Validate file path
+-						const validation = validateFilePath(filePath);
+-						if (!validation.isValid) {
+-							res.writeHead(400, { 'Content-Type': 'application/json' });
+-							return res.end(JSON.stringify({ error: validation.error }));
+-						}
+-						absoluteFilePath = validation.absolutePath;
+-
+-						// Parse AST
+-						const originalContent = fs.readFileSync(absoluteFilePath, 'utf-8');
+-						const babelAst = parseFileToAST(absoluteFilePath);
+-
+-						// Find target node (note: apply-edit uses column+1)
+-						const targetNodePath = findJSXElementAtPosition(babelAst, line, column + 1);
+-
+-						if (!targetNodePath) {
+-							res.writeHead(404, { 'Content-Type': 'application/json' });
+-							return res.end(JSON.stringify({ error: 'Target node not found by line/column', editId }));
+-						}
+-
+-						const targetOpeningElement = targetNodePath.node;
+-						const parentElementNode = targetNodePath.parentPath?.node;
+-
+-						const isImageElement = targetOpeningElement.name && targetOpeningElement.name.name === 'img';
+-
+-						let beforeCode = '';
+-						let afterCode = '';
+-						let modified = false;
+-
+-						if (isImageElement) {
+-							// Handle image src attribute update
+-							beforeCode = generateCode(targetOpeningElement);
+-
+-							const srcAttr = targetOpeningElement.attributes.find(attr =>
+-								t.isJSXAttribute(attr) && attr.name && attr.name.name === 'src'
+-							);
+-
+-							if (srcAttr && t.isStringLiteral(srcAttr.value)) {
+-								srcAttr.value = t.stringLiteral(newFullText);
+-								modified = true;
+-								afterCode = generateCode(targetOpeningElement);
+-							}
+-						} else {
+-							if (parentElementNode && t.isJSXElement(parentElementNode)) {
+-								beforeCode = generateCode(parentElementNode);
+-
+-								parentElementNode.children = [];
+-								if (newFullText && newFullText.trim() !== '') {
+-									const newTextNode = t.jsxText(newFullText);
+-									parentElementNode.children.push(newTextNode);
+-								}
+-								modified = true;
+-								afterCode = generateCode(parentElementNode);
+-							}
+-						}
+-
+-						if (!modified) {
+-							res.writeHead(409, { 'Content-Type': 'application/json' });
+-							return res.end(JSON.stringify({ error: 'Could not apply changes to AST.' }));
+-						}
+-
+-						const webRelativeFilePath = path.relative(VITE_PROJECT_ROOT, absoluteFilePath).split(path.sep).join('/');
+-						const output = generateSourceWithMap(babelAst, webRelativeFilePath, originalContent);
+-						const newContent = output.code;
+-
+-						res.writeHead(200, { 'Content-Type': 'application/json' });
+-						res.end(JSON.stringify({
+-							success: true,
+-							newFileContent: newContent,
+-							beforeCode,
+-							afterCode,
+-						}));
+-
+-					} catch (error) {
+-						res.writeHead(500, { 'Content-Type': 'application/json' });
+-						res.end(JSON.stringify({ error: 'Internal server error during edit application.' }));
+-					}
+-				});
+-			});
+-		}
+-	};
+-}
+\ No newline at end of file
+diff --git a/plugins/vite-plugin-iframe-route-restoration.js b/plugins/vite-plugin-iframe-route-restoration.js
+deleted file mode 100644
+index 1f4bfc0..0000000
+--- a/plugins/vite-plugin-iframe-route-restoration.js
++++ /dev/null
+@@ -1,125 +0,0 @@
+-export default function iframeRouteRestorationPlugin() {
+-  return {
+-    name: 'vite:iframe-route-restoration',
+-    apply: 'serve',
+-    transformIndexHtml() {
+-      const script = `
+-      const ALLOWED_PARENT_ORIGINS = [
+-          "https://horizons.hostinger.com",
+-          "https://horizons.hostinger.dev",
+-          "https://horizons-frontend-local.hostinger.dev",
+-      ];
+-
+-        // Check to see if the page is in an iframe
+-        if (window.self !== window.top) {
+-          const STORAGE_KEY = 'horizons-iframe-saved-route';
+-
+-          const getCurrentRoute = () => location.pathname + location.search + location.hash;
+-
+-          const save = () => {
+-            try {
+-              const currentRoute = getCurrentRoute();
+-              sessionStorage.setItem(STORAGE_KEY, currentRoute);
+-              window.parent.postMessage({message: 'route-changed', route: currentRoute}, '*');
+-            } catch {}
+-          };
+-
+-          const replaceHistoryState = (url) => {
+-            try {
+-              history.replaceState(null, '', url);
+-              window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+-              return true;
+-            } catch {}
+-            return false;
+-          };
+-
+-          const restore = () => {
+-            try {
+-              const saved = sessionStorage.getItem(STORAGE_KEY);
+-              if (!saved) return;
+-
+-              if (!saved.startsWith('/')) {
+-                sessionStorage.removeItem(STORAGE_KEY);
+-                return;
+-              }
+-
+-              const current = getCurrentRoute();
+-              if (current !== saved) {
+-                if (!replaceHistoryState(saved)) {
+-                  replaceHistoryState('/');
+-                }
+-
+-                requestAnimationFrame(() => setTimeout(() => {
+-                  try {
+-                    const text = (document.body?.innerText || '').trim();
+-
+-                    // If the restored route results in too little content, assume it is invalid and navigate home
+-                    if (text.length < 50) {
+-                      replaceHistoryState('/');
+-                    }
+-                  } catch {}
+-                }, 1000));
+-              }
+-            } catch {}
+-          };
+-
+-          const originalPushState = history.pushState;
+-          history.pushState = function(...args) {
+-            originalPushState.apply(this, args);
+-            save();
+-          };
+-
+-          const originalReplaceState = history.replaceState;
+-          history.replaceState = function(...args) {
+-            originalReplaceState.apply(this, args);
+-            save();
+-          };
+-
+-          const getParentOrigin = () => {
+-              if (
+-                  window.location.ancestorOrigins &&
+-                  window.location.ancestorOrigins.length > 0
+-              ) {
+-                  return window.location.ancestorOrigins[0];
+-              }
+-
+-              if (document.referrer) {
+-                  try {
+-                      return new URL(document.referrer).origin;
+-                  } catch (e) {
+-                      console.warn("Invalid referrer URL:", document.referrer);
+-                  }
+-              }
+-
+-              return null;
+-          };
+-
+-          window.addEventListener('popstate', save);
+-          window.addEventListener('hashchange', save);
+-          window.addEventListener("message", function (event) {
+-              const parentOrigin = getParentOrigin();
+-
+-              if (event.data?.type === "redirect-home" && parentOrigin && ALLOWED_PARENT_ORIGINS.includes(parentOrigin)) {
+-                const saved = sessionStorage.getItem(STORAGE_KEY);
+-
+-                if(saved && saved !== '/') {
+-                  replaceHistoryState('/')
+-                }
+-              }
+-          });
+-
+-          restore();
+-        }
+-      `;
+-
+-      return [
+-        {
+-          tag: 'script',
+-          attrs: { type: 'module' },
+-          children: script,
+-          injectTo: 'head'
+-        }
+-      ];
+-    }
+-  };
+-}
+diff --git a/public/.htaccess b/public/.htaccess
+index 064d614..ce76c6e 100644
+--- a/public/.htaccess
++++ b/public/.htaccess
+@@ -3,6 +3,7 @@
+ 
+   # SPA fallback: serve index.html for all non-file routes
+   RewriteBase /
++  RewriteRule ^eclipse-agosto-2026/?$ / [R=301,L]
+   RewriteCond %{REQUEST_FILENAME} !-f
+   RewriteCond %{REQUEST_FILENAME} !-d
+   RewriteRule ^ index.html [L]
+diff --git a/server/static-server.js b/server/static-server.js
+index 78f90c4..28983d5 100644
+--- a/server/static-server.js
++++ b/server/static-server.js
+@@ -202,6 +202,9 @@ app.use(express.json({ limit: '16kb' }));
+ // Favicon: the site ships an SVG icon at /favicon.svg; redirect legacy /favicon.ico requests.
+ app.get('/favicon.ico', (req, res) => res.redirect(302, '/favicon.svg'));
+ 
++// Retired campaign page: keep old links working.
++app.get('/eclipse-agosto-2026', (req, res) => res.redirect(301, '/'));
++
+ // Security headers — shared middleware (see server/middleware/securityHeaders.js)
+ app.use(securityHeaders);
+ 
+diff --git a/src/components/FilterBar.jsx b/src/components/FilterBar.jsx
+deleted file mode 100644
+index f5534eb..0000000
+--- a/src/components/FilterBar.jsx
++++ /dev/null
+@@ -1,274 +0,0 @@
+-import { useMemo, useState } from 'react';
+-import { useTranslation } from 'react-i18next';
+-import styleGuide from '@/config/style-guide-data.js';
+-import { useGifts } from '@/hooks/useGifts';
+-import { getProfileIdFromGiftId, profileDisplayLabels, profileSegmentById, hiddenProfiles, } from '@/lib/profiles';
+-
+-function FilterBar({ onFilterChange, activeFilters }) {
+-  const { t } = useTranslation();
+-  const [showAllProfiles, setShowAllProfiles] = useState(false);
+-  const { gifts: giftsData } = useGifts();
+-
+-  const segments = [
+-    { key: 'person', label: t('filters.categories.person') },
+-    { key: 'personality', label: t('filters.categories.personality') },
+-    { key: 'occasion', label: t('filters.categories.occasion') }
+-  ];
+-
+-  const budgetRanges = [
+-    { label: t('filters.budget_ranges.all'), value: 'all' },
+-    { label: t('filters.budget_ranges.under15_label'), sublabel: t('filters.budget_ranges.under15_sub'), value: 'under15' },
+-    { label: t('filters.budget_ranges.r15_35_label'), sublabel: t('filters.budget_ranges.r15_35_sub'), value: '15-35' },
+-    { label: t('filters.budget_ranges.r35_70_label'), sublabel: t('filters.budget_ranges.r35_70_sub'), value: '35-70' },
+-    { label: t('filters.budget_ranges.r70_150_label'), sublabel: t('filters.budget_ranges.r70_150_sub'), value: '70-150' }
+-  ];
+-
+-  const standardProfileOrder = useMemo(
+-    () => Object.keys(styleGuide.profiles || {}),
+-    []
+-  );
+-
+-  const profilesBySegment = useMemo(() => {
+-    const grouped = {
+-      person: [],
+-      personality: [],
+-      occasion: []
+-    };
+-
+-    const seen = new Set();
+-
+-    standardProfileOrder.forEach((profileId) => {
+-      if (hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
+-      const segment = profileSegmentById[profileId];
+-      if (!segment) return;
+-
+-      const label = profileDisplayLabels[profileId] || styleGuide.profiles?.[profileId]?.title || profileId;
+-      grouped[segment].push({ id: profileId, label });
+-      seen.add(profileId);
+-    });
+-
+-   giftsData.forEach((gift) => {
+-  const profileId = getProfileIdFromGiftId(gift.id);
+-
+-  if (!profileId || hiddenProfiles.includes(profileId) || seen.has(profileId)) return;
+-
+-  const segment = profileSegmentById[profileId];
+-
+-  if (!segment) return;
+-
+-  grouped[segment].push({
+-    id: profileId,
+-    label:
+-      profileDisplayLabels[profileId] ||
+-      styleGuide.profiles?.[profileId]?.title ||
+-      profileId,
+-  });
+-
+-  seen.add(profileId);
+-});
+-
+-    return grouped;
+-  }, [giftsData, standardProfileOrder]);
+-
+-  const profileTierMap = useMemo(() => {
+-    const map = new Map();
+-
+-    giftsData.forEach((gift) => {
+-      const profileId = getProfileIdFromGiftId(gift.id);
+-      if (profileId && !map.has(profileId)) {
+-        map.set(profileId, gift.tier);
+-      }
+-    });
+-
+-    return map;
+-  }, [giftsData]);
+-
+-  const activeSegment = activeFilters.tier !== 'all'
+-    ? activeFilters.tier
+-    : profileTierMap.get(activeFilters.profile) || 'person';
+-
+-  const visibleProfiles = profilesBySegment[activeSegment] || [];
+-  const SHORT_LIST_LIMIT = 8;
+-  const shortList = visibleProfiles.slice(0, SHORT_LIST_LIMIT);
+-  const activeSegmentLabel = segments.find((segment) => segment.key === activeSegment)?.label || '';
+-  const allProfiles = standardProfileOrder.map((profileId) => ({
+-    id: profileId,
+-    label: profileDisplayLabels[profileId] || styleGuide.profiles?.[profileId]?.title || profileId
+-  }));
+-
+-  return (
+-    <div className="relative z-30 bg-white px-0 sm:px-0 pb-0 sm:pb-0 border-none">
+-      <div className="max-w-[1100px] mx-auto bg-white px-0 sm:px-0 pt-2 sm:pt-3 pb-4 sm:pb-6 text-center border-none shadow-none rounded-none">
+-        <div className="overflow-x-auto whitespace-nowrap text-[11px] leading-none text-[#888] pb-4 sm:pb-5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+-          <span className="inline-block">{t('filters.legal')}</span>
+-        </div>
+-
+-        <div className="mx-auto max-w-[720px] mb-4">
+-          <h1
+-            className="hero-title is-visible text-[2.2rem] lg:text-[2.5rem] font-bold text-[#111111] leading-[1.13] tracking-[-0.01em] mt-0 mb-1"
+-            style={{ fontFamily: "Georgia, 'Times New Roman', Times, serif" }}
+-          >
+-            {t('site.name')}
+-          </h1>
+-          <p
+-            className="hero-subtitle is-visible mt-2 mx-auto max-w-[42rem] text-[0.97rem] font-normal text-[#5a5a5a] leading-[1.5] mb-2"
+-            style={{ fontFamily: "'Palatino Linotype', Palatino, 'Book Antiqua', serif", marginBottom: '-4px' }}
+-          >
+-            {t('site.tagline')}
+-          </p>
+-        </div>
+-
+-        <div className="flex flex-col items-center gap-5 sm:gap-7">
+-          <div className="w-full">
+-            <p
+-              className="hero-microcopy is-visible text-[13px] font-semibold text-[#9b9b9b] uppercase tracking-[0.12em] mb-2 text-center"
+-              style={{ fontFamily: "'Palatino Linotype', Palatino, 'Book Antiqua', serif" }}
+-            >
+-              Elige presupuesto y afina por perfil sin barra deslizante
+-            </p>
+-            <div className="filter-section is-visible mt-0">
+-              <h3 className="filter-section-title mt-0 mb-2">
+-                Presupuesto
+-              </h3>
+-              <div className="filter-buttons-group">
+-                {budgetRanges.map((budget) => (
+-                  <button
+-                    key={budget.value}
+-                    onClick={() => onFilterChange('budget', budget.value)}
+-                    aria-pressed={activeFilters.budget === budget.value}
+-                    className={`filter-button px-3 sm:px-4 lg:px-3 xl:px-4 py-2 sm:py-2.5 lg:py-2 min-h-[44px] lg:min-h-[40px] flex flex-col items-center justify-center min-w-[92px] sm:min-w-[102px] lg:min-w-[94px] xl:min-w-[102px] ${activeFilters.budget === budget.value ? 'is-active' : ''}`}
+-                  >
+-                    <div className="text-[9px] sm:text-[10px] lg:text-[9px] xl:text-[10px] font-semibold uppercase tracking-[0.08em] leading-tight">
+-                      {budget.label}
+-                    </div>
+-                    {budget.sublabel && (
+-                      <div className="text-[12px] sm:text-[13px] lg:text-[12px] xl:text-[13px] font-semibold mt-0.5">
+-                        {budget.sublabel}
+-                      </div>
+-                    )}
+-                  </button>
+-                ))}
+-              </div>
+-            </div>
+-          </div>
+-
+-          <div className="w-full">
+-            <div className="filter-section is-visible">
+-              <h3 className="filter-section-title">
+-                Para quién buscas
+-              </h3>
+-              <div className="filter-buttons-group">
+-                {segments.map((segment) => (
+-                  <button
+-                    key={segment.key}
+-                    onClick={() => {
+-                      setShowAllProfiles(false);
+-                      onFilterChange('tier', segment.key);
+-                    }}
+-                    aria-pressed={activeFilters.tier === segment.key}
+-                    className={`filter-button px-4 sm:px-5 lg:px-3.5 xl:px-5 py-2.5 lg:py-2 min-h-[44px] lg:min-h-[40px] ${activeFilters.tier === segment.key ? 'is-active' : ''}`}
+-                  >
+-                    {segment.label}
+-                  </button>
+-                ))}
+-              </div>
+-            </div>
+-
+-            <div className="pt-5 sm:pt-6">
+-              <div className="flex flex-col items-center gap-2 mb-3">
+-                <h3
+-                  className="text-[11px] font-medium text-[#666] uppercase tracking-[0.16em] text-center"
+-                  style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
+-                >
+-                  {activeSegmentLabel ? `Perfiles de ${activeSegmentLabel.toLowerCase()}` : 'Perfiles destacados'}
+-                </h3>
+-                {visibleProfiles.length > shortList.length && (
+-                  <button
+-                    type="button"
+-                    className="text-[12px] font-semibold text-[#7f7f75] hover:text-[#5f5f55] transition-colors"
+-                    onClick={() => setShowAllProfiles(true)}
+-                  >
+-                    Ver todos
+-                  </button>
+-                )}
+-              </div>
+-
+-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+-                {shortList.map((profile) => (
+-                  <button
+-                    key={profile.id}
+-                    type="button"
+-                    onClick={() => onFilterChange('profile', profile.id)}
+-                    aria-pressed={activeFilters.profile === profile.id}
+-                    className={`profile-chip shrink-0 px-4 py-2.5 min-h-[44px] text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
+-                        ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
+-                        : 'bg-white border-[#C8E63A] font-medium'
+-                      }`}
+-                    style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
+-                  >
+-                    <span className="block leading-tight text-center">{profile.label}</span>
+-                  </button>
+-                ))}
+-              </div>
+-
+-              {showAllProfiles && visibleProfiles.length > 0 && (
+-                <div
+-                  className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
+-                  onClick={() => setShowAllProfiles(false)}
+-                >
+-                  <div
+-                    className="w-full max-w-3xl rounded-[28px] bg-white shadow-[0_24px_80px_rgba(0,0,0,0.22)] border border-[#ece8d7] overflow-hidden"
+-                    onClick={(e) => e.stopPropagation()}
+-                  >
+-                    <header className="flex items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-[#f0ecdf] bg-[#faf8f1]">
+-                      <div>
+-                        <h4 className="text-[18px] font-semibold text-[#111111]" style={{ fontFamily: "Georgia, 'Times New Roman', Times, serif" }}>
+-                          Todos los perfiles
+-                        </h4>
+-                        <p className="text-[13px] text-[#777]">
+-                          Orden estándar de la web
+-                        </p>
+-                      </div>
+-                      <button
+-                        type="button"
+-                        onClick={() => setShowAllProfiles(false)}
+-                        className="rounded-full px-4 py-2 text-[13px] font-semibold text-[#111] bg-white border border-[#ddd7c4] hover:bg-[#f7f4ea] transition-colors"
+-                      >
+-                        Cerrar
+-                      </button>
+-                    </header>
+-
+-                    <div className="max-h-[70vh] overflow-y-auto p-4 sm:p-6">
+-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
+-                        {allProfiles.map((profile) => (
+-                          <button
+-                            key={profile.id}
+-                            type="button"
+-                            onClick={() => {
+-                              onFilterChange('profile', profile.id);
+-                              setShowAllProfiles(false);
+-                            }}
+-                            aria-pressed={activeFilters.profile === profile.id}
+-                            className={`profile-chip px-4 py-2.5 min-h-[44px] text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${activeFilters.profile === profile.id
+-                                ? 'is-active bg-[#f7f7f2] border-[#C8E63A] font-semibold'
+-                                : 'bg-white border-[#C8E63A] font-medium'
+-                              }`}
+-                            style={{ fontFamily: "'Outfit', system-ui, -apple-system, sans-serif" }}
+-                          >
+-                            <span className="block leading-tight text-center">{profile.label}</span>
+-                          </button>
+-                        ))}
+-                      </div>
+-                    </div>
+-                  </div>
+-                </div>
+-              )}
+-            </div>
+-          </div>
+-        </div>
+-      </div>
+-    </div>
+-  );
+-}
+-
+-export default FilterBar;
+diff --git a/src/config.js b/src/config.js
+index add5533..822a159 100644
+--- a/src/config.js
++++ b/src/config.js
+@@ -153,7 +153,7 @@ export const AMAZON_CONFIG = {
+   CANONICAL_DOMAIN: siteConfig.canonicalDomain,
+ };
+ 
+-// Shared budget-to-price-range mapping (used by ResultsGrid, FilterBar, etc.)
++// Shared budget-to-price-range mapping (used by ResultsGrid, etc.)
+ export const BUDGET_RANGE_MAP = {
+   low: 'under15',
+   mid: '15-35',
+diff --git a/src/pages/EclipseAgosto2026Page.jsx b/src/pages/EclipseAgosto2026Page.jsx
+deleted file mode 100644
+index 69f991e..0000000
+--- a/src/pages/EclipseAgosto2026Page.jsx
++++ /dev/null
+@@ -1,121 +0,0 @@
+-import { useEffect } from 'react';
+-import { Helmet } from 'react-helmet-async';
+-import eclipseHtml from '@/templates/eclipse-agosto-2026.html?raw';
+-
+-function extractBody(html) {
+-  const headStyles = (html.match(/<style>[\s\S]*?<\/style>/gi) || []).join('\n');
+-  const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+-  if (!bodyMatch) return html;
+-  const content = bodyMatch[1];
+-  const clean = content.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<link[\s\S]*?>/gi, '').trim();
+-  return headStyles + '\n' + clean;
+-}
+-
+-function extractTitle(html) {
+-  const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
+-  return titleMatch ? titleMatch[1] : 'Eclipse Agosto 2026 · No Worries Gift';
+-}
+-
+-function extractMeta(html) {
+-  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"\s*\/?>/i);
+-  return descMatch ? descMatch[1] : '';
+-}
+-
+-const bodyContent = extractBody(eclipseHtml);
+-const pageTitle = extractTitle(eclipseHtml);
+-const pageDescription = extractMeta(eclipseHtml);
+-
+-export default function EclipseAgosto2026Page() {
+-  useEffect(() => {
+-    const target = new Date('2026-08-12T18:30:00+02:00');
+-    function updateCountdown() {
+-      const now = new Date();
+-      const diff = target - now;
+-      const cdD = document.getElementById('cd-d');
+-      const cdH = document.getElementById('cd-h');
+-      const cdM = document.getElementById('cd-m');
+-      const cdS = document.getElementById('cd-s');
+-      const note = document.getElementById('nw-shipping-note');
+-      if (!cdD || !cdH || !cdM || !cdS) return;
+-      if (diff <= 0) {
+-        cdD.textContent = '0';
+-        cdH.textContent = '0';
+-        cdM.textContent = '0';
+-        cdS.textContent = '0';
+-        if (note) note.textContent = 'El eclipse ha comenzado. ¡A mirar al cielo!';
+-        return;
+-      }
+-      cdD.textContent = Math.floor(diff / 86400000);
+-      cdH.textContent = Math.floor((diff % 86400000) / 3600000);
+-      cdM.textContent = Math.floor((diff % 3600000) / 60000);
+-      cdS.textContent = Math.floor((diff % 60000) / 1000);
+-      if (diff <= 7 * 86400000 && note) {
+-        note.textContent = 'Últimos días con entrega garantizada antes del eclipse.';
+-        note.style.color = '#B8A88A';
+-      }
+-    }
+-    updateCountdown();
+-    const interval = setInterval(updateCountdown, 1000);
+-
+-    // filterProds se define en window para que los onclick inline del HTML funcionen
+-    window.filterProds = function (cat, btn) {
+-      document.querySelectorAll('.nw-prod-tab').forEach(t => t.classList.remove('active'));
+-      btn.classList.add('active');
+-      document.querySelectorAll('.nw-prod-card').forEach(c => {
+-        const cats = (c.dataset.cat || '').split(',').map(s => s.trim());
+-        if (cat === 'todos' || cats.includes(cat)) {
+-          c.classList.add('visible');
+-        } else {
+-          c.classList.remove('visible');
+-        }
+-      });
+-    };
+-
+-    // Carrusel automático eclipse - bucle infinito real
+-    const carouselTrack = document.getElementById('eclipse-carousel-track');
+-    let carouselInterval;
+-    if (carouselTrack) {
+-      const carouselImgs = 6;
+-      const imgWidth = 320;
+-      const imgGap = 19.2;
+-      let carouselIndex = 0;
+-      function moveCarousel() {
+-        carouselIndex++;
+-        if (carouselIndex === carouselImgs) {
+-          const offset = -(carouselIndex * (imgWidth + imgGap));
+-          carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+-          carouselTrack.style.transform = `translateX(${offset}px)`;
+-          setTimeout(() => {
+-            carouselTrack.style.transition = 'none';
+-            carouselIndex = 0;
+-            carouselTrack.style.transform = `translateX(0px)`;
+-            void carouselTrack.offsetWidth;
+-            carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+-          }, 700);
+-          return;
+-        }
+-        const offset = -(carouselIndex * (imgWidth + imgGap));
+-        carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+-        carouselTrack.style.transform = `translateX(${offset}px)`;
+-      }
+-      carouselInterval = setInterval(moveCarousel, 2600);
+-    }
+-
+-    return () => {
+-      clearInterval(interval);
+-      clearInterval(carouselInterval);
+-      delete window.filterProds;
+-    };
+-  }, []);
+-
+-  return (
+-    <>
+-      <Helmet>
+-        <title>{pageTitle}</title>
+-        <meta name="description" content={pageDescription} />
+-        <link rel="canonical" href="https://noworries.gift/eclipse-agosto-2026" />
+-      </Helmet>
+-      <div className="eclipse-static-content" dangerouslySetInnerHTML={{ __html: bodyContent }} />
+-    </>
+-  );
+-}
+diff --git a/src/templates/eclipse-agosto-2026.html b/src/templates/eclipse-agosto-2026.html
+deleted file mode 100644
+index 91c77d2..0000000
+--- a/src/templates/eclipse-agosto-2026.html
++++ /dev/null
+@@ -1,1367 +0,0 @@
+-<!DOCTYPE html>
+-<html lang="es">
+-
+-<head>
+-  <meta charset="UTF-8">
+-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-  <title>Eclipse Agosto 2026 · No Worries Gift</title>
+-  <link rel="preconnect" href="https://fonts.googleapis.com">
+-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap"
+-    rel="stylesheet" media="print" onload="this.media='all';this.onload=null" />
+-  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" rel="stylesheet" /></noscript>
+-  <style>
+-    :root {
+-      --cream: #FAF8F4;
+-      --sand: #F0EDE6;
+-      --taupe: #C8C2B8;
+-      --ink: #1A1916;
+-      --ink2: #4A4844;
+-      --ink3: #8A8880;
+-      --gold: #B8A88A;
+-      --night: #0D0C14;
+-      --midnight: #1A1830;
+-      --star: #E8E0CC;
+-    }
+-
+-    html,
+-    body {
+-      box-sizing: border-box;
+-      margin: 0;
+-      padding: 0;
+-      font-family: 'Outfit', Georgia, serif;
+-      color: var(--ink);
+-      background: var(--cream);
+-      min-height: 100vh;
+-    }
+-
+-    .container-main {
+-      max-width: 1100px;
+-      margin: 0 auto;
+-      padding: 0 24px;
+-    }
+-
+-    /* --- ESTILOS ORIGINALES --- */
+-    .nw-nav {
+-      display: flex;
+-      align-items: center;
+-      justify-content: space-between;
+-      padding: 16px 28px;
+-      border-bottom: 0.5px solid var(--taupe);
+-      background: var(--cream);
+-    }
+-
+-    .nw-logo {
+-      font-size: 14px;
+-      font-weight: 400;
+-      letter-spacing: 0.12em;
+-      color: var(--ink);
+-      text-transform: lowercase;
+-    }
+-
+-    .nw-logo span {
+-      font-style: italic;
+-    }
+-
+-    .nw-nav-links {
+-      display: flex;
+-      gap: 20px;
+-    }
+-
+-    .nw-nav-links a {
+-      font-size: 11px;
+-      color: var(--ink3);
+-      text-decoration: none;
+-      letter-spacing: 0.08em;
+-      text-transform: lowercase;
+-    }
+-
+-    .nw-hero {
+-      background: var(--night);
+-      padding: 44px 40px 40px;
+-      position: relative;
+-      overflow: hidden;
+-      text-align: center;
+-    }
+-
+-    .nw-stars {
+-      position: absolute;
+-      inset: 0;
+-      pointer-events: none;
+-    }
+-
+-    .nw-badge {
+-      display: inline-block;
+-      font-size: 10px;
+-      letter-spacing: 0.15em;
+-      text-transform: uppercase;
+-      color: var(--gold);
+-      border: 0.5px solid var(--gold);
+-      padding: 4px 14px;
+-      border-radius: 0;
+-      margin-bottom: 24px;
+-    }
+-
+-    .nw-hero-sup {
+-      font-size: 12px;
+-      color: var(--star);
+-      letter-spacing: 0.1em;
+-      text-transform: uppercase;
+-      margin-bottom: 14px;
+-      opacity: 0.6;
+-    }
+-
+-    .nw-hero h1 {
+-      font-family: 'Outfit', Georgia, serif;
+-      font-size: 38px;
+-      font-weight: 400;
+-      line-height: 1.2;
+-      color: #F5F2EB;
+-      margin-bottom: 8px;
+-    }
+-
+-    .nw-hero h1 em {
+-      font-style: italic;
+-      color: var(--gold);
+-    }
+-
+-    .nw-hero-sub {
+-      font-size: 14px;
+-      color: var(--star);
+-      opacity: 0.65;
+-      line-height: 1.5;
+-      max-width: 380px;
+-      margin: 0 auto 28px;
+-      font-family: Georgia, serif;
+-      font-weight: 400;
+-    }
+-
+-    .nw-cta-primary {
+-      display: inline-block;
+-      background: var(--cream);
+-      color: var(--ink);
+-      font-family: Georgia, serif;
+-      font-size: 12px;
+-      letter-spacing: 0.1em;
+-      text-transform: lowercase;
+-      padding: 13px 32px;
+-      border: none;
+-      cursor: pointer;
+-      transition: opacity 0.15s;
+-    }
+-
+-    .nw-cta-primary:hover {
+-      opacity: 0.85;
+-    }
+-
+-    .nw-cta-ghost {
+-      display: inline-block;
+-      color: var(--star);
+-      opacity: 0.55;
+-      font-family: Georgia, serif;
+-      font-size: 12px;
+-      letter-spacing: 0.08em;
+-      padding: 13px 20px;
+-      cursor: pointer;
+-      background: none;
+-      border: none;
+-      text-decoration: underline;
+-      text-underline-offset: 3px;
+-      transition: opacity 0.15s;
+-    }
+-
+-    .nw-cta-ghost:hover {
+-      opacity: 0.8;
+-    }
+-
+-    .nw-hero-ctas {
+-      display: flex;
+-      align-items: center;
+-      justify-content: center;
+-      gap: 4px;
+-      flex-wrap: wrap;
+-    }
+-
+-    .nw-countdown {
+-      background: var(--sand);
+-      padding: 20px 40px;
+-      display: flex;
+-      align-items: center;
+-      justify-content: space-between;
+-      gap: 20px;
+-      border-bottom: 0.5px solid var(--taupe);
+-      flex-wrap: wrap;
+-    }
+-
+-    .nw-countdown-label {
+-      font-size: 11px;
+-      letter-spacing: 0.1em;
+-      text-transform: uppercase;
+-      color: var(--ink3);
+-    }
+-
+-    .nw-countdown-numbers {
+-      display: flex;
+-      gap: 20px;
+-      align-items: baseline;
+-    }
+-
+-    .nw-cd-unit {
+-      text-align: center;
+-    }
+-
+-    .nw-cd-num {
+-      font-size: 28px;
+-      font-weight: 500;
+-      color: var(--ink);
+-      line-height: 1;
+-    }
+-
+-    .nw-cd-lbl {
+-      font-size: 10px;
+-      color: var(--ink3);
+-      letter-spacing: 0.08em;
+-      text-transform: lowercase;
+-    }
+-
+-    .nw-cd-sep {
+-      font-size: 20px;
+-      color: var(--taupe);
+-      padding-bottom: 4px;
+-    }
+-
+-    .nw-shipping-note {
+-      font-size: 12px;
+-      color: var(--ink2);
+-      font-style: italic;
+-      font-family: Georgia, serif;
+-    }
+-  </style>
+-</head>
+-
+-<body>
+-
+-
+-
+-
+-
+-  <div class="container-main">
+-    <header class="container-main"
+-      style="padding: 1.8rem 0 1rem; display: flex; justify-content: center; align-items: center;">
+-      <div style="display: flex; align-items: center; gap: 1.1rem;">
+-        <span style="font-size: 1.32rem; color: var(--ink2); font-family: 'Outfit', serif; font-weight: 700; letter-spacing: 0.01em; text-transform: lowercase;">visita ⮕</span>
+-        <a href="https://noworries.gift/" target="_blank" rel="noopener noreferrer"
+-          style="text-decoration: none; color: inherit; font-family: 'Outfit', serif; font-weight: 700; font-size: 1.75rem; letter-spacing: -0.05em; display: inline-block;">
+-          noworries.gift 🎁
+-        </a>
+-      </div>
+-    </header>
+-    <section class="nw-hero">
+-
+-      <div style="position:relative; z-index:1;">
+-        <div class="nw-badge" style="font-size:2.1rem; padding: 10px 32px; margin-bottom: 24px;">12 · agosto · 2026
+-        </div>
+-        <p class="nw-hero-sup">Eclipse solar sobre España</p>
+-        <h1>Un instante de conmoción<br>¿Con quién quieres <em>vivirlo?</em></h1>
+-        <p class="nw-hero-sub" style="font-size:1.14rem;">Algunos momentos no avisan. Este sí. Tienes fecha, tienes hora
+-          y tienes la persona perfecta en mente. Solo te falta el regalo.</p>
+-        <div class="nw-hero-ctas" style="justify-content:center;">
+-          <button class="nw-cta-primary" style="margin:0 auto; display:block;"
+-            onclick="document.getElementById('nw-productos').scrollIntoView({behavior:'smooth'})">ver la
+-            selección</button>
+-        </div>
+-      </div>
+-
+-    </section>
+-
+-    <section class="nw-countdown" id="nw-countdown-section">
+-      <div>
+-        <div class="nw-countdown-label">Cuenta atrás para el eclipse</div>
+-      </div>
+-      <div class="nw-countdown-numbers">
+-        <div class="nw-cd-unit">
+-          <div class="nw-cd-num" id="cd-d">--</div>
+-          <div class="nw-cd-lbl">días</div>
+-        </div>
+-        <div class="nw-cd-sep">·</div>
+-        <div class="nw-cd-unit">
+-          <div class="nw-cd-num" id="cd-h">--</div>
+-          <div class="nw-cd-lbl">horas</div>
+-        </div>
+-        <div class="nw-cd-sep">·</div>
+-        <div class="nw-cd-unit">
+-          <div class="nw-cd-num" id="cd-m">--</div>
+-          <div class="nw-cd-lbl">min</div>
+-        </div>
+-        <div class="nw-cd-sep">·</div>
+-        <div class="nw-cd-unit">
+-          <div class="nw-cd-num" id="cd-s">--</div>
+-          <div class="nw-cd-lbl">seg</div>
+-        </div>
+-      </div>
+-      <div class="nw-shipping-note" id="nw-shipping-note">No dejes que un descuido arruine esta ocasión tan especial
+-      </div>
+-    </section>
+-
+-    <hr style="border: none; border-top: 1.5px solid var(--taupe); margin: 0 0 24px 0;">
+-    <section class="nw-context"
+-      style="max-width: 780px; margin: 0 auto; padding: 32px 40px; border-bottom: 0.5px solid var(--taupe); display: block;">
+-      <div class="nw-context-text" style="text-align: center; margin-bottom: 24px;">
+-        <h2 style="font-size:2rem; font-weight:700;">No te quedes en la periferia, ve al <em>epicentro</em>.</h2>
+-        <p style="font-size:1rem; font-weight:500;">El 12 de agosto de 2026, la Luna se interpondrá entre la Tierra y el Sol y oscurecerá parte<br>del cielo español durante apenas dos minutos. No tienes que ser astrónomo para sentirlo.<br> Solo estar con la persona o personas adecuadas.</p>
+-      </div>
+-      <div class="nw-fact-cards">
+-        <div class="nw-fact-card">
+-          <div class="nw-fact-card-num">🌍</div>
+-          <div class="nw-fact-card-text">
+-            <strong>Visible desde toda España</strong>
+-            <span style="font-weight:400;">22 capitales de provincia, entre ellas Bilbao, Oviedo, Valencia o Palma.</span>
+-          </div>
+-        </div>
+-        <div class="nw-fact-card">
+-          <div class="nw-fact-card-num">⏱️</div>
+-          <div class="nw-fact-card-text">
+-            <strong>Duración aproximada</strong>
+-            <div class="nw-fact-highlight">Entre 1m 30s y 2m · De las 20:30 a las 21:30h</div>
+-            <span class="nw-fact-detail" style="font-weight:400;">Comenzará por el norte (A Coruña) y terminará por el este (Mallorca). El eclipse parcial arrancará sobre las 17:30 en la Península.</span>
+-          </div>
+-        </div>
+-        <div class="nw-fact-card">
+-          <div class="nw-fact-card-num">🌟</div>
+-          <div class="nw-fact-card-text">
+-            <strong>Una gran racha</strong>
+-            <span style="font-weight:400;">La Península vivirá una racha histórica de tres eclipses solares consecutivos: dos totales (2026 y 2027) y uno anular (2028), pero el del próximo agosto será el más destacado.</span>
+-          </div>
+-        </div>
+-      </div>
+-    </section>
+-    <hr style="border: none; border-top: 1.5px solid var(--taupe); margin: 0 0 24px 0;">
+-    <section class="nw-eclipse-glasses"
+-      style="background: var(--sand); border-bottom: 0.5px solid var(--taupe); padding: 32px 0 24px 0;">
+-      <div class="container-main" style="padding: 0 16px;">
+-        <h2
+-          style="font-size: 1.45rem; font-family: 'Outfit', serif; font-weight: 700; color: var(--ink); margin-bottom: 0.8rem; text-align: center;">
+-          Protege tu vista y vive el eclipse con seguridad</h2>
+-        <div
+-          style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; margin-bottom: 0.8rem;">
+-          <div
+-            style="display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 1.7rem; flex-wrap: wrap; border: 1.5px solid var(--gold); border-radius: 1.1rem; box-shadow: 0 4px 24px -8px rgba(0,0,0,0.10); padding: 1.2rem 1.3rem; background: var(--cream); margin-bottom: 0.5rem;">
+-            <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="display: block;">
+-              <img src="/images/gafas-eclipse-0.webp" alt="Gafas eclipse homologadas"
+-                style="width: 300px; max-width: 95vw; height: auto; border-radius: 0.9rem; box-shadow: 0 6px 32px -6px rgba(0,0,0,0.16); display: block; transition: transform 0.25s cubic-bezier(.4,1.6,.6,1), box-shadow 0.18s; cursor: pointer;"
+-                loading="lazy"
+-                onmouseover="this.style.transform='scale(1.07)';this.style.boxShadow='0 12px 40px -8px rgba(0,0,0,0.22)';"
+-                onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 32px -6px rgba(0,0,0,0.16)';">
+-            </a>
+-            <div style="max-width: 370px; text-align: left;">
+-              <div style="font-weight: bold; font-size: 1.09rem; color: var(--ink2); margin-bottom: 0.38rem;"><a
+-                  href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer"
+-                  style="text-decoration: underline; color: inherit;">Gafas Helioclipse para observación de eclipses
+-                  solares</a></div>
+-              <div style="font-size: 1.04rem; color: var(--ink2);">Paquete de 12 unidades. Homologadas con el estándar
+-                internacional ISO 12312-2 y reguladas por la Comunidad Europea (CE).</div>
+-            </div>
+-          </div>
+-          <p style="font-size: 0.92rem; color: var(--ink2); font-style: italic; font-family: Georgia, serif; max-width: 560px; text-align: center; margin: 0 0 0.6rem 0;">Las gafas de sol normales no protegen frente a la radiación solar.<br>Solo son seguras las certificadas ISO 12312-2.</p>
+-          <ul
+-            style="list-style: none; padding: 0; margin: 0 0 1.2rem 0; display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center;">
+-            <li
+-              style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
+-              <span style="font-size: 1.25rem;">🛡️</span> <strong>Gafas homologadas</strong><br>
+-              Cumplen la norma ISO 12312-2 y están diseñadas específicamente para la observación directa del sol.
+-            </li>
+-            <li
+-              style="flex: 1 1 320px; min-width: 260px; max-width: 400px; background: var(--cream); border-radius: 1.1rem; box-shadow: 0 4px 18px -8px rgba(0,0,0,0.07); padding: 1.2rem 1.3rem; margin: 0;">
+-              <span style="font-size: 1.25rem;">🎉</span> <strong>Pack de 12 — ideal para grupos</strong><br>
+-              Perfecto para familias, colegios o actividades en grupo. Todos pueden vivir la experiencia juntos de forma segura.
+-            </li>
+-          </ul>
+-          <div style="text-align: center; margin-bottom: 1.7rem;">
+-            <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer"
+-              style="display: inline-block; background: #1A1830; color: #fff; font-weight: 700; font-size: 1.08rem; padding: 0.85rem 2.2rem; border-radius: 2rem; text-decoration: none; box-shadow: 0 2px 8px -2px rgba(0,0,0,0.13); transition: background 0.18s, box-shadow 0.18s; border: 1.5px solid #B8A88A; letter-spacing: 0.03em;">Ver
+-              pack de gafas en Amazon</a>
+-          </div>
+-        </div>
+-        <a href="https://amzn.to/4cBybd4" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+-          <div class="eclipse-carousel"
+-            style="max-width: 1100px; margin: 0 auto 0.5rem auto; overflow: hidden; position: relative;">
+-            <div id="eclipse-carousel-track"
+-              style="display: flex; gap: 1.2rem; transition: transform 0.7s cubic-bezier(.4,1.6,.6,1); will-change: transform;">
+-              <img src="/images/gafas-eclipse-1.webp" alt="Gafas eclipse 1"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-2.webp" alt="Gafas eclipse 2"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-3.webp" alt="Gafas eclipse 3"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-4.webp" alt="Gafas eclipse 4"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-5.webp" alt="Gafas eclipse 5"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-6.webp" alt="Gafas eclipse 6"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-1.webp" alt="Gafas eclipse 1"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-2.webp" alt="Gafas eclipse 2"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-3.webp" alt="Gafas eclipse 3"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-4.webp" alt="Gafas eclipse 4"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-5.webp" alt="Gafas eclipse 5"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-              <img src="/images/gafas-eclipse-6.webp" alt="Gafas eclipse 6"
+-                style="width: 320px; height: 320px; object-fit: cover; border-radius: 0.7rem; background: #eee; flex-shrink: 0; aspect-ratio: 1/1;"
+-                loading="lazy">
+-            </div>
+-          </div>
+-        </a>
+-      </div>
+-    </section>
+-
+-    <section id="nw-productos" class="nw-products container-main">
+-      <div class="nw-section-header">
+-        <div class="nw-section-eyebrow">selección curada · eclipse 2026</div>
+-        <h2>El regalo que convierte el eclipse en <em>una historia</em></h2>
+-      </div>
+-
+-      <div class="nw-prod-tabs">
+-        <button class="nw-prod-tab active" onclick="filterProds('todos',this)">todos</button>
+-        <button class="nw-prod-tab" onclick="filterProds('prepararse',this)">prepararse</button>
+-        <button class="nw-prod-tab" onclick="filterProds('vivirlo juntos',this)">vivirlo juntos</button>
+-        <button class="nw-prod-tab" onclick="filterProds('observar',this)">observar</button>
+-        <button class="nw-prod-tab" onclick="filterProds('recordar',this)">recordar</button>
+-      </div>
+-
+-      <div class="nw-prod-grid">
+-
+-        <!-- PARA PREPARARSE -->
+-        <div class="nw-prod-card visible" data-cat="prepararse">
+-          <div class="nw-prod-img">
+-            <img src="/images/diario-observacion.webp" alt="Cuaderno de observación astronómica"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">prepararse</div>
+-            <div class="nw-prod-name">Cuaderno de observación astronómica</div>
+-            <div class="nw-prod-price">desde 8 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B09CKF4WXG/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="prepararse">
+-          <div class="nw-prod-img">
+-            <img src="/images/linterna-frontal-led.webp" alt="Linterna frontal LED recargable"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">prepararse</div>
+-            <div class="nw-prod-name">Linterna frontal LED recargable</div>
+-            <div class="nw-prod-price">desde 11 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0D44YJBTG/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-          <div class="nw-prod-card visible" data-cat="prepararse">
+-          <div class="nw-prod-img">
+-            <img src="/images/chaqueta-cortavientos.webp" alt="Chaqueta cortavientos"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">prepararse</div>
+-            <div class="nw-prod-name">Chaqueta cortavientos</div>
+-            <div class="nw-prod-price">desde 15 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B003ARTBDM/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="prepararse">
+-          <div class="nw-prod-img">
+-            <img src="/images/sistema-solar.webp" alt="Sistema solar para niños"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">prepararse</div>
+-            <div class="nw-prod-name">Sistema solar para niños</div>
+-            <div class="nw-prod-price">desde 15 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0GNZQ2XNB/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="prepararse">
+-          <div class="nw-prod-img">
+-            <img src="/images/eclipses.webp" alt="Eclipses: libro infantil astronomía"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">prepararse</div>
+-            <div class="nw-prod-name">Eclipses: libro infantil astronomía</div>
+-            <div class="nw-prod-price">desde 12 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0H3H6BWG7/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="observar">
+-          <div class="nw-prod-img">
+-            <img src="/images/telescopio-ninos.webp" alt="Telescopio portátil de iniciación"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">observar</div>
+-            <div class="nw-prod-name">Telescopio portátil de iniciación</div>
+-            <div class="nw-prod-price">desde 45 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B07K2VTTMS/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="observar">
+-          <div class="nw-prod-img">
+-            <img src="/images/gafas-eclipse-premium.webp" alt="Gafas para eclipse"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">observar</div>
+-            <div class="nw-prod-name">Gafas para eclipse</div>
+-            <div class="nw-prod-price">desde 11 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0H1P2FYC3/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="observar">
+-          <div class="nw-prod-img">
+-            <img src="/images/filtro-telescopio.webp" alt="Filtro telescopio"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">observar</div>
+-            <div class="nw-prod-name">Filtro telescopio</div>
+-            <div class="nw-prod-price">desde 25 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0DHZDQHPN/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
+-          <div class="nw-prod-img">
+-            <img src="/images/manta-impermeable-picnic.webp" alt="Manta impermeable" style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">vivirlo juntos</div>
+-            <div class="nw-prod-name">Manta impermeable</div>
+-            <div class="nw-prod-price">desde 17 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0F3JJWZRK/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
+-          <div class="nw-prod-img">
+-            <img src="/images/mochila-nevera.webp" alt="Mochila nevera 33 l." style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">vivirlo juntos</div>
+-            <div class="nw-prod-name">Mochila nevera 33 l.</div>
+-            <div class="nw-prod-price">desde 29 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0GVK45T2J/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
+-          <div class="nw-prod-img">
+-            <img src="/images/tienda-campana-infantil.webp" alt="Tienda de campaña infantil"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">vivirlo juntos</div>
+-            <div class="nw-prod-name">Tienda de campaña infantil plegable</div>
+-            <div class="nw-prod-price">desde 22 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0793RRQNH/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
+-          <div class="nw-prod-img">
+-            <img src="/images/vasos-plastico-duro.webp" alt="Vasos de plástico duro reutilizables"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">vivirlo juntos</div>
+-            <div class="nw-prod-name">Vasos reutilizables irrompibles (30 uds)</div>
+-            <div class="nw-prod-price">desde 10 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B084HDPNY5/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
+-          <div class="nw-prod-img">
+-            <img src="/images/nevera-portatil.webp" alt="Nevera portátil pasiva de alto rendimiento"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">vivirlo juntos</div>
+-            <div class="nw-prod-name">Nevera portátil pasiva de alto rendimiento</div>
+-            <div class="nw-prod-price">desde 25 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B082MZ2QJX/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="vivirlo juntos">
+-          <div class="nw-prod-img">
+-            <img src="/images/vajilla-acero-inoxidable.webp" alt="Vajilla de acero inoxidable"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">vivirlo juntos</div>
+-            <div class="nw-prod-name">Vajilla de acero inoxidable</div>
+-            <div class="nw-prod-price">desde 40 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B07T3K54YW/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-        <div class="nw-prod-card visible" data-cat="recordar">
+-          <div class="nw-prod-img">
+-            <img src="/images/lamina-astronomica.webp" alt="Lámina astronómica"
+-              style="width:100%;height:100%;object-fit:cover;">
+-          </div>
+-          <div class="nw-prod-info">
+-            <div class="nw-prod-tag">recordar</div>
+-            <div class="nw-prod-name">Lámina astronómica personalizada</div>
+-            <div class="nw-prod-price">desde 16 €</div>
+-            <a class="nw-prod-add" href="https://www.amazon.es/dp/B0F21RKMK9/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-          </div>
+-        </div>
+-
+-          <div class="nw-prod-card visible" data-cat="recordar">
+-            <div class="nw-prod-img">
+-              <img src="/images/lampara-personalizada.webp" alt="Lámpara estelar personalizada"
+-                style="width:100%;height:100%;object-fit:cover;">
+-            </div>
+-            <div class="nw-prod-info">
+-              <div class="nw-prod-tag">recordar</div>
+-              <div class="nw-prod-name">Lámpara estelar personalizada</div>
+-              <div class="nw-prod-price">desde 27 €</div>
+-<a class="nw-prod-add" href="https://www.amazon.es/dp/B0CQYLJDL9/?tag=skaldcraft-21" target="_blank" rel="noopener noreferrer">Ver en Amazon</a>
+-            </div>
+-          </div>
+-        </div>
+-      </section>
+-
+-    <!-- AVISO DE SEGURIDAD SOLAR -->
+-    <div class="nw-solar-warning"
+-      style="max-width: 720px; margin: 36px auto 0 auto; padding: 38px 36px 26px 36px; background: var(--sand); border-radius: 1.1rem; box-shadow: 0 2px 12px -6px rgba(0,0,0,0.07); border: 1.5px solid var(--gold);">
+-      <div style="font-size: 1.13rem; font-weight: bold; color: var(--ink); margin-bottom: 0.5em; text-align: center;">⚠️ ¡IMPORTANTE!</div>
+-      <div style="font-size: 1.13rem; color: var(--ink2); margin-bottom: 0.5em; font-weight: 600; text-align: center;">Si vas a usar telescopio, prismáticos o cualquier óptica<br>¡también es imprescindible un filtro solar homologado!</div>
+-      <div style="font-size: 1.13rem; color: var(--ink2); margin-bottom: 0.5em; font-weight: 400;">Apuntar un telescopio
+-        al sol sin filtro específico puede causar ceguera permanente en segundos, incluso antes de que sientas dolor. El
+-        filtro debe colocarse siempre en la parte frontal del tubo, nunca en el ocular.</div>
+-      <div style="font-size: 1rem; color: var(--ink2); font-weight: 400; margin-bottom: 0.7em;">Durante los minutos de
+-        totalidad sí puedes retirar el filtro — pero en cuanto reaparezca el primer destello de sol, vuélvelo a poner de
+-        inmediato.</div>
+-      <div style="text-align: right; font-size: 0.98rem; margin-top: 0.7em;">
+-        <a href="https://www.trioeclipses.es/salud" target="_blank" rel="noopener noreferrer"
+-          style="color: var(--ink2); text-decoration: underline; font-weight: 500;">Cómo proteger tus ojos durante un
+-          eclipse</a>
+-        <span style="color: var(--ink3); font-size: 0.97em;"> (Mº de Ciencia, Innovación y Universidades)</span>
+-      </div>
+-    </div>
+-
+-    <div style="height: 38px;"></div>
+-  </div>
+-
+-  <section class="nw-quote container-main">
+-    <span class="nw-quote-mark">"</span>
+-    <blockquote>España se lleva el gran premio del eclipse total de agosto</div>
+-  </section>
+-
+-  <section class="nw-products" style="padding-top:36px; padding-bottom:32px; text-align:center; border-bottom:none;">
+-    <div style="max-width:720px; margin:0 auto;">
+-      <div style="font-size:1.1rem; font-weight:600; line-height:1.5;">
+-
+-        <p>
+-          A Coruña, Oviedo, León, Bilbao, Zaragoza, Castellón, Valencia, Palma y Burgos estarán en la zona buena, así
+-          que no hay que ir tan lejos para estar en la línea central.
+-        </p>
+-
+-        <span style="font-size:1rem; font-weight:400;">
+-          <p>
+-            Planifica bien el desplazamiento: habrá mucha gente<br>buscando los mejores puntos de visibilidad dentro de esa franja.
+-
+-          </p>
+-
+-          <p>
+-            Más información y trayectoria del eclipse:
+-            <a href="https://www.trioeclipses.es/#2026" target="_blank" rel="noopener noreferrer"
+-              style="color:#0a1a3a; text-decoration:underline;">
+-              https://www.trioeclipses.es/#2026
+-            </a>.
+-          </p>
+-
+-
+-      </div>
+-    </div>
+-  </section>
+-
+-  <div style="max-width:1100px; margin:0 auto; padding:0 40px;">
+-    <section class="nw-profiles" style="padding:44px 40px;">
+-      <div class="nw-section-header">
+-        <div class="nw-section-eyebrow">Hazlo bien · Hazlo seguro</div>
+-        <h2 style="font-size:1.45rem; font-weight:700; color:var(--ink); margin-bottom:1.2rem;">Recomendaciones para
+-          disfrutar el eclipse con seguridad</h2>
+-      </div>
+-      <div class="nw-safety-tips"
+-        style="display:flex; flex-direction:column; gap:1.5rem; max-width:700px; margin:0 auto;">
+-        <div
+-          style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
+-          <strong style="color:var(--ink); font-weight:700;">Las gafas de eclipse no son gafas de sol normales.</strong>
+-          Para que sean seguras deben cumplir la norma ISO 12312-2. Comprueba que la certificación figure en la montura
+-          antes de usarlas. No uses gafas dañadas, rayadas o de más de tres años. Y recuerda: solo son válidas para
+-          mirar el sol directamente — no para conducir ni para ningún otro uso.
+-        </div>
+-        <div
+-          style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
+-          <strong style="color:var(--ink); font-weight:700;">No apuntes la cámara de tu móvil al sol sin
+-            protección.</strong> El sensor puede dañarse, y si usas el visor en lugar de la pantalla, también tus ojos.
+-          Usa un adaptador con filtro solar o dispara "a ciegas" apuntando con cuidado. Durante la totalidad sí puedes
+-          fotografiar libremente.
+-        </div>
+-        <div
+-          style="background:var(--cream); border-radius:1.1rem; box-shadow:0 2px 12px -6px rgba(0,0,0,0.07); border:1.5px solid var(--gold); padding:1.3rem 1.4rem; font-size:1.13rem; color:var(--ink2);">
+-          <strong style="color:var(--ink); font-weight:700;">El eclipse tendrá lugar al atardecer
+-            (≈20:30–21:30h).</strong> Si vas a un lugar abierto o a las afueras para verlo mejor, ten en cuenta que nada
+-          más terminar la totalidad caerá la noche rápidamente. Lleva linterna, ropa de abrigo (agosto en la montaña
+-          refresca) y comparte tu ubicación con alguien si vas a un sitio poco transitado.
+-        </div>
+-      </div>
+-  </div>
+-
+-  </div>
+-
+-  <footer
+-    style="background: #1C1917; color: #fdffea; padding: 48px 0 32px 0; margin-top: 48px; border-top: 1px solid #eaeaea;">
+-    <div style="max-width:1100px; margin:0 auto; padding:0 24px; text-align:center;">
+-      <p style="font-size:13px; line-height:1.7; color:#fdffea; opacity:0.9; margin-bottom:18px;">
+-        Los enlaces van a productos de Amazon y son de afiliado. Si compras a través de ellos, nos llevamos una pequeña
+-        comisión; tú pagas lo mismo de siempre.
+-      </p>
+-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-bottom:18px;">
+-        <a href="/aviso-legal" target="_top" style="color:#fdffea; text-decoration:none; font-size:13px;">Aviso legal</a>
+-        <a href="/politica-privacidad" target="_top" style="color:#fdffea; text-decoration:none; font-size:13px;">Política de
+-          privacidad</a>
+-        <a href="/politica-cookies" target="_top" style="color:#fdffea; text-decoration:none; font-size:13px;">Política de cookies</a>
+-      </div>
+-      <div style="padding-top:12px; border-top:1px solid #fdffea;">
+-        <p
+-          style="font-size:13px; font-weight:900; text-transform:uppercase; letter-spacing:0.12em; color:#fdffea; margin:0;">
+-          © 2026 Skaldcraft</p>
+-      </div>
+-    </div>
+-  </footer>
+-
+-  <script>
+-    // Carrusel automático eclipse - bucle infinito real
+-    let carouselIndex = 0;
+-    const carouselImgs = 6;
+-    const carouselTrack = document.getElementById('eclipse-carousel-track');
+-    let carouselInterval;
+-    const imgWidth = 320;
+-    const imgGap = 19.2; // 1.2rem aprox
+-    const totalImgs = carouselImgs * 2; // 12
+-    function moveCarousel() {
+-      if (!carouselTrack) return;
+-      carouselIndex++;
+-      // Cuando llegamos al inicio de la segunda tanda (img 6), reposicionamos instantáneamente al inicio
+-      if (carouselIndex === carouselImgs) {
+-        // animar hasta la imagen 6 (la primera duplicada)
+-        const offset = -(carouselIndex * (imgWidth + imgGap));
+-        carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+-        carouselTrack.style.transform = `translateX(${offset}px)`;
+-        // tras la animación, saltar instantáneamente al inicio
+-        setTimeout(() => {
+-          carouselTrack.style.transition = 'none';
+-          carouselIndex = 0;
+-          carouselTrack.style.transform = `translateX(0px)`;
+-          // Forzar reflow para que el siguiente transition funcione
+-          void carouselTrack.offsetWidth;
+-          carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+-        }, 700);
+-        return;
+-      }
+-      const offset = -(carouselIndex * (imgWidth + imgGap));
+-      carouselTrack.style.transition = 'transform 0.7s cubic-bezier(.4,1.6,.6,1)';
+-      carouselTrack.style.transform = `translateX(${offset}px)`;
+-    }
+-    function startCarousel() {
+-      if (!carouselTrack) return;
+-      carouselInterval = setInterval(moveCarousel, 2600);
+-    }
+-    function stopCarousel() {
+-      clearInterval(carouselInterval);
+-    }
+-    if (carouselTrack) {
+-      startCarousel();
+-    }
+-    function filterProds(cat, btn) {
+-      document.querySelectorAll('.nw-prod-tab').forEach(t => t.classList.remove('active'));
+-      btn.classList.add('active');
+-      document.querySelectorAll('.nw-prod-card').forEach(c => {
+-        // Si hay varias categorías en data-cat, separar solo por coma
+-        const cats = (c.dataset.cat || '').split(',').map(s => s.trim());
+-        if (cat === 'todos' || cats.includes(cat)) {
+-          c.classList.add('visible');
+-        } else {
+-          c.classList.remove('visible');
+-        }
+-      });
+-    }
+-
+-    function captureEmail() {
+-      var val = document.getElementById('nw-email').value;
+-      var msg = document.getElementById('nw-capture-msg');
+-      if (val && val.includes('@')) {
+-        msg.textContent = 'Apuntado. El próximo eclipse que merezca la pena, tú serás el primero en saberlo.';
+-        msg.style.color = '#B8A88A';
+-      } else {
+-        msg.textContent = 'Introduce un correo válido.';
+-      }
+-    }
+-
+-    function updateCountdown() {
+-      var target = new Date('2026-08-12T18:30:00+02:00');
+-      var now = new Date();
+-      var diff = target - now;
+-      if (diff <= 0) {
+-        document.getElementById('cd-d').textContent = '0';
+-        document.getElementById('cd-h').textContent = '0';
+-        document.getElementById('cd-m').textContent = '0';
+-        document.getElementById('cd-s').textContent = '0';
+-        document.getElementById('nw-shipping-note').textContent = 'El eclipse ha comenzado. ¡A mirar al cielo!';
+-        return;
+-      }
+-      var d = Math.floor(diff / 86400000);
+-      var h = Math.floor((diff % 86400000) / 3600000);
+-      var m = Math.floor((diff % 3600000) / 60000);
+-      var s = Math.floor((diff % 60000) / 1000);
+-      document.getElementById('cd-d').textContent = d;
+-      document.getElementById('cd-h').textContent = h;
+-      document.getElementById('cd-m').textContent = m;
+-      document.getElementById('cd-s').textContent = s;
+-      if (d <= 7) {
+-        document.getElementById('nw-shipping-note').textContent = 'Últimos días con entrega garantizada antes del eclipse.';
+-        document.getElementById('nw-shipping-note').style.color = '#B8A88A';
+-      }
+-    }
+-    updateCountdown();
+-    setInterval(updateCountdown, 1000);
+-    // ...existing code...
+-  </script>
+-
+-  <style>
+-    .nw-context {
+-      padding: 32px 40px;
+-      border-bottom: 0.5px solid var(--taupe);
+-      display: grid;
+-      grid-template-columns: 1fr 1fr;
+-      gap: 40px;
+-      align-items: center;
+-    }
+-
+-    .nw-context-text h2 {
+-      font-size: 22px;
+-      font-weight: 400;
+-      line-height: 1.3;
+-      margin-bottom: 14px;
+-      color: var(--ink);
+-    }
+-
+-    .nw-context-text h2 em {
+-      font-style: italic;
+-      color: var(--ink2);
+-    }
+-
+-    .nw-context-text p {
+-      font-size: 14px;
+-      color: var(--ink2);
+-      line-height: 1.8;
+-      font-family: Georgia, serif;
+-      font-weight: 400;
+-    }
+-
+-    .nw-context-facts {
+-      display: flex;
+-      flex-direction: column;
+-      gap: 14px;
+-    }
+-
+-    .nw-fact {
+-      display: flex;
+-      align-items: flex-start;
+-      gap: 12px;
+-      padding-bottom: 14px;
+-      border-bottom: 0.5px solid var(--taupe);
+-    }
+-
+-    .nw-fact:last-child {
+-      border-bottom: none;
+-      padding-bottom: 0;
+-    }
+-
+-    .nw-fact-num {
+-      font-size: 22px;
+-      font-weight: 400;
+-      color: var(--gold);
+-      line-height: 1;
+-      min-width: 32px;
+-    }
+-
+-    .nw-fact-text {
+-      font-size: 14px;
+-      color: var(--ink2);
+-      line-height: 1.6;
+-    }
+-
+-    .nw-fact-text strong {
+-      display: block;
+-      font-size: 13px;
+-      color: var(--ink);
+-      font-weight: 500;
+-      margin-bottom: 2px;
+-    }
+-
+-    .nw-fact-cards {
+-      display: flex;
+-      flex-direction: column;
+-      gap: 0;
+-    }
+-
+-    .nw-fact-card {
+-      display: grid;
+-      grid-template-columns: 60px 1fr;
+-      align-items: start;
+-      gap: 20px;
+-      padding: 24px 0;
+-      border-bottom: 0.5px solid var(--taupe);
+-    }
+-
+-    .nw-fact-card:last-child {
+-      border-bottom: none;
+-      padding-bottom: 0;
+-    }
+-
+-    .nw-fact-card-num {
+-      font-size: 3.2rem;
+-      font-weight: 400;
+-      color: var(--gold);
+-      line-height: 1;
+-      flex-shrink: 0;
+-      min-width: 48px;
+-    }
+-
+-    .nw-fact-card-text {
+-      font-size: 15px;
+-      color: var(--ink2);
+-      line-height: 1.7;
+-      font-weight: 600;
+-    }
+-
+-    .nw-fact-card-text strong {
+-      display: block;
+-      font-size: 1.15rem;
+-      color: var(--ink);
+-      font-weight: 600;
+-      margin-bottom: 8px;
+-      letter-spacing: -0.01em;
+-    }
+-
+-    .nw-fact-highlight {
+-      font-size: 1.05rem;
+-      color: var(--ink);
+-      font-weight: 600;
+-      margin-bottom: 6px;
+-      letter-spacing: -0.01em;
+-    }
+-
+-    .nw-fact-detail {
+-      font-size: 15px;
+-      color: var(--ink2);
+-      line-height: 1.7;
+-      font-weight: 600;
+-    }
+-
+-    .nw-products {
+-      padding: 32px 40px;
+-      border-bottom: 0.5px solid var(--taupe);
+-    }
+-
+-    .nw-section-header {
+-      margin-bottom: 20px;
+-    }
+-
+-    .nw-section-eyebrow {
+-      font-size: 10px;
+-      letter-spacing: 0.15em;
+-      text-transform: uppercase;
+-      color: var(--ink3);
+-      margin-bottom: 8px;
+-    }
+-
+-    .nw-section-header h2 {
+-      font-size: 20px;
+-      font-weight: 400;
+-      color: var(--ink);
+-      line-height: 1.3;
+-    }
+-
+-    .nw-section-header h2 em {
+-      font-style: italic;
+-    }
+-
+-    .nw-prod-tabs {
+-      display: flex;
+-      gap: 0;
+-      margin-bottom: 32px;
+-      border-bottom: 2.5px solid var(--gold);
+-      background: var(--sand);
+-      border-radius: 1.2rem 1.2rem 0 0;
+-      box-shadow: 0 2px 12px -6px rgba(0,0,0,0.06);
+-      padding: 0.5rem 0.5rem 0 0.5rem;
+-      justify-content: center;
+-    }
+-
+-    .nw-prod-tab {
+-      font-size: 1.18rem;
+-      font-weight: 700;
+-      letter-spacing: 0.11em;
+-      text-transform: lowercase;
+-      padding: 14px 32px 12px 32px;
+-      cursor: pointer;
+-      color: var(--night);
+-      border-bottom: 3.5px solid transparent;
+-      margin-bottom: -2.5px;
+-      background: none;
+-      border-top: none;
+-      border-left: none;
+-      border-right: none;
+-      font-family: 'Outfit', Georgia, serif;
+-      border-radius: 1.2rem 1.2rem 0 0;
+-      transition: color 0.18s, background 0.18s, border-bottom-color 0.18s;
+-      background: none;
+-      outline: none;
+-    }
+-
+-    .nw-prod-tab.active {
+-      color: var(--gold);
+-      border-bottom-color: var(--gold);
+-      background: var(--cream);
+-      box-shadow: 0 2px 12px -6px rgba(0,0,0,0.07);
+-      z-index: 1;
+-    }
+-    .nw-prod-tab:hover:not(.active) {
+-      color: var(--gold);
+-      background: var(--cream);
+-      border-bottom-color: var(--taupe);
+-    }
+-
+-    .nw-prod-grid {
+-      display: grid;
+-      grid-template-columns: repeat(3, 1fr);
+-      gap: 16px;
+-    }
+-
+-    .nw-prod-card {
+-      background: var(--cream);
+-      border: 1.5px solid var(--taupe);
+-      border-radius: 1.1rem;
+-      box-shadow: 0 4px 18px -8px rgba(0, 0, 0, 0.07);
+-      display: none;
+-      flex-direction: column;
+-      overflow: hidden;
+-      transition: border-color 0.15s, box-shadow 0.18s;
+-      padding: 0;
+-      height: 100%;
+-      min-height: 410px;
+-      max-height: 480px;
+-    }
+-
+-    .nw-prod-card.visible {
+-      display: flex;
+-    }
+-
+-    .nw-prod-card:hover {
+-      border-color: var(--gold);
+-      box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.13);
+-    }
+-
+-    .nw-prod-img {
+-      aspect-ratio: 1/1;
+-      width: 100%;
+-      background: var(--sand);
+-      display: flex;
+-      align-items: center;
+-      justify-content: center;
+-      overflow: hidden;
+-    }
+-
+-    .nw-prod-img img,
+-    .nw-prod-img svg {
+-      width: 100%;
+-      height: 100%;
+-      object-fit: cover;
+-      border-radius: 0;
+-      max-width: none;
+-      max-height: none;
+-      opacity: 1;
+-    }
+-
+-    .nw-prod-info {
+-      padding: 22px 18px 18px 18px;
+-      display: flex;
+-      flex-direction: column;
+-      align-items: flex-start;
+-    }
+-
+-    .nw-prod-tag {
+-      font-size: 15px;
+-      letter-spacing: 0.13em;
+-      text-transform: uppercase;
+-      color: var(--gold);
+-      margin-bottom: 10px;
+-      font-weight: 700;
+-    }
+-
+-    .nw-prod-name {
+-      font-size: 22px;
+-      color: var(--ink);
+-      line-height: 1.3;
+-      margin-bottom: 12px;
+-      font-weight: 700;
+-    }
+-
+-    .nw-prod-price {
+-      font-size: 18px;
+-      color: var(--ink2);
+-      font-family: Georgia, serif;
+-      margin-bottom: 18px;
+-      font-weight: 500;
+-    }
+-
+-    .nw-prod-add {
+-      display: block;
+-      width: 100%;
+-      text-align: center;
+-      font-size: 17px;
+-      letter-spacing: 0.09em;
+-      text-transform: lowercase;
+-      color: var(--ink);
+-      border-top: 1px solid var(--taupe);
+-      padding: 16px 0 14px 0;
+-      background: none;
+-      font-family: Georgia, serif;
+-      font-weight: 700;
+-      border-radius: 0 0 1.1rem 1.1rem;
+-      transition: background 0.12s, color 0.12s;
+-      cursor: pointer;
+-    }
+-
+-    .nw-prod-add:hover {
+-      background: var(--sand);
+-      color: var(--gold);
+-    }
+-
+-    .nw-quote {
+-      background: var(--midnight);
+-      padding: 52px 60px;
+-      text-align: center;
+-      border-bottom: 0.5px solid #2A2840;
+-    }
+-
+-    .nw-quote-mark {
+-      font-size: 48px;
+-      color: var(--gold);
+-      opacity: 0.4;
+-      line-height: 1;
+-      font-family: Georgia, serif;
+-      margin-bottom: -8px;
+-      display: block;
+-    }
+-
+-    .nw-quote blockquote {
+-      font-family: 'Outfit', Georgia, serif;
+-      font-size: 21px;
+-      font-style: italic;
+-      font-weight: 500;
+-      color: #EDE8DC;
+-      line-height: 1.6;
+-      max-width: 720px;
+-      margin: 0 auto 20px;
+-    }
+-
+-    .nw-quote-attr {
+-      font-size: 11px;
+-      color: var(--gold);
+-      letter-spacing: 0.1em;
+-      text-transform: lowercase;
+-    }
+-
+-    .nw-profiles {
+-      padding: 44px 40px;
+-      border-bottom: 0.5px solid var(--taupe);
+-    }
+-
+-    .nw-profile-grid {
+-      display: grid;
+-      grid-template-columns: repeat(3, 1fr);
+-      gap: 16px;
+-      margin-top: 24px;
+-    }
+-
+-    .nw-profile {
+-      border: 0.5px solid var(--taupe);
+-      padding: 20px 16px;
+-      text-align: center;
+-      cursor: pointer;
+-      transition: border-color 0.15s;
+-    }
+-
+-    .nw-profile:hover {
+-      border-color: var(--gold);
+-    }
+-
+-    .nw-profile-icon {
+-      width: 40px;
+-      height: 40px;
+-      border-radius: 50%;
+-      background: var(--sand);
+-      margin: 0 auto 12px;
+-      display: flex;
+-      align-items: center;
+-      justify-content: center;
+-    }
+-
+-    .nw-profile-icon svg {
+-      width: 18px;
+-      height: 18px;
+-      opacity: 0.5;
+-    }
+-
+-    .nw-profile-name {
+-      font-size: 13px;
+-      font-weight: 500;
+-      color: var(--ink);
+-      margin-bottom: 4px;
+-    }
+-
+-    .nw-profile-desc {
+-      font-size: 11px;
+-      color: var(--ink3);
+-      line-height: 1.5;
+-    }
+-
+-    .nw-profile-cta {
+-      margin-top: 12px;
+-      font-size: 11px;
+-      color: var(--gold);
+-      letter-spacing: 0.06em;
+-      text-decoration: underline;
+-      text-underline-offset: 2px;
+-      cursor: pointer;
+-      background: none;
+-      border: none;
+-      font-family: Georgia, serif;
+-    }
+-
+-    .nw-capture {
+-      background: var(--sand);
+-      padding: 48px 40px;
+-      text-align: center;
+-      border-bottom: 0.5px solid var(--taupe);
+-    }
+-
+-    .nw-capture h2 {
+-      font-size: 22px;
+-      font-weight: 400;
+-      line-height: 1.3;
+-      margin-bottom: 10px;
+-    }
+-
+-    .nw-capture h2 em {
+-      font-style: italic;
+-    }
+-
+-    .nw-capture p {
+-      font-size: 13px;
+-      color: var(--ink2);
+-      font-family: Georgia, serif;
+-      margin-bottom: 24px;
+-      line-height: 1.7;
+-    }
+-
+-    .nw-email-row {
+-      display: flex;
+-      gap: 0;
+-      max-width: 380px;
+-      margin: 0 auto;
+-      border: 0.5px solid var(--taupe);
+-    }
+-
+-    .nw-email-row input {
+-      flex: 1;
+-      padding: 12px 16px;
+-      font-size: 13px;
+-      font-family: Georgia, serif;
+-      color: var(--ink);
+-      background: var(--cream);
+-      border: none;
+-      outline: none;
+-    }
+-
+-    .nw-email-row input::placeholder {
+-      color: var(--taupe);
+-    }
+-
+-    .nw-email-row button {
+-      padding: 12px 20px;
+-      background: var(--ink);
+-      color: var(--cream);
+-      font-size: 11px;
+-      letter-spacing: 0.1em;
+-      text-transform: lowercase;
+-      border: none;
+-      cursor: pointer;
+-      font-family: Georgia, serif;
+-      white-space: nowrap;
+-      transition: opacity 0.12s;
+-    }
+-
+-    .nw-email-row button:hover {
+-      opacity: 0.85;
+-    }
+-
+-    .nw-capture-note {
+-      margin-top: 12px;
+-      font-size: 11px;
+-      color: var(--ink3);
+-      font-style: italic;
+-    }
+-
+-    @media (max-width: 768px) {
+-      .nw-prod-tab {
+-        font-size: 11px;
+-        padding: 6px 10px;
+-        white-space: nowrap;
+-      }
+-
+-      .nw-prod-grid {
+-        grid-template-columns: repeat(2, 1fr);
+-        gap: 10px;
+-      }
+-    }
+-  </style>
+-
+-</body>
+-
+-</html>
+diff --git a/start_dev.ps1 b/start_dev.ps1
+deleted file mode 100644
+index 36d51ad..0000000
+--- a/start_dev.ps1
++++ /dev/null
+@@ -1,39 +0,0 @@
+-# start_dev.ps1
+-<#
+-.SYNOPSIS
+-    Limpia la carpeta node_modules y reinstala dependencias para asegurar un entorno fresco.
+-.DESCRIPTION
+-    Ejecuta una limpieza completa del proyecto (eliminar módulos y lock files) 
+-    y luego ejecuta 'npm install' seguido de 'npm run dev'.
+-.NOTES
+-    Requiere estar ejecutado en la raíz del proyecto (C:\Proyectos\NoWorries).
+-#>
+-
+-Write-Host "================================================" -ForegroundColor Yellow
+-Write-Host "   Iniciando Limpieza y Reinstalación de Dependencias" -ForegroundColor Yellow
+-Write-Host "================================================" -ForegroundColor Yellow
+-
+-# 1. Limpieza: Elimina node_modules y package-lock.json (usa el parámetro -Force para simular rm -rf)
+-Remove-Item -Path node_modules -Recurse -Force -ErrorAction SilentlyContinue
+-Remove-Item -Path package-lock.json -Force -ErrorAction SilentlyContinue
+-
+-Write-Host "✅ Directorios de módulos y archivos lock eliminados." -ForegroundColor Green
+-
+-# 2. Reinstalación (El paso más importante)
+-Write-Host "`n[PASO 2/2] Ejecutando 'npm install'..." -ForegroundColor Cyan
+-& npm install
+-
+-if ($LASTEXITCODE -eq 0) {
+-    Write-Host "✅ Dependencias instaladas exitosamente." -ForegroundColor Green
+-} else {
+-    Write-Host "❌ ERROR: Falló la instalación de dependencias. Revisa el output anterior." -ForegroundColor Red
+-    exit 1
+-}
+-
+-# 3. Arranque del servidor
+-Write-Host "`n================================================" -ForegroundColor Yellow
+-Write-Host "   Iniciando Servidor de Desarrollo" -ForegroundColor Yellow
+-Write-Host "================================================" -ForegroundColor Yellow
+-
+-npm run dev
+-```
+\ No newline at end of file
+-- 
+2.43.0
+
+
+From 9f49e179bc353cd7be6aa883471f70be1f3779a4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 11:46:52 +0000
+Subject: [PATCH 2/2] fix(copy:apply): allow first draft on new EN gifts
+ without --force
+
+---
+ tools/copy-apply.mjs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tools/copy-apply.mjs b/tools/copy-apply.mjs
+index 79a2660..58e93cc 100644
+--- a/tools/copy-apply.mjs
++++ b/tools/copy-apply.mjs
+@@ -55,7 +55,8 @@ if (index < 0) {
+ }
+ 
+ const gift = catalog[index];
+-if (gift.copy_source === 'manual' && !force) {
++// Un alta EN nace como 'manual' y sin texto: solo se protege el copy que ya existe.
++if (gift.copy_source === 'manual' && (gift.justification || gift.why_it_works) && !force) {
+   console.error(`[copy:apply] ${key} tiene copy manual protegido; pasa --force si quieres sustituirlo.`);
+   process.exit(1);
+ }
+-- 
+2.43.0
+

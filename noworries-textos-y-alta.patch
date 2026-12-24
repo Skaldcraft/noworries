@@ -1,0 +1,2367 @@
+From 1bf2ff6afefb2e8a7f83a664a35b7bf9d4efe13e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 11:50:43 +0000
+Subject: [PATCH 1/2] fix(content): replace 102 ES texts that leaked internal
+ notes with neutral claim-free copy
+
+---
+ src/data/gifts.json | 714 +++++++++++++++++++++++++-------------------
+ 1 file changed, 408 insertions(+), 306 deletions(-)
+
+diff --git a/src/data/gifts.json b/src/data/gifts.json
+index d99d85c..7bd5530 100644
+--- a/src/data/gifts.json
++++ b/src/data/gifts.json
+@@ -216,8 +216,8 @@
+     "price_range": "under15",
+     "asin": "B0GSGKV1HC",
+     "product_name": "Maceta de ganchillo con corazón para mamá",
+-    "justification": "Maceta de ganchillo con corazón para mamá encaja con mamá porque descanso y regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de comodidad y bienestar diario sin añadir ruido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Maceta de ganchillo con corazón para mamá funciona porque tiene autocuidado y encaja en contextos reales de mamá. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos..",
++    "justification": "Forma parte de nuestra selección «Para mamá», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GSGKV1HC/?tag=skaldcraft-21",
+     "image": "/images/corazon-ganchillo.webp",
+@@ -251,7 +251,8 @@
+       "detalle",
+       "hogar"
+     ],
+-    "concept_key": "crochet-heart-planter"
++    "concept_key": "crochet-heart-planter",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-mom-under15-set-12",
+@@ -307,8 +308,8 @@
+     "price_range": "15-35",
+     "asin": "B0DRG9L1L9",
+     "product_name": "Collar personalizado con nombre y piedra de nacimiento",
+-    "justification": "Collar personalizado con nombre y piedra de nacimiento funciona bien para mamá porque descanso y un uso real se combinan sin complicaciones. La propuesta prioriza regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos. y evita complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Collar personalizado con nombre y piedra de nacimiento funciona porque tiene autocuidado y encaja en contextos reales de mamá. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos..",
++    "justification": "Lo encontrarás en «Para mamá», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DRG9L1L9/?tag=skaldcraft-21",
+     "image": "/images/colgante-personalizado.webp",
+@@ -341,7 +342,8 @@
+       "celebracion",
+       "romance"
+     ],
+-    "concept_key": "colgante-personalizado"
++    "concept_key": "colgante-personalizado",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-mom-15-35-juego-joyas",
+@@ -351,8 +353,8 @@
+     "price_range": "15-35",
+     "asin": "9549734609",
+     "product_name": "Juego de joyas con cristales brillantes",
+-    "justification": "Juego de joyas con cristales brillantes tiene sentido para mamá para su rutina de casa, descanso o autocuidado y se apoya en descanso como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de comodidad y bienestar diario sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Juego de joyas con cristales brillantes funciona porque tiene autocuidado y encaja en contextos reales de mamá. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para mamá». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/9549734609/?tag=skaldcraft-21",
+     "image": "/images/juego-joyas.webp",
+@@ -386,7 +388,8 @@
+       "celebracion",
+       "romance"
+     ],
+-    "concept_key": "juego-joyas"
++    "concept_key": "juego-joyas",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-mom-15-35-kit-spa",
+@@ -396,8 +399,8 @@
+     "price_range": "15-35",
+     "asin": "B0GN9947VP",
+     "product_name": "Kit de spa relajante para descanso en casa",
+-    "justification": "Kit de spa relajante para descanso en casa funciona bien para mamá porque descanso y un uso real se combinan sin complicaciones. Aporta una mejora tangible en comodidad y bienestar diario porque se mueve en el terreno de autocuidado y descanso. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Kit de spa relajante para descanso en casa funciona porque refleja la lógica del perfil mamá: autocuidado y regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos.. No depende del efecto novedad: la experiencia gana fuerza por su contexto, su sencillez y la sensación de que vale la pena repetirla.",
++    "justification": "Forma parte de nuestra selección «Para mamá», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GN9947VP/?tag=skaldcraft-21",
+     "image": "/images/kit-de-spa.webp",
+@@ -429,7 +432,8 @@
+       "bienestar",
+       "descanso"
+     ],
+-    "concept_key": "kit-spa"
++    "concept_key": "kit-spa",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-mom-15-35-portavelas-madera",
+@@ -439,8 +443,8 @@
+     "price_range": "15-35",
+     "asin": "B0C58VNLDY",
+     "product_name": "Portavelas de madera con mensaje para mamá",
+-    "justification": "Portavelas de madera con mensaje para mamá encaja con mamá porque autocuidado y regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de comodidad y bienestar diario sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Portavelas de madera con mensaje para mamá funciona porque tiene descanso y encaja en contextos reales de mamá. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos..",
++    "justification": "Lo encontrarás en «Para mamá», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0C58VNLDY/?tag=skaldcraft-21",
+     "image": "/images/portavelas-madera.webp",
+@@ -473,7 +477,8 @@
+       "detalle",
+       "hogar"
+     ],
+-    "concept_key": "portavelas-madera"
++    "concept_key": "portavelas-madera",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-mom-15-35-vela-aromatica-joya",
+@@ -565,8 +570,8 @@
+     "price_range": "35-70",
+     "asin": "B0BZHKD7M6",
+     "product_name": "Manta reversible cálida para sofá y descanso",
+-    "justification": "Manta reversible cálida para sofá y descanso encaja con mamá porque descanso y regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos. son la clave de su valor práctico. En este caso, la marca Manta suma confianza por calidad y consistencia. Aporta una mejora tangible en comodidad y bienestar diario porque se mueve en el terreno de autocuidado y descanso. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Manta reversible cálida para sofá y descanso funciona porque tiene autocuidado y encaja en contextos reales de mamá. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para ella, no para la casa. bienestar personal, descanso o capricho. evitar delantales o utensilios domésticos..",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para mamá». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0BZHKD7M6/?tag=skaldcraft-21",
+     "image": "/images/manta-sherpa.webp",
+@@ -601,7 +606,8 @@
+       "hogar",
+       "descanso"
+     ],
+-    "concept_key": "manta-bedsure"
++    "concept_key": "manta-bedsure",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-mom-35-70-pulsera-viceroy",
+@@ -942,8 +948,8 @@
+     "price_range": "70-150",
+     "asin": "B07DVK4MFQ",
+     "product_name": "Caja regalo de conduccion extrema para dos",
+-    "justification": "Caja regalo de conduccion extrema para dos tiene sentido para papá para trabajo, ocio o uso diario y se apoya en cotidiano como ventaja clara. En este caso, la marca Caja suma confianza por calidad y consistencia. La propuesta prioriza upgrade en algo que usa a diario o ligado a afición. calidad en lo cotidiano. evitar corbatas, colonia o herramientas mediocres. y evita complejidad innecesaria. Es una opción de tramo alto con impacto real en el uso.",
+-    "why_it_works": "Caja regalo de conduccion extrema para dos funciona porque refleja la lógica del perfil papá: calidad premium y upgrade en algo que usa a diario o ligado a afición. calidad en lo cotidiano. evitar corbatas, colonia o herramientas mediocres.. No depende del efecto novedad: la experiencia gana fuerza por su contexto, su sencillez y la sensación de que vale la pena repetirla.",
++    "justification": "Forma parte de nuestra selección «Para papá», en el tramo de 70 a 150 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07DVK4MFQ/?tag=skaldcraft-21",
+     "image": "/images/conduccion-extrema.webp",
+@@ -978,7 +984,8 @@
+       "escapada",
+       "aventura"
+     ],
+-    "concept_key": "caja-regalo-70-150"
++    "concept_key": "caja-regalo-70-150",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-dad-70-150-cartera-bellroy",
+@@ -988,8 +995,8 @@
+     "price_range": "70-150",
+     "asin": "B0973Z7YDS",
+     "product_name": "Cartera compacta y elegante para uso diario",
+-    "justification": "Cartera compacta y elegante para uso diario funciona bien para papá porque cotidiano y un uso real se combinan sin complicaciones. En este caso, la marca Cartera suma confianza por calidad y consistencia. Su punto fuerte es que responde a una necesidad concreta de practicidad y continuidad sin añadir ruido. Es una opción de tramo alto con impacto real en el uso.",
+-    "why_it_works": "Cartera compacta y elegante para uso diario funciona porque tiene calidad premium y encaja en contextos reales de papá. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de upgrade en algo que usa a diario o ligado a afición. calidad en lo cotidiano. evitar corbatas, colonia o herramientas mediocres..",
++    "justification": "Lo encontrarás en «Para papá», entre las ideas de 70 a 150 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0973Z7YDS/?tag=skaldcraft-21",
+     "image": "/images/bellroy-hide-&-seek.webp",
+@@ -1024,7 +1031,8 @@
+       "practico",
+       "trabajo"
+     ],
+-    "concept_key": "cartera-bellroy"
++    "concept_key": "cartera-bellroy",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-best-friend-under15-fundas-cerveza",
+@@ -1034,8 +1042,8 @@
+     "price_range": "under15",
+     "asin": "B0D8L7CRVK",
+     "product_name": "Pack de 12 fundas de neopreno para latas con frases cerveceras",
+-    "justification": "Pack de 12 fundas de neopreno para latas con frases cerveceras tiene sentido para tu mejor amigo/a para su rutina concreta y se apoya en humor como ventaja clara. La propuesta prioriza regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. y evita complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Pack de 12 fundas de neopreno para latas con frases cerveceras funciona porque tiene personalidad y encaja en contextos reales de tu mejor amigo/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'..",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para tu mejor amigo/a». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D8L7CRVK/?tag=skaldcraft-21",
+     "image": "/images/fundas-cerveza.webp",
+@@ -1076,7 +1084,8 @@
+       "verbena",
+       "fiesta"
+     ],
+-    "concept_key": "fundas-cerveza"
++    "concept_key": "fundas-cerveza",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-best-friend-15-35-encendedor-zippo",
+@@ -1086,8 +1095,8 @@
+     "price_range": "15-35",
+     "asin": "B0764N3B64",
+     "product_name": "Encendedor Zippo a prueba de viento — modelo Ace of Spades",
+-    "justification": "Encendedor Zippo a prueba de viento — modelo Ace of Spades encaja con tu mejor amigo/a porque personalidad y regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. son la clave de su valor práctico. La propuesta prioriza regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Encendedor Zippo a prueba de viento — modelo Ace of Spades funciona porque refleja la lógica del perfil tu mejor amigo/a: humor y regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'.. No depende del efecto novedad: la experiencia gana fuerza por su contexto, su sencillez y la sensación de que vale la pena repetirla.",
++    "justification": "Forma parte de nuestra selección «Para tu mejor amigo/a», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0764N3B64/?tag=skaldcraft-21",
+     "image": "/images/encendedor-prueba-viento.webp",
+@@ -1130,7 +1139,8 @@
+       "verbena",
+       "noche-magica"
+     ],
+-    "concept_key": "encendedor-zippo"
++    "concept_key": "encendedor-zippo",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-best-friend-35-70-juego-escape-cluebox",
+@@ -1140,8 +1150,8 @@
+     "price_range": "35-70",
+     "asin": "B09296GQ55",
+     "product_name": "Juego de escape room en caja | Cluebox",
+-    "justification": "Juego de escape room en caja encaja con tu mejor amigo/a porque personalidad y regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. son la clave de su valor práctico. La marca Juego aporta un punto extra de fiabilidad en este tipo de producto. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Juego de escape room en caja funciona porque refleja la lógica del perfil tu mejor amigo/a: humor y regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'.. No depende del efecto novedad: la experiencia gana fuerza por su contexto, su sencillez y la sensación de que vale la pena repetirla.",
++    "justification": "Lo encontrarás en «Para tu mejor amigo/a», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B09296GQ55/?tag=skaldcraft-21",
+     "image": "/images/cluebox.webp",
+@@ -1181,7 +1191,8 @@
+       "sorpresa",
+       "compartir"
+     ],
+-    "concept_key": "juego-escape-cluebox"
++    "concept_key": "juego-escape-cluebox",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-best-friend-35-70-set-tablas",
+@@ -1191,8 +1202,8 @@
+     "price_range": "35-70",
+     "asin": "B0D7HPG1M2",
+     "product_name": "Set tablas de bambú - receta para mejor amigo/a",
+-    "justification": "Set tablas de bambú funciona bien para tu mejor amigo/a porque humor y un uso real se combinan sin complicaciones. En este caso, la marca Set suma confianza por calidad y consistencia. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Set tablas de bambú ataca un problema concreto de tu mejor amigo/a mediante personalidad y un uso práctico. regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para tu mejor amigo/a». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D7HPG1M2/?tag=skaldcraft-21",
+     "image": "/images/tabla-cortar.webp",
+@@ -1227,7 +1238,8 @@
+       "detalle",
+       "cocina"
+     ],
+-    "concept_key": "set-tablas"
++    "concept_key": "set-tablas",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-best-friend-70-150-brasero-exterior",
+@@ -1237,8 +1249,8 @@
+     "price_range": "70-150",
+     "asin": "B08MWPBDZ9",
+     "product_name": "Brasero exterior para noches al aire libre",
+-    "justification": "Brasero exterior para noches al aire libre funciona bien para tu mejor amigo/a porque personalidad y un uso real se combinan sin complicaciones. La marca Brasero aporta un punto extra de fiabilidad en este tipo de producto. La propuesta prioriza regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. y evita complejidad innecesaria. Aporta un salto claro en experiencia y acabados.",
+-    "why_it_works": "Brasero exterior para noches al aire libre funciona porque tiene humor y encaja en contextos reales de tu mejor amigo/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'..",
++    "justification": "Forma parte de nuestra selección «Para tu mejor amigo/a», en el tramo de 70 a 150 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B08MWPBDZ9/?tag=skaldcraft-21",
+     "image": "/images/brasero-exterior.webp",
+@@ -1280,7 +1292,8 @@
+       "noche-magica",
+       "fiesta"
+     ],
+-    "concept_key": "brasero-exterior"
++    "concept_key": "brasero-exterior",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-under15-calentador-manos",
+@@ -1290,8 +1303,8 @@
+     "price_range": "under15",
+     "asin": "B0FLK3K9HJ",
+     "product_name": "Calentador de manos compacto para invierno",
+-    "justification": "Calentador de manos compacto para invierno encaja con abuelos porque bienestar y personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles). son la clave de su valor práctico. La propuesta prioriza personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles). y evita complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Calentador de manos compacto para invierno funciona porque tiene confort y encaja en contextos reales de abuelos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles)..",
++    "justification": "Lo encontrarás en «Para abuelos», entre las ideas de menos de 15 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FLK3K9HJ/?tag=skaldcraft-21",
+     "image": "/images/calentador-manos.webp",
+@@ -1328,7 +1341,8 @@
+       "bienestar",
+       "invierno"
+     ],
+-    "concept_key": "calentador-manos"
++    "concept_key": "calentador-manos",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-15-35-almohadilla-cervical",
+@@ -1338,8 +1352,8 @@
+     "price_range": "15-35",
+     "asin": "B0181UY1U0",
+     "product_name": "Almohadilla eléctrica cervical y hombros con calor terapéutico",
+-    "justification": "Almohadilla eléctrica cervical y hombros con calor terapéutico funciona bien para abuelos porque confort y un uso real se combinan sin complicaciones. La propuesta prioriza personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles). y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Almohadilla eléctrica cervical y hombros con calor terapéutico funciona porque tiene bienestar y encaja en contextos reales de abuelos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles)..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para abuelos». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0181UY1U0/?tag=skaldcraft-21",
+     "image": "/images/almohadilla-terapeutica.webp",
+@@ -1377,7 +1391,8 @@
+       "bienestar",
+       "descanso"
+     ],
+-    "concept_key": "almohadilla-cervical"
++    "concept_key": "almohadilla-cervical",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-15-35-lampara-cuello",
+@@ -1387,8 +1402,8 @@
+     "price_range": "15-35",
+     "asin": "B0BX98DM61",
+     "product_name": "Lámpara de cuello ligera para lectura nocturna",
+-    "justification": "Lámpara de cuello ligera para lectura nocturna funciona bien para abuelos porque bienestar y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de comodidad y autonomía sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Lámpara de cuello ligera para lectura nocturna funciona porque tiene confort y encaja en contextos reales de abuelos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles)..",
++    "justification": "Forma parte de nuestra selección «Para abuelos», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0BX98DM61/?tag=skaldcraft-21",
+     "image": "/images/lampara-cuello.webp",
+@@ -1425,7 +1440,8 @@
+       "hogar",
+       "bricolaje"
+     ],
+-    "concept_key": "lampara-cuello"
++    "concept_key": "lampara-cuello",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-70-150-caja-regalo",
+@@ -1435,8 +1451,8 @@
+     "price_range": "70-150",
+     "asin": "B07Z5M6GP9",
+     "product_name": "Caja regalo escapada rural - Noche + Desayuno y cena para dos",
+-    "justification": "Caja regalo escapada rural funciona bien para abuelos porque bienestar y un uso real se combinan sin complicaciones. En este caso, la marca Caja suma confianza por calidad y consistencia. Su punto fuerte es que responde a una necesidad concreta de comodidad y autonomía sin añadir ruido. Es una opción de tramo alto con impacto real en el uso.",
+-    "why_it_works": "Caja regalo escapada rural funciona porque refleja la lógica del perfil abuelos: confort y personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles).. No depende del efecto novedad: la experiencia gana fuerza por su contexto, su sencillez y la sensación de que vale la pena repetirla.",
++    "justification": "Lo encontrarás en «Para abuelos», entre las ideas de 70 a 150 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07Z5M6GP9/?tag=skaldcraft-21",
+     "image": "/images/escapada-deliciosa.webp",
+@@ -1473,7 +1489,8 @@
+       "descanso",
+       "romance"
+     ],
+-    "concept_key": "caja-regalo-escapada-rural"
++    "concept_key": "caja-regalo-escapada-rural",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-babies-under15-set-muselinas",
+@@ -1483,8 +1500,8 @@
+     "price_range": "under15",
+     "asin": "B0FPXKK5N5",
+     "product_name": "Set de muselinas suaves para bebé y paseo",
+-    "justification": "Set de muselinas suaves para bebé y paseo encaja con bebés y nuevos padres porque práctico y el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. son la clave de su valor práctico. Aporta una mejora tangible en seguridad y practicidad porque se mueve en el terreno de práctico y seguridad. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Set de muselinas suaves para bebé y paseo ataca un problema concreto de bebés y nuevos padres mediante seguridad y un uso práctico. el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para bebés / nuevos papás». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FPXKK5N5/?tag=skaldcraft-21",
+     "image": "/images/muselinas-bebe.webp",
+@@ -1517,7 +1534,8 @@
+       "bebe",
+       "practico"
+     ],
+-    "concept_key": "muslin-set"
++    "concept_key": "muslin-set",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-babies-15-35-sophie-jirafa",
+@@ -1527,8 +1545,8 @@
+     "price_range": "15-35",
+     "asin": "B002YT8DQ8",
+     "product_name": "Sophie la jirafa con sonajeros para bebé",
+-    "justification": "Sophie la jirafa con sonajeros para bebé encaja con bebés y nuevos padres porque seguridad y el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. son la clave de su valor práctico. Aporta una mejora tangible en seguridad y practicidad porque se mueve en el terreno de práctico y seguridad. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Sophie la jirafa con sonajeros para bebé funciona porque tiene práctico y encaja en contextos reales de bebés y nuevos padres. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja..",
++    "justification": "Forma parte de nuestra selección «Para bebés / nuevos papás», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B002YT8DQ8/?tag=skaldcraft-21",
+     "image": "/images/sophie-jirafa.webp",
+@@ -1564,7 +1582,8 @@
+       "bebe",
+       "juego"
+     ],
+-    "concept_key": "sophie-jirafa"
++    "concept_key": "sophie-jirafa",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-newparents-15-35-body-mama-bebe",
+@@ -1574,8 +1593,8 @@
+     "price_range": "15-35",
+     "asin": "B0F3D2D96L",
+     "product_name": "Camiseta y body a juego para mamá y bebé",
+-    "justification": "Camiseta y body a juego para mamá y bebé funciona bien para bebés y nuevos padres porque práctico y un uso real se combinan sin complicaciones. Aporta una mejora tangible en seguridad y practicidad porque se mueve en el terreno de práctico y seguridad. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Camiseta y body a juego para mamá y bebé ataca un problema concreto de bebés y nuevos padres mediante seguridad y un uso práctico. el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Lo encontrarás en «Para bebés / nuevos papás», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0F3D2D96L/?tag=skaldcraft-21",
+     "image": "/images/body-mama-bebe.webp",
+@@ -1615,7 +1634,8 @@
+       "bebe",
+       "familia"
+     ],
+-    "concept_key": "newparents-15-35-body-mama-bebe"
++    "concept_key": "newparents-15-35-body-mama-bebe",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-babies-35-70-gimnasio-actividades",
+@@ -1625,8 +1645,8 @@
+     "price_range": "35-70",
+     "asin": "B0DMR1LB4F",
+     "product_name": "Gimnasio de actividades evolutivo para bebé",
+-    "justification": "Gimnasio de actividades evolutivo para bebé funciona bien para bebés y nuevos padres porque seguridad y un uso real se combinan sin complicaciones. En este caso, la marca Gimnasio suma confianza por calidad y consistencia. Aporta una mejora tangible en seguridad y practicidad porque se mueve en el terreno de práctico y seguridad. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Gimnasio de actividades evolutivo para bebé funciona porque tiene práctico y encaja en contextos reales de bebés y nuevos padres. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja..",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para bebés / nuevos papás». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DMR1LB4F/?tag=skaldcraft-21",
+     "image": "/images/gimnasio-bebe.webp",
+@@ -1659,7 +1679,8 @@
+       "bebe",
+       "juego"
+     ],
+-    "concept_key": "play-gym"
++    "concept_key": "play-gym",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-15-35-Barra-dominadas-puerta",
+@@ -1669,8 +1690,8 @@
+     "price_range": "15-35",
+     "asin": "B0C88MN138",
+     "product_name": "Barra de dominadas sin taladrar para entrenar en casa",
+-    "justification": "Barra de dominadas sin taladrar para entrenar en casa funciona bien para deportistas porque rendimiento y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de rendimiento y continuidad sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Barra de dominadas sin taladrar para entrenar en casa ataca un problema concreto de deportistas mediante recuperación y un uso práctico. recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Forma parte de nuestra selección «Para deportistas», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0C88MN138/?tag=skaldcraft-21",
+     "image": "/images/barra-dominadas.webp",
+@@ -1721,7 +1742,8 @@
+       "deporte",
+       "fitness"
+     ],
+-    "concept_key": "Barra-dominadas-puerta"
++    "concept_key": "Barra-dominadas-puerta",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-newparents-35-70-vigilabebes-audio",
+@@ -1731,8 +1753,8 @@
+     "price_range": "35-70",
+     "asin": "B0BQ77KZJ8",
+     "product_name": "Vigilabebés con audio nítido para noche tranquila",
+-    "justification": "Vigilabebés con audio nítido para noche tranquila encaja con bebés y nuevos padres porque seguridad y el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. son la clave de su valor práctico. En este caso, la marca Vigilabeb suma confianza por calidad y consistencia. Aporta una mejora tangible en seguridad y practicidad porque se mueve en el terreno de práctico y seguridad. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Vigilabebés con audio nítido para noche tranquila funciona porque tiene práctico y encaja en contextos reales de bebés y nuevos padres. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja..",
++    "justification": "Lo encontrarás en «Para bebés / nuevos papás», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0BQ77KZJ8/?tag=skaldcraft-21",
+     "image": "/images/audio-bebe.webp",
+@@ -1762,7 +1784,8 @@
+       "bebe",
+       "practico"
+     ],
+-    "concept_key": "newparents-35-70-vigilabebes-audio"
++    "concept_key": "newparents-35-70-vigilabebes-audio",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-kids-15-35-devir-codigo-secreto-con-imagenes",
+@@ -1808,8 +1831,8 @@
+     "profiles": [
+       "Para niños (5-12 años)"
+     ],
+-    "justification": "Kit de tirolesa infantil para jardín y aventura encaja con niños porque curiosidad y género neutro. despertar curiosidad, creatividad o habilidad. evitar pantallas, videojuegos, ropa y personajes de moda. son la clave de su valor práctico. En este caso, la marca Kit suma confianza por calidad y consistencia. Su punto fuerte es que responde a una necesidad concreta de diversión sostenida sin añadir ruido. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Kit de tirolesa infantil para jardín y aventura ataca un problema concreto de niños mediante creatividad y un uso práctico. género neutro. despertar curiosidad, creatividad o habilidad. evitar pantallas, videojuegos, ropa y personajes de moda. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para niños (5-12 años)». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CT8FP9JH/?tag=skaldcraft-21",
+     "image": "/images/tirolesa.webp",
+@@ -1846,7 +1869,8 @@
+       "aire-libre",
+       "aventura"
+     ],
+-    "concept_key": "kit-completo"
++    "concept_key": "kit-completo",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-kids-35-70-zapatillas-ruedas-retractiles",
+@@ -1859,8 +1883,8 @@
+     "profiles": [
+       "Para niños (5-12 años)"
+     ],
+-    "justification": "Zapatillas con ruedas retráctiles para patinar jugando encaja con niños porque creatividad y género neutro. despertar curiosidad, creatividad o habilidad. evitar pantallas, videojuegos, ropa y personajes de moda. son la clave de su valor práctico. La marca Zapatillas aporta un punto extra de fiabilidad en este tipo de producto. La propuesta prioriza género neutro. despertar curiosidad, creatividad o habilidad. evitar pantallas, videojuegos, ropa y personajes de moda. y evita complejidad innecesaria. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Zapatillas con ruedas retráctiles para patinar jugando funciona porque tiene curiosidad y encaja en contextos reales de niños. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de género neutro. despertar curiosidad, creatividad o habilidad. evitar pantallas, videojuegos, ropa y personajes de moda..",
++    "justification": "Forma parte de nuestra selección «Para niños (5-12 años)», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FM3CJNV2/?tag=skaldcraft-21",
+     "image": "/images/zapatillas-ruedas.webp",
+@@ -1898,7 +1922,8 @@
+       "aire-libre",
+       "deporte"
+     ],
+-    "concept_key": "zapatillas-ruedas-retractiles"
++    "concept_key": "zapatillas-ruedas-retractiles",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-kids-70-150-porteria-jardin",
+@@ -1908,8 +1933,8 @@
+     "price_range": "70-150",
+     "asin": "B0FQ47MWNV",
+     "product_name": "Portería plegable para jardín y juego activo",
+-    "justification": "Portería plegable para jardín y juego activo funciona bien para niños porque creatividad y un uso real se combinan sin complicaciones. La marca Porter aporta un punto extra de fiabilidad en este tipo de producto. Su punto fuerte es que responde a una necesidad concreta de diversión sostenida sin añadir ruido. Aporta un salto claro en experiencia y acabados.",
+-    "why_it_works": "Portería plegable para jardín y juego activo funciona porque tiene curiosidad y encaja en contextos reales de niños. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de género neutro. despertar curiosidad, creatividad o habilidad. evitar pantallas, videojuegos, ropa y personajes de moda..",
++    "justification": "Lo encontrarás en «Para niños (5-12 años)», entre las ideas de 70 a 150 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FQ47MWNV/?tag=skaldcraft-21",
+     "image": "/images/porteria-jardin.webp",
+@@ -1956,7 +1981,8 @@
+       "aire-libre",
+       "deporte"
+     ],
+-    "concept_key": "porteria-jardin"
++    "concept_key": "porteria-jardin",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-teens-under15-tripode-movil",
+@@ -1966,8 +1992,8 @@
+     "price_range": "under15",
+     "asin": "B0FSD7M3CC",
+     "product_name": "Kit de vlogging para móvil con luz y micrófono",
+-    "justification": "Kit de vlogging para móvil con luz y micrófono tiene sentido para adolescentes para música, estudio o entretenimiento y se apoya en tecnología como ventaja clara. Aporta una mejora tangible en uso intensivo y sencillo porque se mueve en el terreno de tecnología y estilo urbano. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Kit de vlogging para móvil con luz y micrófono ataca un problema concreto de adolescentes mediante estilo urbano y un uso práctico. tecnología accesoria u objetos que mejoran su entorno (música, deporte, estudio). evitar lo infantil y libros (salvo petición). y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para adolescentes». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FSD7M3CC/?tag=skaldcraft-21",
+     "image": "/images/tripode-movil.webp",
+@@ -2011,7 +2037,8 @@
+       "tecnologia",
+       "creatividad"
+     ],
+-    "concept_key": "tripode-movil"
++    "concept_key": "tripode-movil",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-teens-15-35-cascos-bluetooth",
+@@ -2021,8 +2048,8 @@
+     "price_range": "15-35",
+     "asin": "B0C3HCD34R",
+     "product_name": "Cascos inalámbricos con cancelación de ruido",
+-    "justification": "Cascos inalámbricos con cancelación de ruido tiene sentido para adolescentes para música, estudio o entretenimiento y se apoya en estilo urbano como ventaja clara. La propuesta prioriza tecnología accesoria u objetos que mejoran su entorno (música, deporte, estudio). evitar lo infantil y libros (salvo petición). y evita complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Cascos inalámbricos con cancelación de ruido funciona porque tiene tecnología y encaja en contextos reales de adolescentes. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de tecnología accesoria u objetos que mejoran su entorno (música, deporte, estudio). evitar lo infantil y libros (salvo petición)..",
++    "justification": "Forma parte de nuestra selección «Para adolescentes», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0C3HCD34R/?tag=skaldcraft-21",
+     "image": "/images/auriculares-soundcore.webp",
+@@ -2069,7 +2096,8 @@
+       "tecnologia",
+       "musica"
+     ],
+-    "concept_key": "cascos-bluetooth"
++    "concept_key": "cascos-bluetooth",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-teens-15-35-quizz-futbol",
+@@ -2079,8 +2107,8 @@
+     "price_range": "15-35",
+     "asin": "B0D81C92T7",
+     "product_name": "Quiz de fútbol para jugar en familia y con amigos",
+-    "justification": "Quiz de fútbol para jugar en familia y con amigos tiene sentido para adolescentes para música, estudio o entretenimiento y se apoya en tecnología como ventaja clara. La propuesta prioriza tecnología accesoria u objetos que mejoran su entorno (música, deporte, estudio). evitar lo infantil y libros (salvo petición). y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Quiz de fútbol para jugar en familia y con amigos funciona porque tiene estilo urbano y encaja en contextos reales de adolescentes. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de tecnología accesoria u objetos que mejoran su entorno (música, deporte, estudio). evitar lo infantil y libros (salvo petición)..",
++    "justification": "Lo encontrarás en «Para adolescentes», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D81C92T7/?tag=skaldcraft-21",
+     "image": "/images/preguntas-futbol.webp",
+@@ -2113,7 +2141,8 @@
+       "juego",
+       "deporte"
+     ],
+-    "concept_key": "quizz-futbol"
++    "concept_key": "quizz-futbol",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-coworker-under15-calientatazas-usb",
+@@ -2126,8 +2155,8 @@
+     "profiles": [
+       "Para compañero/a"
+     ],
+-    "justification": "Calientatazas de bambú para escritorio y oficina encaja con compañero/a porque detalle y cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas. son la clave de su valor práctico. La propuesta prioriza cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas. y evita complejidad innecesaria. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Calientatazas de bambú para escritorio y oficina funciona porque tiene cordial y encaja en contextos reales de compañero/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas..",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para compañeros». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B01KVC8FE4/?tag=skaldcraft-21",
+     "image": "/images/calientatazas.webp",
+@@ -2167,7 +2196,8 @@
+       "trabajo",
+       "hogar"
+     ],
+-    "concept_key": "calientatazas-usb"
++    "concept_key": "calientatazas-usb",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-coworker-under15-soporte-movil",
+@@ -2177,8 +2207,8 @@
+     "price_range": "under15",
+     "asin": "B0CFKNRNVQ",
+     "product_name": "Soporte plegable para móvil y tablet en escritorio",
+-    "justification": "Soporte plegable para móvil y tablet en escritorio funciona bien para compañero/a porque cordial y un uso real se combinan sin complicaciones. La propuesta prioriza cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas. y evita complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Soporte plegable para móvil y tablet en escritorio funciona porque tiene detalle y encaja en contextos reales de compañero/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas..",
++    "justification": "Forma parte de nuestra selección «Para compañeros», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CFKNRNVQ/?tag=skaldcraft-21",
+     "image": "/images/soporte-movil.webp",
+@@ -2216,7 +2246,8 @@
+       "practico",
+       "trabajo"
+     ],
+-    "concept_key": "soporte-movil"
++    "concept_key": "soporte-movil",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-coworker-15-35-bialetti-tazas",
+@@ -2226,8 +2257,8 @@
+     "price_range": "15-35",
+     "asin": "B08L3TM6H5",
+     "product_name": "Set de tazas apilables para café en casa",
+-    "justification": "Set de tazas apilables para café en casa tiene sentido para compañero/a para su rutina concreta y se apoya en detalle como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Set de tazas apilables para café en casa ataca un problema concreto de compañero/a mediante cordial y un uso práctico. cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Lo encontrarás en «Para compañeros», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B08L3TM6H5/?tag=skaldcraft-21",
+     "image": "/images/bialetti-tazas-apilables.webp",
+@@ -2262,7 +2293,8 @@
+       "cocina",
+       "detalle"
+     ],
+-    "concept_key": "bialetti-tazas"
++    "concept_key": "bialetti-tazas",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-coworker-15-35-juego-3",
+@@ -2272,8 +2304,8 @@
+     "price_range": "15-35",
+     "asin": "B0FSSFL4DM",
+     "product_name": "Juego de 3 plantas purificadoras de aire para interior",
+-    "justification": "Juego de 3 plantas purificadoras de aire para interior funciona bien para compañero/a porque detalle y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Juego de 3 plantas purificadoras de aire para interior funciona porque tiene cordial y encaja en contextos reales de compañero/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para compañeros». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FSSFL4DM/?tag=skaldcraft-21",
+     "image": "/images/set-plantas.webp",
+@@ -2310,7 +2342,8 @@
+       "bienestar",
+       "oficina"
+     ],
+-    "concept_key": "juego-3"
++    "concept_key": "juego-3",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-coworker-15-35-lampara-escritorio",
+@@ -2320,8 +2353,8 @@
+     "price_range": "15-35",
+     "asin": "B0D1DLY4H4",
+     "product_name": "Lámpara LED de escritorio con brazo ajustable",
+-    "justification": "Lámpara LED de escritorio con brazo ajustable tiene sentido para compañero/a para su rutina concreta y se apoya en detalle como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Lámpara LED de escritorio con brazo ajustable funciona porque tiene cordial y encaja en contextos reales de compañero/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas..",
++    "justification": "Forma parte de nuestra selección «Para compañeros», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D1DLY4H4/?tag=skaldcraft-21",
+     "image": "/images/lampara-led-escritorio.webp",
+@@ -2359,7 +2392,8 @@
+       "trabajo",
+       "hogar"
+     ],
+-    "concept_key": "lampara-escritorio"
++    "concept_key": "lampara-escritorio",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-coworker-15-35-rocketbook-mini",
+@@ -2369,8 +2403,8 @@
+     "price_range": "15-35",
+     "asin": "B0DP3JFY1Q",
+     "product_name": "Rocketbook Mini reutilizable con app y páginas punteadas",
+-    "justification": "Rocketbook Mini reutilizable con app y páginas punteadas funciona bien para compañero/a porque cordial y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Rocketbook Mini reutilizable con app y páginas punteadas funciona porque tiene detalle y encaja en contextos reales de compañero/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de cordial pero no íntimo. considerado sin ser personal. evitar tazas corporativas aburridas..",
++    "justification": "Lo encontrarás en «Para compañeros», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DP3JFY1Q/?tag=skaldcraft-21",
+     "image": "/images/minibloc.webp",
+@@ -2405,7 +2439,8 @@
+       "trabajo",
+       "tecnologia"
+     ],
+-    "concept_key": "rocketbook-mini"
++    "concept_key": "rocketbook-mini",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-petowner-under15-cepillo-vapor",
+@@ -2415,8 +2450,8 @@
+     "price_range": "under15",
+     "asin": "B0D3V6WJR3",
+     "product_name": "Cepillo de vapor suave para perros y gatos",
+-    "justification": "Cepillo de vapor suave para perros y gatos encaja con amantes de los animales porque diseño mascotas y mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar. son la clave de su valor práctico. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de bienestar animal y diseño mascotas. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Cepillo de vapor suave para perros y gatos funciona porque tiene bienestar animal y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar..",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para amantes de los animales». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D3V6WJR3/?tag=skaldcraft-21",
+     "image": "/images/cepillo-mascotas.webp",
+@@ -2447,7 +2482,8 @@
+       "mascotas",
+       "practico"
+     ],
+-    "concept_key": "steam-brush"
++    "concept_key": "steam-brush",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-petowner-15-35-cama-impermeable",
+@@ -2457,8 +2493,8 @@
+     "price_range": "15-35",
+     "asin": "B0D6FYSNX2",
+     "product_name": "Cama impermeable y cómoda para perro",
+-    "justification": "Cama impermeable y cómoda para perro funciona bien para amantes de los animales porque diseño mascotas y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Cama impermeable y cómoda para perro funciona porque tiene bienestar animal y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar..",
++    "justification": "Forma parte de nuestra selección «Para amantes de los animales», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D6FYSNX2/?tag=skaldcraft-21",
+     "image": "/images/cama-perro.webp",
+@@ -2495,7 +2531,8 @@
+       "mascotas",
+       "practico"
+     ],
+-    "concept_key": "washable-bed"
++    "concept_key": "washable-bed",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-petowner-15-35-alfombrilla-refrescante",
+@@ -2508,8 +2545,8 @@
+     "profiles": [
+       "Para amantes de los animales"
+     ],
+-    "justification": "Alfombrilla refrescante con gel para mascotas tiene sentido para amantes de los animales para su rutina concreta y se apoya en diseño mascotas como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Alfombrilla refrescante con gel para mascotas funciona porque tiene bienestar animal y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar..",
++    "justification": "Lo encontrarás en «Para amantes de los animales», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B095TNVNY2/?tag=skaldcraft-21",
+     "image": "/images/alfombrilla-mascota.webp",
+@@ -2559,7 +2596,8 @@
+       "bienestar",
+       "verano"
+     ],
+-    "concept_key": "cooling-mat"
++    "concept_key": "cooling-mat",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-petowner-15-35-chaleco-refrescante-perros",
+@@ -2572,8 +2610,8 @@
+     "profiles": [
+       "Para amantes de los animales"
+     ],
+-    "justification": "Chaleco refrescante transpirable para perros funciona bien para amantes de los animales porque diseño mascotas y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Chaleco refrescante transpirable para perros funciona porque tiene bienestar animal y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para amantes de los animales». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GQL871M3/?tag=skaldcraft-21",
+     "image": "/images/chaleco-refrescante-perros.webp",
+@@ -2624,7 +2662,8 @@
+       "aire-libre",
+       "verano"
+     ],
+-    "concept_key": "cooling-vest"
++    "concept_key": "cooling-vest",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-petowner-15-35-piscina-perros",
+@@ -2637,8 +2676,8 @@
+     "profiles": [
+       "Para amantes de los animales"
+     ],
+-    "justification": "Piscina plegable antideslizante para perros y gatos encaja con amantes de los animales porque bienestar animal y mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Piscina plegable antideslizante para perros y gatos funciona porque tiene diseño mascotas y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar..",
++    "justification": "Forma parte de nuestra selección «Para amantes de los animales», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CPYBKCMM/?tag=skaldcraft-21",
+     "image": "/images/piscina-perros.webp",
+@@ -2690,7 +2729,8 @@
+       "aire-libre",
+       "verano"
+     ],
+-    "concept_key": "foldable-pool"
++    "concept_key": "foldable-pool",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-petowner-under15-cuenco-plegable",
+@@ -2703,8 +2743,8 @@
+     "profiles": [
+       "Para amantes de los animales"
+     ],
+-    "justification": "Cuencos plegables portátiles para paseo con perro funciona bien para amantes de los animales porque bienestar animal y un uso real se combinan sin complicaciones. La propuesta prioriza mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar. y evita complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Cuencos plegables portátiles para paseo con perro funciona porque tiene diseño mascotas y encaja en contextos reales de amantes de los animales. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de mejorar la vida del animal para llegar al dueño. perros y gatos por igual. algo que el dueño no haya priorizado comprar..",
++    "justification": "Lo encontrarás en «Para amantes de los animales», entre las ideas de menos de 15 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0C26YJNKD/?tag=skaldcraft-21",
+     "image": "/images/cuenco-plegable.webp",
+@@ -2762,7 +2802,8 @@
+       "verano",
+       "practico"
+     ],
+-    "concept_key": "foldable-bowls"
++    "concept_key": "foldable-bowls",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-under15-plantillas-gel",
+@@ -2775,8 +2816,8 @@
+     "profiles": [
+       "Para abuelos"
+     ],
+-    "justification": "Impact plantillas de gel de masaje con refrigeración líquida tiene sentido para abuelos para lectura, descanso o tareas tranquilas en casa y se apoya en confort como ventaja clara. La propuesta prioriza personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles). y evita complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Impact plantillas de gel de masaje con refrigeración líquida funciona porque refleja la lógica del perfil abuelos: bienestar y personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles).. No depende del efecto novedad: la experiencia gana fuerza por su contexto, su sencillez y la sensación de que vale la pena repetirla.",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para abuelos». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0121JMG18/?tag=skaldcraft-21",
+     "image": "/images/plantillas-gel.webp",
+@@ -2833,7 +2874,8 @@
+       "practico",
+       "deporte"
+     ],
+-    "concept_key": "plantillas-gel"
++    "concept_key": "plantillas-gel",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-gamers-35-70-fc26-ps5",
+@@ -2964,8 +3006,8 @@
+     "profiles": [
+       "Para tecnológicos/gamers"
+     ],
+-    "justification": "Barra de luz para monitor con ambiente acogedor funciona bien para gente tecnológica y gamers porque utilidad y un uso real se combinan sin complicaciones. La marca Barra aporta un punto extra de fiabilidad en este tipo de producto. Su punto fuerte es que responde a una necesidad concreta de mejora real del uso diario sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Barra de luz para monitor con ambiente acogedor ataca un problema concreto de gente tecnológica y gamers mediante calidad y un uso práctico. factores de uso real y repetido y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Forma parte de nuestra selección «Para tecnológicos», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0B5D6L3K1/?tag=skaldcraft-21",
+     "image": "/images/barra-luz.webp",
+@@ -3003,7 +3045,8 @@
+       "gaming",
+       "trabajo"
+     ],
+-    "concept_key": "barra-luz"
++    "concept_key": "barra-luz",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-techies-15-35-teclado-plegable",
+@@ -3118,8 +3161,8 @@
+     "profiles": [
+       "Para tecnológicos/gamers"
+     ],
+-    "justification": "Cámara web 2K con tapa de privacidad tiene sentido para gente tecnológica y gamers para setup, trabajo y ocio digital y se apoya en calidad como ventaja clara. La propuesta prioriza factores de uso real y repetido y evita complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Cámara web 2K con tapa de privacidad funciona porque tiene utilidad y encaja en contextos reales de gente tecnológica y gamers. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de factores de uso real y repetido.",
++    "justification": "Lo encontrarás en «Para tecnológicos», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0BX94BJFR/?tag=skaldcraft-21",
+     "image": "/images/camara-web.webp",
+@@ -3163,7 +3206,8 @@
+       "tecnologia",
+       "trabajo"
+     ],
+-    "concept_key": "camara-web"
++    "concept_key": "camara-web",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-techies-70-150-barra-sonido",
+@@ -3173,8 +3217,8 @@
+     "price_range": "70-150",
+     "asin": "B0CL6ZMTCG",
+     "product_name": "Barra de sonido 2.2 potente y versátil",
+-    "justification": "Barra de sonido 2.2 potente y versátil funciona bien para gente tecnológica y gamers porque utilidad y un uso real se combinan sin complicaciones. La marca Barra aporta un punto extra de fiabilidad en este tipo de producto. La propuesta prioriza factores de uso real y repetido y evita complejidad innecesaria. Aporta un salto claro en experiencia y acabados.",
+-    "why_it_works": "Barra de sonido 2.2 potente y versátil ataca un problema concreto de gente tecnológica y gamers mediante calidad y un uso práctico. factores de uso real y repetido y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de 70 a 150 € de la selección «Para tecnológicos». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CL6ZMTCG/?tag=skaldcraft-21",
+     "image": "/images/barra-sonido.webp",
+@@ -3218,7 +3262,8 @@
+       "hogar",
+       "musica"
+     ],
+-    "concept_key": "barra-sonido"
++    "concept_key": "barra-sonido",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-under15-gorra-upf50",
+@@ -3228,8 +3273,8 @@
+     "price_range": "under15",
+     "asin": "B07C4HBKPN",
+     "product_name": "Gorra plegable ligera con protección solar",
+-    "justification": "Gorra plegable ligera con protección solar encaja con deportistas porque rendimiento y recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de rendimiento y continuidad sin añadir ruido. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Gorra plegable ligera con protección solar funciona porque tiene recuperación y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Forma parte de nuestra selección «Para deportistas», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07C4HBKPN/?tag=skaldcraft-21",
+     "image": "/images/gorra-hombre.webp",
+@@ -3275,7 +3320,8 @@
+       "aire-libre",
+       "viaje"
+     ],
+-    "concept_key": "gorra-upf50"
++    "concept_key": "gorra-upf50",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-35-70-bolos-finlandeses",
+@@ -3285,8 +3331,8 @@
+     "price_range": "35-70",
+     "asin": "B0GPQCXPJ7",
+     "product_name": "Bolos finlandeses de madera para jugar al aire libre",
+-    "justification": "Bolos finlandeses de madera para jugar al aire libre tiene sentido para deportistas para entrenamiento, recuperación o actividad al aire libre y se apoya en rendimiento como ventaja clara. La marca Bolos aporta un punto extra de fiabilidad en este tipo de producto. La propuesta prioriza recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y evita complejidad innecesaria. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Bolos finlandeses de madera para jugar al aire libre funciona porque tiene recuperación y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Lo encontrarás en «Para deportistas», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GPQCXPJ7/?tag=skaldcraft-21",
+     "image": "/images/bolos-finlandeses.webp",
+@@ -3328,7 +3374,8 @@
+       "fiesta",
+       "verbena"
+     ],
+-    "concept_key": "bolos-finlandeses"
++    "concept_key": "bolos-finlandeses",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-35-70-camiseta-seleccion",
+@@ -3338,8 +3385,8 @@
+     "price_range": "35-70",
+     "asin": "B0D5C1ZFY3",
+     "product_name": "Camiseta de la selección con tu nombre",
+-    "justification": "Camiseta de la selección con tu nombre encaja con deportistas porque recuperación y recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. son la clave de su valor práctico. En este caso, la marca Camiseta suma confianza por calidad y consistencia. La propuesta prioriza recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y evita complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Camiseta de la selección con tu nombre ataca un problema concreto de deportistas mediante rendimiento y un uso práctico. recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para deportistas». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0D5C1ZFY3/?tag=skaldcraft-21",
+     "image": "/images/camiseta-mundial.webp",
+@@ -3382,7 +3429,8 @@
+       "fiesta",
+       "celebracion"
+     ],
+-    "concept_key": "camiseta-seleccion"
++    "concept_key": "camiseta-seleccion",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-35-70-reloj-inteligente",
+@@ -3392,8 +3440,8 @@
+     "price_range": "35-70",
+     "asin": "B0FM71X5LC",
+     "product_name": "Reloj deportivo con seguimiento de actividad diaria",
+-    "justification": "Reloj deportivo con seguimiento de actividad diaria encaja con deportistas porque recuperación y recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. son la clave de su valor práctico. En este caso, la marca Reloj suma confianza por calidad y consistencia. La propuesta prioriza recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y evita complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Reloj deportivo con seguimiento de actividad diaria funciona porque tiene rendimiento y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Forma parte de nuestra selección «Para deportistas», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FM71X5LC/?tag=skaldcraft-21",
+     "image": "/images/smartwatch.webp",
+@@ -3429,7 +3477,8 @@
+       "tecnologia",
+       "practico"
+     ],
+-    "concept_key": "reloj-inteligente"
++    "concept_key": "reloj-inteligente",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-70-150-camara-deportiva",
+@@ -3439,8 +3488,8 @@
+     "price_range": "70-150",
+     "asin": "B0GQPVJ3CX",
+     "product_name": "Cámara de acción compacta para deporte y viaje",
+-    "justification": "Cámara de acción compacta para deporte y viaje tiene sentido para deportistas para entrenamiento, recuperación o actividad al aire libre y se apoya en rendimiento como ventaja clara. La propuesta prioriza recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y evita complejidad innecesaria. Aporta un salto claro en experiencia y acabados.",
+-    "why_it_works": "Cámara de acción compacta para deporte y viaje funciona porque tiene recuperación y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Lo encontrarás en «Para deportistas», entre las ideas de 70 a 150 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GQPVJ3CX/?tag=skaldcraft-21",
+     "image": "/images/camara-deportiva.webp",
+@@ -3482,7 +3531,8 @@
+       "aventura",
+       "tecnologia"
+     ],
+-    "concept_key": "camara-deportiva"
++    "concept_key": "camara-deportiva",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-eco-friendly-15-35-filtro-infusor",
+@@ -3492,8 +3542,8 @@
+     "price_range": "15-35",
+     "asin": "B0DJH35HTB",
+     "product_name": "Filtro infusor para té y fruta en jarra",
+-    "justification": "Filtro infusor para té y fruta en jarra funciona bien para vida consciente porque calidad y un uso real se combinan sin complicaciones. La propuesta prioriza factores de uso real y repetido y evita complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Filtro infusor para té y fruta en jarra ataca un problema concreto de vida consciente mediante utilidad y un uso práctico. factores de uso real y repetido y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Vida consciente». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DJH35HTB/?tag=skaldcraft-21",
+     "image": "/images/botella-termica.webp",
+@@ -3537,7 +3587,8 @@
+       "cocina",
+       "bienestar"
+     ],
+-    "concept_key": "eco-friendly-15-35-filtro-infusor"
++    "concept_key": "eco-friendly-15-35-filtro-infusor",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-eco-friendly-15-35-germinador-semillas",
+@@ -3547,8 +3598,8 @@
+     "price_range": "15-35",
+     "asin": "B09GVWNR5N",
+     "product_name": "Germinador cerámico para brotes en cocina",
+-    "justification": "Germinador cerámico para brotes en cocina funciona bien para vida consciente porque calidad y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Germinador cerámico para brotes en cocina ataca un problema concreto de vida consciente mediante utilidad y un uso práctico. factores de uso real y repetido y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Forma parte de nuestra selección «Vida consciente», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B09GVWNR5N/?tag=skaldcraft-21",
+     "image": "/images/germinador-ceramico.webp",
+@@ -3590,7 +3641,8 @@
+       "bienestar",
+       "hogar"
+     ],
+-    "concept_key": "eco-friendly-15-35-germinador-semillas"
++    "concept_key": "eco-friendly-15-35-germinador-semillas",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-selfcare-35-70-almohada-cervical",
+@@ -3600,8 +3652,8 @@
+     "price_range": "35-70",
+     "asin": "B0CSFDSW4P",
+     "product_name": "Almohada cervical ergonomica 2 en 1 con funda refrescante",
+-    "justification": "Almohada cervical ergonomica 2 en 1 con funda refrescante funciona bien para vida consciente porque utilidad y un uso real se combinan sin complicaciones. La marca Almohada aporta un punto extra de fiabilidad en este tipo de producto. La propuesta prioriza factores de uso real y repetido y evita complejidad innecesaria. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Almohada cervical ergonomica 2 en 1 con funda refrescante funciona porque tiene calidad y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de factores de uso real y repetido.",
++    "justification": "Lo encontrarás en «Vida consciente», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CSFDSW4P/?tag=skaldcraft-21",
+     "image": "/images/almohada-cervical.webp",
+@@ -3643,7 +3695,8 @@
+       "bienestar",
+       "descanso"
+     ],
+-    "concept_key": "cervical-pillow"
++    "concept_key": "cervical-pillow",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-selfcare-35-70-masajeador-ojos",
+@@ -3750,8 +3803,8 @@
+     "price_range": "15-35",
+     "asin": "B0CYPZBKV7",
+     "product_name": "Almohada de viaje cervical ajustable con espuma viscoelástica",
+-    "justification": "Almohada de viaje cervical ajustable con espuma viscoelástica encaja con gente viajera porque tránsito y organización y comodidad en tránsito. evitar maletas grandes y guías. son la clave de su valor práctico. Aporta una mejora tangible en movilidad y orden porque se mueve en el terreno de organización y tránsito. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Almohada de viaje cervical ajustable con espuma viscoelástica funciona porque tiene organización y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de organización y comodidad en tránsito. evitar maletas grandes y guías..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para gente viajera». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CYPZBKV7/?tag=skaldcraft-21",
+     "image": "/images/almohada-viaje.webp",
+@@ -3789,7 +3842,8 @@
+       "viaje",
+       "descanso"
+     ],
+-    "concept_key": "almohada-viaje"
++    "concept_key": "almohada-viaje",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-traveler-15-35-lavadora-viaje",
+@@ -3799,8 +3853,8 @@
+     "price_range": "15-35",
+     "asin": "B0DBLWY1SG",
+     "product_name": "Lavadora de viaje y cuerda para tender retráctil",
+-    "justification": "Lavadora de viaje y cuerda para tender retráctil tiene sentido para gente viajera para escapadas, trayectos largos y maleta ligera y se apoya en organización como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de movilidad y orden sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Lavadora de viaje y cuerda para tender retráctil ataca un problema concreto de gente viajera mediante tránsito y un uso práctico. organización y comodidad en tránsito. evitar maletas grandes y guías. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Forma parte de nuestra selección «Para gente viajera», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DBLWY1SG/?tag=skaldcraft-21",
+     "image": "/images/lavadora-viaje.webp",
+@@ -3837,7 +3891,8 @@
+       "viaje",
+       "practico"
+     ],
+-    "concept_key": "lavadora-viaje"
++    "concept_key": "lavadora-viaje",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-traveler-15-35-set-7",
+@@ -3847,8 +3902,8 @@
+     "price_range": "15-35",
+     "asin": "B0C23CTDTV",
+     "product_name": "Set de organizadores para maleta y viaje",
+-    "justification": "Set de organizadores para maleta y viaje funciona bien para gente viajera porque organización y un uso real se combinan sin complicaciones. Aporta una mejora tangible en movilidad y orden porque se mueve en el terreno de organización y tránsito. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Set de organizadores para maleta y viaje ataca un problema concreto de gente viajera mediante tránsito y un uso práctico. organización y comodidad en tránsito. evitar maletas grandes y guías. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Lo encontrarás en «Para gente viajera», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0C23CTDTV/?tag=skaldcraft-21",
+     "image": "/images/organizador-maleta.webp",
+@@ -3884,7 +3939,8 @@
+       "viaje",
+       "practico"
+     ],
+-    "concept_key": "set-7"
++    "concept_key": "set-7",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-traveler-35-70-termo-stanley",
+@@ -3897,8 +3953,8 @@
+     "image": "/images/termo-stanley.webp",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07P6D2F69/?tag=skaldcraft-21",
+-    "justification": "Stanley 1913 Classic Legendary Thermal Flask 1.4L encaja con gente viajera porque tránsito y organización y comodidad en tránsito. evitar maletas grandes y guías. son la clave de su valor práctico. En este caso, la marca Stanley 1913 suma confianza por calidad y consistencia. Su punto fuerte es que responde a una necesidad concreta de movilidad y orden sin añadir ruido. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Stanley 1913 Classic Legendary Thermal Flask 1.4L funciona porque tiene organización y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de organización y comodidad en tránsito. evitar maletas grandes y guías..",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para gente viajera». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "classification": {
+       "primary_profile": "viajeros",
+       "gift_type": "accesorio",
+@@ -3914,7 +3970,8 @@
+       "premium_level": "bajo",
+       "editorial_note": "Termo clásico para llevar café y bebidas calientes en viajes y uso diario"
+     },
+-    "concept_key": "termo-stanley"
++    "concept_key": "termo-stanley",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-traveler-70-150-osprey-fairview",
+@@ -3924,8 +3981,8 @@
+     "price_range": "70-150",
+     "asin": "B0FGXXL2V2",
+     "product_name": "Mochila de alta calidad Osprey Fairview 40",
+-    "justification": "Mochila de alta calidad Osprey Fairview 40 encaja con gente viajera porque tránsito y organización y comodidad en tránsito. evitar maletas grandes y guías. son la clave de su valor práctico. En este caso, la marca Mochila suma confianza por calidad y consistencia. Su punto fuerte es que responde a una necesidad concreta de movilidad y orden sin añadir ruido. Es una opción de tramo alto con impacto real en el uso.",
+-    "why_it_works": "Mochila de alta calidad Osprey Fairview 40 funciona porque tiene organización y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de organización y comodidad en tránsito. evitar maletas grandes y guías..",
++    "justification": "Forma parte de nuestra selección «Para gente viajera», en el tramo de 70 a 150 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FGXXL2V2/?tag=skaldcraft-21",
+     "image": "/images/osprey-fairview.webp",
+@@ -3966,7 +4023,8 @@
+       "viaje",
+       "practico"
+     ],
+-    "concept_key": "osprey-fairview"
++    "concept_key": "osprey-fairview",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-cooks-35-70-raclette-grill",
+@@ -3976,8 +4034,8 @@
+     "price_range": "35-70",
+     "asin": "B08CHGF5MD",
+     "product_name": "Grill raclette compacto para cenas en casa",
+-    "justification": "Grill raclette compacto para cenas en casa funciona bien para cocinillas porque gastronomía y un uso real se combinan sin complicaciones. La marca Grill aporta un punto extra de fiabilidad en este tipo de producto. Aporta una mejora tangible en precisión y facilidad porque se mueve en el terreno de gastronomía y técnica. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Grill raclette compacto para cenas en casa funciona porque tiene técnica y encaja en contextos reales de cocinillas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de cocina por placer, le gusta experimentar. evitar utensilios básicos (sartenes estándar, cuchillos genéricos). priorizar: ingredientes calidad (especias raras, aceites varietales), utensilios especializados (fermentación, cocina japonesa), libros técnica autor, diseño cuidado. criterio: ampliar repertorio..",
++    "justification": "Lo encontrarás en «Para cocinillas», entre las ideas de 35 a 70 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B08CHGF5MD/?tag=skaldcraft-21",
+     "image": "/images/raclette-grill.webp",
+@@ -4019,7 +4077,8 @@
+       "hogar",
+       "fiesta"
+     ],
+-    "concept_key": "raclette-grill"
++    "concept_key": "raclette-grill",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-creative-persons-under15-bloc-papel",
+@@ -4029,8 +4088,8 @@
+     "price_range": "under15",
+     "asin": "B08MWLHFN6",
+     "product_name": "Bloc de acuarela con papel de alto gramaje",
+-    "justification": "Bloc de acuarela con papel de alto gramaje funciona bien para creativos porque calidad material y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de flujo creativo y práctico sin añadir ruido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Bloc de acuarela con papel de alto gramaje funciona porque tiene proceso creativo y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'..",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para creativos». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B08MWLHFN6/?tag=skaldcraft-21",
+     "image": "/images/papel-acuarela.webp",
+@@ -4062,7 +4121,8 @@
+       "creatividad",
+       "detalle"
+     ],
+-    "concept_key": "bloc-papel"
++    "concept_key": "bloc-papel",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-readers-under15-gafas-perezosas",
+@@ -4072,8 +4132,8 @@
+     "price_range": "under15",
+     "asin": "B0CT3WB8WW",
+     "product_name": "Gafas prisma para leer tumbado con comodidad",
+-    "justification": "Gafas prisma para leer tumbado con comodidad encaja con creativos porque calidad material y inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de flujo creativo y práctico sin añadir ruido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Gafas prisma para leer tumbado con comodidad funciona porque tiene proceso creativo y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'..",
++    "justification": "Forma parte de nuestra selección «Para creativos», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CT3WB8WW/?tag=skaldcraft-21",
+     "image": "/images/gafas-perezosas.webp",
+@@ -4112,7 +4172,8 @@
+       "lectura",
+       "descanso"
+     ],
+-    "concept_key": "reading-glasses"
++    "concept_key": "reading-glasses",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-creative-persons-15-35-kit-caligrafia",
+@@ -4122,8 +4183,8 @@
+     "price_range": "15-35",
+     "asin": "B00OAOOUC6",
+     "product_name": "Kit de caligrafía para iniciarse con pincel",
+-    "justification": "Kit de caligrafía para iniciarse con pincel tiene sentido para creativos para proyectos, dibujo o trabajo manual y se apoya en calidad material como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de flujo creativo y práctico sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Kit de caligrafía para iniciarse con pincel ataca un problema concreto de creativos mediante proceso creativo y un uso práctico. inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Lo encontrarás en «Para creativos», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B00OAOOUC6/?tag=skaldcraft-21",
+     "image": "/images/juego-pinceles.webp",
+@@ -4154,7 +4215,8 @@
+       "creatividad",
+       "detalle"
+     ],
+-    "concept_key": "kit-caligrafia"
++    "concept_key": "kit-caligrafia",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-readers-15-35-atril-rotacion",
+@@ -4164,8 +4226,8 @@
+     "price_range": "15-35",
+     "asin": "B0FQHY8LBR",
+     "product_name": "Atril plegable de bambú para lectura cómoda",
+-    "justification": "Atril plegable de bambú para lectura cómoda encaja con creativos porque calidad material y inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'. son la clave de su valor práctico. Aporta una mejora tangible en flujo creativo y práctico porque se mueve en el terreno de proceso creativo y calidad material. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Atril plegable de bambú para lectura cómoda funciona porque tiene proceso creativo y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para creativos». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FQHY8LBR/?tag=skaldcraft-21",
+     "image": "/images/atril.webp",
+@@ -4198,7 +4260,8 @@
+       "practico",
+       "hogar"
+     ],
+-    "concept_key": "bamboo-stand"
++    "concept_key": "bamboo-stand",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-readers-15-35-sujeta-libros",
+@@ -4208,8 +4271,8 @@
+     "price_range": "15-35",
+     "asin": "B0FP4PWJQW",
+     "product_name": "Sujeta­libros de cerámica de figuras humanas",
+-    "justification": "Sujeta­libros de cerámica de figuras humanas encaja con creativos porque calidad material y inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'. son la clave de su valor práctico. Aporta una mejora tangible en flujo creativo y práctico porque se mueve en el terreno de proceso creativo y calidad material. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Sujeta­libros de cerámica de figuras humanas funciona porque tiene proceso creativo y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'..",
++    "justification": "Forma parte de nuestra selección «Para creativos», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FP4PWJQW/?tag=skaldcraft-21",
+     "image": "/images/sujetalibros.webp",
+@@ -4241,7 +4304,8 @@
+       "hogar",
+       "lectura"
+     ],
+-    "concept_key": "bookends"
++    "concept_key": "bookends",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-creative-persons-70-150-camara-digital-4k",
+@@ -4251,8 +4315,8 @@
+     "price_range": "70-150",
+     "asin": "B0GKFK9DP1",
+     "product_name": "Cámara digital 4K compacta para viajes",
+-    "justification": "Cámara digital 4K compacta para viajes funciona bien para creativos porque proceso creativo y un uso real se combinan sin complicaciones. La propuesta prioriza inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'. y evita complejidad innecesaria. Aporta un salto claro en experiencia y acabados.",
+-    "why_it_works": "Cámara digital 4K compacta para viajes funciona porque tiene calidad material y encaja en contextos reales de creativos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de inquietudes artísticas/creativas. valoran proceso y calidad materiales. priorizar: material ilustración/pintura marcas reputación (no básico papelería), foto analógica, kits técnicas artesanales (cerámica, serigrafía), herramientas diseño. evitar estética 'artista estereotipada'..",
++    "justification": "Lo encontrarás en «Para creativos», entre las ideas de 70 a 150 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GKFK9DP1/?tag=skaldcraft-21",
+     "image": "/images/camara-digital-loum.webp",
+@@ -4300,7 +4364,8 @@
+       "creatividad",
+       "viaje"
+     ],
+-    "concept_key": "camara-digital-4k"
++    "concept_key": "camara-digital-4k",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-someone-who-has-everything-under15-convierte-caos",
+@@ -4310,8 +4375,8 @@
+     "price_range": "under15",
+     "asin": "B0GRVMNN5P",
+     "product_name": "Organizador plegable de armario para camisetas",
+-    "justification": "Organizador plegable de armario para camisetas tiene sentido para quien lo tiene todo para su rutina concreta y se apoya en originalidad como ventaja clara. La propuesta prioriza para alguien que ya dispone de lo necesario. el reto es la originalidad. tres líneas: experiencias (kits de cata, talleres), lo que no saben que quieren (nicho, artesanal, marcas desconocidas) o versión premium de lo cotidiano (café especialidad, velas excepcionales). evitar regalos funcionales estándar. y evita complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Organizador plegable de armario para camisetas ataca un problema concreto de quien lo tiene todo mediante sorpresa y un uso práctico. para alguien que ya dispone de lo necesario. el reto es la originalidad. tres líneas: experiencias (kits de cata, talleres), lo que no saben que quieren (nicho, artesanal, marcas desconocidas) o versión premium de lo cotidiano (café especialidad, velas excepcionales). evitar regalos funcionales estándar. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Para quien lo tiene todo». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GRVMNN5P/?tag=skaldcraft-21",
+     "image": "/images/organizador-armario.webp",
+@@ -4343,7 +4408,8 @@
+       "practico",
+       "hogar"
+     ],
+-    "concept_key": "convierte-caos"
++    "concept_key": "convierte-caos",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-invisible-friend-under15-calcetines-artisticos",
+@@ -4353,8 +4419,8 @@
+     "price_range": "under15",
+     "asin": "B0FT8FC81K",
+     "product_name": "Calcetines artísticos en pack para regalo divertido",
+-    "justification": "Calcetines artísticos en pack para regalo divertido encaja con amigo invisible porque neutro y presupuesto ajustado (10–25€). producto neutro, originalidad, humor suave o utilidad con toque especial. evitar tallas u objetos íntimos. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de impacto inmediato sin añadir ruido. Es fácil de encajar en compra rápida y mantiene utilidad real.",
+-    "why_it_works": "Calcetines artísticos en pack para regalo divertido funciona porque tiene originalidad y encaja en contextos reales de amigo invisible. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de presupuesto ajustado (10–25€). producto neutro, originalidad, humor suave o utilidad con toque especial. evitar tallas u objetos íntimos..",
++    "justification": "Forma parte de nuestra selección «Para amigo invisible», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FT8FC81K/?tag=skaldcraft-21",
+     "image": "/images/calcetines-potmodernos.webp",
+@@ -4386,7 +4452,8 @@
+       "detalle",
+       "sorpresa"
+     ],
+-    "concept_key": "calcetines-artisticos"
++    "concept_key": "calcetines-artisticos",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-invisible-friend-under15-esponja-scrub",
+@@ -4396,8 +4463,8 @@
+     "price_range": "under15",
+     "asin": "B0CMPXSH34",
+     "product_name": "Esponja de doble cara para cocina y baño",
+-    "justification": "Esponja de doble cara para cocina y baño funciona bien para amigo invisible porque originalidad y un uso real se combinan sin complicaciones. Aporta una mejora tangible en impacto inmediato porque se mueve en el terreno de originalidad y neutro. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Esponja de doble cara para cocina y baño funciona porque tiene neutro y encaja en contextos reales de amigo invisible. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de presupuesto ajustado (10–25€). producto neutro, originalidad, humor suave o utilidad con toque especial. evitar tallas u objetos íntimos..",
++    "justification": "Lo encontrarás en «Para amigo invisible», entre las ideas de menos de 15 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CMPXSH34/?tag=skaldcraft-21",
+     "image": "/images/scrub-mommy.webp",
+@@ -4430,7 +4497,8 @@
+       "practico",
+       "hogar"
+     ],
+-    "concept_key": "esponja-scrub"
++    "concept_key": "esponja-scrub",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-caja-degustacion-frutos-secos",
+@@ -4440,8 +4508,8 @@
+     "price_range": "15-35",
+     "asin": "B0B2RVYP4R",
+     "product_name": "Caja degustación de frutos secos y grageados variados",
+-    "justification": "Caja degustación de frutos secos y grageados variados tiene sentido para celebraciones para su rutina concreta y se apoya en celebración como ventaja clara. La propuesta prioriza celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. y evita complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Caja degustación de frutos secos y grageados variados funciona porque tiene fiesta y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para celebraciones». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0B2RVYP4R/?tag=skaldcraft-21",
+     "image": "/images/caja-degustacion.webp",
+@@ -4482,7 +4550,8 @@
+       "gastronomia",
+       "detalle"
+     ],
+-    "concept_key": "caja-degustacion-frutos-secos"
++    "concept_key": "caja-degustacion-frutos-secos",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-farolillos-voladores",
+@@ -4547,8 +4616,8 @@
+     "price_range": "15-35",
+     "asin": "B09VQ1G31R",
+     "product_name": "Caja sorpresa de dulces y snacks japoneses",
+-    "justification": "Caja sorpresa de dulces y snacks japoneses funciona bien para celebraciones porque celebración y un uso real se combinan sin complicaciones. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de fiesta y celebración. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Caja sorpresa de dulces y snacks japoneses funciona porque tiene fiesta y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Forma parte de nuestra selección «Para celebraciones», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B09VQ1G31R/?tag=skaldcraft-21",
+     "image": "/images/japan-box.webp",
+@@ -4590,7 +4659,8 @@
+       "detalle",
+       "gastronomia"
+     ],
+-    "concept_key": "japan-box"
++    "concept_key": "japan-box",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-juego-guatafac",
+@@ -4603,8 +4673,8 @@
+     "profiles": [
+       "Para tu mejor amigo/a"
+     ],
+-    "justification": "Juego de cartas divertido para fiestas con amigos encaja con celebraciones porque fiesta y celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. son la clave de su valor práctico. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de fiesta y celebración. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Juego de cartas divertido para fiestas con amigos funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Lo encontrarás en «Para celebraciones», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07X8CVLRP/?tag=skaldcraft-21",
+     "image": "/images/guatafac.webp",
+@@ -4645,7 +4715,8 @@
+       "juego",
+       "noche"
+     ],
+-    "concept_key": "juego-guatafac"
++    "concept_key": "juego-guatafac",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-maquina-burbujas",
+@@ -4658,8 +4729,8 @@
+     "profiles": [
+       "Para cumpleañeros"
+     ],
+-    "justification": "Máquina de burbujas divertida para fiestas funciona bien para celebraciones porque fiesta y un uso real se combinan sin complicaciones. La propuesta prioriza celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Máquina de burbujas divertida para fiestas funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para celebraciones». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B08BMW9VKK/?tag=skaldcraft-21",
+     "image": "/images/maquina-burbujas.webp",
+@@ -4693,7 +4764,8 @@
+       "juego",
+       "aire-libre"
+     ],
+-    "concept_key": "maquina-burbujas"
++    "concept_key": "maquina-burbujas",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-palomitera-taurus",
+@@ -4703,8 +4775,8 @@
+     "price_range": "15-35",
+     "asin": "B00N9PX4C4",
+     "product_name": "Palomitera Taurus Pop'N'Corn sin aceite",
+-    "justification": "Palomitera Taurus Pop'N'Corn sin aceite encaja con celebraciones porque fiesta y celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. son la clave de su valor práctico. La propuesta prioriza celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Palomitera Taurus Pop'N'Corn sin aceite funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Forma parte de nuestra selección «Para celebraciones», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B00N9PX4C4/?tag=skaldcraft-21",
+     "image": "/images/palomitera.webp",
+@@ -4745,7 +4817,8 @@
+       "cocina",
+       "hogar"
+     ],
+-    "concept_key": "palomitera-taurus"
++    "concept_key": "palomitera-taurus",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-throw-throw-avocado",
+@@ -4755,8 +4828,8 @@
+     "price_range": "15-35",
+     "asin": "B0B5Y9RLVW",
+     "product_name": "Throw Throw Avocado juego de cartas",
+-    "justification": "Throw Throw Avocado juego de cartas funciona bien para celebraciones porque fiesta y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Throw Throw Avocado juego de cartas funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Lo encontrarás en «Para celebraciones», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0B5Y9RLVW/?tag=skaldcraft-21",
+     "image": "/images/throw-juego.webp",
+@@ -4793,7 +4866,8 @@
+       "juego",
+       "compartir"
+     ],
+-    "concept_key": "throw-throw-avocado"
++    "concept_key": "throw-throw-avocado",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-35-70-karaoke-portatil",
+@@ -4803,8 +4877,8 @@
+     "price_range": "35-70",
+     "asin": "B0FL793JTL",
+     "product_name": "Karaoke portátil con pantalla para fiestas en casa",
+-    "justification": "Karaoke portátil con pantalla para fiestas en casa tiene sentido para celebraciones para su rutina concreta y se apoya en fiesta como ventaja clara. La marca Karaoke aporta un punto extra de fiabilidad en este tipo de producto. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de fiesta y celebración. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Karaoke portátil con pantalla para fiestas en casa funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para celebraciones». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FL793JTL/?tag=skaldcraft-21",
+     "image": "/images/karaoke-amiga.webp",
+@@ -4839,7 +4913,8 @@
+       "fiesta",
+       "noche"
+     ],
+-    "concept_key": "karaoke-portatil"
++    "concept_key": "karaoke-portatil",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-35-70-maquina-fuegos",
+@@ -4852,8 +4927,8 @@
+     "profiles": [
+       "Para quien lo tiene todo"
+     ],
+-    "justification": "Mini máquina de fuegos artificiales fríos de fuente encaja con celebraciones porque fiesta y celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. son la clave de su valor práctico. La marca Mini aporta un punto extra de fiabilidad en este tipo de producto. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de fiesta y celebración. Se nota como una opción cuidada, pensada para uso frecuente.",
+-    "why_it_works": "Mini máquina de fuegos artificiales fríos de fuente funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Forma parte de nuestra selección «Para celebraciones», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CH9KYFD3/?tag=skaldcraft-21",
+     "image": "/images/maquina-fuegos.webp",
+@@ -4893,7 +4968,8 @@
+       "noche-magica",
+       "fiesta"
+     ],
+-    "concept_key": "maquina-fuegos"
++    "concept_key": "maquina-fuegos",
++    "copy_source": "template"
+   },
+   {
+     "id": "new-home-15-35-velas-aromaticas",
+@@ -4903,8 +4979,8 @@
+     "price_range": "15-35",
+     "asin": "B0G69384QL",
+     "product_name": "Velas aromáticas de soja con aceites esenciales.",
+-    "justification": "Velas aromáticas de soja con aceites esenciales. funciona bien para nuevo hogar porque calidad y un uso real se combinan sin complicaciones. Aporta una mejora tangible en uso real y repetido porque se mueve en el terreno de utilidad y calidad. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Velas aromáticas de soja con aceites esenciales. funciona porque tiene utilidad y encaja en contextos reales de nuevo hogar. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de factores de uso real y repetido.",
++    "justification": "Lo encontrarás en «Nueva etapa», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0G69384QL/?tag=skaldcraft-21",
+     "image": "/images/velas-aromaticas.webp",
+@@ -4936,7 +5012,8 @@
+       "hogar",
+       "bienestar"
+     ],
+-    "concept_key": "new-home-15-35-velas-aromaticas"
++    "concept_key": "new-home-15-35-velas-aromaticas",
++    "copy_source": "template"
+   },
+   {
+     "id": "new-home-35-70-mesa-auxiliar",
+@@ -5003,8 +5080,8 @@
+     "price_range": "15-35",
+     "asin": "B08LP1F4V9",
+     "product_name": "Caja de chocolates Amatller – lata metálica surtida",
+-    "justification": "Caja de chocolates Amatller – lata metálica surtida encaja con nueva etapa porque nueva etapa y agrupa despedidas y comienzos laborales. dos contextos: fin de etapa (jubilación, mudanza, cambio) y nuevo comienzo profesional (trabajo nuevo, ascenso). productos emotivos o inspiradores. evitar lo efímero o excesivamente técnico. son la clave de su valor práctico. La propuesta prioriza agrupa despedidas y comienzos laborales. dos contextos: fin de etapa (jubilación, mudanza, cambio) y nuevo comienzo profesional (trabajo nuevo, ascenso). productos emotivos o inspiradores. evitar lo efímero o excesivamente técnico. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Caja de chocolates Amatller – lata metálica surtida funciona porque tiene despedida y encaja en contextos reales de nueva etapa. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de agrupa despedidas y comienzos laborales. dos contextos: fin de etapa (jubilación, mudanza, cambio) y nuevo comienzo profesional (trabajo nuevo, ascenso). productos emotivos o inspiradores. evitar lo efímero o excesivamente técnico..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Nueva etapa». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B08LP1F4V9/?tag=skaldcraft-21",
+     "image": "/images/chocolate.webp",
+@@ -5040,7 +5117,8 @@
+       "celebracion",
+       "despedida"
+     ],
+-    "concept_key": "farewell-15-35-caja-chocolates"
++    "concept_key": "farewell-15-35-caja-chocolates",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-sinocasionespecial-under15-vela-aromatica",
+@@ -5100,8 +5178,8 @@
+     "price_range": "15-35",
+     "asin": "B0BFVFYJWF",
+     "product_name": "Germinador de microgreens Elho (maceta con bandeja de cultivo)",
+-    "justification": "Germinador de microgreens Elho (maceta con bandeja de cultivo) funciona bien para un detalle sin más porque calidad y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso real y repetido sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Germinador de microgreens Elho (maceta con bandeja de cultivo) ataca un problema concreto de un detalle sin más mediante utilidad y un uso práctico. factores de uso real y repetido y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Forma parte de nuestra selección «Un detalle sin más», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0BFVFYJWF/?tag=skaldcraft-21",
+     "image": "/images/germinador.webp",
+@@ -5142,7 +5220,8 @@
+       "bienestar",
+       "hogar"
+     ],
+-    "concept_key": "just-because-15-35-germinador-microgreens"
++    "concept_key": "just-because-15-35-germinador-microgreens",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-15-35-humidificador-ultrasonico",
+@@ -5152,8 +5231,8 @@
+     "price_range": "15-35",
+     "asin": "B07MSJDB8M",
+     "product_name": "Humidificador ultrasónico y difusor de aromas",
+-    "justification": "Humidificador ultrasónico y difusor de aromas tiene sentido para abuelos para lectura, descanso o tareas tranquilas en casa y se apoya en confort como ventaja clara. Su punto fuerte es que responde a una necesidad concreta de comodidad y autonomía sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Humidificador ultrasónico y difusor de aromas ataca un problema concreto de abuelos mediante bienestar y un uso práctico. personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles). y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Lo encontrarás en «Para abuelos», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B07MSJDB8M/?tag=skaldcraft-21",
+     "image": "/images/humidificador-ultrasonico.webp",
+@@ -5204,7 +5283,8 @@
+       "bienestar",
+       "verano"
+     ],
+-    "concept_key": "humidificador-ultrasonico"
++    "concept_key": "humidificador-ultrasonico",
++    "copy_source": "template"
+   },
+   {
+     "id": "basicos-utiles-under15-comprobador-pilas-digital",
+@@ -5214,8 +5294,8 @@
+     "price_range": "under15",
+     "asin": "B0FCYT5P9R",
+     "product_name": "Comprobador de pilas para saber cuáles sirven",
+-    "justification": "Comprobador de pilas para saber cuáles sirven funciona bien para básicos útiles porque práctico y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso cotidiano y útil sin añadir ruido. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Comprobador de pilas para saber cuáles sirven ataca un problema concreto de básicos útiles mediante universal y un uso práctico. regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Es una de las ideas de menos de 15 € de la selección «Básicos útiles». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FCYT5P9R/?tag=skaldcraft-21",
+     "image": "/images/comprobador-pilas.webp",
+@@ -5267,7 +5347,8 @@
+       "practico",
+       "hogar"
+     ],
+-    "concept_key": "basicos-utiles-under15-comprobador-pilas-digital"
++    "concept_key": "basicos-utiles-under15-comprobador-pilas-digital",
++    "copy_source": "template"
+   },
+   {
+     "id": "basicos-utiles-under15-brix-abretapas-b-2121-g-de-plastico",
+@@ -5310,8 +5391,8 @@
+     "price_range": "15-35",
+     "asin": "B0DFYN7K8H",
+     "product_name": "Comprobador de enchufes eléctrico – Tester rápido de tomas",
+-    "justification": "Comprobador de enchufes eléctrico – Tester rápido de tomas funciona bien para básicos útiles porque práctico y un uso real se combinan sin complicaciones. La propuesta prioriza regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Comprobador de enchufes eléctrico – Tester rápido de tomas ataca un problema concreto de básicos útiles mediante universal y un uso práctico. regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Forma parte de nuestra selección «Básicos útiles», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DFYN7K8H/?tag=skaldcraft-21",
+     "image": "/images/comprobador-enchufes.webp",
+@@ -5355,7 +5436,8 @@
+       "hogar",
+       "bricolaje"
+     ],
+-    "concept_key": "basicos-utiles-15-35-comprobador-enchufes"
++    "concept_key": "basicos-utiles-15-35-comprobador-enchufes",
++    "copy_source": "template"
+   },
+   {
+     "id": "basicos-utiles-15-35-organizador-antideslizante",
+@@ -5368,8 +5450,8 @@
+     "profiles": [
+       "Básicos útiles"
+     ],
+-    "justification": "Organizador de reposabrazos con portavasos funciona bien para básicos útiles porque práctico y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de uso cotidiano y útil sin añadir ruido. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Organizador de reposabrazos con portavasos ataca un problema concreto de básicos útiles mediante universal y un uso práctico. regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad. y se integra rápido en la rutina sin pedir más esfuerzo del necesario.",
++    "justification": "Lo encontrarás en «Básicos útiles», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DYJG6CYY/?tag=skaldcraft-21",
+     "image": "/images/reposabrazos.webp",
+@@ -5405,7 +5487,8 @@
+       "hogar",
+       "viaje"
+     ],
+-    "concept_key": "basicos-utiles-15-35-organizador-antideslizante"
++    "concept_key": "basicos-utiles-15-35-organizador-antideslizante",
++    "copy_source": "template"
+   },
+   {
+     "id": "basicos-utiles-15-35-quitapelusas-electrico",
+@@ -5415,8 +5498,8 @@
+     "price_range": "15-35",
+     "asin": "B0BZVPDLX2",
+     "product_name": "Quitapelusas eléctrico con pantalla LCD",
+-    "justification": "Quitapelusas eléctrico con pantalla LCD tiene sentido para básicos útiles para el día a día y detalles prácticos y se apoya en práctico como ventaja clara. La propuesta prioriza regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Quitapelusas eléctrico con pantalla LCD funciona porque tiene universal y encaja en contextos reales de básicos útiles. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Básicos útiles». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0BZVPDLX2/?tag=skaldcraft-21",
+     "image": "/images/quitapelusas.webp",
+@@ -5447,7 +5530,8 @@
+       "practico",
+       "hogar"
+     ],
+-    "concept_key": "basicos-utiles-15-35-quitapelusas-electrico"
++    "concept_key": "basicos-utiles-15-35-quitapelusas-electrico",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-celebration-15-35-nevera-portatil",
+@@ -5457,8 +5541,8 @@
+     "price_range": "15-35",
+     "asin": "B082MZ2QJX",
+     "product_name": "Nevera portátil grande pasiva de alto rendimiento",
+-    "justification": "Nevera portátil grande pasiva de alto rendimiento encaja con celebraciones porque fiesta y celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. son la clave de su valor práctico. La propuesta prioriza celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Nevera portátil grande pasiva de alto rendimiento funciona porque tiene celebración y encaja en contextos reales de celebraciones. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de celebraciones en general: desde cumpleaños y aniversarios hasta fiestas temáticas o nochevieja. alegre, festivo y compartible. evitar lo demasiado personal, íntimo o serio. priorizar objetos que crean ambiente o experiencia compartida: altavoces, decoración festiva, accesorios para evento, lotería, elementos visuales o de fiesta..",
++    "justification": "Forma parte de nuestra selección «Para celebraciones», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B082MZ2QJX/?tag=skaldcraft-21",
+     "image": "/images/nevera-portatil.webp",
+@@ -5505,7 +5589,8 @@
+       "aventura",
+       "fiesta"
+     ],
+-    "concept_key": "nevera-portatil"
++    "concept_key": "nevera-portatil",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-best-friend-15-35-velas-perfumadas",
+@@ -5515,8 +5600,8 @@
+     "price_range": "15-35",
+     "asin": "B09T9H5686",
+     "product_name": "Velas aromáticas de soja para ambiente acogedor",
+-    "justification": "Velas aromáticas de soja para ambiente acogedor tiene sentido para tu mejor amigo/a para su rutina concreta y se apoya en personalidad como ventaja clara. La propuesta prioriza regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Velas aromáticas de soja para ambiente acogedor funciona porque tiene humor y encaja en contextos reales de tu mejor amigo/a. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalo para la persona de mayor confianza. puede ser atrevido, personal y con humor. evitar lo genérico y seguro. priorizar personalidad: experiencias, humor inteligente, caprichos que no se compraría sola, artículos de disfrute inmediato. criterio: 'solo tú me regalarías esto'..",
++    "justification": "Lo encontrarás en «Para tu mejor amigo/a», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B09T9H5686/?tag=skaldcraft-21",
+     "image": "/images/velas-perfumadas.webp",
+@@ -5563,7 +5648,8 @@
+       "bienestar",
+       "relax"
+     ],
+-    "concept_key": "velas-perfumadas"
++    "concept_key": "velas-perfumadas",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-selfcare-15-35-gafas-sol-polarizadas",
+@@ -5631,8 +5717,8 @@
+     "price_range": "15-35",
+     "asin": "B0F8BHR28Q",
+     "product_name": "Toldo solar para carrito con protección y sombra",
+-    "justification": "Toldo solar para carrito con protección y sombra encaja con bebés y nuevos padres porque seguridad y el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. son la clave de su valor práctico. La propuesta prioriza el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. y evita complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Toldo solar para carrito con protección y sombra funciona porque tiene práctico y encaja en contextos reales de bebés y nuevos padres. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para bebés / nuevos papás». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0F8BHR28Q/?tag=skaldcraft-21",
+     "image": "/images/toldo-carrito.webp",
+@@ -5681,7 +5767,8 @@
+       "practico",
+       "verano"
+     ],
+-    "concept_key": "newparents-15-35-toldo-carrito"
++    "concept_key": "newparents-15-35-toldo-carrito",
++    "copy_source": "template"
+   },
+   {
+     "id": "basicos-utiles-15-35-parasol-coche",
+@@ -5691,8 +5778,8 @@
+     "price_range": "15-35",
+     "asin": "B0H2VN59TP",
+     "product_name": "Parasol para el coche tipo paraguas – protección UV plegable",
+-    "justification": "Parasol para el coche tipo paraguas – protección UV plegable encaja con básicos útiles porque universal y regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad. son la clave de su valor práctico. Su punto fuerte es que responde a una necesidad concreta de uso cotidiano y útil sin añadir ruido. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Parasol para el coche tipo paraguas – protección UV plegable funciona porque tiene práctico y encaja en contextos reales de básicos útiles. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de regalos universalmente útiles para casi cualquier persona. ideas prácticas, fáciles de justificar y perfectas para aprovechar rebajas u ofertas. evitar lo muy específico o tecnológico de nicho. priorizar lo cotidiano de calidad..",
++    "justification": "Forma parte de nuestra selección «Básicos útiles», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0H2VN59TP/?tag=skaldcraft-21",
+     "image": "/images/parasol-coche.webp",
+@@ -5733,7 +5820,8 @@
+       "viaje",
+       "verano"
+     ],
+-    "concept_key": "basicos-utiles-15-35-parasol-coche"
++    "concept_key": "basicos-utiles-15-35-parasol-coche",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-70-150-climatizador-evaporativo",
+@@ -5743,8 +5831,8 @@
+     "price_range": "70-150",
+     "asin": "B0F2DX2QRD",
+     "product_name": "Climatizador compacto para verano y noches cálidas",
+-    "justification": "Climatizador compacto para verano y noches cálidas tiene sentido para abuelos para lectura, descanso o tareas tranquilas en casa y se apoya en bienestar como ventaja clara. En este caso, la marca Climatizador suma confianza por calidad y consistencia. Aporta una mejora tangible en comodidad y autonomía porque se mueve en el terreno de confort y bienestar. Es una opción de tramo alto con impacto real en el uso.",
+-    "why_it_works": "Climatizador compacto para verano y noches cálidas funciona porque tiene confort y encaja en contextos reales de abuelos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles)..",
++    "justification": "Lo encontrarás en «Para abuelos», entre las ideas de 70 a 150 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0F2DX2QRD/?tag=skaldcraft-21",
+     "image": "/images/climatizador-evaporativo.webp",
+@@ -5791,7 +5879,8 @@
+       "bienestar",
+       "verano"
+     ],
+-    "concept_key": "climatizador-evaporativo"
++    "concept_key": "climatizador-evaporativo",
++    "copy_source": "template"
+   },
+   {
+     "id": "new-home-15-35-cortinas-opacas",
+@@ -5917,8 +6006,8 @@
+     "price_range": "15-35",
+     "asin": "B0F42N8LDG",
+     "product_name": "Bolsa térmica compacta para comida y picnic",
+-    "justification": "Bolsa térmica compacta para comida y picnic funciona bien para gente viajera porque tránsito y un uso real se combinan sin complicaciones. Aporta una mejora tangible en movilidad y orden porque se mueve en el terreno de organización y tránsito. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Bolsa térmica compacta para comida y picnic funciona porque tiene organización y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de organización y comodidad en tránsito. evitar maletas grandes y guías..",
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Para gente viajera». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0F42N8LDG/?tag=skaldcraft-21",
+     "image": "/images/bolsa-termica.webp",
+@@ -5964,7 +6053,8 @@
+       "practico",
+       "verano"
+     ],
+-    "concept_key": "bolsa-termica"
++    "concept_key": "bolsa-termica",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-under15-toalla-microfibra",
+@@ -5974,8 +6064,8 @@
+     "price_range": "under15",
+     "asin": "B082XJN1CY",
+     "product_name": "Toalla de microfibra ligera para deporte y playa",
+-    "justification": "Toalla de microfibra ligera para deporte y playa funciona bien para deportistas porque rendimiento y un uso real se combinan sin complicaciones. La propuesta prioriza recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y evita complejidad innecesaria. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Toalla de microfibra ligera para deporte y playa funciona porque tiene recuperación y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Forma parte de nuestra selección «Para deportistas», en el tramo de menos de 15 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B082XJN1CY/?tag=skaldcraft-21",
+     "image": "/images/toalla-microfibra.webp",
+@@ -6026,7 +6116,8 @@
+       "playa",
+       "verano"
+     ],
+-    "concept_key": "toalla-microfibra"
++    "concept_key": "toalla-microfibra",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-under15-calcetines-transpirables",
+@@ -6036,8 +6127,8 @@
+     "price_range": "under15",
+     "asin": "B0CPRBF7BF",
+     "product_name": "Pack de calcetines transpirables para entreno diario",
+-    "justification": "Pack de calcetines transpirables para entreno diario funciona bien para deportistas porque rendimiento y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de rendimiento y continuidad sin añadir ruido. Tiene un coste contenido y se aprovecha desde el primer uso.",
+-    "why_it_works": "Pack de calcetines transpirables para entreno diario funciona porque tiene recuperación y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Lo encontrarás en «Para deportistas», entre las ideas de menos de 15 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CPRBF7BF/?tag=skaldcraft-21",
+     "image": "/images/calcetines-transpirables.webp",
+@@ -6081,7 +6172,8 @@
+       "bienestar",
+       "verano"
+     ],
+-    "concept_key": "calcetines-transpirables"
++    "concept_key": "calcetines-transpirables",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-grandparents-35-70-ventilador-camping",
+@@ -6091,8 +6183,8 @@
+     "price_range": "35-70",
+     "asin": "B0DQY23GFB",
+     "product_name": "Ventilador portátil con luz para camping y terraza",
+-    "justification": "Ventilador portátil con luz para camping y terraza tiene sentido para abuelos para lectura, descanso o tareas tranquilas en casa y se apoya en bienestar como ventaja clara. En este caso, la marca Ventilador suma confianza por calidad y consistencia. La propuesta prioriza personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles). y evita complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Ventilador portátil con luz para camping y terraza funciona porque tiene confort y encaja en contextos reales de abuelos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles)..",
++    "justification": "Es una de las ideas de 35 a 70 € de la selección «Para abuelos». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DQY23GFB/?tag=skaldcraft-21",
+     "image": "/images/ventilador-camping.webp",
+@@ -6140,7 +6232,8 @@
+       "hogar",
+       "practico"
+     ],
+-    "concept_key": "ventilador-camping"
++    "concept_key": "ventilador-camping",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-selfcare-35-70-sabana-bajera-bambu",
+@@ -6217,8 +6310,8 @@
+     "price_range": "35-70",
+     "asin": "B0F1C93ZSR",
+     "product_name": "Manta refrescante de doble cara para verano",
+-    "justification": "Manta refrescante de doble cara para verano tiene sentido para vida consciente para su rutina concreta y se apoya en calidad como ventaja clara. En este caso, la marca Manta suma confianza por calidad y consistencia. La propuesta prioriza factores de uso real y repetido y evita complejidad innecesaria. Tiene presencia y calidad suficiente para que el uso no sea puntual.",
+-    "why_it_works": "Manta refrescante de doble cara para verano funciona porque tiene utilidad y encaja en contextos reales de vida consciente. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de factores de uso real y repetido.",
++    "justification": "Forma parte de nuestra selección «Vida consciente», en el tramo de 35 a 70 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0F1C93ZSR/?tag=skaldcraft-21",
+     "image": "/images/manta-refrescante.webp",
+@@ -6277,7 +6370,8 @@
+       "bienestar",
+       "viaje"
+     ],
+-    "concept_key": "cooling-blanket"
++    "concept_key": "cooling-blanket",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-sinocasionespecial-15-35-sombrilla-proteccion-uv",
+@@ -6352,8 +6446,8 @@
+     "price_range": "15-35",
+     "asin": "B0FY5NLKQV",
+     "product_name": "Sombrilla UV plegable antiviento con encaje",
+-    "justification": "Sombrilla UV plegable antiviento con encaje funciona bien para abuelos porque confort y un uso real se combinan sin complicaciones. Aporta una mejora tangible en comodidad y autonomía porque se mueve en el terreno de confort y bienestar. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Sombrilla UV plegable antiviento con encaje funciona porque tiene bienestar y encaja en contextos reales de abuelos. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de personas entre 60–80 años. valoran calidad y detalle sobre novedad. evitar tecnología compleja o infantilizantes. líneas: confort físico (mantas, ergonomía) y disfrute (lectura, jardinería, puzzles)..",
++    "justification": "Lo encontrarás en «Para abuelos», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FY5NLKQV/?tag=skaldcraft-21",
+     "image": "/images/sombrilla-uv.webp",
+@@ -6415,7 +6509,8 @@
+       "viaje",
+       "practico"
+     ],
+-    "concept_key": "sombrilla-uv-encaje"
++    "concept_key": "sombrilla-uv-encaje",
++    "copy_source": "template"
+   },
+   {
+     "id": "new-home-15-35-estores-opacos",
+@@ -6495,8 +6590,8 @@
+     "price_range": "70-150",
+     "asin": "B0DDPRJTY8",
+     "product_name": "Nevera eléctrica portátil para coche y excursión",
+-    "justification": "Nevera eléctrica portátil para coche y excursión tiene sentido para gente viajera para escapadas, trayectos largos y maleta ligera y se apoya en tránsito como ventaja clara. En este caso, la marca Nevera suma confianza por calidad y consistencia. La propuesta prioriza organización y comodidad en tránsito. evitar maletas grandes y guías. y evita complejidad innecesaria. Es una opción de tramo alto con impacto real en el uso.",
+-    "why_it_works": "Nevera eléctrica portátil para coche y excursión funciona porque tiene organización y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de organización y comodidad en tránsito. evitar maletas grandes y guías..",
++    "justification": "Es una de las ideas de 70 a 150 € de la selección «Para gente viajera». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0DDPRJTY8/?tag=skaldcraft-21",
+     "image": "/images/nevera-electrica.webp",
+@@ -6552,7 +6647,8 @@
+       "tecnologia",
+       "practico"
+     ],
+-    "concept_key": "nevera-electrica"
++    "concept_key": "nevera-electrica",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-traveler-15-35-funda-volante",
+@@ -6562,8 +6658,8 @@
+     "price_range": "15-35",
+     "asin": "B0F8QHT8Y5",
+     "product_name": "Funda volante universal antideslizante y transpirable",
+-    "justification": "Funda volante universal antideslizante y transpirable tiene sentido para gente viajera para escapadas, trayectos largos y maleta ligera y se apoya en organización como ventaja clara. La propuesta prioriza organización y comodidad en tránsito. evitar maletas grandes y guías. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Funda volante universal antideslizante y transpirable funciona porque tiene tránsito y encaja en contextos reales de gente viajera. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de organización y comodidad en tránsito. evitar maletas grandes y guías..",
++    "justification": "Forma parte de nuestra selección «Para gente viajera», en el tramo de 15 a 35 €. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0F8QHT8Y5/?tag=skaldcraft-21",
+     "image": "/images/funda-volante.webp",
+@@ -6617,7 +6713,8 @@
+       "verano",
+       "practico"
+     ],
+-    "concept_key": "funda-volante"
++    "concept_key": "funda-volante",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-sinocasionespecial-15-35-cargador-solar-portatil",
+@@ -6695,8 +6792,8 @@
+     "price_range": "15-35",
+     "asin": "B0CP446B26",
+     "product_name": "Alfombra acolchada plegable para juegos de bebé",
+-    "justification": "Alfombra acolchada plegable para juegos de bebé funciona bien para bebés y nuevos padres porque práctico y un uso real se combinan sin complicaciones. La propuesta prioriza el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja. y evita complejidad innecesaria. Queda en un punto equilibrado de coste y percepción de calidad.",
+-    "why_it_works": "Alfombra acolchada plegable para juegos de bebé funciona porque tiene seguridad y encaja en contextos reales de bebés y nuevos padres. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de el receptor es el bebé, el agradecimiento es de los padres. necesidad práctica de los primeros meses. incluye también regalos para los padres: alivio, descanso o autocuidado. evitar ropa (tallas), juguetes plástico genéricos y tecnología compleja..",
++    "justification": "Lo encontrarás en «Para bebés / nuevos papás», entre las ideas de 15 a 35 €. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0CP446B26/?tag=skaldcraft-21",
+     "image": "/images/alfombra-bebe.webp",
+@@ -6743,7 +6840,8 @@
+       "practico",
+       "juego"
+     ],
+-    "concept_key": "activity-mat"
++    "concept_key": "activity-mat",
++    "copy_source": "template"
+   },
+   {
+     "id": "new-home-15-35-red-sombra",
+@@ -6955,8 +7053,8 @@
+     "price_range": "0-15",
+     "asin": "B0FDNZGKL5",
+     "product_name": "Toallas refrescantes para deporte y calor",
+-    "justification": "Toallas refrescantes para deporte y calor encaja con deportistas porque recuperación y recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. son la clave de su valor práctico. La propuesta prioriza recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. y evita complejidad innecesaria. Mantiene una relación equilibrada entre coste y uso.",
+-    "why_it_works": "Toallas refrescantes para deporte y calor funciona porque tiene rendimiento y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Es una de las ideas undefined de la selección «Para deportistas». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0FDNZGKL5/?tag=skaldcraft-21",
+     "image": "/images/toallas-enfriamiento.webp",
+@@ -7010,7 +7108,8 @@
+       "aire-libre",
+       "practico"
+     ],
+-    "concept_key": "toallas-enfriamiento"
++    "concept_key": "toallas-enfriamiento",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-0-15-diadema-enfriamiento",
+@@ -7020,8 +7119,8 @@
+     "price_range": "0-15",
+     "asin": "B0GW6RH9HY",
+     "product_name": "Diadema refrescante para entreno y carrera",
+-    "justification": "Diadema refrescante para entreno y carrera encaja con deportistas porque rendimiento y recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos. son la clave de su valor práctico. Aporta una mejora tangible en rendimiento y continuidad porque se mueve en el terreno de rendimiento y recuperación. Mantiene una relación equilibrada entre coste y uso.",
+-    "why_it_works": "Diadema refrescante para entreno y carrera funciona porque tiene recuperación y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Forma parte de nuestra selección «Para deportistas», en el tramo undefined. Antes de comprar, revisa en Amazon las medidas, los materiales y las opiniones recientes.",
++    "why_it_works": "Funciona como regalo si encaja con sus gustos y con algo que ya hace: piensa dónde y cuándo lo usaría.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0GW6RH9HY/?tag=skaldcraft-21",
+     "image": "/images/diadema-sudor.webp",
+@@ -7074,7 +7173,8 @@
+       "aire-libre",
+       "practico"
+     ],
+-    "concept_key": "diadema-enfriamiento"
++    "concept_key": "diadema-enfriamiento",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-fitness-0-15-pulsera-enfriamiento",
+@@ -7084,8 +7184,8 @@
+     "price_range": "0-15",
+     "asin": "B0H5KXD9ZL",
+     "product_name": "Pulsera refrescante reutilizable para muñeca",
+-    "justification": "Pulsera refrescante reutilizable para muñeca funciona bien para deportistas porque recuperación y un uso real se combinan sin complicaciones. Su punto fuerte es que responde a una necesidad concreta de rendimiento y continuidad sin añadir ruido. Mantiene una relación equilibrada entre coste y uso.",
+-    "why_it_works": "Pulsera refrescante reutilizable para muñeca funciona porque tiene rendimiento y encaja en contextos reales de deportistas. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de recuperación, rendimiento o comodidad. evitar ropa deportiva y suplementos..",
++    "justification": "Lo encontrarás en «Para deportistas», entre las ideas undefined. En la ficha de Amazon puedes confirmar el tamaño, el contenido exacto y el precio actual.",
++    "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
+     "tag": "skaldcraft-21",
+     "affiliate_url_format": "https://www.amazon.es/dp/B0H5KXD9ZL/?tag=skaldcraft-21",
+     "image": "/images/pulsera-enfriamiento.webp",
+@@ -7139,7 +7239,8 @@
+       "practico",
+       "tecnologia"
+     ],
+-    "concept_key": "pulsera-enfriamiento"
++    "concept_key": "pulsera-enfriamiento",
++    "copy_source": "template"
+   },
+   {
+     "id": "new-home-15-35-tira-led-ambilight",
+@@ -7182,9 +7283,10 @@
+       "hogar",
+       "bienestar"
+     ],
+-    "justification": "Tira led para tv con luz ambiental y música encaja con nuevo hogar porque calidad y factores de uso real y repetido son la clave de su valor práctico. La propuesta prioriza factores de uso real y repetido y evita complejidad innecesaria. Por un precio muy razonable, aporta una mejora clara en el día a día.",
+-    "why_it_works": "Tira led para tv con luz ambiental y música funciona porque tiene utilidad y encaja en contextos reales de nuevo hogar. No depende del efecto novedad: con el paso de las semanas mantiene utilidad, presencia y una razón clara dentro de factores de uso real y repetido.",
+-    "concept_key": "new-home-15-35-tira-led-ambilight"
++    "justification": "Es una de las ideas de 15 a 35 € de la selección «Nuevo hogar». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
++    "why_it_works": "Antes de decidir, pregúntate si ya tiene algo parecido y si este encaja con su forma de disfrutar el tiempo.",
++    "concept_key": "new-home-15-35-tira-led-ambilight",
++    "copy_source": "template"
+   },
+   {
+     "id": "for-someone-who-has-everything-15-35-secador-de-zapatos",
+-- 
+2.43.0
+
+
+From 4c361cacc3ea82ab541e915d7cfb17d39edfcbc3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 24 Dec 2026 11:51:58 +0000
+Subject: [PATCH 2/2] feat(gift:add): batch input, price-derived range,
+ inferred bannerThemes and searchTerms
+
+---
+ GUIA_INCLUSION_REGALOS.md    | 13 +++++++++++
+ tests/catalog-tools.test.mjs | 11 +++++++++
+ tools/gift-add.mjs           | 43 +++++++++++++++++++++++++++++++++-
+ tools/lib/catalog-config.mjs | 45 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 111 insertions(+), 1 deletion(-)
+
+diff --git a/GUIA_INCLUSION_REGALOS.md b/GUIA_INCLUSION_REGALOS.md
+index 5f94079..a997666 100644
+--- a/GUIA_INCLUSION_REGALOS.md
++++ b/GUIA_INCLUSION_REGALOS.md
+@@ -16,6 +16,19 @@ npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
+   --concept crochet-heart-planter
+ ```
+ 
++Varios a la vez (se valida todo antes de escribir):
++
++```bash
++npm run gift:add -- --file nuevos.json --dry-run
++npm run gift:add -- --file nuevos.json
++```
++
++```json
++[{ "locale": "es", "asin": "B0XXXX", "profile": "mama", "price": 24.9, "image": "/images/x.webp", "amazon-title": "Título", "amazon-desc": "Descripción" }]
++```
++
++`price` sustituye a `--range`. En ES se infieren además `bannerThemes` y `searchTerms`: revísalos.
++
+ `npm run profile:add` y `node tools/add-profile-product.mjs` siguen funcionando como alias de `gift:add --locale es`.
+ 
+ Esto:
+diff --git a/tests/catalog-tools.test.mjs b/tests/catalog-tools.test.mjs
+index 47d3e22..8658c10 100644
+--- a/tests/catalog-tools.test.mjs
++++ b/tests/catalog-tools.test.mjs
+@@ -4,6 +4,9 @@ import {
+   conceptKeyOf,
+   emojiFor,
+   imageExists,
++  inferBannerThemes,
++  inferSearchTerms,
++  priceRangeFrom,
+   inferClassification,
+   inferConceptKey,
+   loadCatalog,
+@@ -31,6 +34,14 @@ const validEnGift = {
+ };
+ 
+ describe('catalog-config (tooling unificado ES/EN)', () => {
++  it('deduce rango, temas y términos en el alta', () => {
++    expect([14.99, '15', '35', '35,50', 150, 151].map(priceRangeFrom))
++      .toEqual(['under15', '15-35', '15-35', '35-70', '70-150', '']);
++    expect(inferBannerThemes({ profile: 'viajeros', classification: { gift_type: 'practico', use_contexts: ['movilidad'] } }))
++      .toEqual(['viaje', 'practico']);
++    expect(inferSearchTerms({ profile: 'mama', title: 'Lámpara para mamá' })).toEqual(['mama', 'lampara']);
++  });
++
+   it('resuelve rutas y mercados por locale y rechaza locales desconocidos', () => {
+     expect(localeConfig('es').marketplace).toBe('www.amazon.es');
+     expect(localeConfig('es').tag).toBe('skaldcraft-21');
+diff --git a/tools/gift-add.mjs b/tools/gift-add.mjs
+index 87228ab..8ae4c5b 100644
+--- a/tools/gift-add.mjs
++++ b/tools/gift-add.mjs
+@@ -8,6 +8,11 @@
+  *   npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
+  *     --image /images/y.webp --amazon-title "..." --amazon-desc "..." [--concept 3d-photo-frame]
+  *
++ * Por lote: npm run gift:add -- --file nuevos.json [--dry-run] [--no-copy]
++ *   [{ "locale": "es", "asin": "B0XXXX", "profile": "mama", "price": 24.9,
++ *      "image": "/images/x.webp", "amazon-title": "...", "amazon-desc": "..." }]
++ * `price` (en la moneda del mercado) sustituye a --range.
++ *
+  * Con --amazon-desc se autoinfiere la clasificación (gift_type, use_contexts y
+  * niveles). Los flags de clasificación quedan como sobrescritura opcional.
+  * En ES se añade directamente a gifts.json y se genera copy con Ollama.
+@@ -16,12 +21,16 @@
+  * Con --dry-run no escribe nada; con --no-copy no invoca a Ollama.
+  */
+ import { spawnSync } from 'node:child_process';
++import fs from 'node:fs';
++import { fileURLToPath } from 'node:url';
+ import { profileSegmentById } from '../src/lib/profiles.js';
+ import {
+   PRICE_RANGES,
+   emojiFor,
+   imageExists,
++  inferBannerThemes,
+   inferClassification,
++  inferSearchTerms,
+   inferConceptKey,
+   loadCatalog,
+   localeConfig,
+@@ -29,6 +38,7 @@ import {
+   normalizeImage,
+   optimizeTitle,
+   parseArgs,
++  priceRangeFrom,
+   readJson,
+   saveCatalog,
+   validProfile,
+@@ -38,11 +48,40 @@ const ROOT = process.cwd();
+ const fail = (message) => { console.error(`[gift:add] ${message}`); process.exit(1); };
+ 
+ const { flags } = parseArgs(process.argv.slice(2));
++
++// Alta por lote: valida todas las fichas (dry-run) y solo entonces escribe.
++if (flags.file) {
++  let items;
++  try {
++    items = JSON.parse(fs.readFileSync(String(flags.file), 'utf8'));
++  } catch (error) {
++    fail(`No puedo leer ${flags.file}: ${error.message}`);
++  }
++  if (!Array.isArray(items) || !items.length) fail('El archivo debe ser un array JSON de regalos');
++  const keys = items.map((item) => `${String(item.locale || flags.locale || 'es').toLowerCase()}:${String(item.asin).toUpperCase()}`);
++  const repeated = keys.find((key, index) => keys.indexOf(key) !== index);
++  if (repeated) fail(`Repetido en el archivo: ${repeated}`);
++  const common = ['dry-run', 'no-copy'].filter((name) => flags[name]).map((name) => `--${name}`);
++  if (flags.locale) common.push('--locale', String(flags.locale));
++  const run = (item, extra) => spawnSync(process.execPath, [
++    fileURLToPath(import.meta.url),
++    ...common,
++    ...Object.entries(item).map(([key, value]) => `--${key}=${value}`),
++    ...extra,
++  ], { cwd: ROOT, stdio: ['inherit', extra.length ? 'ignore' : 'inherit', 'inherit'] }).status === 0;
++  const invalid = items.filter((item) => !run(item, ['--dry-run']));
++  if (invalid.length) fail(`${invalid.length} fichas con errores; no se ha escrito nada.`);
++  const failed = flags['dry-run'] ? [] : items.filter((item) => !run(item, []));
++  if (failed.length) fail(`Fallaron: ${failed.map((item) => item.asin).join(', ')}`);
++  console.log(`[gift:add] ✔ ${items.length} fichas ${flags['dry-run'] ? 'válidas (sin escritura)' : 'procesadas'}.`);
++  process.exit(0);
++}
++
+ const locale = String(flags.locale || flags.l || 'es').toLowerCase();
+ const cfg = localeConfig(locale);
+ const asin = String(flags.asin || '').trim().toUpperCase();
+ const profile = String(flags.profile || '').trim();
+-const range = String(flags.range || flags['price-range'] || '').trim();
++const range = String(flags.range || flags['price-range'] || priceRangeFrom(flags.price)).trim();
+ const image = String(flags.image || '').trim();
+ const amazonTitle = String(flags['amazon-title'] || flags.amazonTitle || '').trim();
+ const amazonDesc = String(flags['amazon-desc'] || flags.amazonDesc || flags.desc || flags.description || '').trim();
+@@ -117,6 +156,8 @@ const entry = locale === 'es'
+       tier: profileSegmentById[profile] || 'person',
+       tag: cfg.tag,
+       marketplace: cfg.marketplace,
++      bannerThemes: inferBannerThemes({ profile, classification, text: `${title} ${amazonDesc}` }),
++      searchTerms: inferSearchTerms({ profile, title }),
+       affiliate_url_format: `https://${cfg.marketplace}/dp/${asin}/?tag=${cfg.tag}`,
+     }
+   : {
+diff --git a/tools/lib/catalog-config.mjs b/tools/lib/catalog-config.mjs
+index eb49468..7fcc8fa 100644
+--- a/tools/lib/catalog-config.mjs
++++ b/tools/lib/catalog-config.mjs
+@@ -408,3 +408,48 @@ export function inferClassification({ locale = 'es', profile, priceRange, title
+   );
+   return { ...inferred, ...cleanOverrides };
+ }
++
++// --- Alta: rango desde el precio, temas de banner y términos de búsqueda (ES) ---
++
++export function priceRangeFrom(price) {
++  const value = Number(String(price ?? '').replace('€', '').replace(',', '.').trim());
++  if (!Number.isFinite(value) || value <= 0 || value > 150) return '';
++  if (value < 15) return 'under15';
++  if (value <= 35) return '15-35';
++  return value <= 70 ? '35-70' : '70-150';
++}
++
++// Solo temas que ya usa el catálogo (ver src/data/banner-schedule.js).
++const THEME_BY_CONTEXT = {
++  casa: 'hogar', ambiente: 'hogar', movilidad: 'viaje', descanso: 'descanso', bienestar: 'bienestar',
++  detalle: 'detalle', compartir: 'compartir', trabajo: 'trabajo', escritorio: 'trabajo', lectura: 'lectura',
++};
++const THEME_BY_PROFILE = {
++  pareja: 'romance', mascotas: 'mascotas', deportistas: 'deporte', viajeros: 'viaje', cocinillas: 'cocina',
++  bebes: 'bebe', creativos: 'creatividad', videojugadores: 'gaming', celebraciones: 'celebracion',
++};
++const THEME_BY_TYPE = { gadget: 'tecnologia', practico: 'practico', experiencia: 'escapada' };
++const THEME_BY_WORD = [
++  [/\b(ventilador|piscina|playa|nevera|refrescante|parasol)/, 'verano'],
++  [/\b(camping|picnic|jardin|senderismo|terraza|playa)/, 'aire-libre'],
++];
++
++export function inferBannerThemes({ profile, classification = {}, text = '' }) {
++  const normalized = normalizeText(text);
++  const themes = [
++    THEME_BY_PROFILE[profile],
++    ...THEME_BY_WORD.filter(([re]) => re.test(normalized)).map(([, theme]) => theme),
++    THEME_BY_TYPE[classification.gift_type],
++    ...(classification.use_contexts || []).map((context) => THEME_BY_CONTEXT[context]),
++  ];
++  return [...new Set(themes.filter(Boolean))].slice(0, 4);
++}
++
++const SEARCH_STOPWORDS = new Set(['para', 'con', 'del', 'los', 'las', 'por', 'una', 'que', 'sin', 'regalo', 'regalos', 'juego']);
++
++export function inferSearchTerms({ profile, title = '' }) {
++  const words = normalizeText(`${String(profile).replace(/_/g, ' ')} ${title}`)
++    .split(' ')
++    .filter((word) => word.length > 2 && !SEARCH_STOPWORDS.has(word));
++  return [...new Set(words)].slice(0, 8);
++}
+-- 
+2.43.0
+
