@@ -15,6 +15,7 @@ const CATALOGS = ['gifts.json', 'secondary-gifts-es.json', 'guide-gifts.json', '
   .map((file) => path.join(ROOT, 'src', 'data', file))
   .filter((file) => fs.existsSync(file));
 
+const LANDING_FILES = ['regalos_sin_estres.html', 'server/under-construction.html'];
 const products = CATALOGS.flatMap((file) => JSON.parse(fs.readFileSync(file, 'utf8')));
 const filesInDir = new Set(fs.readdirSync(IMAGES_DIR));
 const referenced = new Set();
@@ -29,7 +30,21 @@ for (const product of products) {
   }
   const name = image.replace(/^\/images\//, '').split('?')[0];
   referenced.add(name);
+  // GiftCard.jsx generates .webp and -320.webp srcset derivatives from the catalog image.
+  const baseName = name.replace(/\.(jpe?g|png|webp)$/i, '');
+  for (const variant of [`${baseName}.webp`, `${baseName}-320.webp`]) {
+    if (filesInDir.has(variant)) referenced.add(variant);
+  }
   if (!filesInDir.has(name)) missing.push(product);
+}
+
+// Static landing pages reference images/videos directly (not via catalogs).
+for (const file of LANDING_FILES) {
+  const fullPath = path.join(ROOT, file);
+  if (!fs.existsSync(fullPath)) continue;
+  for (const match of fs.readFileSync(fullPath, 'utf8').matchAll(/\/images\/([A-Za-z0-9._-]+)/g)) {
+    referenced.add(match[1]);
+  }
 }
 
 const unused = [...filesInDir].filter((file) => !referenced.has(file) && file !== '.gitkeep');

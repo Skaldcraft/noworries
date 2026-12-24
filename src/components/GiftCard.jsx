@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getImageUrl } from '../utils/getImageUrl';
@@ -18,7 +17,7 @@ const addSizeSuffix = (path, suffix) => {
 };
 
 function GiftCard({ gift, productData, loading, compact = false, eager = false, useAffiliateLink = false }) {
-  const [imageLoaded, setImageLoaded] = useState(true);
+  const [imageFailed, setImageFailed] = useState(false);
   const navigate = useNavigate();
   const { t } = useTranslation();
 
@@ -26,15 +25,19 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   const hasError = !loading && productData?.hasApiError;
   const isLive = !loading && productData && !productData.isMock && !productData.hasApiError;
   const profileId = getProfileIdFromGiftId(gift.id);
-  const displayEmoji = (profileId && profileEmojis[profileId]) || gift.emoji || '🎁';
-
   const displayTitle = (gift.product_name || productData?.title || '').replace(/ \(ASIN: .*\)/g, '');
   // `useAffiliateLink` is only passed by the English pages. EN cards route into
   // the internal product/profile journey; Amazon stays a secondary action.
   const isEnglishCard = useAffiliateLink || gift.language === 'en';
-  const infoOnly = useAffiliateLink && !gift.affiliate_url_format;
-  const productPath = isEnglishCard ? buildProductPath(gift.asin) : null;
   const englishProfileSlug = gift.profileTags?.find((slug) => ENGLISH_PROFILES[slug]);
+  const englishProfile = englishProfileSlug ? ENGLISH_PROFILES[englishProfileSlug] : null;
+  const displayEmoji = isEnglishCard
+    ? gift.emoji || englishProfile?.emoji || '🎁'
+    : (profileId && profileEmojis[profileId]) || gift.emoji || '🎁';
+  const profileLabel = isEnglishCard
+    ? gift.profileLabel || englishProfile?.title || null
+    : gift.profileLabel || profileDisplayLabels[profileId] || styleGuide.profiles?.[profileId]?.title || null;
+  const productPath = isEnglishCard ? buildProductPath(gift.asin) : null;
   const profilePath = isEnglishCard
     ? gift.profilePath || (englishProfileSlug ? `/profile/${englishProfileSlug}/` : null)
     : buildProfilePathFromGiftId(gift.id);
@@ -52,9 +55,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
             <EmojiText
               value={displayEmoji}
               className="text-[36px] leading-none filter drop-shadow-sm"
-              ariaLabel={gift.profileLabel || profileDisplayLabels[profileId] ||
-  styleGuide.profiles?.[profileId]?.title ||
-  null}
+              ariaLabel={profileLabel}
             />
           </div>
           {isEnglishCard && profilePath ? (
@@ -62,13 +63,11 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
               to={profilePath}
               className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80 hover:text-[#1a7431] hover:underline"
             >
-              {gift.profileLabel || ENGLISH_PROFILES[englishProfileSlug]?.title || null}
+              {profileLabel}
             </Link>
           ) : (
             <p className="text-[11px] uppercase tracking-[0.18em] text-foreground font-black text-center opacity-80">
-              {gift.profileLabel || profileDisplayLabels[profileId] ||
-  styleGuide.profiles?.[profileId]?.title ||
-  null}
+              {profileLabel}
             </p>
           )}
           <div className="flex items-center gap-1 mt-1">
@@ -91,7 +90,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
 
       {/* 2. Imagen — se carga desde assets locales inmediatamente, sin esperar a PAAPI */}
       <ImageWrapper {...imageWrapperProps} className="relative bg-muted/5 rounded-2xl mb-4 flex items-center justify-center overflow-hidden group shadow-inner border border-border/50" style={{ minHeight: compact ? 210 : 180, maxHeight: compact ? 230 : 200, padding: 12 }}>
-        {gift.image ? (
+        {!imageFailed && gift.image ? (
           <>
             <picture>
               {(() => {
@@ -115,13 +114,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
                 style={{ display: 'block', margin: '0 auto', maxHeight: 160, maxWidth: '90%', minHeight: 100, minWidth: 80 }}
                 loading={eager ? 'eager' : 'lazy'}
                 decoding="async"
-                onLoad={() => setImageLoaded(true)}
-                onError={(e) => {
-                  setImageLoaded(true);
-                  if (!e.target.src.includes('placeholder')) {
-                      e.target.src = '/images/placeholder.jpg';
-                  }
-                }}
+                onError={() => setImageFailed(true)}
               />
             </picture>
             {loading && (
@@ -202,14 +195,6 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
               </button>
             )}
           </>
-        ) : infoOnly ? (
-          <div
-            aria-label={`Product details: ${displayTitle}`}
-            className="gift-button font-semibold text-white text-center"
-            style={{ backgroundColor: '#1B4332', minHeight: '34px', display: 'flex', alignItems: 'center', justifyContent: 'center', letterSpacing: '0.01em', fontSize: '0.92em' }}
-          >
-            <span style={{ textAlign: 'center', width: '100%' }}>Product details · check retailer for price</span>
-          </div>
         ) : (
           <button
             onClick={() => {

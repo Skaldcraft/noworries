@@ -3,6 +3,7 @@
 // HomePage.jsx importa fetchProductData desde aqui.
 
 import { AMAZON_CONFIG } from '@/config';
+import { buildAffiliateUrl } from '@/data/market-gifts';
 import { recordCacheHit, recordCacheMiss } from './cacheDebug';
 import { telemetry } from './telemetry';
 
@@ -44,12 +45,14 @@ function clearCached(asin) {
   }
 }
 
+const fallbackUrl = (asin, tag) => buildAffiliateUrl(asin, AMAZON_CONFIG.MARKETPLACE, tag || AMAZON_CONFIG.PARTNER_TAG);
+
 const makeFallback = (asin, tag) => ({
   title:         null,
   price:         null,
   available:     true,
   image:         null,
-  affiliate_url: `https://${AMAZON_CONFIG.MARKETPLACE}/dp/${asin}/?tag=${tag || AMAZON_CONFIG.PARTNER_TAG}`
+  affiliate_url: fallbackUrl(asin, tag)
 });
 
 const generateMockData = (asin, tag) => ({
@@ -57,7 +60,7 @@ const generateMockData = (asin, tag) => ({
   price:         null, // Al ser null, la UI usara el rango de precio de gifts.json
   available:     true,
   image:         null,
-  affiliate_url: `https://${AMAZON_CONFIG.MARKETPLACE}/dp/${asin}/?tag=${tag || AMAZON_CONFIG.PARTNER_TAG}`,
+  affiliate_url: fallbackUrl(asin, tag),
   isMock:        true
 });
 

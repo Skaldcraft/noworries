@@ -1,8 +1,8 @@
 # noworries
 
-Estado: entorno de pruebas (pre-publicacion).
+Estado: sitios ES (`noworries.gift`) y EN (`en.noworries.gift`) publicados; los enlaces US/CA son directos a Amazon hasta la aprobación de las cuentas de afiliado.
 
-Este proyecto puede operar con la API de Amazon cuando este disponible y, mientras tanto, degradar de forma segura con datos de respaldo.
+Este proyecto puede operar con la API de Amazon cuando esté disponible y, mientras tanto, degradar de forma segura con datos de respaldo.
 
 ## Requisitos
 
@@ -11,10 +11,10 @@ Este proyecto puede operar con la API de Amazon cuando este disponible y, mientr
 
 ## Scripts principales
 
-- `npm run dev`: arranque local con Vite en puerto 3000
+- `npm run dev`: arranque local con Vite en puerto 5177
 - `npm run build`: build de produccion
 - `npm run start`: arranque del servidor Node/Express para servir `dist`
-- `npm run preview`: vista previa del build con Vite
+- `npm run preview`: vista previa del build con Vite en puerto 5178
 - `npm run lint`: lint estricto (errores)
 - `npm run lint:warn`: lint completo (errores + warnings)
 
@@ -53,11 +53,9 @@ El frontend esta preparado para usar el endpoint configurado en `VITE_API_URL` o
 Si la API no responde o no esta activa, la aplicacion usa fallback para mantener la experiencia funcional.
 
 
-## Orden automático del catálogo
+## Gestión del catálogo
 
-Al promover o añadir un regalo usando `node manage.js promote [ID/ASIN]`, el script inserta el regalo en gifts.json respetando automáticamente el orden por perfil (según style-guide.json) y por rango de precio (`under15`, `15-35`, `35-70`, `70-150`).
-
-No es necesario ordenar manualmente después de cada inserción. El catálogo se mantiene siempre ordenado si se usa el script de promoción.
+`node manage.js promote [ID/ASIN]` devuelve un regalo retirado de `src/data/secondary-gifts-es.json` y lo añade al final de `src/data/gifts.json`. Para altas nuevas (ES y EN) usa `npm run gift:add`; el orden visual del catálogo no depende del orden del archivo.
 
 ## Nota sobre los campos `recipient` y `profiles` en gifts.json
 

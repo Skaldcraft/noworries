@@ -13,7 +13,6 @@ import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import fs from 'fs';
-import path from 'path'; // Importando path correctamente
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import * as Sentry from '@sentry/node';
@@ -25,11 +24,12 @@ import {
   getAlternateLinks,
   getCanonicalUrl,
   getRobotsContent,
-} from '../src/lib/variant-seo.js'; import { EN_TO_ES_TRANSLATED_PATHS, ES_TO_EN_TRANSLATED_PATHS, SPANISH_INFO_PATHS } from '../src/lib/language.js';
+} from '../src/lib/variant-seo.js';
+import { EN_TO_ES_TRANSLATED_PATHS, ES_TO_EN_TRANSLATED_PATHS, SPANISH_INFO_PATHS } from '../src/lib/language.js';
 import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
 import { ENGLISH_GIFTS } from '../src/data/english-market-gifts.js';
 import { isLinkUsable } from '../src/lib/linkCheck.js';
-import { ENGLISH_INFO_PAGES, ENGLISH_INFO_PATHS, getEnglishInfoPage } from '../src/data/english-info-content.js';
+import { ENGLISH_INFO_PAGES, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
   expandQueryTokens,
@@ -199,13 +199,8 @@ function buildRobotsTxt(variant = 'es') {
 app.set('trust proxy', 1);
 app.use(compression());
 app.use(express.json({ limit: '16kb' }));
-// Favicon: served from public/assets (not guaranteed to exist at dist root).
-// `root` confines sendFile to that folder; on error we fall through to the next handler.
-app.get('/favicon.ico', (req, res, next) => {
-  res.sendFile('favicon.ico', { root: join(__dirname, '..', 'public', 'assets') }, (err) => {
-    if (err) next();
-  });
-});
+// Favicon: the site ships an SVG icon at /favicon.svg; redirect legacy /favicon.ico requests.
+app.get('/favicon.ico', (req, res) => res.redirect(302, '/favicon.svg'));
 
 // Security headers — shared middleware (see server/middleware/securityHeaders.js)
 app.use(securityHeaders);
@@ -1054,7 +1049,7 @@ function getEnglishSeoPage(pathName, market = 'us') {
 
     const productMatch = normalized.match(/^\/producto\/([^/]+)$/i);
     const product = productMatch
-      ? ENGLISH_GIFTS.find((gift) => gift.asin.toLowerCase() === productMatch[1].toLowerCase())
+      ? ENGLISH_GIFTS.find((gift) => isLinkUsable(gift) && gift.asin.toLowerCase() === productMatch[1].toLowerCase())
       : null;
     if (product) {
       return {
@@ -1214,7 +1209,7 @@ if (process.env.SENTRY_DSN) {
 
 // Express error middleware — catches sync throws AND forwards async rejections
 // so the client always gets a response instead of hanging indefinitely.
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   console.error('[express-error]', err?.message || err, err?.stack || '');
   dbHealthy = false;
   setTimeout(() => { dbHealthy = true; }, 10000);

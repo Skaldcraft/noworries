@@ -47,9 +47,9 @@ Assume these repo facts unless the current code contradicts them:
 When the user asks for an SEO or AI visibility audit of this project, inspect these surfaces first:
 
 ### 1. Crawlability And Discovery
+- `/sitemap.xml` and `/robots.txt` (generated dynamically per variant in `server/static-server.js`; ES static fallback generated in `dist/sitemap.xml` by `tools/postbuild-copy-static.mjs`)
 - `public/robots.txt`
-- `public/sitemap.xml`
-- `public/_redirects`
+- `public/llms.txt`
 - `public/.htaccess`
 - `server/static-server.js`
 

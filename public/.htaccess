@@ -1,9 +1,6 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Redirect /eclipse-agosto-2026.html → /eclipse-agosto-2026 (canonical React route)
-  RewriteRule ^eclipse-agosto-2026\.html$ /eclipse-agosto-2026 [R=301,L]
-
   # SPA fallback: serve index.html for all non-file routes
   RewriteBase /
   RewriteCond %{REQUEST_FILENAME} !-f

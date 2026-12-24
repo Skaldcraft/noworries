@@ -55,7 +55,8 @@ export function scanText(text, file, tag = EXPECTED_TAG) {
     const where = `${file}:${lineOf(text, match.index)}`;
     if (SHORT_LINK.test(url)) {
       if (PRODUCT_DATA_FILES.has(path.basename(file))) {
-        issues.push(`${where}  enlace corto en datos de producto: usa https://www.amazon.es/dp/{ASIN}/?tag=${tag}`);
+        const market = path.basename(file) === 'english-gifts.json' ? 'com\\|ca' : 'es';
+        issues.push(`${where}  enlace corto en datos de producto: usa https://www.amazon.${market}/dp/{ASIN}/?tag=...`);
       } else {
         shortLinks.push({ url, where });
       }
@@ -75,8 +76,15 @@ export function scanText(text, file, tag = EXPECTED_TAG) {
     else if (!found[1].includes('${') && found[1] !== required) issues.push(`${where}  etiqueta "${found[1]}" en vez de "${required}" (${label}): ${url}`);
   }
 
+  const isEnglishData = path.basename(file) === 'english-gifts.json';
+  const allowedTags = isEnglishData
+    ? [EXPECTED_US_TAG, EXPECTED_CA_TAG].filter(Boolean)
+    : [tag];
   for (const match of PRODUCT_DATA_FILES.has(path.basename(file)) ? text.matchAll(/["']tag["']\s*:\s*["']([^"']+)["']/g) : []) {
-    if (match[1] !== tag) issues.push(`${file}:${lineOf(text, match.index)}  campo "tag" con "${match[1]}" en vez de "${tag}"`);
+    if (allowedTags.length && !allowedTags.includes(match[1])) {
+      const expected = allowedTags.join('" o "');
+      issues.push(`${file}:${lineOf(text, match.index)}  campo "tag" con "${match[1]}" en vez de "${expected}"`);
+    }
   }
   for (const match of text.matchAll(/PARTNER_TAG\s*[:=]\s*["']([^"']+)["']/g)) {
     if (match[1] !== tag) issues.push(`${file}:${lineOf(text, match.index)}  PARTNER_TAG "${match[1]}" en vez de "${tag}"`);

@@ -1,15 +1,18 @@
-# noworries.gift
+# NoWorries (noworries.gift / en.noworries.gift)
 
-> NoWorries ayuda a elegir regalos por perfil de la persona, ocasión y presupuesto. Es un sitio editorial con enlaces de afiliación a Amazon: no vende directamente ni procesa pedidos, pagos o envíos.
+> NoWorries ayuda a elegir regalos por perfil de la persona, ocasión y presupuesto. Es un sitio editorial: no vende directamente ni procesa pedidos, pagos o envíos.
 
-Los precios y la disponibilidad pueden cambiar en Amazon; verifica siempre el precio final en la ficha de Amazon antes de comprar. Como afiliado, NoWorries puede ganar una comisión por compras que cumplan los requisitos, sin coste adicional para quien compra.
+En `noworries.gift` (español, España) los enlaces a Amazon son de afiliación: como afiliado, NoWorries puede ganar una comisión por compras que cumplan los requisitos, sin coste adicional para quien compra. En `en.noworries.gift` (inglés, EE. UU. y Canadá) los enlaces a Amazon.com y Amazon.ca son directos mientras no estén activas las etiquetas de afiliado US/CA, por lo que aún no generan comisión.
+
+Los precios y la disponibilidad pueden cambiar en Amazon; verifica siempre el precio final en la ficha de Amazon antes de comprar.
 
 ## Páginas principales
 
-- [Inicio](https://noworries.gift/): buscador y recomendaciones de regalos por perfil y presupuesto.
+- [Inicio ES](https://noworries.gift/): buscador y recomendaciones de regalos por perfil y presupuesto.
+- [Inicio EN](https://en.noworries.gift/): practical gift ideas by person and budget for US and Canada.
 - [Cómo funciona](https://noworries.gift/como-funciona): método de selección, afiliación y preguntas frecuentes.
 - [Sobre nosotros y contacto](https://noworries.gift/sobre-nosotros): qué es noworries.gift, quién está detrás, cómo se financia y cómo contactar.
-- [Sitemap](https://noworries.gift/sitemap.xml): todas las URL canónicas de perfiles, productos y páginas editoriales.
+- [Sitemap ES](https://noworries.gift/sitemap.xml) y [Sitemap EN](https://en.noworries.gift/sitemap.xml): URL canónicas de perfiles, productos y páginas editoriales.
 
 ## Información legal y contacto
 
@@ -20,6 +23,6 @@ Los precios y la disponibilidad pueden cambiar en Amazon; verifica siempre el pr
 
 ## Notas para agentes
 
-- El contenido principal está en español; la interfaz también ofrece otros idiomas.
+- El contenido principal de `noworries.gift` está en español; `en.noworries.gift` publica contenido original en inglés para US/CA, no una traducción del catálogo español.
 - Las fichas de producto enlazan a Amazon para precio, disponibilidad y compra.
 - No hay una API pública ni un servidor MCP de noworries.gift.

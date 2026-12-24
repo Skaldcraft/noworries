@@ -41,6 +41,8 @@ jobs:
       - name: Validate affiliate tags
         env:
           AMAZON_TAG: 'skaldcraft-21'
+          AMAZON_US_TAG: ${{ secrets.AMAZON_US_TAG }}
+          AMAZON_CA_TAG: ${{ secrets.AMAZON_CA_TAG }}
         run: npm run check:links
 
       - name: Build
