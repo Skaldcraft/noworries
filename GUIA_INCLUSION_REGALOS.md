@@ -33,9 +33,9 @@ npm run gift:add -- --file nuevos.json
 
 Esto:
 1. Crea la ficha autoinfiriendo `gift_type`, `use_contexts` y niveles de clasificación a partir de `--amazon-desc`, `--amazon-title`, `--profile` y `--range` (los flags `--type`, `--contexts`, `--effort`, `--risk`, `--novelty`, `--practicality`, `--value`, `--premium`, `--note` quedan como sobrescritura opcional). Normaliza el título y la ruta de imagen, y marca `concept_key`.
-2. **En ES:** añade la ficha directamente al final de `src/data/gifts.json` y genera el copy con Ollama `qwen3:4b` (`copy:enrich`). No pasa por ningún almacén intermedio.
-3. **En EN:** añade la ficha a `src/data/english-gifts.json` con `copy_status: "pending"` (invisible en la web) y `copy_source: "manual"`. Después genera el borrador de copy con `copy:draft`, lo revisas y lo publicas con `copy:apply`. Nunca escribe copy publicado sin revisión explícita, ni sobrescribe `manual` sin `--force`.
-4. Con `--dry-run` imprime la ficha sin escribir nada. Con `--no-copy` salta la generación de copy.
+2. **En ES y EN:** la ficha entra en su catálogo con `copy_status: "pending"` y no se ve en la web.
+3. Genera el borrador con `copy:draft`, revísalo y publícalo con `copy:apply`. No hay plantilla de respaldo.
+4. Con `--dry-run` imprime la ficha sin escribir nada.
 
 > **Importante:** añadir un regalo **no elimina** los anteriores del mismo perfil y rango de precio. Todos se acumulan en `gifts.json`: la homepage muestra el último añadido y el resto sigue visible en la página de perfil, en los filtros y en la búsqueda. `src/data/secondary-gifts-es.json` es solo un **archivo de retirados**: guarda únicamente los productos que se sacan del catálogo con `node manage.js demote <id|ASIN>` y se recuperan con `node manage.js promote <id|ASIN>`.
 
@@ -110,39 +110,17 @@ npm run build
 
 Todos los textos se generan con Ollama local (`http://localhost:11434`, modelo fijo `qwen3:4b`, sin fallback ni selección automática; configurable con `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT_MS`, `OLLAMA_DEBUG=1`). Si el modelo no está disponible, el comando informa del error y no escribe nada.
 
-### Español (flujo automático, como hasta ahora)
-- `copy:enrich` genera copy **solo si falta o es débil**. Es el flujo normal y es lo que llama `gift:add --locale es`:
-  ```bash
-  npm run copy:enrich                   # todos los que falten
-  npm run copy:enrich -- --asin B0XXXX  # uno concreto
-  ```
-- Si quieres **reescribir el copy de un regalo concreto**, usa `copy:enrich` filtrando por ASIN:
-  ```bash
-  npm run copy:enrich -- --asin B0XXXX --dry-run   # ver cuántos regalos se actualizarían
-  npm run copy:enrich -- --asin B0XXXX --rewrite   # forzar regeneración de ese regalo
-  npm run copy:enrich -- --asin B0XXXX --force     # sobrescribir también copy 'manual'
-  ```
-  Respeta el copy con `copy_source: "manual"` salvo que se use `--force`. Reglas compartidas en `src/lib/spanish-copy-rules.mjs`.
-- Para productos antiguos sin descripción, se usa `product_name` + perfil + rango (más genérico).
-
-### Inglés (borrador revisable; nunca auto-publica)
+### Flujo único ES y EN (borrador revisable; nunca auto-publica)
 ```bash
-# 1. Ver la propuesta sin escribir nada
-npm run copy:draft -- --locale en --asin B0XXXX --dry-run
-
-# 2. Guardar el borrador validado en src/data/copy-drafts-en.json (catálogo intacto)
-npm run copy:draft -- --locale en --asin B0XXXX
-
-# 3. Revisar/editar el JSON de borrador y decidir:
-npm run copy:apply -- --locale en --asin B0XXXX           # publica como copy_source: 'ai'
-npm run copy:apply -- --locale en --asin B0XXXX --reject  # descarta; catálogo intacto
-# Si el regalo ya tenía copy manual y quieres sustituirlo deliberadamente:
-npm run copy:apply -- --locale en --asin B0XXXX --force
+npm run copy:draft -- --locale es --asin B0XXXX             # guarda el borrador (--dry-run para solo verlo)
+npm run copy:draft -- --locale en --all                     # todos los pendientes
+# Revisa o edita src/data/copy-drafts-<locale>.json y decide:
+npm run copy:apply -- --locale es --asin B0XXXX             # publica
+npm run copy:apply -- --locale es --asin B0XXXX --reject    # descarta
 ```
 
-- El borrador EN se redacta **en inglés original** a partir de la descripción del producto EN (nunca traduciendo el copy ES) y se valida contra `src/lib/english-copy-rules.mjs`: 70-95 palabras en `justification`, 55-72 en `why_it_works`, sin frases genéricas, exclamaciones, cifras ni afirmaciones no verificables.
-- Al aplicarlo, se elimina `copy_status: "pending"` y el regalo pasa a estar visible en la web. El generador de plantillas ES **no toca** el catálogo EN (`copy_source: 'manual' | 'ai'`).
-- Comprueba siempre el resultado con `npm run check:english-copy`.
+- `--force` es necesario para sustituir un texto `manual` o reaplicar un borrador.
+- ES se valida contra `src/lib/spanish-copy-rules.mjs`; EN contra `src/lib/english-copy-rules.mjs` (70-95 palabras en `justification`, 55-72 en `why_it_works`). El texto EN se redacta en inglés original, nunca traducido del ES.
 
 ### Reglas que cumple automáticamente
 - Módulos puros compartidos: `src/lib/spanish-copy-rules.mjs` (ES) y `src/lib/english-copy-rules.mjs` (EN).
@@ -190,12 +168,9 @@ npm run copy:apply -- --locale en --asin B0XXXX --force
 npm run gift:add -- --locale es --asin B0XXXX --profile cocinillas --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..." --concept <clave>
 npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 --amazon-title "..." --image /images/x.webp --amazon-desc "..." --concept <clave>
 
-# Copia y revisión
-npm run copy:enrich -- --asin B0XXXX                       # ES, automático
-npm run copy:draft -- --locale en --asin B0YYYY --dry-run  # EN, ver propuesta
-npm run copy:draft -- --locale en --asin B0YYYY            # EN, guardar borrador
-npm run copy:apply -- --locale en --asin B0YYYY            # EN, publicar tras revisión
-npm run copy:enrich -- --asin B0XXXX --rewrite             # ES, regenerar copy
+# Texto: borrador, revisión y publicación (es | en)
+npm run copy:draft -- --locale es --asin B0XXXX
+npm run copy:apply -- --locale es --asin B0XXXX
 
 # Panorama ES + EN y revisión mensual de enlaces
 npm run gift:pending

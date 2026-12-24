@@ -11,6 +11,7 @@
  */
 import { localeConfig, loadCatalog, parseArgs, readJson, saveCatalog, writeJsonAtomic } from './lib/catalog-config.mjs';
 import { checkEnglishGift } from '../src/lib/english-copy-rules.mjs';
+import { checkSpanishGiftCopy } from '../src/lib/spanish-copy-rules.mjs';
 
 const { flags } = parseArgs(process.argv.slice(2));
 const locale = String(flags.locale || flags.l || 'en').toLowerCase();
@@ -67,8 +68,16 @@ const updated = {
   why_it_works: draft.why_it_works,
   copy_source: 'ai',
 };
-// Al aplicar el copy revisado, el regalo EN pasa a estar publicado.
-if (locale === 'en') delete updated.copy_status;
+// Al aplicar el copy revisado, el regalo pasa a estar publicado.
+delete updated.copy_status;
+
+if (locale === 'es') {
+  const issues = checkSpanishGiftCopy(updated, { minLength: 100 });
+  if (issues.length) {
+    console.error(`[copy:apply] El borrador no cumple las reglas ES: ${issues.join('; ')}`);
+    process.exit(1);
+  }
+}
 
 if (locale === 'en') {
   // Se valida con copy_source 'manual' para evitar el rechazo por el propio marcador.

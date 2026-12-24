@@ -42,6 +42,7 @@ const catalog = loadCatalog(locale);
 const queue = catalog.filter((gift) => {
   if (onlyAsin && gift.asin !== onlyAsin) return false;
   if (onlyId && gift.id !== onlyId) return false;
+  if (all && !onlyAsin && !onlyId && gift.copy_status !== 'pending') return false;
   return true;
 });
 

@@ -4,6 +4,7 @@ import {
   dueGifts,
   isLinkCheckDue,
   isLinkUsable,
+  isPublished,
   plainProductUrl,
   summarizeLinkChecks,
   today,
@@ -15,6 +16,7 @@ const gift = (id, link_check) => ({ id, asin: `B${id}`, ...(link_check ? { link_
 describe('linkCheck', () => {
   it('solo gone y changed se consideran no utilizables', () => {
     expect(isLinkUsable(gift('1'))).toBe(true);
+    expect(isPublished({ ...gift('1'), copy_status: 'pending' })).toBe(false);
     expect(isLinkUsable(gift('1', { status: 'ok' }))).toBe(true);
     expect(isLinkUsable(gift('1', { status: 'gone' }))).toBe(false);
     expect(isLinkUsable(gift('1', { status: 'changed' }))).toBe(false);

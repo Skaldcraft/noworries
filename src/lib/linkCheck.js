@@ -21,6 +21,9 @@ export const DEFAULT_REVIEW_DAYS = 35; // revisión mensual con margen
 
 export const isLinkUsable = (gift) => !UNUSABLE_STATUSES.includes(gift?.link_check?.status);
 
+/** Visible en la web: enlace utilizable y texto ya aprobado. */
+export const isPublished = (gift) => isLinkUsable(gift) && gift?.copy_status !== 'pending';
+
 /** Fecha local en formato AAAA-MM-DD. */
 export function today(now = new Date()) {
   const pad = (value) => String(value).padStart(2, '0');

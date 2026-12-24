@@ -8,17 +8,16 @@
  *   npm run gift:add -- --locale en --asin B0YYYY --profile mom --range 15-35 \
  *     --image /images/y.webp --amazon-title "..." --amazon-desc "..." [--concept 3d-photo-frame]
  *
- * Por lote: npm run gift:add -- --file nuevos.json [--dry-run] [--no-copy]
+ * Por lote: npm run gift:add -- --file nuevos.json [--dry-run]
  *   [{ "locale": "es", "asin": "B0XXXX", "profile": "mama", "price": 24.9,
  *      "image": "/images/x.webp", "amazon-title": "...", "amazon-desc": "..." }]
  * `price` (en la moneda del mercado) sustituye a --range.
  *
  * Con --amazon-desc se autoinfiere la clasificación (gift_type, use_contexts y
  * niveles). Los flags de clasificación quedan como sobrescritura opcional.
- * En ES se añade directamente a gifts.json y se genera copy con Ollama.
- * En EN el regalo queda con copy_status: 'pending' (invisible en la web) hasta que
+ * En ES y EN el regalo queda con copy_status: 'pending' (invisible en la web) hasta que
  * se genera un borrador con `npm run copy:draft` y se aplica con `npm run copy:apply`.
- * Con --dry-run no escribe nada; con --no-copy no invoca a Ollama.
+ * Con --dry-run no escribe nada.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -61,7 +60,7 @@ if (flags.file) {
   const keys = items.map((item) => `${String(item.locale || flags.locale || 'es').toLowerCase()}:${String(item.asin).toUpperCase()}`);
   const repeated = keys.find((key, index) => keys.indexOf(key) !== index);
   if (repeated) fail(`Repetido en el archivo: ${repeated}`);
-  const common = ['dry-run', 'no-copy'].filter((name) => flags[name]).map((name) => `--${name}`);
+  const common = flags['dry-run'] ? ['--dry-run'] : [];
   if (flags.locale) common.push('--locale', String(flags.locale));
   const run = (item, extra) => spawnSync(process.execPath, [
     fileURLToPath(import.meta.url),
@@ -88,7 +87,6 @@ const amazonDesc = String(flags['amazon-desc'] || flags.amazonDesc || flags.desc
 const finalTitle = String(flags.title || '').trim();
 const concept = String(flags.concept || flags['concept-key'] || '').trim();
 const dryRun = Boolean(flags['dry-run'] || flags.dryRun);
-const noCopy = Boolean(flags['no-copy'] || flags.noCopy);
 
 const classificationOverrides = {
   gift_type: flags.type,
@@ -159,6 +157,7 @@ const entry = locale === 'es'
       bannerThemes: inferBannerThemes({ profile, classification, text: `${title} ${amazonDesc}` }),
       searchTerms: inferSearchTerms({ profile, title }),
       affiliate_url_format: `https://${cfg.marketplace}/dp/${asin}/?tag=${cfg.tag}`,
+      copy_status: 'pending',
     }
   : {
       ...baseEntry,
@@ -177,16 +176,5 @@ if (dryRun) process.exit(0);
 catalog.push(entry);
 saveCatalog(locale, catalog);
 
-if (locale === 'en') {
-  console.log(`\n[gift:add] ✔ Añadido a ${cfg.catalogPath} con copy pendiente (no visible en la web).`);
-  if (!noCopy) console.log(`\n[gift:add] Siguiente paso: npm run copy:draft -- --locale en --asin ${asin}`);
-  process.exit(0);
-}
-
-if (!noCopy) {
-  console.log('\n[gift:add] Generando copy con Ollama...');
-  const enrich = spawnSync('node', ['tools/enrich-copy.mjs', '--asin', asin], { cwd: ROOT, stdio: 'inherit' });
-  if (enrich.status !== 0) fail('Error en tools/enrich-copy.mjs');
-}
-
-console.log('\n[gift:add] Listo. Valida con: npm run validate:titles && npm run check:health');
+console.log(`\n[gift:add] ✔ Añadido a ${cfg.catalogPath} con texto pendiente (no visible en la web).`);
+console.log(`[gift:add] Siguiente paso: npm run copy:draft -- --locale ${locale} --asin ${asin}`);
