@@ -32,7 +32,7 @@ function getCached(asin) {
 function setCache(asin, data) {
   try {
     sessionStorage.setItem(CACHE_PREFIX + asin, JSON.stringify({ data, timestamp: Date.now() }));
-  } catch (err) { 
+  } catch {
     telemetry.log('PAAPI', 'SessionStorage full, skipping cache write');
   }
 }
@@ -40,7 +40,7 @@ function setCache(asin, data) {
 function clearCached(asin) {
   try {
     sessionStorage.removeItem(CACHE_PREFIX + asin);
-  } catch (err) {
+  } catch {
     telemetry.log('PAAPI', `Failed clearing cache for ${asin}`);
   }
 }
@@ -174,7 +174,7 @@ export async function fetchProductsBatch(asins, tag) {
       results[asin] = productData;
     });
 
-  } catch (err) {
+  } catch {
     missingAsins.forEach(asin => results[asin] = makeFallback(asin, tag));
   }
   

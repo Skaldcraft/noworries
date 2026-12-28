@@ -193,7 +193,7 @@ function HomePageContent({ giftsData }) {
         size: getCacheSize(),
         contents: getCacheContents()
       });
-    } catch (e) {
+    } catch {
       // ignore
     }
   }, []);
@@ -252,7 +252,7 @@ function HomePageContent({ giftsData }) {
         fail += chunk.length;
         failedArr.push(...asins);
         lastErr = error;
-        for (const { id, asin } of chunk) {
+        for (const { id } of chunk) {
           results.push({ id, data: { hasApiError: true, error: error.message, available: false, image: null, title: null, price: null, isMock: false } });
         }
       }
@@ -309,7 +309,7 @@ function HomePageContent({ giftsData }) {
     const timeoutId = window.setTimeout(async () => {
       setIsServerSearching(true);
 
-      const doFetch = async (attempt) => {
+      const doFetch = async (_attempt) => {
         if (controller.signal.aborted) return;
 
         try {
@@ -581,7 +581,7 @@ function HomePageContent({ giftsData }) {
         offset: Number(payload?.pagination?.offset || nextOffset),
       });
       setServerSearchFailed(false);
-    } catch (error) {
+    } catch {
       setServerSearchFailed(true);
     } finally {
       setIsLoadingMoreServerSearch(false);

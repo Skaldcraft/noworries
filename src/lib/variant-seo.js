@@ -47,7 +47,7 @@ export function getCanonicalUrl(variant, pathname = '/') {
   return `${domain}${path === '/' ? '' : path}`;
 }
 
-export function getAlternateLinks(variant, pathname = '/', search = '') {
+export function getAlternateLinks(variant, pathname = '/', _search = '') {
   const targetVariant = variant === 'en' ? 'es' : 'en';
   // Hreflang points at canonical equivalents, never at filtered query states.
   // The language switcher keeps filters; search engines get one clean pair.

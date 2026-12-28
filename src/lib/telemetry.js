@@ -24,7 +24,7 @@ async function _ensureSentry() {
         integrations: [SentryModule.browserTracingIntegration()],
       });
       _sentryClient = SentryModule;
-    } catch (_) { /* Sentry not available — safe fallback */ }
+    } catch { /* Sentry not available — safe fallback */ }
   })();
   await _sentryInitPromise;
   return _sentryClient;

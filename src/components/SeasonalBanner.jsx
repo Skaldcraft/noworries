@@ -8,8 +8,8 @@ import { BANNER_SCHEDULE } from '../data/banner-schedule.js';
 
 const DISMISS_COOKIE = 'nw_banner_dismissed';
 const DISMISS_TTL_SEC = 86400;
+// Legacy snooze cookie is still honored if present, but no longer written.
 const SNOOZE_COOKIE = 'nw_banner_snoozed';
-const SNOOZE_TTL_SEC = 7200;
 
 function getCookie(name) {
   for (const row of document.cookie.split('; ')) {
@@ -24,10 +24,6 @@ function isDismissedCookie() {
 
 function setDismissCookie() {
   document.cookie = `${DISMISS_COOKIE}=1; max-age=${DISMISS_TTL_SEC}; path=/; SameSite=Lax`;
-}
-
-function setSnoozeCookie() {
-  document.cookie = `${SNOOZE_COOKIE}=1; max-age=${SNOOZE_TTL_SEC}; path=/; SameSite=Lax`;
 }
 
 const URGENT_PATTERNS = /última llamada|última oportunidad|solo si usas|o no llegarán|te la juegas/i;
@@ -410,11 +406,6 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
 
   const handleDismiss = () => {
     setDismissCookie();
-    setIsDismissed(true);
-  };
-
-  const handleSnooze = () => {
-    setSnoozeCookie();
     setIsDismissed(true);
   };
 
