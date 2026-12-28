@@ -16,6 +16,7 @@ import {
 } from '@/data/english-site-content.js';
 import { getCanonicalUrl, getRobotsContent } from '@/lib/variant-seo';
 import { getBudgetLabels } from '@/lib/price';
+import { trackProfileSelected } from '@/lib/consented-analytics';
 
 const BUDGET_KEYS = ['all', 'under15', '15-35', '35-70', '70-150'];
 
@@ -96,6 +97,7 @@ function EnglishHomePage() {
                     <Link
                       key={slug}
                       to={href}
+                      onClick={() => trackProfileSelected({ profileId: slug, profileName: profile.title, source: 'english_home_cards' })}
                       className="rounded-2xl border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-5 text-center hover:border-[#1a7431] transition-colors"
                     >
                       <span className="block text-[30px] leading-none mb-2" aria-hidden="true">{profile.emoji}</span>
@@ -136,7 +138,16 @@ function EnglishHomePage() {
                   <button
                     key={slug}
                     type="button"
-                    onClick={() => setParam('profile', slug)}
+                    onClick={() => {
+                      if (profileSlug !== slug) {
+                        trackProfileSelected({
+                          profileId: slug,
+                          profileName: ENGLISH_PROFILES[slug].title,
+                          source: 'english_home_filters',
+                        });
+                      }
+                      setParam('profile', slug);
+                    }}
                     aria-pressed={profileSlug === slug}
                     className={`px-4 py-2 rounded-full text-sm font-bold border transition-colors ${profileSlug === slug ? 'bg-[#1C1917] text-white border-[#1C1917]' : 'bg-white text-[#57534E] border-[#E7E5E4]'}`}
                   >
