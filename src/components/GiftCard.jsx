@@ -8,6 +8,7 @@ import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 import EmojiText from '@/components/EmojiText';
 import styleGuide from '@/config/style-guide-data.js';
 import { ENGLISH_PROFILES } from '@/data/english-site-content.js';
+import { trackOutboundClick } from '@/lib/consented-analytics';
 
 const addSizeSuffix = (path, suffix) => {
   if (!path) return path;
@@ -43,6 +44,8 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
     : buildProfilePathFromGiftId(gift.id);
   const ImageWrapper = isEnglishCard && productPath ? Link : 'div';
   const imageWrapperProps = isEnglishCard && productPath ? { to: productPath } : {};
+  const outboundProfileId = isEnglishCard ? englishProfileSlug || '' : profileId || '';
+  const outboundProfileName = profileLabel || '';
 
   return (
     <div
@@ -187,7 +190,17 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
             {gift.affiliate_url_format && (
               <button
                 type="button"
-                onClick={() => window.open(gift.affiliate_url_format, '_blank', 'noopener,noreferrer')}
+                onClick={() => {
+                  trackOutboundClick({
+                    destinationUrl: gift.affiliate_url_format,
+                    profileId: outboundProfileId,
+                    profileName: outboundProfileName,
+                    productId: gift.asin || gift.id,
+                    productName: displayTitle,
+                    linkType: 'affiliate',
+                  });
+                  window.open(gift.affiliate_url_format, '_blank', 'noopener,noreferrer');
+                }}
                 aria-label={`View on Amazon: ${displayTitle}`}
                 className="text-[10px] font-black uppercase tracking-widest text-[#1a7431] underline underline-offset-2 py-1"
               >
@@ -199,6 +212,14 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
           <button
             onClick={() => {
               if (gift.is_external && gift.url) {
+                trackOutboundClick({
+                  destinationUrl: gift.url,
+                  profileId: outboundProfileId,
+                  profileName: outboundProfileName,
+                  productId: gift.asin || gift.id,
+                  productName: displayTitle,
+                  linkType: 'external',
+                });
                 window.open(gift.url, '_blank', 'noopener,noreferrer');
                 return;
               }

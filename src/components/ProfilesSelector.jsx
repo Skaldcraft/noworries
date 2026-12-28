@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import styleGuide from '@/config/style-guide-data.js';
 import { useGifts } from '@/hooks/useGifts';
 import { getProfileIdFromGiftId, profileSegmentById, hiddenProfiles, PROFILE_DISPLAY_ORDER, profileDisplayLabels } from '@/lib/profiles';
+import { trackProfileSelected } from '@/lib/consented-analytics';
 
 const segmentLabels = {
   all: 'Todos',
@@ -101,6 +102,19 @@ export function ProfilesSelector({
     ? orderedProfiles
     : (profilesBySegment[selectedTier] || []);
   const visibleWithAll = [allProfileOption, ...visibleProfiles];
+
+  const handleProfileSelect = (profile) => {
+    if (profile.id !== 'all' && selectedProfileId !== profile.id) {
+      trackProfileSelected({
+        profileId: profile.id,
+        profileName: profile.label,
+        source: 'profiles_selector',
+      });
+    }
+
+    onSelectProfile(profile.id);
+  };
+
   return (
     <section className="profiles-selector nw-profiles-selector">
       {!hideTabs && (
@@ -134,7 +148,7 @@ export function ProfilesSelector({
             <button
               key={profile.id}
               type="button"
-              onClick={() => onSelectProfile(profile.id)}
+              onClick={() => handleProfileSelect(profile)}
               aria-pressed={selectedProfileId === profile.id}
               className={`profile-chip ${profile.id === 'all' ? 'profile-chip--all' : ''} shrink-0 px-4 py-2.5 text-[12px] whitespace-normal sm:whitespace-nowrap focus-visible:outline-none ${selectedProfileId === profile.id
                 ? 'profile-chip--selected is-active bg-[#a4bf2a] border-[#a4bf2a] font-semibold'
@@ -169,7 +183,7 @@ export function ProfilesSelector({
                       key={profile.id}
                       type="button"
                       onClick={() => {
-                        onSelectProfile(profile.id);
+                        handleProfileSelect(profile);
                         setShowAllProfiles(false);
                       }}
                       aria-pressed={selectedProfileId === profile.id}

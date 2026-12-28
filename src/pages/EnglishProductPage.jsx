@@ -12,6 +12,7 @@ import { ENGLISH_PROFILES, getEnglishDisclosure } from '@/data/english-site-cont
 import { getCanonicalUrl, getRobotsContent } from '@/lib/variant-seo';
 import { buildProductPath } from '@/lib/seo-routes';
 import { getBudgetLabels } from '@/lib/price';
+import { trackOutboundClick } from '@/lib/consented-analytics';
 import { getImageUrl } from '../utils/getImageUrl';
 
 function EnglishProductPage() {
@@ -46,6 +47,17 @@ function EnglishProductPage() {
   const profile = profileSlug ? ENGLISH_PROFILES[profileSlug] : null;
   const budgetLabel = getBudgetLabels()[product?.price_range] || '';
   const disclosure = getEnglishDisclosure(AMAZON_CONFIG.MARKET);
+  const handleAmazonClick = () => {
+    if (!product?.affiliate_url_format) return;
+    trackOutboundClick({
+      destinationUrl: product.affiliate_url_format,
+      profileId: profileSlug || '',
+      profileName: profile?.title || '',
+      productId: product.asin || product.id || '',
+      productName: product.product_name || '',
+      linkType: 'affiliate',
+    });
+  };
 
   const relatedGifts = useMemo(() => {
     if (!product || !profileSlug) return [];
@@ -164,7 +176,10 @@ function EnglishProductPage() {
                     {product.affiliate_url_format ? (
                       <button
                         type="button"
-                        onClick={() => window.open(product.affiliate_url_format, '_blank', 'noopener,noreferrer')}
+                        onClick={() => {
+                          handleAmazonClick();
+                          window.open(product.affiliate_url_format, '_blank', 'noopener,noreferrer');
+                        }}
                         className="gift-button font-bold text-white px-6 py-3 rounded-full bg-[#1B4332] hover:opacity-90 transition-opacity"
                       >
                         View on Amazon

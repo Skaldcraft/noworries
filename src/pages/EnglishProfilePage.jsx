@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, Home } from 'lucide-react';
@@ -12,6 +12,7 @@ import { AMAZON_CONFIG } from '@/config';
 import { getEnglishProfile, getEnglishDisclosure } from '@/data/english-site-content.js';
 import { getCanonicalUrl, getRobotsContent } from '@/lib/variant-seo';
 import { getBudgetLabels } from '@/lib/price';
+import { trackProfileViewed } from '@/lib/consented-analytics';
 
 const BUDGET_KEYS = ['all', 'under15', '15-35', '35-70', '70-150'];
 
@@ -32,6 +33,15 @@ function EnglishProfilePage() {
     () => (budget === 'all' ? profileGifts : profileGifts.filter((gift) => gift.price_range === budget)),
     [budget, profileGifts]
   );
+
+  useEffect(() => {
+    if (!profile || !slug) return;
+    trackProfileViewed({
+      profileId: slug,
+      profileName: profile.title,
+      source: 'english_profile_page',
+    });
+  }, [profile, slug]);
 
   if (!profile) {
     return (

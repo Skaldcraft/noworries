@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, Clock, Share2, Check, ExternalLink, Home } from 'lucide-react';
@@ -28,6 +28,7 @@ import {
 import { buildProductPath } from '@/lib/seo-routes';
 import { MemoGiftCard } from '@/components/GiftCard';
 import { getProfilePilotContent } from '@/lib/profilePilotContent';
+import { trackProfileViewed } from '@/lib/consented-analytics';
 
 const PRICE_COPY = AMAZON_CONFIG.SITE_VARIANT === 'en'
   ? {
@@ -201,6 +202,16 @@ function ProfilePage() {
   const canonicalUrl = `${DEPLOYMENT_CONFIG.CANONICAL_DOMAIN}${canonicalPath}`;
   const getGiftDetailPath = (gift) => buildProductPath(gift?.asin) || `/perfil/${getProfileSlug(profileId)}?id=${gift?.id}`;
   const profileDescription = pilotContent?.metaDescription || profileMetaDescriptions[profileId] || profileInfo.public_description;
+
+  useEffect(() => {
+    if (!profileInfo) return;
+    trackProfileViewed({
+      profileId,
+      profileName: profileDisplayLabels[profileId] || profileInfo.title || profileId,
+      source: 'profile_page',
+    });
+  }, [profileId, profileInfo]);
+
   const profileCollectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',

@@ -13,6 +13,7 @@ import styleGuide from '@/config/style-guide-data.js';
 import { getImageUrl } from '../utils/getImageUrl';
 import { DEPLOYMENT_CONFIG } from '../../app-config.js';
 import { getPriceColor, getPriceLabel, getPriceRank, getProfileIdFromGiftId, normalizePriceRange } from '@/lib/profiles';
+import { trackOutboundClick } from '@/lib/consented-analytics';
 
 const GIFT_TYPE_LABELS = {
     accesorio: 'Accesorio útil',
@@ -218,6 +219,18 @@ function ProductDetailPage() {
     );
     const priceColor = product ? getPriceColor(product.price_range) : '#15803D';
     const priceRangeHint = product ? getPriceRangeHint(product.price_range) : '';
+    const handleAmazonClick = () => {
+        if (!product?.affiliate_url_format) return;
+        trackOutboundClick({
+            destinationUrl: product.affiliate_url_format,
+            profileId: profileId || '',
+            profileName: profile?.title || '',
+            productId: product.asin || product.id || '',
+            productName: product.product_name || '',
+            linkType: 'affiliate',
+        });
+    };
+
     const relatedGifts = useMemo(() => {
         if (!product || !profileId) return [];
 
@@ -381,6 +394,7 @@ function ProductDetailPage() {
                                     href={product.affiliate_url_format}
                                     target="_blank"
                                     rel="noopener noreferrer sponsored"
+                                    onClick={handleAmazonClick}
                                     className="block bg-white rounded-3xl shadow-xl p-12 border border-[#E7E5E4] transition-transform duration-200 hover:-translate-y-1 hover:shadow-2xl"
                                     style={{ textDecoration: 'none' }}
                                 >
@@ -463,6 +477,7 @@ function ProductDetailPage() {
                                         href={product.affiliate_url_format}
                                         target="_blank"
                                         rel="noopener noreferrer sponsored"
+                                        onClick={handleAmazonClick}
                                         className="flex items-center justify-center gap-3 w-full min-h-[64px] bg-[#1C1917] hover:bg-[#F59E0B] text-white px-6 py-4 rounded-2xl text-[17px] sm:text-[18px] text-center transition-all duration-300 shadow-xl hover:-translate-y-1 transform active:scale-95"
                                         style={{ textDecoration: 'none' }}
                                     >
