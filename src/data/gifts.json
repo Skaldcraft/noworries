@@ -7407,5 +7407,384 @@
     "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
     "concept_key": "prensa-para-flores-secas-grande",
     "copy_source": "template"
+  },
+  {
+    "id": "basicos-utiles-0-15-abanico-original-con-diseno",
+    "asin": "B0GQBZ3CBD",
+    "product_name": "Abanico original con diseño",
+    "price_range": "under15",
+    "image": "/images/abanico-original.webp",
+    "amazon_description": "Abanico plegable con un diseño decorativo para llevar en el bolso o la mochila cuando aprieta el calor. Se abre y se guarda sin ocupar apenas espacio y se puede usar en paseos, terrazas o trayectos al aire libre.",
+    "concept_key": "basicos-utiles-under15-abanico-original-con-dise",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "movilidad",
+        "bienestar",
+        "casa"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "bajo",
+      "novelty_level": "alto",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (under15)"
+    },
+    "recipient": "BÁSICOS ÚTILES",
+    "profiles": [
+      "BÁSICOS ÚTILES"
+    ],
+    "emoji": "🧲",
+    "tier": "occasion",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "practico",
+      "viaje",
+      "bienestar",
+      "hogar"
+    ],
+    "searchTerms": [
+      "basicos",
+      "utiles",
+      "abanico",
+      "original",
+      "diseno"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B0GQBZ3CBD/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "for-traveler-15-35-botella-de-agua-acero-inoxidable-con-pajita",
+    "asin": "B01MY09LEL",
+    "product_name": "Botella de agua acero inoxidable con pajita",
+    "price_range": "15-35",
+    "image": "/images/botella-acero-inoxidable.webp",
+    "amazon_description": "Botella de agua de acero inoxidable con pajita para beber mientras caminas, viajas o pasas el día fuera de casa. El cuerpo metálico permite llevarla en la mochila y la pajita permite hidratarse sin detenerse.",
+    "concept_key": "viajeros-15-35-botella-de-agua-acero-inoxidable-",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "practico",
+      "use_contexts": [
+        "movilidad",
+        "casa",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
+    },
+    "recipient": "PARA GENTE VIAJERA",
+    "profiles": [
+      "PARA GENTE VIAJERA"
+    ],
+    "emoji": "🚂",
+    "tier": "personality",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "viaje",
+      "practico",
+      "hogar"
+    ],
+    "searchTerms": [
+      "viajeros",
+      "botella",
+      "agua",
+      "acero",
+      "inoxidable",
+      "pajita"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B01MY09LEL/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "for-selfcare-0-15-spray-refrescante-facial",
+    "asin": "B0C5T25JJP",
+    "product_name": "Spray refrescante facial",
+    "price_range": "under15",
+    "image": "/images/spray-refrescante.webp",
+    "amazon_description": "Spray facial para aplicar sobre la piel cuando hace calor o después de pasar tiempo al sol. Se pulveriza directamente sobre el rostro y da una sensación de frescor puntual durante el día.",
+    "concept_key": "vidaconsciente-under15-spray-refrescante-facial",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "detalle",
+        "bienestar",
+        "descanso"
+      ],
+      "effort_level": "facil",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "medio",
+      "premium_level": "bajo",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (under15)"
+    },
+    "recipient": "VIDA CONSCIENTE",
+    "profiles": [
+      "VIDA CONSCIENTE"
+    ],
+    "emoji": "🧖",
+    "tier": "personality",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "verano",
+      "detalle",
+      "bienestar",
+      "descanso"
+    ],
+    "searchTerms": [
+      "vidaconsciente",
+      "spray",
+      "refrescante",
+      "facial"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B0C5T25JJP/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "for-selfcare-15-35-gel-de-aloe-vera-organico",
+    "asin": "B07CGMS7D8",
+    "product_name": "Gel de aloe vera orgánico",
+    "price_range": "15-35",
+    "image": "/images/gel-aloe-vera.webp",
+    "amazon_description": "Gel de aloe vera orgánico para aplicar en la piel tras la exposición al sol o después del baño. Se extiende en capa fina y deja una textura ligera, pensado para el cuidado cotidiano en días calurosos.",
+    "concept_key": "vidaconsciente-15-35-gel-de-aloe-vera-organico",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "gift_type": "autocuidado",
+      "use_contexts": [
+        "casa",
+        "uso_diario",
+        "bienestar"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
+    },
+    "recipient": "VIDA CONSCIENTE",
+    "profiles": [
+      "VIDA CONSCIENTE"
+    ],
+    "emoji": "🧖",
+    "tier": "personality",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "hogar",
+      "bienestar"
+    ],
+    "searchTerms": [
+      "vidaconsciente",
+      "gel",
+      "aloe",
+      "vera",
+      "organico"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B07CGMS7D8/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "for-selfcare-15-35-pijama-de-algodon",
+    "asin": "B09NDCW91F",
+    "product_name": "Pijama de algodón",
+    "price_range": "15-35",
+    "image": "/images/pijama-algodon.webp",
+    "amazon_description": "Pijama de algodón para dormir y estar en casa cuando aprieta el calor. El tejido de algodón resulta suave y ligero para las noches calurosas y permite moverse con soltura al descansar.",
+    "concept_key": "vidaconsciente-15-35-pijama-de-algodon",
+    "classification": {
+      "primary_profile": "vidaconsciente",
+      "gift_type": "accesorio",
+      "use_contexts": [
+        "descanso",
+        "confort",
+        "casa"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
+    },
+    "recipient": "VIDA CONSCIENTE",
+    "profiles": [
+      "VIDA CONSCIENTE"
+    ],
+    "emoji": "🧖",
+    "tier": "personality",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "descanso",
+      "hogar"
+    ],
+    "searchTerms": [
+      "vidaconsciente",
+      "pijama",
+      "algodon"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B09NDCW91F/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "for-traveler-15-35-parasol-para-ventana-de-coche-con-proteccion-uv-",
+    "asin": "B0BX6BYX4Z",
+    "product_name": "Parasol para ventana de coche con protección UV, 2 unidades",
+    "price_range": "15-35",
+    "image": "/images/parasol-ventana-trasera.webp",
+    "amazon_description": "Parasol para colocar en las ventanas del coche y reducir la entrada de sol y calor cuando el vehículo está aparcado. Incluye dos unidades con protección UV para los cristales laterales.",
+    "concept_key": "viajeros-15-35-parasol-ventana-de-coche-con-prot",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "practico",
+      "use_contexts": [
+        "movilidad",
+        "uso_diario"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
+    },
+    "recipient": "PARA GENTE VIAJERA",
+    "profiles": [
+      "PARA GENTE VIAJERA"
+    ],
+    "emoji": "🚂",
+    "tier": "personality",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "viaje",
+      "verano",
+      "practico"
+    ],
+    "searchTerms": [
+      "viajeros",
+      "parasol",
+      "ventana",
+      "coche",
+      "proteccion",
+      "unidades"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B0BX6BYX4Z/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "for-traveler-15-35-ventilador-portatil-recargable-con-bateria-de-la",
+    "asin": "B0D2HQCPX2",
+    "product_name": "Ventilador portátil recargable con batería de larga duración",
+    "price_range": "15-35",
+    "image": "/images/ventilador-portatil.webp",
+    "amazon_description": "Ventilador portátil recargable para llevar en la mochila o usar en casa, en la terraza o de viaje. Funciona con batería, sin depender de una toma de corriente, y permite dirigir el aire allí donde se necesita.",
+    "concept_key": "viajeros-15-35-ventilador-portatil-recargable-co",
+    "classification": {
+      "primary_profile": "viajeros",
+      "gift_type": "gadget",
+      "use_contexts": [
+        "movilidad",
+        "casa",
+        "escritorio"
+      ],
+      "effort_level": "pensado",
+      "risk_level": "bajo",
+      "novelty_level": "medio",
+      "practicality_level": "alto",
+      "perceived_value_level": "alto",
+      "premium_level": "medio",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (15-35)"
+    },
+    "recipient": "PARA GENTE VIAJERA",
+    "profiles": [
+      "PARA GENTE VIAJERA"
+    ],
+    "emoji": "🚂",
+    "tier": "personality",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "viaje",
+      "verano",
+      "aire-libre",
+      "tecnologia"
+    ],
+    "searchTerms": [
+      "viajeros",
+      "ventilador",
+      "portatil",
+      "recargable",
+      "bateria",
+      "larga",
+      "duracion"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B0D2HQCPX2/?tag=skaldcraft-21",
+    "copy_status": "pending"
+  },
+  {
+    "id": "basicos-utiles-70-150-ventilador-nebulizador-de-pie-industrial-71",
+    "asin": "B0H1WJT8CJ",
+    "product_name": "Ventilador nebulizador de pie industrial 71",
+    "price_range": "70-150",
+    "image": "/images/ventilador-nebulizador.webp",
+    "amazon_description": "Ventilador de pie de tipo industrial con función de nebulización y depósito de agua de 42L para espacios amplios como talleres, terrazas o naves. Mide 71 cm e incorpora ruedas para desplazarlo y combina el flujo de aire con la pulverización de agua.",
+    "concept_key": "basicos-utiles-70-150-ventilador-nebulizador-de-",
+    "classification": {
+      "primary_profile": "basicos_utiles",
+      "gift_type": "practico",
+      "use_contexts": [
+        "bienestar",
+        "casa",
+        "uso_diario"
+      ],
+      "effort_level": "sorprendente",
+      "risk_level": "medio",
+      "novelty_level": "alto",
+      "practicality_level": "bajo",
+      "perceived_value_level": "alto",
+      "premium_level": "alto",
+      "editorial_note": "Autoclasificado desde descripción, título, perfil y rango (70-150)"
+    },
+    "recipient": "BÁSICOS ÚTILES",
+    "profiles": [
+      "BÁSICOS ÚTILES"
+    ],
+    "emoji": "🧲",
+    "tier": "occasion",
+    "tag": "skaldcraft-21",
+    "marketplace": "www.amazon.es",
+    "bannerThemes": [
+      "verano",
+      "practico",
+      "bienestar",
+      "hogar"
+    ],
+    "searchTerms": [
+      "basicos",
+      "utiles",
+      "ventilador",
+      "nebulizador",
+      "pie",
+      "industrial"
+    ],
+    "affiliate_url_format": "https://www.amazon.es/dp/B0H1WJT8CJ/?tag=skaldcraft-21",
+    "copy_status": "pending"
   }
 ]
