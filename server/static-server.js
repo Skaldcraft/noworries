@@ -29,6 +29,7 @@ import { EN_TO_ES_TRANSLATED_PATHS, ES_TO_EN_TRANSLATED_PATHS, SPANISH_INFO_PATH
 import { ENGLISH_PROFILES, ENGLISH_SITE_COPY, getEnglishDisclosure } from '../src/data/english-site-content.js';
 import { ENGLISH_GIFTS } from '../src/data/english-market-gifts.js';
 import { isLinkUsable } from '../src/lib/linkCheck.js';
+import { isGiftVisibleInSeason } from '../src/lib/seasonal-gifts.js';
 import { ENGLISH_INFO_PAGES, getEnglishInfoPage } from '../src/data/english-info-content.js';
 import { getActiveCampaign } from '../src/data/banner-schedule.js';
 import {
@@ -1052,7 +1053,7 @@ function getEnglishSeoPage(pathName, market = 'us') {
 
     const productMatch = normalized.match(/^\/producto\/([^/]+)$/i);
     const product = productMatch
-      ? ENGLISH_GIFTS.find((gift) => isLinkUsable(gift) && gift.asin.toLowerCase() === productMatch[1].toLowerCase())
+      ? ENGLISH_GIFTS.find((gift) => isLinkUsable(gift) && isGiftVisibleInSeason(gift) && gift.asin.toLowerCase() === productMatch[1].toLowerCase())
       : null;
     if (product) {
       return {

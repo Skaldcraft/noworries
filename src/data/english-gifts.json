@@ -202,7 +202,8 @@
     "bannerThemes": [
       "summer"
     ],
-    "concept_key": "cooling-mat"
+    "concept_key": "cooling-mat",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -227,7 +228,8 @@
     "bannerThemes": [
       "summer"
     ],
-    "concept_key": "cooling-vest"
+    "concept_key": "cooling-vest",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -252,7 +254,8 @@
     "bannerThemes": [
       "summer"
     ],
-    "concept_key": "foldable-pool"
+    "concept_key": "foldable-pool",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -352,7 +355,8 @@
     "bannerThemes": [
       "stocking-stuffers"
     ],
-    "concept_key": "cooling-gel-patches"
+    "concept_key": "cooling-gel-patches",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -377,7 +381,8 @@
     "bannerThemes": [
       "summer"
     ],
-    "concept_key": "polarized-sunglasses"
+    "concept_key": "polarized-sunglasses",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -427,7 +432,8 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "cervical-pillow"
+    "concept_key": "cervical-pillow",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -452,7 +458,8 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "eye-massager"
+    "concept_key": "eye-massager",
+    "season": "invierno"
   },
   {
     "copy_source": "manual",
@@ -502,7 +509,8 @@
     "bannerThemes": [
       "summer"
     ],
-    "concept_key": "bamboo-sheet"
+    "concept_key": "bamboo-sheet",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -527,7 +535,8 @@
     "bannerThemes": [
       "summer"
     ],
-    "concept_key": "cooling-blanket"
+    "concept_key": "cooling-blanket",
+    "season": "verano"
   },
   {
     "copy_source": "manual",
@@ -603,7 +612,8 @@
       "baby-shower",
       "summer"
     ],
-    "concept_key": "universal-stroller-shade"
+    "concept_key": "universal-stroller-shade",
+    "season": "verano"
   },
   {
     "copy_source": "manual",

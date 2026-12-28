@@ -164,6 +164,12 @@ export const BUDGET_RANGE_MAP = {
 // Schema obligatorio para nuevos regalos en gifts.json
 // Cada regalo NUEVO debe incluir estos campos además de los existentes:
 export const GIFT_SCHEMA_REQUIRED = {
+  season: {
+    type: 'string',
+    enum: ['verano', 'invierno'],
+    description: 'Estacionalidad inequívoca. verano: visible abril-septiembre; invierno: visible octubre-marzo.',
+    required: false,
+  },
   bannerThemes: {
     type: 'array',
     items: { type: 'string' },

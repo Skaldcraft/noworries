@@ -389,6 +389,7 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
         path: selected.path,
         query: selected.query,
         filter: selected.filter || null,
+        links: selected.links || null,
         campaign: deriveCampaignSlug(selected.text, selected.query || selected.path),
         icon,
         endDate: end,
@@ -444,6 +445,25 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
       style={{ background: "rgba(200, 230, 58, 0.92)" }}
     >
       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">
+        {banner.links ? (
+          <div className="flex-grow flex flex-wrap items-center justify-center gap-2 text-[14px] sm:text-[15px] font-semibold text-[#1A2A08]">
+            <span className="text-center">{banner.icon} {banner.text}</span>
+            {banner.links.map((link) => (
+              <button
+                key={link.label}
+                type="button"
+                data-banner-cta="choice"
+                onClick={() => {
+                  onSearchQueryChange?.({ query: link.query, filter: link.filter, text: link.title });
+                  trackBannerClick(banner.campaign, link.query);
+                }}
+                className="rounded-full border border-[#1A2A08]/40 px-3 py-1 hover:bg-[#1A2A08]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+        ) : (
         <Link
           to={banner.query ? `/?q=${encodeURIComponent(banner.query)}` : banner.path}
           data-banner-cta="link"
@@ -472,6 +492,7 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
           )}
           <ArrowRight size={15} className="shrink-0 text-[#1A2A08]/40 group-hover:text-[#1A2A08] transition-all -translate-x-1 group-hover:translate-x-0.5" />
         </Link>
+        )}
         <button
           onClick={handleDismiss}
           data-banner-action="dismiss"

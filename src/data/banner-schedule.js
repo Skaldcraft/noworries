@@ -1,11 +1,23 @@
+// Selección curada para Reyes: ideas muy vinculadas a regalar en familia.
+const REYES_ASINS = ['B0DMR1LB4F', 'B0CP446B26', 'B002YT8DQ8', 'B01N80CFXE', 'B0CT8FP9JH', 'B0FM3CJNV2', 'B0FQ47MWNV', 'B0FQW8Q674', 'B0C3HCD34R', 'B09296GQ55'];
+// Selección de hasta 15 €; los nuevos del perfil amigo_invisible entran solos.
+const AMIGO_INVISIBLE_ASINS = ['B0FT8FC81K', 'B08MWLHFN6', 'B0CT3WB8WW', 'B01KVC8FE4', 'B0CFKNRNVQ', 'B0D8L7CRVK', 'B093R7R4QB', 'B017HAJ1M8', 'B0FCYT5P9R', 'B0FLK3K9HJ', 'B0GRVMNN5P', 'B075NMP4S1'];
+
+const REYES_LINKS = [
+  { label: 'Para los tuyos', title: 'Reyes para los tuyos', query: 'reyes magos',
+    filter: { asins: REYES_ASINS, maxResults: 18 } },
+  { label: 'Amigo invisible hasta 15 €', title: 'Amigo invisible hasta 15 €', query: 'amigo invisible',
+    filter: { profiles: ['amigo_invisible'], asins: AMIGO_INVISIBLE_ASINS, priceRanges: ['under15'], maxResults: 24 } },
+];
+
 export const BANNER_SCHEDULE = [
 
   // ─── ENERO ───────────────────────────────────────────────────────
   // Reyes (6 ene), rebajas, propósitos, San Valentín (14 feb)
   { month: 0,  from: 1,  to: 3,  text: "👑 Reyes Magos (6 ene): última llamada — solo envío urgente garantiza que llegue",       path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
+    filter: REYES_LINKS[0].filter, links: REYES_LINKS },
   { month: 0,  from: 4,  to: 6,  text: "👑 Reyes Magos: encárgalo ahora con entrega urgente",                                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
+    filter: REYES_LINKS[0].filter, links: REYES_LINKS },
   { month: 0,  from: 7,  to: 15, text: "💰 Rebajas de enero: renueva lo esencial con los mejores precios del año",                  path: "/perfil/basicos-utiles/",  query: "rebajas prácticos esenciales hogar",
     filter: { profiles: ['basicos_utiles', 'cocinillas', 'nuevo_hogar', 'gente_tecnologica'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['uso_diario', 'casa', 'rutina'] } },
   { month: 0,  from: 16, to: 23, text: "🏃 Enero es empezar: orden, rutina y bienestar para todo el año",                           path: "/perfil/deportistas", query: "deporte bienestar salud rutina",
@@ -106,7 +118,7 @@ export const BANNER_SCHEDULE = [
   { month: 11, from: 16, to: 23, text: "🎅 Navidad: última llamada para pedir con envío estándar (revisa plazos)",                  path: "/perfil/amigo-invisible/", query: "navidad regalos",
     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['detalle', 'celebracion'] } },
   { month: 11, from: 24, to: 31, text: "👑 Reyes Magos (6 ene): encarga hoy sin prisas ni compras impulsivas",                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
+    filter: REYES_LINKS[0].filter, links: REYES_LINKS },
 ];
 
 export function getActiveCampaign(date) {

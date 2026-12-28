@@ -1,7 +1,10 @@
 import { Search, X } from 'lucide-react';
 import { MemoGiftCard } from '@/components/GiftCard';
 import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';import { BUDGET_RANGE_MAP } from '@/config';import {
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { BUDGET_RANGE_MAP } from '@/config';
+import { isGiftVisibleInSeason } from '@/lib/seasonal-gifts';
+import {
   SEARCH_STOP_TERMS,
   SEARCH_SYNONYMS_MAP,
   expandQueryTokens,
@@ -117,6 +120,7 @@ function ResultsGridInner({
     const budgetRange = BUDGET_RANGE_MAP[budget] || budget;
 
     const matched = filterSourceGifts.filter((gift) => {
+      if (!isGiftVisibleInSeason(gift)) return false;
       // Always derive normalized profileId for filtering
       const normalizedProfileId = getProfileIdFromGiftId(gift.id);
       const giftTier = profileSegmentById[normalizedProfileId] || gift.tier || 'all';

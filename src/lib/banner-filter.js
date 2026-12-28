@@ -13,11 +13,20 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
   const indexedGifts = allGifts.map((gift, index) => ({ ...gift, __sourceIndex: index }));
   const filterProfiles = normalizeArray(bannerFilter?.profiles);
   const prioritizeProfiles = normalizeArray(bannerFilter?.prioritizeProfiles);
+  const filterPriceRanges = normalizeArray(bannerFilter?.priceRanges);
   const maxResults = bannerFilter?.maxResults || null;
 
-  // Perfiles explícitos: se muestran todos los regalos de esos perfiles (sin tope por defecto).
-  if (filterProfiles.length > 0) {
-    const matches = indexedGifts.filter((gift) => filterProfiles.includes(getProfileIdFromGiftId(gift.id)));
+  // Perfiles y/o ASIN explícitos: todos sus regalos (sin tope por defecto), menos los excluidos.
+  const asins = normalizeArray(bannerFilter?.asins);
+  if (filterProfiles.length > 0 || asins.length > 0) {
+    const excluded = normalizeArray(bannerFilter?.excludeAsins);
+    const matches = indexedGifts.filter((gift) => {
+      const asin = normalize(gift.asin);
+      const priceRange = normalize(gift.price_range === 'under-15' ? 'under15' : gift.price_range);
+      if (excluded.includes(asin)) return false;
+      if (filterPriceRanges.length > 0 && !filterPriceRanges.includes(priceRange)) return false;
+      return asins.includes(asin) || filterProfiles.includes(getProfileIdFromGiftId(gift.id));
+    });
     return maxResults ? matches.slice(0, maxResults) : matches;
   }
 

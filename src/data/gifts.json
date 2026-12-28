@@ -611,7 +611,8 @@
       "descanso"
     ],
     "concept_key": "manta-bedsure",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "invierno"
   },
   {
     "id": "for-mom-35-70-pulsera-viceroy",
@@ -824,7 +825,8 @@
     "justification": "Es una de las ideas de 15 a 35 € de la selección «Para papá». Comprueba en Amazon las características, el plazo de entrega y las condiciones de devolución.",
     "why_it_works": "La clave está en la persona: si le falta algo así o ya ha mostrado interés, tienes una buena pista para elegirlo.",
     "copy_source": "template",
-    "concept_key": "multiherramienta-acampar"
+    "concept_key": "multiherramienta-acampar",
+    "season": "verano"
   },
   {
     "id": "for-dad-15-35-termo-cafe",
@@ -1297,7 +1299,8 @@
       "fiesta"
     ],
     "concept_key": "brasero-exterior",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "invierno"
   },
   {
     "id": "for-grandparents-under15-calentador-manos",
@@ -1346,7 +1349,8 @@
       "invierno"
     ],
     "concept_key": "calentador-manos",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "invierno"
   },
   {
     "id": "for-grandparents-15-35-almohadilla-cervical",
@@ -2211,7 +2215,8 @@
       "hogar"
     ],
     "concept_key": "calientatazas-usb",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "invierno"
   },
   {
     "id": "for-coworker-under15-soporte-movil",
@@ -2611,7 +2616,8 @@
       "verano"
     ],
     "concept_key": "cooling-mat",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-petowner-15-35-chaleco-refrescante-perros",
@@ -2677,7 +2683,8 @@
       "verano"
     ],
     "concept_key": "cooling-vest",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-petowner-15-35-piscina-perros",
@@ -2744,7 +2751,8 @@
       "verano"
     ],
     "concept_key": "foldable-pool",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-petowner-under15-cuenco-plegable",
@@ -2889,7 +2897,8 @@
       "deporte"
     ],
     "concept_key": "plantillas-gel",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-gamers-35-70-fc26-ps5",
@@ -3335,7 +3344,8 @@
       "viaje"
     ],
     "concept_key": "gorra-upf50",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-fitness-35-70-bolos-finlandeses",
@@ -5604,7 +5614,8 @@
       "fiesta"
     ],
     "concept_key": "nevera-portatil",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-best-friend-15-35-velas-perfumadas",
@@ -5721,7 +5732,8 @@
       "playa",
       "moda"
     ],
-    "concept_key": "polarized-sunglasses"
+    "concept_key": "polarized-sunglasses",
+    "season": "verano"
   },
   {
     "id": "for-newparents-15-35-toldo-carrito",
@@ -5782,7 +5794,8 @@
       "verano"
     ],
     "concept_key": "newparents-15-35-toldo-carrito",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "basicos-utiles-15-35-parasol-coche",
@@ -5835,7 +5848,8 @@
       "verano"
     ],
     "concept_key": "basicos-utiles-15-35-parasol-coche",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-grandparents-70-150-climatizador-evaporativo",
@@ -5894,7 +5908,8 @@
       "verano"
     ],
     "concept_key": "climatizador-evaporativo",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "new-home-15-35-cortinas-opacas",
@@ -6010,7 +6025,8 @@
       "aire-libre",
       "deporte"
     ],
-    "concept_key": "sinocasionespecial-under15-sombrero-uv"
+    "concept_key": "sinocasionespecial-under15-sombrero-uv",
+    "season": "verano"
   },
   {
     "id": "for-traveler-15-35-bolsa-termica",
@@ -6068,7 +6084,8 @@
       "verano"
     ],
     "concept_key": "bolsa-termica",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-fitness-under15-toalla-microfibra",
@@ -6131,7 +6148,8 @@
       "verano"
     ],
     "concept_key": "toalla-microfibra",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-fitness-under15-calcetines-transpirables",
@@ -6247,7 +6265,8 @@
       "practico"
     ],
     "concept_key": "ventilador-camping",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-selfcare-35-70-sabana-bajera-bambu",
@@ -6314,7 +6333,8 @@
       "descanso",
       "bienestar"
     ],
-    "concept_key": "bamboo-sheet"
+    "concept_key": "bamboo-sheet",
+    "season": "verano"
   },
   {
     "id": "for-selfcare-35-70-manta-refrescante",
@@ -6385,7 +6405,8 @@
       "viaje"
     ],
     "concept_key": "cooling-blanket",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-sinocasionespecial-15-35-sombrilla-proteccion-uv",
@@ -6450,7 +6471,8 @@
       "aire-libre",
       "practico"
     ],
-    "concept_key": "sinocasionespecial-15-35-sombrilla-proteccion-uv"
+    "concept_key": "sinocasionespecial-15-35-sombrilla-proteccion-uv",
+    "season": "verano"
   },
   {
     "id": "for-grandparents-15-35-sombrilla-uv-encaje",
@@ -6524,7 +6546,8 @@
       "practico"
     ],
     "concept_key": "sombrilla-uv-encaje",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "new-home-15-35-estores-opacos",
@@ -6662,7 +6685,8 @@
       "practico"
     ],
     "concept_key": "nevera-electrica",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-traveler-15-35-funda-volante",
@@ -6796,7 +6820,8 @@
       "practico",
       "emergencia"
     ],
-    "concept_key": "sinocasionespecial-15-35-cargador-solar-portatil"
+    "concept_key": "sinocasionespecial-15-35-cargador-solar-portatil",
+    "season": "verano"
   },
   {
     "id": "for-babies-15-35-alfombra-bebe",
@@ -6924,7 +6949,8 @@
       "aire-libre",
       "practico"
     ],
-    "concept_key": "new-home-15-35-red-sombra"
+    "concept_key": "new-home-15-35-red-sombra",
+    "season": "verano"
   },
   {
     "id": "for-selfcare-15-35-colchoneta-bambu",
@@ -7057,7 +7083,8 @@
       "hogar",
       "viaje"
     ],
-    "concept_key": "cooling-gel-patches"
+    "concept_key": "cooling-gel-patches",
+    "season": "verano"
   },
   {
     "id": "for-fitness-0-15-toallas-enfriamiento",
@@ -7123,7 +7150,8 @@
       "practico"
     ],
     "concept_key": "toallas-enfriamiento",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-fitness-0-15-diadema-enfriamiento",
@@ -7188,7 +7216,8 @@
       "practico"
     ],
     "concept_key": "diadema-enfriamiento",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "for-fitness-0-15-pulsera-enfriamiento",
@@ -7254,7 +7283,8 @@
       "tecnologia"
     ],
     "concept_key": "pulsera-enfriamiento",
-    "copy_source": "template"
+    "copy_source": "template",
+    "season": "verano"
   },
   {
     "id": "new-home-15-35-tira-led-ambilight",
@@ -7555,7 +7585,8 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0C5T25JJP/?tag=skaldcraft-21",
     "justification": "Cuando hace calor o después de estar al sol, este spray facial te brinda un frescor puntual sin necesidad de esperar ni otros productos. Se aplica directamente sobre la piel y da una sensación refrescante que dura solo mientras estás expuesto a las altas temperaturas. Es útil para quienes buscan descansos breves en momentos clave del día, como al salir o al volver de un paseo, sin añadir complicaciones ni residuos.",
     "why_it_works": "Para alguien que prioriza el bienestar y el autocuidado consciente, evita la necesidad de buscar soluciones complejas. No requiere tiempo extra ni productos adicionales, y su uso es rápido: pulverizar sobre la piel. Con este detalle, demuestras que has observado sus hábitos diarios sin añadirle más carga.",
-    "copy_source": "ai"
+    "copy_source": "ai",
+    "season": "verano"
   },
   {
     "id": "for-selfcare-15-35-gel-de-aloe-vera-organico",
@@ -7698,7 +7729,8 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0BX6BYX4Z/?tag=skaldcraft-21",
     "justification": "Cuando el coche está aparcado en el sol, los cristales laterales se calientan y la luz solar penetra directamente. Un parasol para ventana con protección UV evita que el calor y la radiación dañen los vidrios y reduce el estrés por el ambiente interno. Incluye dos unidades, así que sirve tanto para el lateral izquierdo como derecho sin necesidad de cambiarlos. Es útil en zonas con alta exposición solar, como estacionamientos abiertos o carreteras sin sombra.",
     "why_it_works": "Para viajeros que valoran la comodidad al aire libre, este detalle evita el desgaste por el sol directo. Al ser compacto y de uso diario, se ajusta a rutinas con facilidad: lo fijas en la ventana antes de salir y lo retiras cuando regreses. Con dos unidades, cubre siempre los lados del vehículo, incluso si hay cambios en la orientación del coche.",
-    "copy_source": "ai"
+    "copy_source": "ai",
+    "season": "verano"
   },
   {
     "id": "for-traveler-15-35-ventilador-portatil-recargable-con-bateria-de-la",
@@ -7750,6 +7782,7 @@
     "affiliate_url_format": "https://www.amazon.es/dp/B0D2HQCPX2/?tag=skaldcraft-21",
     "justification": "Cuando el aire se calienta en la terraza de una ciudad grande, es común que haya que esperar a que se enfríe para disfrutar. Para viajeros que llevan su equipaje ligero y necesitan frescura en cualquier momento, este ventilador portátil recargable resuelve el problema de no poder dirigir el aire donde quiera. Funciona sin toma de corriente y permite ajustar la dirección del flujo para evitar el calor en espacios pequeños o en zonas con poca ventilación. Su batería larga dura varias horas, útil para usar en el viaje o en la habitación.",
     "why_it_works": "Un detalle que demuestra que conoces su manera de viajar: no tiene que preocuparse por cables ni espacios para enchufar. Le permite llevar frescura en cualquier momento del día y evitar el calor en zonas cerradas, como en la terraza o en la habitación. La batería de larga duración asegura que pueda usarlo durante varias horas sin recargar.",
-    "copy_source": "ai"
+    "copy_source": "ai",
+    "season": "verano"
   }
 ]
