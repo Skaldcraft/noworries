@@ -30,7 +30,7 @@
       "introHtml": "Hay regalos que resuelven el calor en cualquier lugar y en cualquier momento. Son los que se usan sin pensar, los que se agradecen sin explicación.",
       "items": [
         {
-          "id": "guide-calor-abanico-original",
+          "id": "basicos-utiles-0-15-abanico-original-con-diseno",
           "context": "cualquier situación y uso diario"
         },
         {
@@ -38,15 +38,15 @@
           "context": "protección solar y paseos con calor"
         },
         {
-          "id": "guide-calor-botella-acero",
+          "id": "for-traveler-15-35-botella-de-agua-acero-inoxidable-con-pajita",
           "context": "hidratación diaria y desplazamientos"
         },
         {
-          "id": "guide-calor-spray-refrescante",
+          "id": "for-selfcare-0-15-spray-refrescante-facial",
           "context": "frescor inmediato en la piel"
         },
         {
-          "id": "guide-calor-gel-aloe",
+          "id": "for-selfcare-15-35-gel-de-aloe-vera-organico",
           "context": "alivio y frescor tras el sol"
         },
         {
@@ -54,7 +54,7 @@
           "context": "pies frescos y secos en verano"
         },
         {
-          "id": "guide-calor-pijama-algodon",
+          "id": "for-selfcare-15-35-pijama-de-algodon",
           "context": "noches calurosas y descanso"
         },
         {
@@ -106,7 +106,7 @@
           "id": "for-traveler-15-35-funda-volante"
         },
         {
-          "id": "guide-parasol-para-ventana-de-coche-con-proteccion-uv-2-unidad"
+          "id": "for-traveler-15-35-parasol-para-ventana-de-coche-con-proteccion-uv-"
         },
         {
           "id": "for-sinocasionespecial-15-35-cargador-solar-portatil"
@@ -147,7 +147,7 @@
           "id": "for-selfcare-15-35-gafas-sol-polarizadas"
         },
         {
-          "id": "guide-ventilador-portatil-recargable-con-bateria-de-larga-dura"
+          "id": "for-traveler-15-35-ventilador-portatil-recargable-con-bateria-de-la"
         },
         {
           "id": "for-sinocasionespecial-under15-sombrero-uv"
@@ -215,9 +215,6 @@
         },
         {
           "id": "for-grandparents-70-150-climatizador-evaporativo"
-        },
-        {
-          "id": "guide-ventilador-nebulizador-de-pie-industrial-71-cm-con-depos"
         }
       ]
     }

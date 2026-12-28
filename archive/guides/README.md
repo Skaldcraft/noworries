@@ -10,7 +10,7 @@ Copia de las guías de eventos y temporadas retiradas de la web activa, conserva
 |---|---|---|
 | `eclipse-agosto-2026/` | Página sin ruta activa | `eclipse-agosto-2026.html` (plantilla completa con texto, estilos, carrusel y cuenta atrás) y `EclipseAgosto2026Page.jsx.txt` (envoltorio React histórico). |
 | `mundial-futbol-2026/` | `status: archived` | `mundial-futbol-2026.json` (guía canónica: 9 secciones), página CSS y `themed-guide.js.txt` del sistema anterior. |
-| `regalos-contra-el-calor/` | `status: archived` | `regalos-contra-el-calor.json` (8 secciones), `guide-products-calor.json`, página CSS y `themed-guide.js.txt`. Sus 8 ids `guide-calor-*` siguen en `src/data/guide-gifts.json` con `pending_catalog: true`. |
+| `regalos-contra-el-calor/` | `status: archived` | `regalos-contra-el-calor.json` (8 secciones), `guide-products-calor.json`, página CSS y `themed-guide.js.txt`. Sus 7 ids vigentes ya apuntan al catálogo de `src/data/gifts.json`; el ventilador nebulizador (`B0H1WJT8CJ`) se retiró por no estar ya en Amazon. |
 | `disfrutar-del-otono/` | `status: draft` | `disfrutar-del-otono.json` (9 secciones), `guide-products-disfrutar-del-otono.json`, página JSX y `themed-guide.js.txt`. |
 
 Los `.js.txt` / `.jsx.txt` son código heredado de las páginas temáticas anteriores; el sufijo `.txt` evita que ESLint los analice como código activo. Para reutilizarlos, quita el sufijo al copiarlos a `src/`.

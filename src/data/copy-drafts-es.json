@@ -70,11 +70,12 @@
     "id": "basicos-utiles-0-15-abanico-original-con-diseno",
     "concept_key": "basicos-utiles-under15-abanico-original-con-dise",
     "product_name": "Abanico original con diseño",
-    "justification": "Cuando el calor aprieta en la terraza o en el trayecto al aire libre, es común que alguien busque una solución rápida. Este abanico plegable con diseño decorativo se adapta a ese momento: lo guardas en el bolso sin ocupar espacio y lo usas para frescor sin necesidad de buscar otro objeto. Funciona bien para quienes viajan o pasan tiempo al aire libre, y su tamaño compacto evita que te moleste durante el uso diario.",
-    "why_it_works": "Evita la frustración de llevar un abanico tradicional que no se guarda bien o que no sirve en situaciones específicas. Su diseño permite ajustar la ventilación según el calor y su plegado rápido lo hace práctico para usar en cualquier momento del día, sin añadir peso a tu mochila.",
-    "status": "pending",
+    "justification": "Cuando el calor aprieta en la terraza o en el trayecto al aire libre, es común que alguien busque una solución rápida. Este abanico plegable con diseño decorativo se adapta a ese momento: se guarda en el bolso sin ocupar espacio y se usa para refrescarse sin necesidad de algo externo. Funciona bien para quienes viajan o pasan tiempo al aire libre, y su tamaño compacto evita que te moleste durante el uso diario.",
+    "why_it_works": "Evita la incomodidad de llevar un abanico tradicional que no se guarda bien o que no sirve en situaciones específicas. Su plegado rápido lo hace práctico para usar en cualquier momento del día, sin añadir peso al bolso.",
+    "status": "applied",
     "model": "qwen3:4b",
-    "created_at": "2026-12-28"
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
   },
   "B01MY09LEL": {
     "locale": "es",
@@ -82,11 +83,12 @@
     "id": "for-traveler-15-35-botella-de-agua-acero-inoxidable-con-pajita",
     "concept_key": "viajeros-15-35-botella-de-agua-acero-inoxidable-",
     "product_name": "Botella de agua acero inoxidable con pajita",
-    "justification": "Cuando sales a caminar o te desplazas por el día fuera de casa, la botella de agua acero inoxidable con pajita evita que se pierda tiempo buscando un bebedero. Su diseño metálico permite llevarla cómodamente en la mochila y la pajita le permite hidratarse sin detenerse. No es necesario esperar a llegar a un lugar para beber, ya que está pensada para uso continuo durante el día. Aunque su tamaño no es útil para llevar en la mano, se adapta bien a las mochilas modernas.",
-    "why_it_works": "Para viajeros que valoran la eficiencia diaria, este detalle evita interrupciones en el ritmo de movimiento. La pajita facilita el acceso al agua sin detenerse y su construcción metálica asegura durabilidad para múltiples usos. Con esta botella, se mantiene hidratado mientras se desplaza y no hay que preocuparse por goteos o pérdidas en el camino.",
-    "status": "pending",
+    "justification": "Agua fresca a mano en cualquier plan: la oficina, el gimnasio, un paseo o un viaje. Tiene doble pared, tapa con pajita para beber sin esfuerzo y tapón con asa para llevarla cómoda. El acero no deja sabores raros en el agua, el té o las infusiones. Cubre la necesidad de tener siempre agua a mano y beber con una sola mano, incluso en marcha. Cabe en la mochila o en el portavasos del coche, y admite lavado en lavavajillas.",
+    "why_it_works": "Es un objeto que se usa cada día y no se queda en un cajón. El acero inoxidable aguanta golpes y años de uso, y sustituye a las botellas de plástico. Sirve igual para viajes, deporte, trabajo o excursiones.",
+    "status": "applied",
     "model": "qwen3:4b",
-    "created_at": "2026-12-28"
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
   },
   "B0C5T25JJP": {
     "locale": "es",
@@ -94,11 +96,12 @@
     "id": "for-selfcare-0-15-spray-refrescante-facial",
     "concept_key": "vidaconsciente-under15-spray-refrescante-facial",
     "product_name": "Spray refrescante facial",
-    "justification": "Cuando el sol hace que la piel se sienta caliente o después de pasar tiempo al aire libre, este spray refrescante facial ofrece una sensación puntual de frescor. Es útil para quienes buscan un momento de descanso rápido sin necesidad de esperar. Su uso directo sobre el rostro lo convierte en un detalle práctico para mantener la comodidad durante el día. No requiere tiempo ni preparación adicional, solo pulverizarlo y disfrutar del efecto inmediato.",
-    "why_it_works": "Para alguien que valora el bienestar y el autocuidado consciente, este spray evita el estrés por el calor al proporcionar un refrescante momento de descanso. Se usa con facilidad en momentos específicos, como después de la exposición solar o cuando se siente abrumado por el sol. Su aplicación rápida y eficaz ayuda a mantener la equilibrio sin añadir elementos extra a la rutina.",
-    "status": "pending",
+    "justification": "Cuando hace calor o después de estar al sol, este spray facial te brinda un frescor puntual sin necesidad de esperar ni otros productos. Se aplica directamente sobre la piel y da una sensación refrescante que dura solo mientras estás expuesto a las altas temperaturas. Es útil para quienes buscan descansos breves en momentos clave del día, como al salir o al volver de un paseo, sin añadir complicaciones ni residuos.",
+    "why_it_works": "Para alguien que prioriza el bienestar y el autocuidado consciente, evita la necesidad de buscar soluciones complejas. No requiere tiempo extra ni productos adicionales, y su uso es rápido: pulverizar sobre la piel. Con este detalle, demuestras que has observado sus hábitos diarios sin añadirle más carga.",
+    "status": "applied",
     "model": "qwen3:4b",
-    "created_at": "2026-12-28"
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
   },
   "B07CGMS7D8": {
     "locale": "es",
@@ -106,11 +109,12 @@
     "id": "for-selfcare-15-35-gel-de-aloe-vera-organico",
     "concept_key": "vidaconsciente-15-35-gel-de-aloe-vera-organico",
     "product_name": "Gel de aloe vera orgánico",
-    "justification": "Después de haber estado al sol o terminar la ducha, la piel suele sentirse tensa y necesitada de hidratación. Este gel orgánico se aplica con una capa fina que no pesa ni irrita, manteniendo la humedad sin dejar residuos. Su textura ligera permite usarlo diariamente en días calurosos, sin requerir tiempo extra. No es necesario esperar a un momento específico: basta con aplicarlo tras exponerse al sol o después del baño.",
-    "why_it_works": "Para quien busca cuidarse con facilidad, este gel responde a una necesidad diaria: evitar la sequedad tras la exposición solar. Su uso no altera la rutina, sino que se integra en momentos clave sin sobrecargar el día. La pureza orgánica y su textura ligera lo hacen accesible para quienes priorizan el bienestar con productos sencillos.",
-    "status": "pending",
+    "justification": "Después de haber estado al sol o al poco de ducharse, la piel suele sentirse tensa y necesitada de hidratación. Este gel orgánico se aplica con una capa fina que no irrita y mantiene la humedad sin dejar residuos. Su textura ligera permite usarlo diariamente en días calurosos, sin requerir tiempo extra. No es necesario esperar a un momento específico: basta con aplicarlo tras exponerse al sol o después del baño.",
+    "why_it_works": "Para quien busca cuidarse con facilidad, este gel responde a una necesidad diaria: evitar la sequedad tras la exposición solar. Su uso no altera la rutina, sino que se integra en momentos clave sin sobrecargar el día. Su textura ligera lo hacen accesible para quienes priorizan el bienestar con productos sencillos.",
+    "status": "applied",
     "model": "qwen3:4b",
-    "created_at": "2026-12-28"
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
   },
   "B09NDCW91F": {
     "locale": "es",
@@ -118,10 +122,37 @@
     "id": "for-selfcare-15-35-pijama-de-algodon",
     "concept_key": "vidaconsciente-15-35-pijama-de-algodon",
     "product_name": "Pijama de algodón",
-    "justification": "Cuando la temperatura sube en la habitación, este pijama de algodón es la solución para dormir cómodo sin quitarse la ropa. Su tejido ligero permite moverse con libertad y no restringe los movimientos al descansar. Es especialmente útil para quienes prefieren dormir en habitaciones cálidas o que suelen pasar largas horas en el sillón. No es adecuado para uso nocturno continuado en climas extremos.",
+    "justification": "Cuando la temperatura sube en la habitación, este pijama de algodón es la solución para dormir cómodo con algo de ropa. Su tejido ligero permite moverse con libertad y no restringe los movimientos al descansar. Es especialmente útil para quienes prefieren dormir en habitaciones cálidas o que suelen pasar largas horas en el sillón.",
     "why_it_works": "Para quien valora el bienestar y los materiales naturales, este regalo evita la molestia de textiles pesados durante las noches calurosas. Su textura suave y ligera se adapta a ritmos de descanso que buscan equilibrio entre confort y libertad. Con esto, quien lo reciba puede disfrutar de sus momentos de relax sin preocupaciones sobre el calor.",
-    "status": "pending",
+    "status": "applied",
     "model": "qwen3:4b",
-    "created_at": "2026-12-28"
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
+  },
+  "B0BX6BYX4Z": {
+    "locale": "es",
+    "asin": "B0BX6BYX4Z",
+    "id": "for-traveler-15-35-parasol-para-ventana-de-coche-con-proteccion-uv-",
+    "concept_key": "viajeros-15-35-parasol-ventana-de-coche-con-prot",
+    "product_name": "Parasol para ventana de coche con protección UV, 2 unidades",
+    "justification": "Cuando el coche está aparcado en el sol, los cristales laterales se calientan y la luz solar penetra directamente. Un parasol para ventana con protección UV evita que el calor y la radiación dañen los vidrios y reduce el estrés por el ambiente interno. Incluye dos unidades, así que sirve tanto para el lateral izquierdo como derecho sin necesidad de cambiarlos. Es útil en zonas con alta exposición solar, como estacionamientos abiertos o carreteras sin sombra.",
+    "why_it_works": "Para viajeros que valoran la comodidad al aire libre, este detalle evita el desgaste por el sol directo. Al ser compacto y de uso diario, se ajusta a rutinas con facilidad: lo fijas en la ventana antes de salir y lo retiras cuando regreses. Con dos unidades, cubre siempre los lados del vehículo, incluso si hay cambios en la orientación del coche.",
+    "status": "applied",
+    "model": "qwen3:4b",
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
+  },
+  "B0D2HQCPX2": {
+    "locale": "es",
+    "asin": "B0D2HQCPX2",
+    "id": "for-traveler-15-35-ventilador-portatil-recargable-con-bateria-de-la",
+    "concept_key": "viajeros-15-35-ventilador-portatil-recargable-co",
+    "product_name": "Ventilador portátil recargable con batería de larga duración",
+    "justification": "Cuando el aire se calienta en la terraza de una ciudad grande, es común que haya que esperar a que se enfríe para disfrutar. Para viajeros que llevan su equipaje ligero y necesitan frescura en cualquier momento, este ventilador portátil recargable resuelve el problema de no poder dirigir el aire donde quiera. Funciona sin toma de corriente y permite ajustar la dirección del flujo para evitar el calor en espacios pequeños o en zonas con poca ventilación. Su batería larga dura varias horas, útil para usar en el viaje o en la habitación.",
+    "why_it_works": "Un detalle que demuestra que conoces su manera de viajar: no tiene que preocuparse por cables ni espacios para enchufar. Le permite llevar frescura en cualquier momento del día y evitar el calor en zonas cerradas, como en la terraza o en la habitación. La batería de larga duración asegura que pueda usarlo durante varias horas sin recargar.",
+    "status": "applied",
+    "model": "qwen3:4b",
+    "created_at": "2026-12-28",
+    "reviewed_at": "2026-12-28"
   }
 }
