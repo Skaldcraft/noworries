@@ -28,13 +28,13 @@ function Header() {
               className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.03em] text-[#1a7431] leading-none"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              {t('site.name')}
+              {t('site.header_name')}
             </p>
             <p
               className="hidden sm:block text-[12px] text-[#666] mt-1 truncate max-w-[600px] font-medium"
               style={{ fontFamily: "'Inter', 'Lato', sans-serif" }}
             >
-              {t('site.tagline')}
+              {t('site.header_tagline')}
             </p>
           </div>
           <div className="shrink-0 flex flex-wrap items-center justify-end gap-2">

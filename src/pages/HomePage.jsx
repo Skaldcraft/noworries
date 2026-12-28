@@ -630,11 +630,11 @@ function HomePageContent({ giftsData }) {
         <Header />
         <main className="flex-grow pt-2 sm:pt-3 pb-8 sm:pb-12 px-4 sm:px-6" aria-busy={loading && gifts.length === 0}>
           <div className="max-w-[1100px] mx-auto">
-            <div className="mx-auto max-w-[720px] mb-8 text-center mt-0 sm:mt-0">
-              <h1 className="hero-title is-visible text-[2.2rem] lg:text-[2.5rem] font-bold text-[#111111] leading-[1.13] tracking-[-0.01em] mt-0 mb-1" style={{ fontFamily: "Georgia, 'Times New Roman', Times, serif", marginTop: 0 }}>
+            <div className="mx-auto max-w-[1100px] mb-8">
+              <h1 className="text-[34px] sm:text-[44px] font-black tracking-tight text-[#1C1917] mt-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
                 {t('site.name')}
               </h1>
-              <p className="hero-subtitle is-visible mt-2 mx-auto max-w-[17rem] px-2 whitespace-normal break-words [text-wrap:balance] min-[360px]:max-w-[20rem] sm:max-w-fit sm:px-0 sm:whitespace-nowrap text-[clamp(0.9rem,3.5vw,1.28rem)] font-semibold text-[#c8e63a] leading-[1.25] mb-2" style={{ fontFamily: "'Palatino Linotype', Palatino, 'Book Antiqua', serif", marginBottom: '-4px' }}>
+              <p className="text-[16px] leading-relaxed text-[#57534E] max-w-[760px] mt-4" style={{ fontFamily: "'Inter', -apple-system, sans-serif" }}>
                 {t('site.tagline')}
               </p>
             </div>

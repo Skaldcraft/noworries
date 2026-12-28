@@ -1,7 +1,9 @@
 {
   "site": {
     "name": "The perfect gift in two steps",
-    "tagline": "Set a budget and who it's for: get solid gift ideas, fast."
+    "tagline": "Set a budget and who it's for: get solid gift ideas, fast.",
+    "header_name": "The perfect gift in two steps",
+    "header_tagline": "Set a budget and who it's for: get solid gift ideas, fast."
   },
   "filters": {
     "for_whom": "Who are you shopping for?",

@@ -1,7 +1,9 @@
 {
   "site": {
     "name": "El regalo perfecto en dos pasos",
-    "tagline": "Solo marca presupuesto y perfil: ¡encuentra ideas geniales para cualquier ocasión!"
+    "tagline": "Solo marca presupuesto y perfil: ¡encuentra ideas geniales para cualquier ocasión!",
+    "header_name": "¿Necesitas ideas para regalos?",
+    "header_tagline": "Marca presupuesto y perfil y verás una lista de ideas que se adaptan a lo que buscas."
   },
   "filters": {
     "for_whom": "¿Para quién buscas?",
