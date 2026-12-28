@@ -6,7 +6,7 @@
 		<meta name="theme-color" content="#1C1917" />
 		<!-- Google Tag Manager (GTM-PLFGPH3F): consent-gated by CookieAlert, loads only after accepting the Analytics category. No noscript fallback, so nothing loads without consent. -->
     <script type="text/plain" data-cookiealert-category="analytics">
-      window.dataLayer = window.dataLayer || [];
+      window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
       window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
     </script>
     <script type="text/plain" data-cookiealert-category="analytics" data-cookiealert-src="https://www.googletagmanager.com/gtm.js?id=GTM-PLFGPH3F" data-cookiealert-async="true"></script>
@@ -326,7 +326,7 @@
       for (i = 0; i < placeholders.length; i++) {
         var ph = placeholders[i];
         if (ph.getAttribute('data-cookiealert-src')) { continue; }
-        ph.textContent = 'window.dataLayer = window.dataLayer || []; window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js", market: "' + CONFIG.market + '", site_variant: "' + CONFIG.siteVariant + '" });';
+        ph.textContent = 'window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function () { window.dataLayer.push(arguments); }; window.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }); window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js", market: "' + CONFIG.market + '", site_variant: "' + CONFIG.siteVariant + '" });';
       }
     } catch (e) {}
   }
