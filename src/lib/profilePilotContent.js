@@ -73,8 +73,8 @@ export const profilePilotContent = {
   abuelos: {
     slug: 'abuelos',
     canonicalPath: '/perfil/abuelos/',
-    heading: 'Regalos para abuelos',
-    metaTitle: 'Regalos para abuelos: ideas según tu presupuesto | noworries.gift',
+    heading: 'Regalos para los abuelos',
+    metaTitle: 'Regalos para los abuelos: ideas según tu presupuesto | noworries.gift',
     metaDescription:
       'Ideas de regalos para abuelos: confort en casa, lectura, terraza y escapadas para dos, con filtro por presupuesto y sin tecnología complicada.',
     introParagraphs: [

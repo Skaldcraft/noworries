@@ -643,6 +643,9 @@ function HomePageContent({ giftsData }) {
               <SeasonalBanner
                 onSearchQueryChange={(value) => {
                   if (typeof value === 'object' && value !== null && value.filter) {
+                    setTier('all');
+                    setBudget('all');
+                    setProfileId('all');
                     setBannerFilter(value.filter);
                     setBannerTitle(value.text || '');
                     setSearchQuery(value.query || '');

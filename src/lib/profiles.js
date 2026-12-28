@@ -86,7 +86,7 @@ export const profileSEOTitles = {
   bebes: 'Regalos para bebés y nuevos papás — ideas prácticas',
   ninos: 'Regalos para niños de 5 a 12 años — juegos que enganchan',
   adolescentes: 'Regalos para adolescentes — ideas que no parecen de mayor',
-  abuelos: 'Regalos para abuelos — detalles con cariño y mucho uso',
+  abuelos: 'Regalos para los abuelos — detalles con cariño y mucho uso',
   mejor_amigo: 'Regalos para tu mejor amigo/a — con personalidad',
   companeros: 'Regalos para compañeros de trabajo — sin pasarte',
   deportistas: 'Regalos para deportistas — rendimiento y recuperación',

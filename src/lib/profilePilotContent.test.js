@@ -45,7 +45,7 @@ describe('profilePilotContent', () => {
     });
     it('defines the abuelos pilot page', () => {
         const pilot = getProfilePilotContent('abuelos');
-        expect(pilot.heading).toBe('Regalos para abuelos');
+        expect(pilot.heading).toBe('Regalos para los abuelos');
         expect(pilot.canonicalPath).toBe('/perfil/abuelos/');
         expect(pilot.metaDescription).toMatch(/sin tecnología complicada/i);
         expect(pilot.introParagraphs).toHaveLength(3);

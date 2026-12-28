@@ -1,13 +1,10 @@
-// Selección curada para Reyes: ideas muy vinculadas a regalar en familia.
-const REYES_ASINS = ['B0DMR1LB4F', 'B0CP446B26', 'B002YT8DQ8', 'B01N80CFXE', 'B0CT8FP9JH', 'B0FM3CJNV2', 'B0FQ47MWNV', 'B0FQW8Q674', 'B0C3HCD34R', 'B09296GQ55'];
-// Selección de hasta 15 €; los nuevos del perfil amigo_invisible entran solos.
-const AMIGO_INVISIBLE_ASINS = ['B0FT8FC81K', 'B08MWLHFN6', 'B0CT3WB8WW', 'B01KVC8FE4', 'B0CFKNRNVQ', 'B0D8L7CRVK', 'B093R7R4QB', 'B017HAJ1M8', 'B0FCYT5P9R', 'B0FLK3K9HJ', 'B0GRVMNN5P', 'B075NMP4S1'];
+const REYES_PROFILES = ['ninos', 'adolescentes', 'bebes', 'pareja', 'mama', 'papa', 'abuelos'];
 
 const REYES_LINKS = [
-  { label: 'Para los tuyos', title: 'Reyes para los tuyos', query: 'reyes magos',
-    filter: { asins: REYES_ASINS, maxResults: 18 } },
-  { label: 'Amigo invisible hasta 15 €', title: 'Amigo invisible hasta 15 €', query: 'amigo invisible',
-    filter: { profiles: ['amigo_invisible'], asins: AMIGO_INVISIBLE_ASINS, priceRanges: ['under15'], maxResults: 24 } },
+  { label: 'Regalos Reyes', title: 'Regalos Reyes', query: 'reyes magos',
+    filter: { profiles: REYES_PROFILES, prioritizeProfiles: REYES_PROFILES, maxResults: 30 } },
+  { label: 'Regalos amigo invisible', title: 'Regalos amigo invisible', query: 'amigo invisible',
+    filter: { profiles: ['amigo_invisible'], maxResults: 30 } },
 ];
 
 export const BANNER_SCHEDULE = [
