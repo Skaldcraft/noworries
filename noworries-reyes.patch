@@ -1,0 +1,109 @@
+diff --git a/src/components/SeasonalBanner.jsx b/src/components/SeasonalBanner.jsx
+index 25d49cc..dfb6f7d 100644
+--- a/src/components/SeasonalBanner.jsx
++++ b/src/components/SeasonalBanner.jsx
+@@ -389,6 +389,7 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
+         path: selected.path,
+         query: selected.query,
+         filter: selected.filter || null,
++        links: selected.links || null,
+         campaign: deriveCampaignSlug(selected.text, selected.query || selected.path),
+         icon,
+         endDate: end,
+@@ -444,6 +445,25 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
+       style={{ background: "rgba(200, 230, 58, 0.92)" }}
+     >
+       <div className="max-w-[1100px] mx-auto flex items-center justify-between relative group">
++        {banner.links ? (
++          <div className="flex-grow flex flex-wrap items-center justify-center gap-2 text-[14px] sm:text-[15px] font-semibold text-[#1A2A08]">
++            <span className="text-center">{banner.icon} {banner.text}</span>
++            {banner.links.map((link) => (
++              <button
++                key={link.label}
++                type="button"
++                data-banner-cta="choice"
++                onClick={() => {
++                  onSearchQueryChange?.({ query: link.query, filter: link.filter, text: link.title });
++                  trackBannerClick(banner.campaign, link.query);
++                }}
++                className="rounded-full border border-[#1A2A08]/40 px-3 py-1 hover:bg-[#1A2A08]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A2A08]/30"
++              >
++                {link.label}
++              </button>
++            ))}
++          </div>
++        ) : (
+         <Link
+           to={banner.query ? `/?q=${encodeURIComponent(banner.query)}` : banner.path}
+           data-banner-cta="link"
+@@ -472,6 +492,7 @@ function SeasonalBanner({ onSearchQueryChange, isBannerActive, activeBannerTitle
+           )}
+           <ArrowRight size={15} className="shrink-0 text-[#1A2A08]/40 group-hover:text-[#1A2A08] transition-all -translate-x-1 group-hover:translate-x-0.5" />
+         </Link>
++        )}
+         <button
+           onClick={handleDismiss}
+           data-banner-action="dismiss"
+diff --git a/src/data/banner-schedule.js b/src/data/banner-schedule.js
+index f787667..1824608 100644
+--- a/src/data/banner-schedule.js
++++ b/src/data/banner-schedule.js
+@@ -1,11 +1,24 @@
++const REYES_PROFILES = ['ninos', 'adolescentes', 'bebes', 'abuelos', 'pareja', 'mejor_amigo'];
++// Artículos de verano: fuera de la campaña de invierno.
++const SUMMER_ASINS = ['B0F2DX2QRD', 'B0DQY23GFB', 'B0FY5NLKQV', 'B0121JMG18', 'B0F8BHR28Q'];
++// Selección de hasta 15 €; los nuevos del perfil amigo_invisible entran solos.
++const AMIGO_INVISIBLE_ASINS = ['B0FT8FC81K', 'B08MWLHFN6', 'B0CT3WB8WW', 'B01KVC8FE4', 'B0CFKNRNVQ', 'B0D8L7CRVK', 'B093R7R4QB', 'B017HAJ1M8', 'B0FCYT5P9R', 'B0FLK3K9HJ', 'B0GRVMNN5P', 'B075NMP4S1'];
++
++const REYES_LINKS = [
++  { label: 'Para los tuyos', title: 'Reyes para los tuyos', query: 'reyes magos',
++    filter: { profiles: REYES_PROFILES, prioritizeProfiles: REYES_PROFILES, excludeAsins: SUMMER_ASINS } },
++  { label: 'Amigo invisible hasta 15 €', title: 'Amigo invisible hasta 15 €', query: 'amigo invisible',
++    filter: { profiles: ['amigo_invisible'], asins: AMIGO_INVISIBLE_ASINS, excludeAsins: SUMMER_ASINS } },
++];
++
+ export const BANNER_SCHEDULE = [
+ 
+   // ─── ENERO ───────────────────────────────────────────────────────
+   // Reyes (6 ene), rebajas, propósitos, San Valentín (14 feb)
+   { month: 0,  from: 1,  to: 3,  text: "👑 Reyes Magos (6 ene): última llamada — solo envío urgente garantiza que llegue",       path: "/perfil/ninos",       query: "reyes magos niños regalos",
+-    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
++    filter: REYES_LINKS[0].filter, links: REYES_LINKS },
+   { month: 0,  from: 4,  to: 6,  text: "👑 Reyes Magos: encárgalo ahora con entrega urgente",                                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
+-    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
++    filter: REYES_LINKS[0].filter, links: REYES_LINKS },
+   { month: 0,  from: 7,  to: 15, text: "💰 Rebajas de enero: renueva lo esencial con los mejores precios del año",                  path: "/perfil/basicos-utiles/",  query: "rebajas prácticos esenciales hogar",
+     filter: { profiles: ['basicos_utiles', 'cocinillas', 'nuevo_hogar', 'gente_tecnologica'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['uso_diario', 'casa', 'rutina'] } },
+   { month: 0,  from: 16, to: 23, text: "🏃 Enero es empezar: orden, rutina y bienestar para todo el año",                           path: "/perfil/deportistas", query: "deporte bienestar salud rutina",
+@@ -106,7 +119,7 @@ export const BANNER_SCHEDULE = [
+   { month: 11, from: 16, to: 23, text: "🎅 Navidad: última llamada para pedir con envío estándar (revisa plazos)",                  path: "/perfil/amigo-invisible/", query: "navidad regalos",
+     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['detalle', 'celebracion'] } },
+   { month: 11, from: 24, to: 31, text: "👑 Reyes Magos (6 ene): encarga hoy sin prisas ni compras impulsivas",                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
+-    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
++    filter: REYES_LINKS[0].filter, links: REYES_LINKS },
+ ];
+ 
+ export function getActiveCampaign(date) {
+diff --git a/src/lib/banner-filter.js b/src/lib/banner-filter.js
+index 0f81518..47b4808 100644
+--- a/src/lib/banner-filter.js
++++ b/src/lib/banner-filter.js
+@@ -15,9 +15,15 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
+   const prioritizeProfiles = normalizeArray(bannerFilter?.prioritizeProfiles);
+   const maxResults = bannerFilter?.maxResults || null;
+ 
+-  // Perfiles explícitos: se muestran todos los regalos de esos perfiles (sin tope por defecto).
+-  if (filterProfiles.length > 0) {
+-    const matches = indexedGifts.filter((gift) => filterProfiles.includes(getProfileIdFromGiftId(gift.id)));
++  // Perfiles y/o ASIN explícitos: todos sus regalos (sin tope por defecto), menos los excluidos.
++  const asins = normalizeArray(bannerFilter?.asins);
++  if (filterProfiles.length > 0 || asins.length > 0) {
++    const excluded = normalizeArray(bannerFilter?.excludeAsins);
++    const matches = indexedGifts.filter((gift) => {
++      const asin = normalize(gift.asin);
++      if (excluded.includes(asin)) return false;
++      return asins.includes(asin) || filterProfiles.includes(getProfileIdFromGiftId(gift.id));
++    });
+     return maxResults ? matches.slice(0, maxResults) : matches;
+   }
+ 
