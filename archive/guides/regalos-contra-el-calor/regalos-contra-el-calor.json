@@ -1,0 +1,225 @@
+{
+  "slug": "regalos-contra-el-calor",
+  "kind": "season",
+  "status": "archived",
+  "card": {
+    "tag": "TEMPORADA · VERANO 2026",
+    "emoji": "🌞",
+    "title": "Regalos para combatir el calor",
+    "desc": "Ideas para dormir mejor, moverse sin fundirse y aguantar el verano sin asustarse por la factura de la luz.",
+    "bg": "#c91606",
+    "text": "#FFFFFF"
+  },
+  "seo": {
+    "title": "Regalos para combatir el calor · {count} ideas frescas y sostenibles",
+    "description": "Ideas de regalo para aguantar el calor: dormir mejor, moverse sin sufrir y refrescar la casa sin disparar la factura de la luz.",
+    "keywords": "regalos verano, combatir calor, regalos sostenibles calor, ideas refrescantes, cortinas térmicas, sábanas bambú, regalos prácticos verano"
+  },
+  "hero": {
+    "tagline": "Guía contra el calor",
+    "title": "Ideas para regalar frescor (y que te lo agradezcan todo el verano)",
+    "introHtml": "¿El calor tiene que ser un castigo? Si buscas un regalo útil, práctico y sostenible para quien lo sufre, aquí tienes ideas para cada situación que no disparan la factura de la luz. La lógica es la más práctica y directa: regalar según cómo vive el calor esa persona &mdash;en casa, al volante, durmiendo, paseando o haciendo deporte."
+  },
+  "sections": [
+    {
+      "id": "basicos-utiles",
+      "type": "products",
+      "layout": "grid",
+      "label": "Simple y eficaz",
+      "title": "Básicos útiles para cualquier situación",
+      "introHtml": "Hay regalos que resuelven el calor en cualquier lugar y en cualquier momento. Son los que se usan sin pensar, los que se agradecen sin explicación.",
+      "items": [
+        {
+          "id": "guide-calor-abanico-original",
+          "context": "cualquier situación y uso diario"
+        },
+        {
+          "id": "for-grandparents-15-35-sombrilla-uv-encaje",
+          "context": "protección solar y paseos con calor"
+        },
+        {
+          "id": "guide-calor-botella-acero",
+          "context": "hidratación diaria y desplazamientos"
+        },
+        {
+          "id": "guide-calor-spray-refrescante",
+          "context": "frescor inmediato en la piel"
+        },
+        {
+          "id": "guide-calor-gel-aloe",
+          "context": "alivio y frescor tras el sol"
+        },
+        {
+          "id": "for-fitness-under15-calcetines-transpirables",
+          "context": "pies frescos y secos en verano"
+        },
+        {
+          "id": "guide-calor-pijama-algodon",
+          "context": "noches calurosas y descanso"
+        },
+        {
+          "id": "for-grandparents-under15-plantillas-gel",
+          "context": "confort al caminar con calor"
+        }
+      ]
+    },
+    {
+      "id": "en-casa",
+      "type": "products",
+      "layout": "grid",
+      "label": "Refugio fresco",
+      "title": "Cuando estás en casa",
+      "introHtml": "El calor en casa se siente de otra manera: no hay prisa, pero tampoco hay escape. Son regalos pensados para quien pasa muchas horas dentro y quiere mejorar su espacio sin obras ni instalaciones.",
+      "items": [
+        {
+          "id": "new-home-15-35-cortinas-opacas"
+        },
+        {
+          "id": "new-home-15-35-estores-opacos"
+        },
+        {
+          "id": "new-home-15-35-red-sombra"
+        },
+        {
+          "id": "for-grandparents-15-35-humidificador-ultrasonico"
+        }
+      ]
+    },
+    {
+      "id": "en-el-coche",
+      "type": "products",
+      "layout": "grid",
+      "label": "En ruta",
+      "title": "Imprescindibles para salir de casa sin sufrir",
+      "introHtml": "El coche aparcado al sol es un horno, y cualquier viaje —a la playa, al pueblo, de escapada— puede hacerse cuesta arriba si el calor te recibe al abrir la puerta. Estos regalos están pensados para que los desplazamientos de verano sean más frescos y llevaderos, estés donde estés.",
+      "items": [
+        {
+          "id": "basicos-utiles-15-35-parasol-coche"
+        },
+        {
+          "id": "for-traveler-15-35-bolsa-termica"
+        },
+        {
+          "id": "for-traveler-70-150-nevera-electrica"
+        },
+        {
+          "id": "for-traveler-15-35-funda-volante"
+        },
+        {
+          "id": "guide-parasol-para-ventana-de-coche-con-proteccion-uv-2-unidad"
+        },
+        {
+          "id": "for-sinocasionespecial-15-35-cargador-solar-portatil"
+        }
+      ]
+    },
+    {
+      "id": "para-dormir",
+      "type": "products",
+      "layout": "grid",
+      "label": "Noches calurosas",
+      "title": "Para que el calor no arruine el sueño",
+      "introHtml": "Dormir con calor no es un problema de sueño, es un problema de temperatura. Estos productos actúan directamente sobre la cama y el entorno inmediato.",
+      "items": [
+        {
+          "id": "for-selfcare-35-70-sabana-bajera-bambu"
+        },
+        {
+          "id": "for-selfcare-35-70-manta-refrescante"
+        },
+        {
+          "id": "for-selfcare-15-35-colchoneta-bambu"
+        },
+        {
+          "id": "for-selfcare-0-15-parches-gel"
+        }
+      ]
+    },
+    {
+      "id": "al-aire-libre",
+      "type": "products",
+      "layout": "grid",
+      "label": "Bajo el sol",
+      "title": "Al aire libre sin rendirse",
+      "introHtml": "Pasear, ir de compras, hacer recados o simplemente disfrutar del exterior. Son productos ligeros que se llevan en el bolso o en la mano y marcan la diferencia en minutos.",
+      "items": [
+        {
+          "id": "for-selfcare-15-35-gafas-sol-polarizadas"
+        },
+        {
+          "id": "guide-ventilador-portatil-recargable-con-bateria-de-larga-dura"
+        },
+        {
+          "id": "for-sinocasionespecial-under15-sombrero-uv"
+        },
+        {
+          "id": "for-sinocasionespecial-15-35-sombrilla-proteccion-uv"
+        }
+      ]
+    },
+    {
+      "id": "deporte",
+      "type": "products",
+      "layout": "grid",
+      "label": "Sudar tiene premio",
+      "title": "Y sin embargo, se mueve",
+      "introHtml": "El cuerpo genera calor adicional cuando se mueve. Para quien entrena, camina mucho o trabaja de pie, el enfriamiento activo es la única solución real.",
+      "items": [
+        {
+          "id": "for-fitness-under15-toalla-microfibra"
+        },
+        {
+          "id": "for-fitness-0-15-toallas-enfriamiento"
+        },
+        {
+          "id": "for-fitness-0-15-diadema-enfriamiento"
+        },
+        {
+          "id": "for-fitness-0-15-pulsera-enfriamiento"
+        }
+      ]
+    },
+    {
+      "id": "mascota",
+      "type": "products",
+      "layout": "grid",
+      "label": "Tu mejor amigo",
+      "title": "Tu mascota también lo sufre",
+      "introHtml": "Las mascotas no se quejan del calor, pero lo sufren igual. Un detalle que demuestra atención a quien no puede pedirlo.",
+      "items": [
+        {
+          "id": "for-petowner-15-35-alfombrilla-refrescante"
+        },
+        {
+          "id": "for-petowner-15-35-chaleco-refrescante-perros"
+        },
+        {
+          "id": "for-petowner-15-35-piscina-perros"
+        },
+        {
+          "id": "for-petowner-under15-cuenco-plegable"
+        }
+      ]
+    },
+    {
+      "id": "mas-alla-del-calor",
+      "type": "products",
+      "layout": "featured",
+      "label": "De sobrevivir a disfrutar",
+      "title": "Para quien quiere sacarle partido al verano, no solo aguantarlo",
+      "subtitle": "Si el presupuesto lo permite y quieres ir un paso más allá, estos son los regalos que marcan la diferencia entre \"aguantar el verano\" y \"disfrutarlo\".",
+      "introHtml": "No todos los regalos de verano tienen que ser pequeños gestos. Cuando la ocasión lo merece, hay opciones que transforman la experiencia de principio a fin.",
+      "items": [
+        {
+          "id": "for-grandparents-35-70-ventilador-camping"
+        },
+        {
+          "id": "for-grandparents-70-150-climatizador-evaporativo"
+        },
+        {
+          "id": "guide-ventilador-nebulizador-de-pie-industrial-71-cm-con-depos"
+        }
+      ]
+    }
+  ]
+}
