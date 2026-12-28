@@ -1,3 +1,5 @@
+import { getProfileIdFromGiftId } from './profiles.js';
+
 function normalize(value) {
   return String(value || '').trim().toLowerCase();
 }
@@ -9,12 +11,31 @@ function normalizeArray(arr) {
 
 export function filterGiftsForBanner(allGifts, bannerFilter) {
   const indexedGifts = allGifts.map((gift, index) => ({ ...gift, __sourceIndex: index }));
+  const filterProfiles = normalizeArray(bannerFilter?.profiles);
+  const prioritizeProfiles = normalizeArray(bannerFilter?.prioritizeProfiles);
+  const maxResults = bannerFilter?.maxResults || null;
 
-  if (!bannerFilter || !bannerFilter.themes || bannerFilter.themes.length === 0) {
-    return indexedGifts.slice(0, bannerFilter?.maxResults || 9);
+  // Perfiles explícitos: se muestran todos los regalos de esos perfiles (sin tope por defecto).
+  if (filterProfiles.length > 0) {
+    const matches = indexedGifts.filter((gift) => filterProfiles.includes(getProfileIdFromGiftId(gift.id)));
+    return maxResults ? matches.slice(0, maxResults) : matches;
   }
 
-  const maxResults = bannerFilter.maxResults || 9;
+  // Perfiles prioritarios: esos regalos van primero y se conserva el resto del catálogo.
+  if (prioritizeProfiles.length > 0) {
+    const isPriority = (gift) => prioritizeProfiles.includes(getProfileIdFromGiftId(gift.id));
+    const ordered = [
+      ...indexedGifts.filter(isPriority),
+      ...indexedGifts.filter((gift) => !isPriority(gift)),
+    ];
+    return maxResults ? ordered.slice(0, maxResults) : ordered;
+  }
+
+  if (!bannerFilter || !bannerFilter.themes || bannerFilter.themes.length === 0) {
+    return indexedGifts.slice(0, maxResults || 9);
+  }
+
+  const themeMaxResults = maxResults || 9;
   const minResults = bannerFilter.minResults || 4;
   const filterThemes = normalizeArray(bannerFilter.themes);
   const filterExcludeAsins = normalizeArray(bannerFilter.excludeAsins);
@@ -37,7 +58,7 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
       if (sb !== sa) return sb - sa;
       return (b.__sourceIndex ?? 0) - (a.__sourceIndex ?? 0);
     })
-    .slice(0, maxResults);
+    .slice(0, themeMaxResults);
 
   if (results.length < minResults) {
     candidates = indexedGifts.filter(gift => {
@@ -46,7 +67,7 @@ export function filterGiftsForBanner(allGifts, bannerFilter) {
     });
     results = [...candidates]
       .sort((a, b) => (b.__sourceIndex ?? 0) - (a.__sourceIndex ?? 0))
-      .slice(0, maxResults);
+      .slice(0, themeMaxResults);
   }
 
   return results;

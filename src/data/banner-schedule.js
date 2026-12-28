@@ -3,9 +3,9 @@ export const BANNER_SCHEDULE = [
   // ─── ENERO ───────────────────────────────────────────────────────
   // Reyes (6 ene), rebajas, propósitos, San Valentín (14 feb)
   { month: 0,  from: 1,  to: 3,  text: "👑 Reyes Magos (6 ene): última llamada — solo envío urgente garantiza que llegue",       path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
+    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
   { month: 0,  from: 4,  to: 6,  text: "👑 Reyes Magos: encárgalo ahora con entrega urgente",                                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
+    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
   { month: 0,  from: 7,  to: 15, text: "💰 Rebajas de enero: renueva lo esencial con los mejores precios del año",                  path: "/perfil/basicos-utiles/",  query: "rebajas prácticos esenciales hogar",
     filter: { profiles: ['basicos_utiles', 'cocinillas', 'nuevo_hogar', 'gente_tecnologica'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['uso_diario', 'casa', 'rutina'] } },
   { month: 0,  from: 16, to: 23, text: "🏃 Enero es empezar: orden, rutina y bienestar para todo el año",                           path: "/perfil/deportistas", query: "deporte bienestar salud rutina",
@@ -106,7 +106,7 @@ export const BANNER_SCHEDULE = [
   { month: 11, from: 16, to: 23, text: "🎅 Navidad: última llamada para pedir con envío estándar (revisa plazos)",                  path: "/perfil/amigo-invisible/", query: "navidad regalos",
     filter: { profiles: ['amigo_invisible', 'companeros', 'mejor_amigo', 'basicos_utiles'], priceRanges: ['under15', '15-35'], excludeGiftTypes: ['experiencia'], useContexts: ['detalle', 'celebracion'] } },
   { month: 11, from: 24, to: 31, text: "👑 Reyes Magos (6 ene): encarga hoy sin prisas ni compras impulsivas",                      path: "/perfil/ninos",       query: "reyes magos niños regalos",
-    filter: { profiles: ['ninos', 'adolescentes', 'bebes'], priceRanges: ['under15', '15-35', '35-70'], useContexts: ['juego', 'entretenimiento', 'celebracion'] } },
+    filter: { prioritizeProfiles: ['ninos', 'adolescentes'] } },
 ];
 
 export function getActiveCampaign(date) {

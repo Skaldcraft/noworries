@@ -710,6 +710,7 @@ function HomePageContent({ giftsData }) {
                   serverTotalCount={serverTotalCount}
                   onFetchProducts={fetchAllProducts}
                   bannerTitle={isBannerFilterActive ? bannerTitle : ''}
+                  bannerPrioritizeProfiles={bannerFilter?.prioritizeProfiles}
                   disableServerLogs={AMAZON_CONFIG.MANUAL_PRODUCT_MODE}
                 />
               )}

@@ -83,6 +83,7 @@ function ResultsGridInner({
   serverTotalCount = 0,
   onFetchProducts,
   bannerTitle = '',
+  bannerPrioritizeProfiles = null,
   disableServerLogs = false,
 }) {
   const loadMoreRef = useRef(null);
@@ -161,7 +162,19 @@ function ResultsGridInner({
     // Regla permanente: sin filtro de perfil, ordenar siempre por PROFILE_DISPLAY_ORDER
     // (mismo orden que "Todos los perfiles" en homepage). Esto hace que cualquier
     // filtro (presupuesto, tier, búsqueda) mantenga el orden canónico de perfiles.
+    // Si el banner activo declara perfiles prioritarios, estos van primero.
+    const priorityProfiles = Array.isArray(bannerPrioritizeProfiles)
+      ? bannerPrioritizeProfiles.map((p) => String(p || '').trim().toLowerCase()).filter(Boolean)
+      : [];
+    const priorityRank = (gift) => {
+      const index = priorityProfiles.indexOf(getProfileIdFromGiftId(gift.id));
+      return index === -1 ? priorityProfiles.length : index;
+    };
+
     return [...matched].sort((a, b) => {
+      const ra = priorityRank(a);
+      const rb = priorityRank(b);
+      if (ra !== rb) return ra - rb;
       const pa = getProfileIdFromGiftId(a.id) || a.recipient || '';
       const pb = getProfileIdFromGiftId(b.id) || b.recipient || '';
       const oa = PROFILE_DISPLAY_ORDER.indexOf(pa);
@@ -173,7 +186,7 @@ function ResultsGridInner({
       if (priceA !== priceB) return priceA - priceB;
       return 0;
     });
-  }, [budget, filterSourceGifts, profileId, tier]);
+  }, [bannerPrioritizeProfiles, budget, filterSourceGifts, profileId, tier]);
 
 
 
