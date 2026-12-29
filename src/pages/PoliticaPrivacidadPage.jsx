@@ -46,7 +46,7 @@ const sections = [
     title: '5. Plazos de conservación',
     body: [
       'La cookie de consentimiento cookiealert_consent dura 90 días; después caduca y la web te vuelve a preguntar.',
-      'Las cookies analíticas de Google (_ga y _ga_*) duran hasta 2 años en tu navegador. Los datos estadísticos recogidos en Google Analytics 4 se conservan según los plazos configurados en esa herramienta y se suprimen o anonimizan al vencer dichos plazos. En Google Analytics, los datos a nivel de usuario se conservan durante 14 meses y los datos de eventos durante 2 meses, según la configuración de la propiedad; el plazo se reinicia cuando hay actividad nueva del usuario.',
+      'Las cookies analíticas de Google (_ga y _ga_*) duran hasta 2 años en tu navegador. Los datos estadísticos recogidos en Google Analytics 4 se conservan según los plazos configurados en esa herramienta y se suprimen o anonimizan al vencer dichos plazos. En Google Analytics, los datos a nivel de usuario y los datos de eventos se conservan durante 14 meses, según la configuración de la propiedad; el plazo se reinicia cuando hay actividad nueva del usuario.',
       'Los datos técnicos de acceso se conservan solo durante el tiempo imprescindible para el funcionamiento y la seguridad de la web.',
       'Los correos de contacto y de ejercicio de derechos se conservan el tiempo que haga falta para atenderlos y, en su caso, acreditar que se atendieron.'
     ]
