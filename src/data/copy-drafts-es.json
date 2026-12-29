@@ -154,5 +154,75 @@
     "model": "qwen3:4b",
     "created_at": "2026-12-28",
     "reviewed_at": "2026-12-28"
+  },
+  "B0CHSCYYRB": {
+    "locale": "es",
+    "asin": "B0CHSCYYRB",
+    "product_name": "Taza Snoopy XL con tapa decorativa",
+    "justification": "Si sabes que a esa persona le hace gracia Snoopy, aquí tienes una taza grande para sus desayunos, en casa o en el trabajo. Caben el café con leche o los cereales, y la tapa con el personaje le da el punto divertido. Eso sí, hay que lavarla a mano.",
+    "why_it_works": "En un amigo invisible funciona porque hace sonreír al abrirla y después se sigue usando. Basta con saber que le gusta el personaje o que desayuna en taza grande.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
+  },
+  "B0F4R3XS3C": {
+    "locale": "es",
+    "asin": "B0F4R3XS3C",
+    "product_name": "Cubitera de acero inoxidable con tapa y pinzas",
+    "justification": "Para quien siempre acaba poniendo las bebidas cuando hay visita. La doble pared ayuda a que el hielo aguante más, la tapa lo protege y las pinzas evitan meter la mano. Tiene asa, así que se lleva sin problema de la cocina a la terraza.",
+    "why_it_works": "Es un detalle que se nota en la primera reunión o barbacoa. No necesitas conocer tallas ni gustos muy concretos: basta con saber que le gusta invitar a gente.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
+  },
+  "B0HQFKWLNC": {
+    "locale": "es",
+    "asin": "B0HQFKWLNC",
+    "product_name": "Acertijos para el baño: 360 enigmas y retos",
+    "justification": "Para quien entra al baño con el móvil y tarda en salir. Trae enigmas, curiosidades y retos por niveles, con hoja para apuntar la puntuación. Se abre por donde te quedaste, sin capítulos que seguir, y luego da para picar a quien esperaba fuera.",
+    "why_it_works": "La broma se entiende nada más abrirlo y no se queda solo en eso: hay retos para muchas visitas. Acierta con gente que tiene humor y le gusta darle vueltas a la cabeza.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
+  },
+  "B0FFSH31WX": {
+    "locale": "es",
+    "asin": "B0FFSH31WX",
+    "product_name": "Gorro Bluetooth con auriculares y luz LED",
+    "justification": "Para quien sale a correr o a pasear cuando ya refresca y ha oscurecido. Abriga, lleva auriculares y micrófono escondidos para escuchar música o coger llamadas, y tiene una luz delantera para ver por dónde pisa. Se carga por USB.",
+    "why_it_works": "Junta tres cosas que en invierno suelen ir por separado: gorro, auriculares y luz. Es de talla única, así que no tienes que preguntar medidas. Ten en cuenta que es de color morado.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
+  },
+  "B076QFZ6QX": {
+    "locale": "es",
+    "asin": "B076QFZ6QX",
+    "product_name": "Spin The Shot: juego de fiesta con flecha giratoria",
+    "justification": "Para el grupo que alarga las cenas y las fiestas en casa. Se gira la flecha y a quien señale le toca el chupito. Ocupa poco, no hay reglas que explicar y cabe en cualquier bolsa. Es un juego para adultos, y se puede jugar también con bebidas sin alcohol.",
+    "why_it_works": "Rompe el hielo en un momento y cuesta poco. Llévalo como detalle a quien organiza la fiesta: se estrena esa misma noche.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
+  },
+  "B0DLL4VX5S": {
+    "locale": "es",
+    "asin": "B0DLL4VX5S",
+    "product_name": "Pelusas: juego de cartas rápido de Mercurio",
+    "justification": "Robas cartas para sumar pelusas y decides si te plantas o sigues, sabiendo que una mala carta se lo puede llevar todo. Las reglas se explican en un momento y las partidas son cortas, así que entra bien en una sobremesa de dos a seis personas.",
+    "why_it_works": "Sirve para mezclar edades en una celebración: se aprende jugando y casi siempre apetece la revancha. Cabe en el bolso y no pide montar un tablero.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
+  },
+  "B09VHCJQQL": {
+    "locale": "es",
+    "asin": "B09VHCJQQL",
+    "product_name": "Rascador de espalda extensible BAMBUA con 5 accesorios",
+    "justification": "Seguro que no lo tiene, y el día que pique en mitad de la espalda lo va a agradecer. Se estira para llegar sin contorsiones, trae varios cabezales para cambiar la sensación y el mango es de bambú. Tiene su gracia al abrirlo y luego se usa de verdad.",
+    "why_it_works": "Con quien ya tiene de todo, lo que funciona es algo pequeño que no se le habría ocurrido comprar. Hace reír, ocupa poco y no depende de tallas ni de gustos.",
+    "status": "applied",
+    "created_at": "2026-12-29",
+    "reviewed_at": "2026-12-29"
   }
 }
