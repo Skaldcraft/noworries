@@ -27,7 +27,7 @@ import {
   normalizePriceRange,
   getPriceRank,
 } from '@/lib/profiles';
-import { buildProductPath } from '@/lib/seo-routes';
+import { buildProductPath, buildProfilePath } from '@/lib/seo-routes';
 import { MemoGiftCard } from '@/components/GiftCard';
 import { getProfilePilotContent } from '@/lib/profilePilotContent';
 import { trackProfileViewed } from '@/lib/consented-analytics';
@@ -490,7 +490,7 @@ function ProfilePage() {
                   {relatedProfiles.map((profile) => (
                     <Link
                       key={profile.id}
-                      to={`/perfil/${getProfileSlug(profile.id)}`}
+                      to={buildProfilePath(profile.id)}
                       className="inline-flex items-center rounded-full border border-[#E7E5E4] bg-[#FAFAF9] px-4 py-2 text-[13px] font-semibold text-[#44403C] shadow-[0_1px_0_rgba(28,25,23,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FCD34D] hover:bg-[#FFF7ED] hover:text-[#9A3412]"
                     >
                       {profile.title}

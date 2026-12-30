@@ -70,6 +70,108 @@ export const profilePilotContent = {
       { href: '/perfil/papa/', label: 'Regalos para papá' },
     ],
   },
+  ninos: {
+    slug: 'ninos',
+    canonicalPath: '/perfil/ninos/',
+    heading: 'Regalos para niños de 5 a 12 años',
+    metaTitle: 'Regalos para niños de 5 a 12 años: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para niños de 5 a 12 años para cumpleaños, comuniones o Navidad: construcción, juegos de mesa y aire libre, con filtro por presupuesto.',
+    introParagraphs: [
+      'Entre los 5 y los 12 años cambia mucho lo que engancha, pero casi siempre funciona lo que deja construir, moverse o jugar con otros. En esta selección conviven la construcción libre de Lego Classic, los juegos de mesa como Código Secreto y opciones para gastar energía dentro o fuera de casa, como las presas de escalada, la tienda infantil plegable o la tirolesa.',
+      'Antes de elegir, piensa en la edad concreta y en el espacio del que dispone: no es lo mismo un niño de 6 años que uno de 11. Conviene evitar la ropa de talla dudosa y los juguetes que solo hacen ruido sin dejar hacer nada a cambio. Para los más pequeños funcionan mejor un rincón propio donde jugar o piezas para inventar; para los mayores, los juegos con reglas claras y partidas cortas.',
+      'En esta selección no hay ideas por debajo de 15 €: la franja con más opciones es de 15 a 35 €, y entre 35 € y 70 € aparecen regalos de movimiento como la tirolesa o las zapatillas con ruedas. De 70 € a 150 € está la portería plegable para jugar en el jardín. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/adolescentes/', label: 'Regalos para adolescentes' },
+      { href: '/perfil/bebes/', label: 'Regalos para bebés' },
+    ],
+  },
+  adolescentes: {
+    slug: 'adolescentes',
+    canonicalPath: '/perfil/adolescentes/',
+    heading: 'Regalos para adolescentes',
+    metaTitle: 'Regalos para adolescentes: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para adolescentes para cumpleaños o Navidad: música, vídeo con el móvil y planes para jugar con amigos, con filtro por presupuesto.',
+    introParagraphs: [
+      'A esta edad un regalo acierta cuando les da autonomía o mejora algo que ya hacen a diario: escuchar música a su ritmo, grabar vídeos con el móvil o quedar con amigos. Por eso funcionan mejor unos cascos inalámbricos con cancelación de ruido, un kit de vlogging con luz y micrófono o un juego de mesa como Hijos del Gol que un objeto pensado para «niños».',
+      'Descarta la ropa de talla o estilo incierto, los juguetes que les puedan parecer infantiles y los libros elegidos sin pista: son la vía rápida a un «gracias» por compromiso. Tampoco suma otro gadget más que acabe en un cajón; mejor algo que encaje con sus aficiones reales —fútbol, música, crear contenido— y que puedan usar sin tener que pedirte ayuda.',
+      'Por menos de 15 € está el kit de vlogging para móvil con luz y micrófono, y entre 15 € y 35 € se concentran los cascos inalámbricos con cancelación de ruido y el juego de mesa Hijos del Gol. En esta selección no hay ideas por encima de 35 € ahora mismo. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/ninos/', label: 'Regalos para niños de 5 a 12 años' },
+      { href: '/?profile=videojugadores', label: 'Regalos para gamers' },
+    ],
+  },
+  'mejor-amigo': {
+    slug: 'mejor-amigo',
+    canonicalPath: '/perfil/mejor-amigo/',
+    heading: 'Regalos para tu mejor amigo/a',
+    metaTitle: 'Regalos para tu mejor amigo/a: ideas por presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para tu mejor amigo o amiga: humor, planes para compartir y caprichos con personalidad, desde menos de 15 € hasta 150 €, con filtro por presupuesto.',
+    introParagraphs: [
+      'Con una amistad de confianza se puede jugar con la broma privada y el capricho que no se compraría por su cuenta: un pack de 12 fundas de neopreno con frases cerveceras para las tardes de terraza, unas velas aromáticas de soja para su rincón o un encendedor Zippo Ace of Spades con carácter. Lo que cuenta es que se note quién lo elige y por qué se lo das a esa persona y no a cualquiera.',
+      'Deja fuera los detalles genéricos de relleno —tazas sin gracia, sets de baño estándar o cualquier cosa pensada para «amigo invisible»— y apuesta por algo que dé juego después de desenvolverlo. Un juego de escape room en caja como Cluebox, un set de tablas de bambú con receta para mejor amigo/a o un brasero exterior para noches al aire libre funcionan porque proponen un plan que podéis compartir.',
+      'Por menos de 15 € está el pack de fundas de neopreno; entre 15 € y 35 € se mueven el Zippo Ace of Spades y las velas de soja; entre 35 € y 70 € están el Cluebox y el set de tablas de bambú. Si buscas un regalo grande de cumpleaños o aniversario de amistad, entre 70 € y 150 € tienes el brasero exterior. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/creativos/', label: 'Regalos para creativos' },
+      { href: '/perfil/pareja/', label: 'Regalos para pareja' },
+    ],
+  },
+  deportistas: {
+    slug: 'deportistas',
+    canonicalPath: '/perfil/deportistas/',
+    heading: 'Regalos para deportistas',
+    metaTitle: 'Regalos para deportistas: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para deportistas sin líos de tallas ni suplementos: accesorios de running y senderismo, pulseras de actividad y material para entrenar, con filtro por presupuesto.',
+    introParagraphs: [
+      'Acertar con alguien que entrena no exige saber su talla exacta ni su dieta: basta con mirar qué le hace más cómodo o más fácil moverse. Una gorra plegable con protección solar, una toalla de microfibra ligera o unos calcetines transpirables se usan enseguida, y unos bastones de senderismo plegables Anykuu o una barra de dominadas sin taladrar suman material útil sin invadirle la casa.',
+      'Evita la ropa técnica de talla incierta y los suplementos nutricionales elegidos a ciegas, que dependen de objetivos y digestiones que quizá no conoces. Si no tienes claro qué deporte practica más, prioriza accesorios universales y duraderos: pulseras y toallas refrescantes para el calor, o una pulsera de actividad como la Xiaomi Smart Band 11 si quieres regalar tecnología sin complicaciones. La camiseta de la selección con su nombre sí es buena opción cuando sabes que se la pondrá.',
+      'Por menos de 15 € hay gorra, toalla de microfibra, calcetines y accesorios refrescantes; entre 15 € y 35 € están los bastones de senderismo y la barra de dominadas. Entre 35 € y 70 € se concentran el reloj deportivo, la Xiaomi Smart Band 11, los bolos finlandeses y la camiseta de la selección, y entre 70 € y 150 € aparece la cámara de acción para grabar sus salidas. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/viajeros/', label: 'Regalos para viajeros' },
+      { href: '/perfil/papa/', label: 'Regalos para papá' },
+    ],
+  },
+  viajeros: {
+    slug: 'viajeros',
+    canonicalPath: '/perfil/viajeros/',
+    heading: 'Regalos para viajeros',
+    metaTitle: 'Regalos para viajeros: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para viajeros: organizadores de maleta, portadocumentos RFID, almohada cervical, termo Stanley y mochilas de cabina, con filtro por presupuesto.',
+    introParagraphs: [
+      'Un viajero agradece sobre todo que el trayecto pese menos y que la maleta se organice sola: un portadocumentos de cuello con bloqueo RFID, un candado TSA con cable o una almohada cervical de espuma viscoelástica resuelven molestias reales del avión, el tren o la estación. También suman el set de organizadores para maleta y la botella plegable, que desaparece en cuanto se vacía.',
+      'Evita las maletas grandes —cada cual tiene medida y ruedas favoritas—, las guías físicas pesadas que envejecen rápido y los aparatos voluminosos que solo caben en el maletero de casa. Mejor piezas compactas que funcionen en cualquier destino: una botella de acero con pajita, un ventilador portátil recargable o una lavadora de viaje con cuerda retráctil para lavar ropa en la habitación. Si viaja en coche, la bolsa térmica, los parasoles y la funda de volante le van a salir a cuenta.',
+      'Por menos de 15 € están la botella plegable, el candado TSA, el portadocumentos RFID, los vasos reutilizables y los paños de microfibra; entre 15 € y 35 € se concentra la mayor parte de la selección, con almohada cervical, organizadores, botella de acero y accesorios de coche. Entre 35 € y 70 € está el termo Stanley de 1,4 L, y entre 70 € y 150 € la mochila Osprey Fairview 40 y la nevera eléctrica portátil. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/deportistas/', label: 'Regalos para deportistas' },
+      { href: '/?profile=tecnologicos', label: 'Regalos para tecnológicos' },
+    ],
+  },
+  creativos: {
+    slug: 'creativos',
+    canonicalPath: '/perfil/creativos/',
+    heading: 'Regalos para creativos',
+    metaTitle: 'Regalos para creativos: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para creativos y lectores: bloc de acuarela, kit de caligrafía, prensa de flores secas, atril de bambú y cámara 4K, con filtro por presupuesto.',
+    introParagraphs: [
+      'Quien disfruta creando valora el material que responde bien en la mano más que cualquier estética de «artista»: un bloc de acuarela con papel de alto gramaje que aguante el agua, un kit de caligrafía con pincel para practicar trazos o una prensa para flores secas con la que montar composiciones propias. Si además le gusta leer, el atril plegable de bambú y unos sujetalibros de cerámica le ordenan y le alivian la lectura, y las gafas prisma le dejan leer tumbado sin forzar el cuello.',
+      'Pasa de los sets de juguete con pinturas pobres, la papelería básica que ya tiene en casa y los adornos que imitan herramientas de taller sin servir para hacer nada. Conviene elegir piezas duraderas —bambú, cerámica, papel de gramaje alto— que se usen de verdad y no dependan de una tendencia. Para quien documenta sus proyectos o dispara foto y vídeo en cada salida, una cámara digital 4K compacta amplía lo que puede crear sin cargar con un equipo pesado.',
+      'Por menos de 15 € están el bloc de acuarela y las gafas prisma; entre 15 € y 35 € se mueven el kit de caligrafía, el atril de bambú y los sujetalibros de cerámica; entre 35 € y 70 € está la prensa para flores secas y entre 70 € y 150 € la cámara digital 4K. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/mejor-amigo/', label: 'Regalos para tu mejor amigo/a' },
+      { href: '/perfil/cocinillas/', label: 'Regalos para cocinillas' },
+    ],
+  },
   abuelos: {
     slug: 'abuelos',
     canonicalPath: '/perfil/abuelos/',
