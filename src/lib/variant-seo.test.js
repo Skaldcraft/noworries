@@ -38,6 +38,14 @@ describe('variant SEO helpers', () => {
     expect(getAlternateLinks('en', '/profile/unknown/')).toEqual([]);
   });
 
+  it('resolves canonical paths for ninos and adolescentes pilot profiles', () => {
+    expect(getCanonicalPath('es', '/perfil/ninos')).toBe('/perfil/ninos/');
+    expect(getCanonicalPath('es', '/perfil/ninos/')).toBe('/perfil/ninos/');
+    expect(getCanonicalUrl('es', '/perfil/adolescentes/')).toBe('https://noworries.gift/perfil/adolescentes/');
+    expect(getAlternateLinks('es', '/perfil/ninos/')).toEqual([]);
+    expect(getAlternateLinks('es', '/perfil/adolescentes/')).toEqual([]);
+  });
+
   it('does not put filter queries into hreflang URLs', () => {
     const links = getAlternateLinks('en', '/profile/mom/', '?budget=15-35&market=us');
     expect(links[0].href).not.toContain('?');

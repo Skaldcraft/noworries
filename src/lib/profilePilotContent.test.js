@@ -139,7 +139,33 @@ describe('profilePilotContent', () => {
             expect(pilot).not.toHaveProperty('homeLinkLabel');
         });
     });
+    it('defines the ninos pilot page', () => {
+        const pilot = getProfilePilotContent('ninos');
+        expect(pilot.heading).toBe('Regalos para niños de 5 a 12 años');
+        expect(pilot.canonicalPath).toBe('/perfil/ninos/');
+        expect(pilot.metaDescription).toMatch(/5 a 12 años/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/adolescentes/',
+            '/perfil/bebes/',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/Lego Classic|Código Secreto|constru/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the adolescentes pilot page', () => {
+        const pilot = getProfilePilotContent('adolescentes');
+        expect(pilot.heading).toBe('Regalos para adolescentes');
+        expect(pilot.canonicalPath).toBe('/perfil/adolescentes/');
+        expect(pilot.metaDescription).toMatch(/adolescentes/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/ninos/',
+            '/?profile=videojugadores',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/cascos|micrófono|Hijos del Gol/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
     it('returns null for profiles without pilot content', () => {
-        expect(getProfilePilotContent('ninos')).toBeNull();
+        expect(getProfilePilotContent('deportistas')).toBeNull();
     });
 });

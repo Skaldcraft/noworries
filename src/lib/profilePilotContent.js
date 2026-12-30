@@ -70,6 +70,40 @@ export const profilePilotContent = {
       { href: '/perfil/papa/', label: 'Regalos para papá' },
     ],
   },
+  ninos: {
+    slug: 'ninos',
+    canonicalPath: '/perfil/ninos/',
+    heading: 'Regalos para niños de 5 a 12 años',
+    metaTitle: 'Regalos para niños de 5 a 12 años: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para niños de 5 a 12 años para cumpleaños, comuniones o Navidad: construcción, juegos de mesa y aire libre, con filtro por presupuesto.',
+    introParagraphs: [
+      'Entre los 5 y los 12 años cambia mucho lo que engancha, pero casi siempre funciona lo que deja construir, moverse o jugar con otros. En esta selección conviven la construcción libre de Lego Classic, los juegos de mesa como Código Secreto y opciones para gastar energía dentro o fuera de casa, como las presas de escalada, la tienda infantil plegable o la tirolesa.',
+      'Antes de elegir, piensa en la edad concreta y en el espacio del que dispone: no es lo mismo un niño de 6 años que uno de 11. Conviene evitar la ropa de talla dudosa y los juguetes que solo hacen ruido sin dejar hacer nada a cambio. Para los más pequeños funcionan mejor un rincón propio donde jugar o piezas para inventar; para los mayores, los juegos con reglas claras y partidas cortas.',
+      'En esta selección no hay ideas por debajo de 15 €: la franja con más opciones es de 15 a 35 €, y entre 35 € y 70 € aparecen regalos de movimiento como la tirolesa o las zapatillas con ruedas. De 70 € a 150 € está la portería plegable para jugar en el jardín. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/adolescentes/', label: 'Regalos para adolescentes' },
+      { href: '/perfil/bebes/', label: 'Regalos para bebés' },
+    ],
+  },
+  adolescentes: {
+    slug: 'adolescentes',
+    canonicalPath: '/perfil/adolescentes/',
+    heading: 'Regalos para adolescentes',
+    metaTitle: 'Regalos para adolescentes: ideas según tu presupuesto | noworries.gift',
+    metaDescription:
+      'Ideas de regalos para adolescentes para cumpleaños o Navidad: música, vídeo con el móvil y planes para jugar con amigos, con filtro por presupuesto.',
+    introParagraphs: [
+      'A esta edad un regalo acierta cuando les da autonomía o mejora algo que ya hacen a diario: escuchar música a su ritmo, grabar vídeos con el móvil o quedar con amigos. Por eso funcionan mejor unos cascos inalámbricos con cancelación de ruido, un kit de vlogging con luz y micrófono o un juego de mesa como Hijos del Gol que un objeto pensado para «niños».',
+      'Descarta la ropa de talla o estilo incierto, los juguetes que les puedan parecer infantiles y los libros elegidos sin pista: son la vía rápida a un «gracias» por compromiso. Tampoco suma otro gadget más que acabe en un cajón; mejor algo que encaje con sus aficiones reales —fútbol, música, crear contenido— y que puedan usar sin tener que pedirte ayuda.',
+      'Por menos de 15 € está el kit de vlogging para móvil con luz y micrófono, y entre 15 € y 35 € se concentran los cascos inalámbricos con cancelación de ruido y el juego de mesa Hijos del Gol. En esta selección no hay ideas por encima de 35 € ahora mismo. Usa el filtro de esta página para ver solo las ideas de tu franja.',
+    ],
+    relatedLinks: [
+      { href: '/perfil/ninos/', label: 'Regalos para niños de 5 a 12 años' },
+      { href: '/?profile=videojugadores', label: 'Regalos para gamers' },
+    ],
+  },
   abuelos: {
     slug: 'abuelos',
     canonicalPath: '/perfil/abuelos/',
