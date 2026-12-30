@@ -49,7 +49,11 @@
       "juego",
       "creatividad"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-cooks-15-35-rallador-microplane",
@@ -94,7 +98,11 @@
       "cocina",
       "hogar"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "small-gift-under15-taza-magica",
@@ -139,7 +147,11 @@
       "sorpresa",
       "hogar"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "small-gift-under15-set-te",
@@ -181,7 +193,11 @@
       "bienestar",
       "detalle"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-someone-who-has-everything-15-35-kit-autocultivo",
@@ -224,7 +240,11 @@
       "sorpresa",
       "creatividad"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "basicos-utiles-35-70-monitor-calidad",
@@ -267,7 +287,11 @@
       "tecnologia",
       "bienestar"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-traveler-under15-botella-agua",
@@ -323,7 +347,11 @@
       "aire-libre",
       "practico"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "basicos-utiles-under15-organizador-protector",
@@ -372,7 +400,11 @@
       "trabajo",
       "tecnologia"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-fitness-15-35-bastones-senderismo",
@@ -422,7 +454,11 @@
       "aire-libre",
       "viaje"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-kids-15-35-presas-escalada",
@@ -474,7 +510,11 @@
       "aire-libre",
       "deporte"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-selfcare-under15-cuenco-facial",
@@ -524,7 +564,11 @@
       "bienestar",
       "descanso"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-traveler-under15-candado-cable",
@@ -580,7 +624,11 @@
       "viaje",
       "practico"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-traveler-under15-portadocumentos-rfid",
@@ -635,7 +683,11 @@
       "viaje",
       "practico"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-celebration-under15-jammerlappen-coleccionista",
@@ -693,7 +745,11 @@
       "coleccionista",
       "jammerlappen"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-cooks-15-35-cinnani-botes-cocina",
@@ -741,7 +797,11 @@
       "hogar",
       "practico"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-cooks-15-35-molinillos-sal-pimienta",
@@ -788,7 +848,11 @@
       "cocina",
       "hogar"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-kids-15-35-tienda-campana-infantil",
@@ -835,7 +899,11 @@
       "aire-libre",
       "fiesta"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-traveler-under15-vasos-plastico-duro",
@@ -890,7 +958,11 @@
       "fiesta",
       "verbena"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-traveler-under15-panos-microfibra",
@@ -944,7 +1016,11 @@
       "practico",
       "hogar"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "basicos-utiles-under15-set-abridores-ergonomicos",
@@ -1005,7 +1081,11 @@
       "practico",
       "hogar"
     ],
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "basicos-utiles-under15-cuadrados-masilla",
@@ -1050,7 +1130,11 @@
     ],
     "justification": "Un cajón, una pared o la puerta de la nevera piden un detalle que no haga agujeros. Estos 65 cuadrados blancos de masilla fijan carteles y fotos de hasta 250 g por pieza, se retiran sin dejar rastro y se amasan de nuevo para reutilizar. En metal, vidrio y superficies lisas son limpios, sin disolventes y seguros para manualidades con niños, por un coste muy contenido.",
     "why_it_works": "Funciona porque es el clásico detalle que se usa sin pensar: cuelga láminas, fotos o recordatorios sin chinchetas ni celo, sin manchar y sin residuos, y se reutiliza muchas veces. En casa, cole u oficina resuelve un pequeño lío del día a día por poco dinero y se agradece desde el primer uso.",
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-cooks-15-35-hervidor",
@@ -1080,7 +1164,11 @@
       "premium_level": "medio",
       "editorial_note": "Hervidor de agua para cocinillas y uso doméstico"
     },
-    "copy_status": "pending"
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-30",
+      "source": "manual"
+    }
   },
   {
     "id": "for-couple-35-70-marco-fotos",
