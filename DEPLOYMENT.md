@@ -8,7 +8,7 @@ Last verified against the live server: **2026-12-30**.
 |---|---|
 | Hosting | Hostinger Business (CloudLinux + LiteSpeed + Passenger `lsnode`) |
 | Node.js | **24** (`/opt/alt/alt-nodejs24/root/bin/node`) |
-| Entry point | `server/static-server.js` (Express, serves `dist/` + `/api/*`) |
+| Entry point | `server/static-server.js` (Express, serves `dist/` + `/api/*`). Loaded by Passenger `lsnode.js` via `require()`: **never add top-level `await`** to the entry module graph (causes `ERR_REQUIRE_ASYNC_MODULE` → HTTP 503). CI checks `require('./server/static-server.js')` on every PR. |
 | Build command (Hostinger) | `npm run build` (runs `vite build` + `postbuild`) |
 | CDN / proxy | Cloudflare in front of `noworries.gift` and `en.noworries.gift` |
 | Domains | `noworries.gift` (ES) and `en.noworries.gift` (EN) are served by the **same Node app**, resolved via the `Host` header (`app-config.js`). There is no separate `en` deploy. |
@@ -97,7 +97,7 @@ Alternative in hPanel: **Websites → Manage → Node.js / Deployments (Git / hb
 
 | Variable | Required? | Notes |
 |---|---|---|
-| `SENTRY_DSN` | Optional | Server Sentry error reporting. Loaded lazily (`await import('@sentry/node')`) **only** when set; without it Sentry is not imported. |
+| `SENTRY_DSN` | Optional | Server Sentry error reporting. `Sentry.init()` and handlers run **only** when set. `@sentry/node` uses a static import (no top-level `await` in the entry graph). |
 | `VITE_SENTRY_DSN` | Optional | Browser Sentry (client build). Must be present at build time. |
 | `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Optional (not set in production today) | PostgreSQL for `/api/gifts/search` and `/api/gifts/suggest`. Without them both endpoints return 503 and the frontend falls back to client-side filtering of the JSON catalogue. |
 | `ALLOW_DEFAULT_PG` | Never in prod | Only for local dev/tests if using default password `postgres`. The server refuses to start with `PGPASSWORD=postgres` in production otherwise. |
