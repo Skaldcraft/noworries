@@ -15,6 +15,7 @@ import { Pool } from 'pg';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join, relative } from 'path';
+import * as Sentry from '@sentry/node';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS, resolveSiteVariant } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit, apiKeyAuth } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
@@ -67,20 +68,18 @@ const HAS_DB_CONFIG = DB_REQUIRED_ENV.every((v) => Boolean(process.env[v]));
   }
 }
 
-// Lazy-load Sentry only when configured: avoids ~2.5s import cost on every boot without a DSN.
-let sentry = null;
+// NOTE: Hostinger Passenger (lsnode.js) loads this entrypoint via require().
+// Never use top-level await here — it triggers ERR_REQUIRE_ASYNC_MODULE and 503s.
+// Initialize Sentry only when SENTRY_DSN is configured.
 if (process.env.SENTRY_DSN) {
   try {
-    const mod = await import('@sentry/node');
-    sentry = mod.default?.init ? mod.default : mod;
-    sentry.init({
+    Sentry.init({
       dsn: process.env.SENTRY_DSN,
       environment: process.env.NODE_ENV || 'production',
       tracesSampleRate: 0.1,
     });
     console.log('[startup] Sentry initialized');
   } catch (e) {
-    sentry = null;
     console.warn('[sentry] failed to initialize:', e.message);
   }
 }
@@ -1253,13 +1252,13 @@ app.get('*', (req, res) => {
 
 // Sentry error reporting — only active if SENTRY_DSN env var is set
 // Compatible con Sentry v7 (Handlers) y v8 (setupExpressErrorHandler)
-if (sentry) {
+if (process.env.SENTRY_DSN) {
   try {
-    if (sentry.Handlers?.requestHandler) {
-      app.use(sentry.Handlers.requestHandler());
-      app.use(sentry.Handlers.errorHandler());
-    } else if (typeof sentry.setupExpressErrorHandler === 'function') {
-      sentry.setupExpressErrorHandler(app);
+    if (Sentry.Handlers?.requestHandler) {
+      app.use(Sentry.Handlers.requestHandler());
+      app.use(Sentry.Handlers.errorHandler());
+    } else if (typeof Sentry.setupExpressErrorHandler === 'function') {
+      Sentry.setupExpressErrorHandler(app);
     }
   } catch (e) {
     console.warn('[sentry] failed to setup handlers:', e.message);

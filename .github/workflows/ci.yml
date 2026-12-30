@@ -46,3 +46,10 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Passenger's lsnode.js loads the startup file with require(). This fails
+      # with ERR_REQUIRE_ASYNC_MODULE if the entry graph uses top-level await.
+      - name: Verify Passenger loader compatibility (require entry)
+        env:
+          PORT: '0'
+        run: node -e "require('./server/static-server.js'); setTimeout(() => process.exit(0), 1500)"
