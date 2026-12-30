@@ -24,6 +24,8 @@ import {
   profileMetaDescriptions,
   profileFAQ,
   profileEmojis,
+  normalizePriceRange,
+  getPriceRank,
 } from '@/lib/profiles';
 import { buildProductPath } from '@/lib/seo-routes';
 import { MemoGiftCard } from '@/components/GiftCard';
@@ -363,11 +365,11 @@ function ProfilePage() {
                         ))}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[...primary, ...displaced].filter((gift) => budgetRange === 'all' || gift.price_range === budgetRange).map((gift) => (
+                        {[...primary, ...displaced].filter((gift) => budgetRange === 'all' || normalizePriceRange(gift.price_range) === budgetRange).sort((a, b) => getPriceRank(normalizePriceRange(a.price_range)) - getPriceRank(normalizePriceRange(b.price_range))).map((gift) => (
                             <MemoGiftCard key={gift.id} gift={gift} />
                         ))}
                     </div>
-                    {budgetRange !== 'all' && [...primary, ...displaced].every((gift) => gift.price_range !== budgetRange) && (
+                    {budgetRange !== 'all' && [...primary, ...displaced].every((gift) => normalizePriceRange(gift.price_range) !== budgetRange) && (
                         <p className="text-[#57534E]">En esta franja no hay ideas ahora mismo. Prueba con otro presupuesto.</p>
                     )}
                     <nav aria-label="Perfiles cercanos" className="pt-6 border-t border-[#E7E5E4]">

@@ -1,6 +1,8 @@
 import { Search, X } from 'lucide-react';
 import { MemoGiftCard } from '@/components/GiftCard';
-import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap, PROFILE_DISPLAY_ORDER } from '@/lib/profiles';
+import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap, PROFILE_DISPLAY_ORDER, normalizePriceRange, getPriceRank, profileDisplayLabels } from '@/lib/profiles';
+import { Link } from 'react-router-dom';
+import { buildProfilePathFromGiftId } from '@/lib/seo-routes';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { BUDGET_RANGE_MAP } from '@/config';
 import { isGiftVisibleInSeason } from '@/lib/seasonal-gifts';
@@ -126,7 +128,7 @@ function ResultsGridInner({
       const giftTier = profileSegmentById[normalizedProfileId] || gift.tier || 'all';
       const tierMatch = tier === 'all' || giftTier === tier;
 
-      const giftPriceRange = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+      const giftPriceRange = normalizePriceRange(gift.price_range);
       const budgetMatch = budget === 'all' || giftPriceRange === budgetRange;
       // Resolve aggregate profiles (e.g. nueva_etapa = despedida + nuevo_trabajo)
       const resolvedProfiles = profileGroupMap[profileId] || [profileId];
@@ -148,10 +150,10 @@ function ResultsGridInner({
 
       const groups = new Map();
       for (const gift of matched) {
-        const range = gift.price_range === 'under-15' ? 'under15' : gift.price_range;
+        const range = normalizePriceRange(gift.price_range);
         if (!groups.has(range)) groups.set(range, []);
         const group = groups.get(range);
-        if (group.length < 3) group.push(gift);
+        group.push(gift);
       }
 
       const PRICE_ORDER = ['under15', '15-35', '35-70', '70-150'];
@@ -357,7 +359,9 @@ function ResultsGridInner({
       const ob = PROFILE_DISPLAY_ORDER.indexOf(b);
       return (oa === -1 ? 999 : oa) - (ob === -1 ? 999 : ob);
     });
-    return orderedProfiles.flatMap((p) => groups.get(p) || []);
+    // Dentro de cada perfil, de menor a mayor precio.
+    const rank = (gift) => getPriceRank(normalizePriceRange(gift.price_range));
+    return orderedProfiles.flatMap((p) => [...groups.get(p)].sort((a, b) => rank(a) - rank(b)));
   }, [dedupedVisibleGifts, isLandingView]);
 
   useEffect(() => {
@@ -365,6 +369,28 @@ function ResultsGridInner({
       onFetchProducts([...dedupedVisibleGifts, ...similarGifts]);
     }
   }, [dedupedVisibleGifts, similarGifts, onFetchProducts]);
+
+  // Portada: en la última ficha de cada perfil, enlace a todos sus regalos si hay más.
+  const profileLinks = useMemo(() => {
+    const links = new Map();
+    if (!isLandingView) return links;
+    const countByProfile = (list) => list.reduce((acc, gift) => {
+      const profile = getProfileIdFromGiftId(gift.id);
+      return acc.set(profile, (acc.get(profile) || 0) + 1);
+    }, new Map());
+    const totals = countByProfile(filteredByFilters);
+    const shown = countByProfile(flatOrderedGifts);
+    flatOrderedGifts.forEach((gift, index) => {
+      const profile = getProfileIdFromGiftId(gift.id);
+      const next = flatOrderedGifts[index + 1];
+      if (next && getProfileIdFromGiftId(next.id) === profile) return;
+      const to = buildProfilePathFromGiftId(gift.id);
+      if (to && totals.get(profile) > shown.get(profile)) {
+        links.set(gift.id, { to, total: totals.get(profile), label: profileDisplayLabels[profile] || profile });
+      }
+    });
+    return links;
+  }, [filteredByFilters, flatOrderedGifts, isLandingView]);
 
   const hasAnyGifts = filteredByFilters.length > 0;
   const hasVisibleGifts = dedupedVisibleGifts.length > 0;
@@ -573,8 +599,13 @@ function ResultsGridInner({
         <>
           <div className="nw-results-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
             {flatOrderedGifts.map((gift, index) => (
-              <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}`}>
+              <div key={gift.id} className={`gift-card animate-in slide-in-from-bottom stagger-${(index % 5) + 1}${profileLinks.has(gift.id) ? ' flex flex-col' : ''}`}>
                 <MemoGiftCard gift={gift} productData={productDataMap[gift.id]} loading={isLoading && loadingProducts.includes(gift.asin)} eager={index < 12} />
+                {profileLinks.has(gift.id) && (
+                  <Link to={profileLinks.get(gift.id).to} className="block py-2 text-center text-sm font-bold text-[#1B4332] underline underline-offset-4">
+                    Ver los {profileLinks.get(gift.id).total} regalos: {profileLinks.get(gift.id).label.toLowerCase()} →
+                  </Link>
+                )}
               </div>
             ))}
           </div>
