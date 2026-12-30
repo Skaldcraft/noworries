@@ -46,6 +46,18 @@ describe('variant SEO helpers', () => {
     expect(getAlternateLinks('es', '/perfil/adolescentes/')).toEqual([]);
   });
 
+  it('resolves canonical paths for mejor-amigo, deportistas, viajeros and creativos', () => {
+    expect(getCanonicalPath('es', '/perfil/mejor-amigo')).toBe('/perfil/mejor-amigo/');
+    expect(getCanonicalPath('es', '/perfil/mejor-amigo/')).toBe('/perfil/mejor-amigo/');
+    expect(getCanonicalPath('es', '/perfil/deportistas')).toBe('/perfil/deportistas/');
+    expect(getCanonicalPath('es', '/perfil/viajeros')).toBe('/perfil/viajeros/');
+    expect(getCanonicalPath('es', '/perfil/creativos')).toBe('/perfil/creativos/');
+    expect(getCanonicalUrl('es', '/perfil/deportistas/')).toBe('https://noworries.gift/perfil/deportistas/');
+    expect(getAlternateLinks('es', '/perfil/mejor-amigo/')).toEqual([]);
+    expect(getAlternateLinks('es', '/perfil/deportistas/')).toEqual([]);
+    expect(getAlternateLinks('es', '/perfil/viajeros/')).toEqual([]);
+  });
+
   it('does not put filter queries into hreflang URLs', () => {
     const links = getAlternateLinks('en', '/profile/mom/', '?budget=15-35&market=us');
     expect(links[0].href).not.toContain('?');

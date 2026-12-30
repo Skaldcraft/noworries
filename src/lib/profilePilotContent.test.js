@@ -165,7 +165,59 @@ describe('profilePilotContent', () => {
         expect(pilot.introParagraphs.join(' ')).toMatch(/cascos|micrófono|Hijos del Gol/i);
         expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
     });
+    it('defines the mejor-amigo pilot page', () => {
+        const pilot = getProfilePilotContent('mejor-amigo');
+        expect(pilot.heading).toBe('Regalos para tu mejor amigo/a');
+        expect(pilot.canonicalPath).toBe('/perfil/mejor-amigo/');
+        expect(pilot.metaDescription).toMatch(/mejor amigo/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/creativos/',
+            '/perfil/pareja/',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/Cluebox|Zippo|brasero/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the deportistas pilot page', () => {
+        const pilot = getProfilePilotContent('deportistas');
+        expect(pilot.heading).toBe('Regalos para deportistas');
+        expect(pilot.canonicalPath).toBe('/perfil/deportistas/');
+        expect(pilot.metaDescription).toMatch(/deportistas/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/viajeros/',
+            '/perfil/papa/',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/bastones|Xiaomi Smart Band|dominadas/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the viajeros pilot page', () => {
+        const pilot = getProfilePilotContent('viajeros');
+        expect(pilot.heading).toBe('Regalos para viajeros');
+        expect(pilot.canonicalPath).toBe('/perfil/viajeros/');
+        expect(pilot.metaDescription).toMatch(/viajeros/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/deportistas/',
+            '/?profile=tecnologicos',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/Stanley|Osprey|organizadores/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
+    it('defines the creativos pilot page', () => {
+        const pilot = getProfilePilotContent('creativos');
+        expect(pilot.heading).toBe('Regalos para creativos');
+        expect(pilot.canonicalPath).toBe('/perfil/creativos/');
+        expect(pilot.metaDescription).toMatch(/creativos/i);
+        expect(pilot.introParagraphs).toHaveLength(3);
+        expect(pilot.relatedLinks.map((link) => link.href)).toEqual([
+            '/perfil/mejor-amigo/',
+            '/perfil/cocinillas/',
+        ]);
+        expect(pilot.introParagraphs.join(' ')).toMatch(/acuarela|caligrafía|cerámica/i);
+        expect(pilot.introParagraphs.join(' ')).not.toMatch(/regalo perfecto|se lo merece|le encantará/i);
+    });
     it('returns null for profiles without pilot content', () => {
-        expect(getProfilePilotContent('deportistas')).toBeNull();
+        expect(getProfilePilotContent('tecnologicos')).toBeNull();
     });
 });
