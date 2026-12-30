@@ -157,6 +157,18 @@ export function trackProfileViewed({ profileId, profileName, source }) {
   });
 }
 
+/** Clic en una ficha («Por qué elegirlo»). Todos los campos se envían siempre para que GTM no herede valores anteriores. */
+export function trackGiftSelected({ productId, productName, profileId, priceRange, position, listType }) {
+  return trackConsentEvent('select_gift', {
+    product_id: toSafeString(productId) || 'desconocido',
+    product_name: toSafeString(productName) || 'desconocido',
+    profile_id: toSafeString(profileId) || 'desconocido',
+    price_range: toSafeString(priceRange) || 'desconocido',
+    position: Number.isInteger(position) ? position : 0,
+    list_type: toSafeString(listType) || 'perfil',
+  });
+}
+
 export function trackOutboundClick({ destinationUrl, profileId, profileName, productId, productName, linkType }) {
   const url = toSafeString(destinationUrl);
   if (!url) return false;

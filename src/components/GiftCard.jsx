@@ -8,7 +8,7 @@ import { buildProductPath, buildProfilePathFromGiftId } from '@/lib/seo-routes';
 import EmojiText from '@/components/EmojiText';
 import styleGuide from '@/config/style-guide-data.js';
 import { ENGLISH_PROFILES } from '@/data/english-site-content.js';
-import { trackOutboundClick } from '@/lib/consented-analytics';
+import { trackGiftSelected, trackOutboundClick } from '@/lib/consented-analytics';
 
 const addSizeSuffix = (path, suffix) => {
   if (!path) return path;
@@ -17,7 +17,7 @@ const addSizeSuffix = (path, suffix) => {
   return path.slice(0, dot) + suffix + path.slice(dot);
 };
 
-function GiftCard({ gift, productData, loading, compact = false, eager = false, useAffiliateLink = false }) {
+function GiftCard({ gift, productData, loading, compact = false, eager = false, useAffiliateLink = false, position, listType }) {
   const [imageFailed, setImageFailed] = useState(false);
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -46,6 +46,15 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
   const imageWrapperProps = isEnglishCard && productPath ? { to: productPath } : {};
   const outboundProfileId = isEnglishCard ? englishProfileSlug || '' : profileId || '';
   const outboundProfileName = profileLabel || '';
+
+  const trackSelection = () => trackGiftSelected({
+    productId: gift.asin || gift.id,
+    productName: displayTitle,
+    profileId: outboundProfileId,
+    priceRange: gift.price_range,
+    position,
+    listType,
+  });
 
   return (
     <div
@@ -175,6 +184,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
             <button
               type="button"
               onClick={() => {
+                trackSelection();
                 if (productPath) {
                   navigate(productPath);
                 } else if (profilePath) {
@@ -224,6 +234,7 @@ function GiftCard({ gift, productData, loading, compact = false, eager = false, 
                 return;
               }
 
+              trackSelection();
               sessionStorage.setItem('homeScrollY', String(window.scrollY || window.pageYOffset || 0));
               sessionStorage.setItem('homeShouldRestoreScroll', '1');
               const spanishProductPath = buildProductPath(gift.asin);
@@ -259,6 +270,8 @@ export const MemoGiftCard = React.memo(GiftCard, (prev, next) => {
     prev.loading === next.loading &&
     prev.compact === next.compact &&
     prev.eager === next.eager &&
-    prev.useAffiliateLink === next.useAffiliateLink
+    prev.useAffiliateLink === next.useAffiliateLink &&
+    prev.position === next.position &&
+    prev.listType === next.listType
   );
 });
