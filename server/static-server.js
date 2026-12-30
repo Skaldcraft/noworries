@@ -14,8 +14,7 @@ import rateLimit from 'express-rate-limit';
 import { Pool } from 'pg';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { dirname, join } from 'path';
-import * as Sentry from '@sentry/node';
+import { dirname, join, relative } from 'path';
 import { DEPLOYMENT_CONFIG, SITE_VARIANTS, resolveSiteVariant } from '../app-config.js';
 import { handleProductsRequest, amazonRateLimit, apiKeyAuth } from './amazon-api.js';
 import { getAllSeoPaths, toAbsoluteUrl } from '../src/lib/seo-routes.js';
@@ -47,9 +46,10 @@ const __dirname = dirname(__filename);
 // ACT-001 — Startup environment check
 // Warns about missing or default DB credentials but does NOT crash — the server
 // can still serve static files and the SPA. DB-backed endpoints return 503 gracefully.
+const DB_REQUIRED_ENV = ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD'];
+const HAS_DB_CONFIG = DB_REQUIRED_ENV.every((v) => Boolean(process.env[v]));
 {
-  const required = ['PGHOST', 'PGDATABASE', 'PGUSER', 'PGPASSWORD'];
-  const missing = required.filter((v) => !process.env[v]);
+  const missing = DB_REQUIRED_ENV.filter((v) => !process.env[v]);
   if (missing.length > 0) {
     console.error(`[startup] WARNING: Missing DB environment variables: ${missing.join(', ')}`);
     console.error('[startup] DB-backed endpoints will return 503 until these are set.');
@@ -67,13 +67,22 @@ const __dirname = dirname(__filename);
   }
 }
 
+// Lazy-load Sentry only when configured: avoids ~2.5s import cost on every boot without a DSN.
+let sentry = null;
 if (process.env.SENTRY_DSN) {
-  Sentry.init({
-    dsn: process.env.SENTRY_DSN,
-    environment: process.env.NODE_ENV || 'production',
-    tracesSampleRate: 0.1,
-  });
-  console.log('[startup] Sentry initialized');
+  try {
+    const mod = await import('@sentry/node');
+    sentry = mod.default?.init ? mod.default : mod;
+    sentry.init({
+      dsn: process.env.SENTRY_DSN,
+      environment: process.env.NODE_ENV || 'production',
+      tracesSampleRate: 0.1,
+    });
+    console.log('[startup] Sentry initialized');
+  } catch (e) {
+    sentry = null;
+    console.warn('[sentry] failed to initialize:', e.message);
+  }
 }
 
 const app = express();
@@ -110,6 +119,7 @@ const dbPool = new Pool({
 let dbHealthy = true;
 dbPool.on('error', (err) => {
   console.error('[db-pool] Idle client error (pool stays alive):', err.message);
+  if (!HAS_DB_CONFIG) return;
   dbHealthy = false;
   // Mark healthy again after a short delay so the next query attempt can proceed.
   // pg.Pool creates a fresh client automatically on the next acquire().
@@ -150,9 +160,14 @@ function getAnonymizedIp(req) {
   return rawIp;
 }
 
+// Catalogue, sitemap and route caches: Passenger restarts the app on every deploy,
+// so in-memory caching never serves stale data after a release.
+let sitemapGiftsCache = null;
 function loadSitemapGifts() {
+  if (sitemapGiftsCache) return sitemapGiftsCache;
   try {
-    return JSON.parse(fs.readFileSync(GIFTS_SOURCE, 'utf8'));
+    sitemapGiftsCache = JSON.parse(fs.readFileSync(GIFTS_SOURCE, 'utf8'));
+    return sitemapGiftsCache;
   } catch (error) {
     console.error('[sitemap] Failed to read gifts.json:', error.message);
     return [];
@@ -171,7 +186,9 @@ const ENGLISH_SITE_PATHS = [
   ...Object.keys(ENGLISH_INFO_PAGES),
 ];
 
+const sitemapXmlCache = new Map();
 function buildSitemapXml(variant = 'es') {
+  if (sitemapXmlCache.has(variant)) return sitemapXmlCache.get(variant);
   // lastmod from the catalogue file mtime: the date the gift data last changed on disk.
   let lastmod;
   try { lastmod = fs.statSync(GIFTS_SOURCE).mtime.toISOString().slice(0, 10); } catch { lastmod = new Date().toISOString().slice(0, 10); }
@@ -185,7 +202,9 @@ function buildSitemapXml(variant = 'es') {
   </url>`)
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  sitemapXmlCache.set(variant, xml);
+  return xml;
 }
 
 function buildRobotsTxt(variant = 'es') {
@@ -289,14 +308,14 @@ app.get('/ping', (req, res) => res.send('pong'));
 // even if a downstream dependency is temporarily degraded.
 app.get('/api/health', (req, res) => {
   res.json({
-    status: dbHealthy ? 'healthy' : 'degraded',
-    database: dbHealthy ? 'up' : 'down',
+    status: HAS_DB_CONFIG && !dbHealthy ? 'degraded' : 'healthy',
+    database: HAS_DB_CONFIG ? (dbHealthy ? 'up' : 'down') : 'not_configured',
   });
 });
 
 // Readiness check — reflects whether database-backed endpoints can serve normally.
 app.get('/api/ready', (req, res) => {
-  if (!dbHealthy) {
+  if (HAS_DB_CONFIG && !dbHealthy) {
     return res.status(503).json({ status: 'unready', reason: 'database unavailable' });
   }
   res.json({ status: 'ready' });
@@ -966,16 +985,31 @@ app.get('/api/gifts', searchRateLimit, async (req, res) => {
   }
 });
 
+// Build metadata for automated post-deploy verification (never cached).
+app.get('/build-meta.json', (req, res) => {
+  try {
+    const content = fs.readFileSync(join(DIST, 'build-meta.json'), 'utf8');
+    res.type('application/json').set('Cache-Control', 'no-store').send(content);
+  } catch {
+    res.status(404).set('Cache-Control', 'no-store').json({ error: 'build metadata unavailable' });
+  }
+});
+
 // 2. Serve static assets for the app
-// Hashed assets (Vite fingerprint) → long-lived cache. index.html → no cache (handled below).
+// Only hashed bundles (Vite assets/) get immutable caching. Fixed-name images and
+// icons get a short TTL so content updates propagate without manual cache purges.
 app.use(SUBPATH, express.static(DIST, {
   index: false,
   maxAge: 0,
   setHeaders(res, filePath) {
     if (filePath.endsWith('.html')) return;
-    // Vite produces hashed filenames — safe to cache aggressively
-    if (/[.-][a-f0-9]{6,}\./.test(filePath) || filePath.match(/\.(js|css|png|jpg|webp|svg|ico|woff2?)$/)) {
+    const relPath = relative(DIST, filePath).replaceAll('\\', '/');
+    if (relPath.startsWith('assets/') || /[.-][a-f0-9]{8,}\./.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return;
+    }
+    if (/\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
     }
   },
 }));
@@ -1133,23 +1167,42 @@ function normalizeServerPath(pathName) {
 // Known SPA routes: canonical SEO paths, guide slugs (file names in src/data/guides),
 // the unaccented alias and dynamic detail patterns the client validates itself.
 // Anything else is a real 404 instead of a soft-404 home page.
+let enKnownPathsCache = null;
+let esSeoPathsCache = null;
+let guideSlugsCache;
+
 function isKnownRoute(pathName, variant = 'es') {
   let decoded = pathName;
   try { decoded = decodeURIComponent(pathName); } catch { /* keep raw path */ }
   const normalized = decoded.length > 1 ? decoded.replace(/\/+$/, '') : decoded;
   if (normalized === '/') return true;
   if (variant === 'en') {
-    return ENGLISH_SITE_PATHS.some((path) => normalizeServerPath(path) === normalized);
+    if (!enKnownPathsCache) enKnownPathsCache = new Set(ENGLISH_SITE_PATHS.map((p) => normalizeServerPath(p)));
+    return enKnownPathsCache.has(normalized);
   }
   if (normalized === '/regalos-sin-estres') return true;
-  const seoPaths = new Set(getAllSeoPaths(loadSitemapGifts()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));
-  if (seoPaths.has(normalized)) return true;
-  try {
-    const guideSlugs = fs.readdirSync(join(__dirname, '..', 'src', 'data', 'guides')).filter((name) => name.endsWith('.json')).map((name) => '/' + name.slice(0, -5));
-    if (guideSlugs.includes(normalized)) return true;
-  } catch { /* guides folder unavailable: fall through to patterns */ }
+  if (!esSeoPathsCache) {
+    esSeoPathsCache = new Set(getAllSeoPaths(loadSitemapGifts()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));
+  }
+  if (esSeoPathsCache.has(normalized)) return true;
+  if (guideSlugsCache === undefined) {
+    try {
+      guideSlugsCache = new Set(fs.readdirSync(join(__dirname, '..', 'src', 'data', 'guides')).filter((name) => name.endsWith('.json')).map((name) => '/' + name.slice(0, -5)));
+    } catch {
+      guideSlugsCache = null; // guides folder unavailable: fall through to patterns
+    }
+  }
+  if (guideSlugsCache?.has(normalized)) return true;
   return /^\/(perfil|producto|editorial|ocasion)\/[^/]+$/.test(normalized);
 }
+
+let indexHtmlCache = null;
+function getIndexHtml() {
+  if (indexHtmlCache === null) indexHtmlCache = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
+  return indexHtmlCache;
+}
+
+let llmsTxtCache = null;
 
 app.get('*', (req, res) => {
   const pathName = req.path || '/'; const translatedRedirect = (req.siteVariant === 'en' ? ES_TO_EN_TRANSLATED_PATHS : EN_TO_ES_TRANSLATED_PATHS)[pathName.replace(/\/+$/, '') || '/']; if (translatedRedirect) { const queryStart = req.url.indexOf('?'); return res.redirect(301, translatedRedirect + (queryStart >= 0 ? req.url.slice(queryStart) : '')); }
@@ -1158,6 +1211,7 @@ app.get('*', (req, res) => {
   // Important: never serve index.html for missing assets/API endpoints.
   // Returning HTML for a stale JS bundle breaks the app on clients with cached index files.
   if (pathName.startsWith('/api/') || STATIC_FILE_RE.test(pathName)) {
+    res.set('Cache-Control', 'no-store');
     return res.status(404).send('Not Found');
   }
 
@@ -1168,8 +1222,9 @@ app.get('*', (req, res) => {
   const accept = String(req.headers.accept || '');
   if (pathName === '/' && accept.includes('text/markdown')) {
     try {
+      if (llmsTxtCache === null) llmsTxtCache = fs.readFileSync(join(DIST, 'llms.txt'), 'utf8');
       res.set('Vary', 'Accept');
-      return res.type('text/markdown; charset=utf-8').send(fs.readFileSync(join(DIST, 'llms.txt'), 'utf8'));
+      return res.type('text/markdown; charset=utf-8').send(llmsTxtCache);
     } catch { /* fall through to HTML */ }
   }
   if (!isKnownRoute(pathName, variant)) {
@@ -1179,7 +1234,7 @@ app.get('*', (req, res) => {
       : '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página no encontrada | noworries.gift</title></head><body><main><h1>Página no encontrada</h1><p>La dirección solicitada no existe en noworries.gift.</p><nav><a href="/">Inicio</a> · <a href="/como-funciona">Cómo funciona</a> · <a href="/about-us">Sobre nosotros</a> · <a href="/legal-notice">Aviso legal</a></nav></main></body></html>';
     return res.status(404).type('html').send(notFound);
   }
-  let html = fs.readFileSync(join(DIST, 'index.html'), 'utf-8');
+  let html = getIndexHtml();
   if (variant === 'es') {
     const campaign = getActiveCampaign(new Date());
     if (campaign) {
@@ -1198,13 +1253,13 @@ app.get('*', (req, res) => {
 
 // Sentry error reporting — only active if SENTRY_DSN env var is set
 // Compatible con Sentry v7 (Handlers) y v8 (setupExpressErrorHandler)
-if (process.env.SENTRY_DSN) {
+if (sentry) {
   try {
-    if (Sentry.Handlers?.requestHandler) {
-      app.use(Sentry.Handlers.requestHandler());
-      app.use(Sentry.Handlers.errorHandler());
-    } else if (typeof Sentry.setupExpressErrorHandler === 'function') {
-      Sentry.setupExpressErrorHandler(app);
+    if (sentry.Handlers?.requestHandler) {
+      app.use(sentry.Handlers.requestHandler());
+      app.use(sentry.Handlers.errorHandler());
+    } else if (typeof sentry.setupExpressErrorHandler === 'function') {
+      sentry.setupExpressErrorHandler(app);
     }
   } catch (e) {
     console.warn('[sentry] failed to setup handlers:', e.message);
@@ -1215,8 +1270,10 @@ if (process.env.SENTRY_DSN) {
 // so the client always gets a response instead of hanging indefinitely.
 app.use((err, req, res, _next) => {
   console.error('[express-error]', err?.message || err, err?.stack || '');
-  dbHealthy = false;
-  setTimeout(() => { dbHealthy = true; }, 10000);
+  if (HAS_DB_CONFIG) {
+    dbHealthy = false;
+    setTimeout(() => { dbHealthy = true; }, 10000);
+  }
   res.status(500).json({ error: 'Internal server error. Please try again shortly.' });
 });
 
