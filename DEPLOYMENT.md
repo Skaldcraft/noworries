@@ -37,6 +37,15 @@ Hostinger's Git build system (`hbuilds`) deploys from GitHub `main` and manages 
 
 ## 2. Standard update flow (no manual server steps)
 
+### One-command publish: `npm run publish`
+
+- From a feature branch with committed work: `npm run publish` — pushes the branch, opens a PR to `main` and enables **auto-merge (squash)** (`allow_auto_merge` is enabled on the repo).
+- With uncommitted changes (or on `main`): `npm run publish -- "commit message"` — creates a `publish/<timestamp>` branch, commits the changes with that message, pushes it, opens the PR and enables auto-merge. It switches back to your original branch afterwards.
+- Authentication uses your existing `git` credential manager (`git credential fill`), with no `gh` CLI or extra packages needed.
+- Once `build` passes (~50 s), GitHub merges the PR and deletes its branch. `hbuilds` then deploys `main` (~55 s) and `Post-deploy smoke` verifies the live commit.
+
+Manual equivalent:
+
 1. **Create a branch** from `main` and make changes locally.
 2. **Open a Pull Request to `main`.**
    - The `CI` workflow (`build` job) runs lint, Vitest tests, title validation, affiliate tag checks and `npm run build`.
