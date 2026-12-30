@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SITE_VARIANTS } from '../app-config.js';
@@ -43,3 +44,17 @@ const urls = getAllSeoPaths(gifts)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 fs.writeFileSync(path.join(targetDir, 'sitemap.xml'), sitemap, 'utf8');
 console.log('[postbuild] Generated dist/sitemap.xml');
+
+// Build metadata so post-deploy smoke checks can verify which commit is live.
+let commit = process.env.GITHUB_SHA || null;
+try {
+  commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || commit;
+} catch {
+  // git not available in the build directory: keep GITHUB_SHA fallback.
+}
+fs.writeFileSync(
+  path.join(targetDir, 'build-meta.json'),
+  JSON.stringify({ commit, builtAt: new Date().toISOString() }) + '\n',
+  'utf8',
+);
+console.log(`[postbuild] Generated dist/build-meta.json (commit ${commit || 'unknown'})`);
