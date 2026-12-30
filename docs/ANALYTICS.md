@@ -27,3 +27,14 @@ The Content-Security-Policy in `server/middleware/securityHeaders.js` already al
 - Without accepting Analytics, no `gtm.js` request is made.
 - After accepting Analytics, `gtm.js?id=GTM-PLFGPH3F` loads.
 - Filters, product cards and the CookieAlert banner keep working.
+
+## Eventos de la web
+
+La web añade estos eventos a `dataLayer` solo con consentimiento de Analítica. Para que lleguen a GA4, cada uno necesita en GTM un activador de evento personalizado y su etiqueta de evento de GA4.
+
+| Evento | Cuándo | Parámetros |
+|---|---|---|
+| `select_gift` | Clic en «Por qué elegirlo» | `product_id`, `product_name`, `profile_id`, `price_range`, `position`, `list_type` (`portada`, `filtro`, `perfil`) |
+| `outbound_click` | Clic hacia Amazon u otra tienda | `product_id`, `product_name`, `profile_id`, `link_type`, `destination_host` |
+
+`position` vale 0 fuera de la portada y de los resultados filtrados.
