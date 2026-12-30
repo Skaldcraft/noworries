@@ -29,7 +29,8 @@
 		"copy:apply": "node tools/copy-apply.mjs",
 		"check:links": "node tools/check-affiliate-links.mjs",
 		"check:english-copy": "node tools/check-english-copy.mjs",
-		"validate:data": "node tools/validate-data.mjs"
+		"validate:data": "node tools/validate-data.mjs",
+		"publish": "node tools/publish.mjs"
 	},
 	"engines": {
 		"node": ">=20.19"
