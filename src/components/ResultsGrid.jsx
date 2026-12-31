@@ -3,7 +3,7 @@ import { MemoGiftCard } from '@/components/GiftCard';
 import { getProfileIdFromGiftId, getLatestPerProfileRange, profileSegmentById, profileGroupMap, PROFILE_DISPLAY_ORDER, normalizePriceRange, getPriceRank, profileDisplayLabels } from '@/lib/profiles';
 import { Link } from 'react-router-dom';
 import { buildProfilePathFromGiftId } from '@/lib/seo-routes';
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { BUDGET_RANGE_MAP } from '@/config';
 import { isGiftVisibleInSeason } from '@/lib/seasonal-gifts';
 import {
@@ -89,32 +89,9 @@ function ResultsGridInner({
   onFetchProducts,
   bannerTitle = '',
   bannerPrioritizeProfiles = null,
-  disableServerLogs = false,
 }) {
   const loadMoreRef = useRef(null);
-  const logTimerRef = useRef(null);
   const filterSourceGifts = Array.isArray(searchGifts) && searchGifts.length > 0 ? searchGifts : gifts;
-
-  // Log client-side searches to the server after the user stops typing (1.5 s debounce).
-  // Only fires when server search is NOT active (those are already logged server-side).
-  const logClientSearch = useCallback((query, resultCount, tier) => {
-    if (!query.trim() || isServerSearchActive || disableServerLogs) return;
-    fetch('/api/search/log', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        query_text: query.trim(),
-        normalized_query: query.trim().toLowerCase(),
-        tier_filter: tier || null,
-        price_range_filter: budget !== 'all' ? budget : null,
-        recipient_filter: profileId !== 'all' ? profileId : null,
-        returned_count: resultCount,
-        has_results: resultCount > 0,
-        search_tier: tier || 'client',
-        client_session: null,
-      }),
-    }).catch(() => { /* silent — never block the UI */ });
-  }, [isServerSearchActive, budget, profileId]);
 
   const PRICE_RANK = { under15: 0, '15-35': 1, '35-70': 2, '70-150': 3 };
 
@@ -305,17 +282,6 @@ function ResultsGridInner({
       .slice(0, 4)
       .map(({ gift }) => gift);
   }, [searchQuery, filteredByFilters, tierAGifts, isServerSearchActive]);
-
-  // Debounced search log: fires 1.5 s after the user stops typing.
-  useEffect(() => {
-    clearTimeout(logTimerRef.current);
-    if (!searchQuery.trim() || isServerSearchActive) return;
-    logTimerRef.current = setTimeout(() => {
-      const tier = tierAGifts.length > 0 ? 'A' : (visibleGifts.length > 0 ? 'B' : 'none');
-      logClientSearch(searchQuery, visibleGifts.length, tier);
-    }, 1500);
-    return () => clearTimeout(logTimerRef.current);
-  }, [searchQuery, visibleGifts.length, tierAGifts.length, isServerSearchActive, logClientSearch]);
 
   const isLandingView = searchQuery.trim().length === 0
     && (tier === 'all' || !tier)
