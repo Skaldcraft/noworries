@@ -132,6 +132,7 @@ Automated monitoring built into GitHub Actions (no external service needed; repo
 - `.github/workflows/monitor-smoke.yml` — runs `node tools/smoke-production.mjs` (single pass, current production) every 30 min (`*/30 * * * *`), and on manual dispatch (`workflow_dispatch`). On failure opens a GitHub issue titled `[Monitor] Smoke de producción fallando` (never duplicates an already-open issue with that title).
 - `.github/workflows/monitor-catalog.yml` — runs `npm run check:links` and `npm run check:images` daily at 07:00 UTC (`0 7 * * *`) and on manual dispatch. On failure opens `[Monitor] Chequeo diario de enlaces o imágenes fallando` (same deduplication).
 - Both use the built-in `GITHUB_TOKEN` (`contents: read`, `issues: write`) and preinstalled `gh` CLI on `ubuntu-latest`. Note: GitHub disables cron schedules after 60 days without repository activity (any push to `main` re-enables them).
+- Cloudflare sometimes serves an anti-bot `403` HTML challenge to shared GitHub-hosted runner IPs (origin is fine). `tools/smoke-production.mjs` treats runs where **only** those edge blocks occur (no `5xx`/timeouts/wrong content, and no real HTTP response with a different commit during `EXPECTED_COMMIT` polling) as inconclusive: exit `0` with `::warning::`, so they never open false alert issues. Real origin failures still exit `1` and open an issue.
 
 ### Caching notes
 
