@@ -22,7 +22,12 @@
     "bannerThemes": [
       "mothers-day"
     ],
-    "concept_key": "crochet-heart-planter"
+    "concept_key": "crochet-heart-planter",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -48,7 +53,12 @@
     "bannerThemes": [
       "mothers-day"
     ],
-    "concept_key": "lip-balm-set"
+    "concept_key": "lip-balm-set",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -75,7 +85,12 @@
       "mothers-day",
       "christmas"
     ],
-    "concept_key": "necklace"
+    "concept_key": "necklace",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -102,7 +117,12 @@
       "mothers-day",
       "valentines"
     ],
-    "concept_key": "spa-kit"
+    "concept_key": "spa-kit",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -127,7 +147,13 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "steam-brush"
+    "concept_key": "steam-brush",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -152,7 +178,12 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "foldable-bowls"
+    "concept_key": "foldable-bowls",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -177,7 +208,13 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "washable-bed"
+    "concept_key": "washable-bed",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -203,7 +240,13 @@
       "summer"
     ],
     "concept_key": "cooling-mat",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -229,7 +272,12 @@
       "summer"
     ],
     "concept_key": "cooling-vest",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -255,7 +303,13 @@
       "summer"
     ],
     "concept_key": "foldable-pool",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -280,7 +334,13 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "reading-glasses"
+    "concept_key": "reading-glasses",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -305,7 +365,12 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "bamboo-stand"
+    "concept_key": "bamboo-stand",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -330,7 +395,12 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "bookends"
+    "concept_key": "bookends",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -356,7 +426,12 @@
       "stocking-stuffers"
     ],
     "concept_key": "cooling-gel-patches",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -382,7 +457,12 @@
       "summer"
     ],
     "concept_key": "polarized-sunglasses",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -407,7 +487,13 @@
     "bannerThemes": [
       "wellness"
     ],
-    "concept_key": "bamboo-mat"
+    "concept_key": "bamboo-mat",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -433,7 +519,13 @@
       "christmas"
     ],
     "concept_key": "cervical-pillow",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -459,7 +551,13 @@
       "christmas"
     ],
     "concept_key": "eye-massager",
-    "season": "invierno"
+    "season": "invierno",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -484,7 +582,13 @@
     "bannerThemes": [
       "christmas"
     ],
-    "concept_key": "reading-pillow"
+    "concept_key": "reading-pillow",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -510,7 +614,12 @@
       "summer"
     ],
     "concept_key": "bamboo-sheet",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -536,7 +645,13 @@
       "summer"
     ],
     "concept_key": "cooling-blanket",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -561,7 +676,13 @@
     "bannerThemes": [
       "baby-shower"
     ],
-    "concept_key": "muslin-set"
+    "concept_key": "muslin-set",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -586,7 +707,13 @@
     "bannerThemes": [
       "baby-shower"
     ],
-    "concept_key": "activity-mat"
+    "concept_key": "activity-mat",
+    "link_check": {
+      "status": "gone",
+      "checked_at": "2026-12-31",
+      "source": "manual",
+      "note": "ASIN sin artículo en amazon.com"
+    }
   },
   {
     "copy_source": "manual",
@@ -613,7 +740,12 @@
       "summer"
     ],
     "concept_key": "universal-stroller-shade",
-    "season": "verano"
+    "season": "verano",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -639,7 +771,12 @@
       "baby-shower",
       "christmas"
     ],
-    "concept_key": "play-gym"
+    "concept_key": "play-gym",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   },
   {
     "copy_source": "manual",
@@ -665,6 +802,11 @@
       "baby-shower",
       "christmas"
     ],
-    "concept_key": "baby-monitor"
+    "concept_key": "baby-monitor",
+    "link_check": {
+      "status": "ok",
+      "checked_at": "2026-12-31",
+      "source": "manual"
+    }
   }
 ]
