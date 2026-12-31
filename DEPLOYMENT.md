@@ -108,25 +108,24 @@ Alternative in hPanel: **Websites → Manage → Node.js / Deployments (Git / hb
 |---|---|---|
 | `SENTRY_DSN` | Optional | Server Sentry error reporting. `Sentry.init()` and handlers run **only** when set. `@sentry/node` uses a static import (no top-level `await` in the entry graph). |
 | `VITE_SENTRY_DSN` | Optional | Browser Sentry (client build). Must be present at build time. |
-| `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Optional (not set in production today) | PostgreSQL for `/api/gifts/search` and `/api/gifts/suggest`. Without them both endpoints return 503 and the frontend falls back to client-side filtering of the JSON catalogue. |
-| `ALLOW_DEFAULT_PG` | Never in prod | Only for local dev/tests if using default password `postgres`. The server refuses to start with `PGPASSWORD=postgres` in production otherwise. |
-| `AMAZON_ACCESS_KEY` / `AMAZON_SECRET_KEY` | Leave unset | Amazon PA-API 5.0 is retired; `/api/products` stays unused. |
+| `AMAZON_ACCESS_KEY` / `AMAZON_SECRET_KEY` | Optional (unset today) | Amazon PA-API 5.0 is integrated in `server/amazon-api.js` (`POST /api/products`). Without credentials (or until Amazon enables PA-API access for the account) the endpoint returns `503` and the frontend uses the local JSON catalogue (`/api/gifts/search` and `/api/gifts/suggest` run in memory and do **not** depend on PA-API or PostgreSQL). |
+| `API_KEY` | Optional | If set, `POST /api/products` requires a matching `x-api-key` header (`apiKeyAuth` in `server/amazon-api.js`). |
 
 ---
 
 ## 5. Health endpoints and monitoring
 
-| URL | Expected in production (no PG) |
+| URL | Expected in production |
 |---|---|
 | `https://noworries.gift/ping` | `200`, body `pong` |
-| `https://noworries.gift/api/health` | `200`, `{"status":"healthy","database":"not_configured"}` (`"database":"up"` only if PG env vars are configured and healthy; `"down"` + `status:"degraded"` on PG errors) |
-| `https://noworries.gift/api/ready` | `200`, `{"status":"ready"}` (returns `503` only if PG is configured and unhealthy) |
+| `https://noworries.gift/api/health` | `200`, `{"status":"healthy"}` |
+| `https://noworries.gift/api/ready` | `200`, `{"status":"ready"}` |
 | `https://noworries.gift/build-meta.json` | `200`, `Cache-Control: no-store`, `{"commit":"<sha>","builtAt":"..."}` |
 | `https://en.noworries.gift/` | `200`, `<html lang="en">`, canonical on `https://en.noworries.gift` |
 
 External uptime monitoring (UptimeRobot / Checkly):
 - Check `https://noworries.gift/ping` → `200` containing `pong` every 1–5 min.
-- Optionally `https://noworries.gift/api/health` → `200` (do **not** alert on `database` being `"not_configured"` — that is normal without PostgreSQL).
+- Optionally `https://noworries.gift/api/health` → `200` with `{"status":"healthy"}`.
 - Local CLI helper: `npm run check:health` (or `BASE_URL=https://noworries.gift node tools/check-health.mjs`).
 
 ### Caching notes

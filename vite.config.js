@@ -67,12 +67,14 @@ export default defineConfig({
 		react(),
 		inlineCriticalCss(),
 		devCriticalCss(),
-		visualizer({
-			filename: 'dist/stats.html',
-			open: false,
-			gzipSize: true,
-			brotliSize: true,
-		}),
+		...(process.env.ANALYZE === '1'
+			? [visualizer({
+				filename: 'dist/stats.html',
+				open: false,
+				gzipSize: true,
+				brotliSize: true,
+			})]
+			: []),
 	],
 	server: {
 		cors: true,

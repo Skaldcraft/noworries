@@ -31,8 +31,6 @@ jobs:
 
       - name: Tests
         run: npm run test -- --run
-        env:
-          ALLOW_DEFAULT_PG: 'true'
 
       - name: Validate titles
         run: node tools/validate-titles.mjs
