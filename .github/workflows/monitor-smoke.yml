@@ -1,0 +1,50 @@
+name: Monitor — Production smoke
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monitor-production-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Smoke against live production (single pass)
+        run: node tools/smoke-production.mjs
+
+      - name: Open GitHub issue on failure (no duplicates)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="[Monitor] Smoke de producción fallando"
+          BODY="El chequeo programado de producción (smoke cada 30 min) ha fallado."$'\n\n'
+          BODY+="- Run: $RUN_URL"$'\n'
+          BODY+="- Fecha (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"$'\n\n'
+          BODY+="Revisa los logs del paso «Smoke against live production» para ver qué comprobación falló. Este issue no se duplicará mientras siga abierto."
+          EXISTING=$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number")
+          if [ -z "$EXISTING" ]; then
+            gh label create monitoring --color "d73a4a" --description "Alertas automáticas de monitorización" --force
+            gh issue create --title "$TITLE" --label monitoring --body "$BODY"
+          else
+            echo "Ya existe un issue abierto (#$EXISTING); no se crea duplicado."
+          fi
