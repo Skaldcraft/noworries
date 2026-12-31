@@ -128,6 +128,11 @@ External uptime monitoring (UptimeRobot / Checkly):
 - Optionally `https://noworries.gift/api/health` → `200` with `{"status":"healthy"}`.
 - Local CLI helper: `npm run check:health` (or `BASE_URL=https://noworries.gift node tools/check-health.mjs`).
 
+Automated monitoring built into GitHub Actions (no external service needed; repo is public so scheduled runs are free):
+- `.github/workflows/monitor-smoke.yml` — runs `node tools/smoke-production.mjs` (single pass, current production) every 30 min (`*/30 * * * *`), and on manual dispatch (`workflow_dispatch`). On failure opens a GitHub issue titled `[Monitor] Smoke de producción fallando` (never duplicates an already-open issue with that title).
+- `.github/workflows/monitor-catalog.yml` — runs `npm run check:links` and `npm run check:images` daily at 07:00 UTC (`0 7 * * *`) and on manual dispatch. On failure opens `[Monitor] Chequeo diario de enlaces o imágenes fallando` (same deduplication).
+- Both use the built-in `GITHUB_TOKEN` (`contents: read`, `issues: write`) and preinstalled `gh` CLI on `ubuntu-latest`. Note: GitHub disables cron schedules after 60 days without repository activity (any push to `main` re-enables them).
+
 ### Caching notes
 
 - HTML shell (`app.get('*')`) is served with `Cache-Control: no-store` → updates are visible immediately after deploy.
