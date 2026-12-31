@@ -37,12 +37,10 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           TITLE="[Monitor] Smoke de producción fallando"
-          BODY="El chequeo programado de producción (smoke cada 30 min) ha fallado.
-
-- Run: $RUN_URL
-- Fecha (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)
-
-Revisa los logs del paso «Smoke against live production» para ver qué comprobación falló. Este issue no se duplicará mientras siga abierto."
+          BODY="El chequeo programado de producción (smoke cada 30 min) ha fallado."$'\n\n'
+          BODY+="- Run: $RUN_URL"$'\n'
+          BODY+="- Fecha (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"$'\n\n'
+          BODY+="Revisa los logs del paso «Smoke against live production» para ver qué comprobación falló. Este issue no se duplicará mientras siga abierto."
           EXISTING=$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number")
           if [ -z "$EXISTING" ]; then
             gh label create monitoring --color "d73a4a" --description "Alertas automáticas de monitorización" --force

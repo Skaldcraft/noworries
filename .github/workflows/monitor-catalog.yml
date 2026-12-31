@@ -44,12 +44,10 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           TITLE="[Monitor] Chequeo diario de enlaces o imágenes fallando"
-          BODY="El chequeo diario de catálogo (enlaces de afiliado e imágenes) ha fallado.
-
-- Run: $RUN_URL
-- Fecha (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)
-
-Revisa los logs de «Validate affiliate links» y «Check catalog images». Este issue no se duplicará mientras siga abierto."
+          BODY="El chequeo diario de catálogo (enlaces de afiliado e imágenes) ha fallado."$'\n\n'
+          BODY+="- Run: $RUN_URL"$'\n'
+          BODY+="- Fecha (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"$'\n\n'
+          BODY+="Revisa los logs de «Validate affiliate links» y «Check catalog images». Este issue no se duplicará mientras siga abierto."
           EXISTING=$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number")
           if [ -z "$EXISTING" ]; then
             gh label create monitoring --color "d73a4a" --description "Alertas automáticas de monitorización" --force
