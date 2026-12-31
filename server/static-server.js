@@ -129,7 +129,7 @@ function buildSitemapXml(variant = 'es') {
   const domain = SITE_VARIANTS[variant]?.canonicalDomain || DEPLOYMENT_CONFIG.CANONICAL_DOMAIN;
   const paths = variant === 'en'
     ? ENGLISH_SITE_PATHS
-    : getAllSeoPaths(loadGiftsCatalog());
+    : getAllSeoPaths(loadGiftsCatalog()).filter((path) => path !== '/regalos-sin-estrés');
   const urls = paths
     .map((path) => `  <url>\n    <loc>${toAbsoluteUrl(domain, path)}</loc>
     <lastmod>${lastmod}</lastmod>
@@ -424,6 +424,32 @@ function injectSpanishAlternateHtml(html, pathName) {
     return html.replace('</head>', `${alternateLinks}\n  </head>`);
 }
 
+// Every indexable Spanish page must declare its own canonical in the initial HTML.
+// The shared index.html points at the home page, and that conflicted with the
+// canonical React adds later, so Google filed these pages as alternates of the home.
+function injectSpanishCanonicalHtml(html, pathName) {
+    let decoded = pathName;
+    try { decoded = decodeURIComponent(pathName); } catch { /* keep raw path */ }
+    const normalized = normalizeServerPath(decoded);
+    if (normalized === '/') return html;
+    if (!getEsSeoPaths().has(normalized)) return html;
+    const canonicalPath = normalized === '/regalos-sin-estrés' ? '/regalos-sin-estres' : normalized;
+    const canonical = escapeHtml(toAbsoluteUrl(DEPLOYMENT_CONFIG.CANONICAL_DOMAIN, canonicalPath));
+    let page = html
+        .replace(/<link rel="canonical" href="[^"]*"\s*\/>/, () => `<link rel="canonical" href="${canonical}" />`)
+        .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, () => `<meta property="og:url" content="${canonical}" />`);
+
+    const asin = normalized.match(/^\/producto\/([^/]+)$/)?.[1];
+    const gift = asin && loadGiftsCatalog().find((item) => item.asin === asin && isPublished(item));
+    if (gift?.product_name) {
+        const title = escapeHtml(`${gift.product_name} | noworries.gift`);
+        page = page
+            .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
+            .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, () => `<meta property="og:title" content="${title}" />`);
+    }
+    return page;
+}
+
 function getEnglishSeoPage(pathName, market = 'us') {
     const normalized = normalizeServerPath(pathName);
     if (normalized === '/') {
@@ -534,6 +560,13 @@ let enKnownPathsCache = null;
 let esSeoPathsCache = null;
 let guideSlugsCache;
 
+function getEsSeoPaths() {
+  if (!esSeoPathsCache) {
+    esSeoPathsCache = new Set(getAllSeoPaths(loadGiftsCatalog()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));
+  }
+  return esSeoPathsCache;
+}
+
 function isKnownRoute(pathName, variant = 'es') {
   let decoded = pathName;
   try { decoded = decodeURIComponent(pathName); } catch { /* keep raw path */ }
@@ -544,10 +577,7 @@ function isKnownRoute(pathName, variant = 'es') {
     return enKnownPathsCache.has(normalized);
   }
   if (normalized === '/regalos-sin-estres') return true;
-  if (!esSeoPathsCache) {
-    esSeoPathsCache = new Set(getAllSeoPaths(loadGiftsCatalog()).map((p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)));
-  }
-  if (esSeoPathsCache.has(normalized)) return true;
+  if (getEsSeoPaths().has(normalized)) return true;
   if (guideSlugsCache === undefined) {
     try {
       guideSlugsCache = new Set(fs.readdirSync(join(__dirname, '..', 'src', 'data', 'guides')).filter((name) => name.endsWith('.json')).map((name) => '/' + name.slice(0, -5)));
@@ -606,6 +636,7 @@ app.get('*', (req, res) => {
       html = html.replace('</head>', `<meta name="noworries:campaign" content="${content.replace(/"/g, '&quot;')}"></head>`);
     }
     html = injectSpanishAlternateHtml(html, pathName);
+    html = injectSpanishCanonicalHtml(html, pathName);
   }
   const requestedMarket = String(req.query?.market || '').toLowerCase();
   const englishMarket = requestedMarket === 'ca' ? 'ca' : 'us';
